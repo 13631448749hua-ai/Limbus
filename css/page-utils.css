@@ -1,0 +1,63 @@
+/* css/page-utils.css —— P3-b：页面内联 style= 属性外提出的语义化 class
+ *
+ * 选择器写成 `.iu-x.iu-x`（重复一次类名）是为了拿到 (0,2,0) 特异性：
+ * 内联 style 原本只输给作者 !important，换 class 后必须能压过仓内既有的 (0,1,0)/(0,1,1) 规则，
+ * 否则会出现"内联时生效、换 class 后失效"的视觉变化。仍然低于 ID 选择器与 !important，
+ * 与内联 style 的相对关系保持一致；且不使用 !important，保证 JS 的行内覆盖依旧生效。
+ *
+ * 等价性由 .dsh-battle-test/audit-visual-equivalence.mjs 逐元素比对计算样式来证明。
+ */
+.iu-advanced-block.iu-advanced-block { display:none; margin-top:8px; border-top:1px dashed rgba(201,163,92,0.3); padding-top:8px; }
+.iu-btn-block-mt10.iu-btn-block-mt10 { width:100%; margin-top:10px; }
+.iu-btn-block-mt20.iu-btn-block-mt20 { width:100%; margin-top:20px; }
+.iu-btn-danger-block.iu-btn-danger-block { width:100%; margin-top:10px; background:#2a1210; color:#e56b6b; border:1px solid #5e2a26; }
+.iu-btn-danger-sub.iu-btn-danger-sub { background:#2a1210; color:#e56b6b; border-color:#5e2a26; font-size:0.65rem; padding:8px; }
+.iu-btn-gold-outline.iu-btn-gold-outline { border-color:rgba(201,163,92,0.5); color:var(--gold-bright); }
+.iu-btn-gold-outline-mt.iu-btn-gold-outline-mt { border-color:rgba(201,163,92,0.5); color:var(--gold-bright); margin-top:10px; }
+.iu-card-dim.iu-card-dim { border-color:#5a4a2a; }
+.iu-card-gold.iu-card-gold { border-color:#c9a35c; }
+.iu-check-label.iu-check-label { font-size:0.72rem; display:block; margin-bottom:8px; }
+.iu-editor-area.iu-editor-area { margin-top:20px; display:none; }
+.iu-faint.iu-faint { color:var(--text-faint); }
+.iu-faint-xs.iu-faint-xs { font-size:0.68rem; color:var(--text-faint); }
+.iu-field-label.iu-field-label { color:var(--gold-bright); font-size:0.8rem; font-weight:bold; }
+.iu-field-label-click.iu-field-label-click { color:var(--gold-bright); font-size:0.8rem; font-weight:bold; cursor:pointer; }
+.iu-flip-x.iu-flip-x { transform:scaleX(-1); }
+.iu-gold-text.iu-gold-text { color:var(--gold-bright); }
+.iu-hidden.iu-hidden { display:none; }
+.iu-hint.iu-hint { font-size:0.7rem; color:var(--text-dim); margin-bottom:6px; }
+.iu-hint-tight.iu-hint-tight { font-size:0.7rem; color:var(--text-dim); margin:6px 0 2px; }
+.iu-inline-label.iu-inline-label { font-size:0.72rem; color:#c9c4b8; display:flex; align-items:center; gap:4px; }
+.iu-mt-10.iu-mt-10 { margin-top:10px; }
+.iu-mt-20.iu-mt-20 { margin-top:20px; }
+.iu-mt-8.iu-mt-8 { margin-top:8px; }
+.iu-music-fab-glyph.iu-music-fab-glyph { font-size:1.15rem; }
+.iu-music-loop-label.iu-music-loop-label { font-size:0.75rem; }
+.iu-num-110.iu-num-110 { width:110px; font-size:0.72rem; }
+.iu-num-70.iu-num-70 { width:70px; font-size:0.7rem; }
+.iu-num-80.iu-num-80 { width:80px; font-size:0.7rem; }
+.iu-page-pad.iu-page-pad { padding:12px; }
+.iu-page-pad-15.iu-page-pad-15 { padding:15px; }
+.iu-row-g10.iu-row-g10 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+.iu-row-g6.iu-row-g6 { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+.iu-sb-btn-block.iu-sb-btn-block { width:100%;margin-bottom:8px; }
+.iu-sb-faint.iu-sb-faint { font-size:0.68rem;color:#8b8b9e; }
+.iu-sb-faint-07.iu-sb-faint-07 { font-size:0.7rem;color:#8b8b9e; }
+.iu-sb-input-wide.iu-sb-input-wide { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px 8px;font-size:0.84rem;flex:1;min-width:120px; }
+.iu-sb-label.iu-sb-label { color:#9a9ab0;font-size:0.78rem; }
+.iu-sb-num-48.iu-sb-num-48 { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;width:48px;text-align:center; }
+.iu-sb-num-56.iu-sb-num-56 { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;width:56px;text-align:center; }
+.iu-sb-row.iu-sb-row { display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
+.iu-sb-row-mb.iu-sb-row-mb { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px; }
+.iu-sb-select.iu-sb-select { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;font-size:0.78rem; }
+.iu-sb-wiki.iu-sb-wiki { background:#141419;border:1px solid #3a3a4a;border-radius:8px;padding:8px 10px;line-height:1.55;min-height:40px; }
+.iu-section-sep.iu-section-sep { margin-top:20px; border-top: 1px dashed rgba(201,163,92,0.35); padding-top:10px; }
+.iu-section-title.iu-section-title { color:var(--gold-bright); margin:0 0 10px 0; font-size:0.9rem; }
+.iu-select-block.iu-select-block { width:100%; margin-top:5px; padding:6px; background:#0c0c0f; color:#e6e2d8; border:1px solid #3c3c44; border-radius:3px; }
+.iu-select-grow.iu-select-grow { flex:1; min-width:130px; font-size:0.72rem; }
+.iu-sin-resource-bar.iu-sin-resource-bar { display:none; padding:5px 10px; background:#0b0b0e; border-bottom:1px solid #26262c; font-size:0.7rem; }
+.iu-stats.iu-stats { color:#a8a49a; font-size:0.9rem; margin-top:8px; }
+.iu-status-grid.iu-status-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+.iu-textarea-desc.iu-textarea-desc { font-size:0.8rem; color:#a8a49a; }
+.iu-white.iu-white { color:#fff; }
+.iu-wiki-box.iu-wiki-box { background:#141419; border:1px solid #3a3a4a; border-radius:8px; padding:8px 10px; margin-top:10px; line-height:1.55; min-height:34px; }

@@ -1,0 +1,14 @@
+/* css/preview.css —— 由 .dsh-battle-test/preview.html 的 <style> 块外提（P3 样式外提，语义等值搬运）
+   来源页面: .dsh-battle-test/preview.html（生成器: .dsh-battle-test/render-preview.mjs）
+   归一化内容哈希: c6d0e424bd4f1292
+   ⚠ 搬迁不改写声明；如需改动请同时更新 .dsh-battle-test/baseline/inline-styles-baseline.json 的口径说明 */
+body { padding: 24px; font-family: system-ui, sans-serif; }
+h2 { color: var(--gold-bright, #e0c070); font-size: 1rem; margin: 22px 0 8px; border-bottom: 1px solid rgba(201,163,92,.35); padding-bottom: 6px; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 8px; vertical-align: middle; border-bottom: 1px solid #26262c; }
+td.k { width: 220px; color: #a8a49a; font-size: .78rem; }
+.note { color:#8a8a92; font-size:.75rem; margin: 4px 0 14px; }
+/* 预览页自身的标题（原来以内联 style 写在 render-preview.mjs 的页面模板里，P3-c 外提）
+   ⚠ .pv-subtitle / .pv-note 用在 preview-panic.html 上，而那张页面只加载 preview-panic.css，
+     所以那两个类必须定义在 css/preview-panic.css 里，不要挪到这里。 */
+.pv-title { font-size: 1.15rem; }

@@ -1,0 +1,366 @@
+# limbussimPro 交接文档（给接手 agent / workbuddy）
+
+> 目的：让**另一个 agent** 不依赖本会话上下文，直接读本文件即可接手「功能建设与 Wiki 还原」的剩余工作。
+> 上次更新：**2026-09-13（WorkBuddy 会话）**。更早的完整历史过程见 `.dsh-battle-test/HANDOFF.md`（作历史参考；其中部分结论已被本轮的更正覆盖，见 §4）。
+
+---
+
+## 0. 项目是什么
+
+`E:\limbussimPro` 是一个**纯前端 JS** 的《边狱公司/Limbus Company》战斗模拟器。核心目标：**把灰机 Wiki 上每一句机制描述在模拟器里真正生效**，且**所有可实现的东西都能在编辑器里编辑**。以 Wiki 为准，禁止用模型记忆代偿；找不到就说找不到，不臆造。
+
+- 加载顺序（经典全局词法作用域共享）：`constants.js → core_logic.js → units_honglu.js → units_yukari.js → battle_system.js → editor_system.js → main.js`
+- 预设人格 ID：0=浮士德 1=良秀 2=奥提斯 3=罗佳 4=默尔索 5=鸿璐 6=魔女岛橘雪莉（**原创角色，不在 Wiki，勿去核对**）
+- 鸿璐(`鸿路`/`鸿璐`) 与橘雪莉在 `EXTRA_DEFAULT_UNITS`，只由 `loadData()` 合并。
+
+---
+
+## 1. ★★★ 最关键的坑：测试必须走 `loadData()`
+
+- `createDefaultDB()` 只含 0–4 号预设；鸿璐/橘雪莉与**所有 Wiki 校正**都在 `EXTRA_DEFAULT_UNITS` + `applyExtraUnitWikiFixes()`，**只被 `loadData()` 合并**。
+- **任何用 `createDefaultDB().concat(EXTRA…)` 拼名单的测试都会静默绕过所有 Wiki 修复**（已踩过 3 次）。
+- 正确写法：`window.loadData()` 后读 `window.unitDatabase`。状态库同理（初始为空数组，只有 `loadData()` 会填）。
+
+---
+
+## 2. 当前状态（如实）
+
+### 验收基线（回归用，2026-09-13 第二轮结束 全绿）
+```
+syntax 7/7 OK
+verify-curse 27  verify-faust 45  verify-ryoshu 29  verify-outis 38
+verify-honglu 22  verify-rodya 202  verify-meursault 61  verify-editor-ui 48
+verify-heart-heaven 18  verify-trait 14  verify-status-wiring 15  **verify-aoe 18**  **verify-wiki-data 14**
+.dsh-panic-check/verify-panic 11
+audit-editor-coverage 0 问题  diff-status 缺失 0
+battle-run.mjs 7预设×3场：0 未结束/异常
+```
+
+### 第二轮（同日）新落地 —— 罗佳机制补全 + 攻击容量
+| 项 | 内容 |
+|---|---|
+| **[加护] 状态补全** | Wiki pageid 54171 有 **5 条**机制，原先只实现了第 5 条。现补齐：①回合开始每8点理智→1层[守护之剑](最多5) ②拼点结束时使目标+2级[沉沦]强度(每回合1次) ③受到攻击时使攻击者+2级[沉沦]强度(每回合1次) ④每20点理智令②③的沉沦强度额外+1级(最多+2) |
+| **[绝望] 状态补全** | Wiki pageid 54173 同样 5 条。现补齐：①回合开始每-8点理智→1层[穿刺之剑](最多5) ②拼点结束时对目标施加1层[沉沦](每回合1次) ③基础攻击技能**首枚硬币**命中时施加1层[沉沦](每回合1次) ④每-20点理智令②③的沉沦层数额外+1层(最多+2) |
+| **★ 双剑来源** | 守护之剑/穿刺之剑的**唯一来源**就是上面两条 —— 之前没实现 ⇒ 双剑永不自然增长，罗佳整套双剑机制空转 |
+| **加算/减算切换判据** | 引擎原先按**实时理智**选技能组；Wiki 人格相关信息第2条明确是「**回合开始时**带有[加护]→加算 / 带有[绝望]→减算」→ 改为按**状态**判定（无状态时回落理智值，向后兼容）；并让[加护]/[绝望]**互斥**（授予一个即移除另一个） |
+| **二技能系阈值消耗** | 以正义之力/以泪锋之剑 4阶「使用时 若[深泪]≥15 → 消耗5层 + 伤害+15%/+20%」**原先整条缺失**，已补 |
+| **守备技能修正值** | Wiki 技能表的「修正值」对**守备技能**是**防御等级修正** → 应落 `defenseOffset`。原先只有鸿璐「身轻如云」设对，罗佳「骑士的信条」/浮士德「超速护卫」都丢了；并且「身轻如云」被**重复计到攻防两侧**（已修） |
+| **★ 攻击容量** | 按 Wiki《攻击容量》(pageid 7549) **实现群体技能**：新增 `attackCapacityOf()`、`mod_attack_weight` 动作、`ammo_is_last` 条件；`battle_system` 对次要目标追加结算（只与主要目标拼点；次要目标用守备技能可应对；按速度从低到高自动选取）。编辑器把「攻击权重」正名为**初始攻击容量**并内嵌 Wiki 定义 |
+| **默尔索 1051202 攻击容量+2** | 「自身使用基础攻击技能消耗了最后的[猛虎标弹]时，攻击前使该技能的攻击容量+2」→ 用 `ammo_is_last` + `mod_attack_weight` 落地 |
+
+
+### 本轮（2026-09-13）新落地
+| 项 | 内容 |
+|---|---|
+| **A1** 罗佳 1091301「正义之魔法少女/绝望骑士」 | [加护]受伤减伤 `min(20,floor(sp/2))%`；[绝望]基础技能增伤 `min(20,floor(-sp/2))%`；4阶强化按守卫/穿刺之剑层数给状态 |
+| **A2** 罗佳 1091303「受叛骑士之私语」 | 修掉「-40 下限实现过宽」（原实现让罗佳**永远无法恐慌**）；补齐 -44 保命锚点 |
+| **A3** 罗佳 1091304「摧毁、撕裂、刺穿」 | 三段全部实现（穿刺之剑消耗链 + 泪锋3层释放 + 回合末抬理智） |
+| **B** 三条支援被动 | 浮士德「快刀」、默尔索「猛虎暴跃」、罗佳「为所有绝望之人…」 |
+| **C** 默尔索 1051201/1051202 | 天退星刀按原文收窄、移除臆造项；插翅虎"弹药不足不取消、只作废烧伤"+ 混乱换弹 |
+
+### 本轮新增的**引擎能力**（都已在编辑器可见/可编辑）
+- **条件 6 个**（引擎 condition 11 → **17**）：
+  `coin_is_last`(本硬币是最后一枚)、`skill_type`(正在结算的技能类型)、`skill_name`(按技能名包含匹配)、
+  `rupture_dealt`(本枚硬币实际打出过破裂伤害)、`skill_uses_ammo`(技能消耗弹药)、`skill_uses_minus_coin`(减算硬币技能)
+- **动作 2 个**（引擎 action 55 → **57**）：
+  `gain_status_first_ally`(给**最先编入**的友方，与速度无关)、`set_dmg_taken_reduction`(登记"受伤-X%"，由 `applyDamage` 挨打那一刻实时求值)
+- **单位标记 3 个**：`spHoldAt`、`ammoNoCancel`、`staggeredThisBattle`
+- **新状态 4 个**：`tear_release`、`fast_blade`、`fierce_leap`、`despair_oath`
+
+### 本轮修掉的**真 bug**（都不是"缺功能"，而是"写了但静默失效"）
+1. **`set_dmg_taken_reduction` 的调用点两处参数位全错**（`battle_system.applyDamage`）：
+   `checkCondition(cond, count, potency, self, target, ctx)` 被写成 `checkCondition(cond, defender, attacker, null)`
+   → `self`/`target` 为 null，任何 `target:'self'` 条件直接判负；且 `calculateDynamicValue(..., null)`
+   让 `expression` 模式抛 TypeError 被 `evaluateFormula` 的 try/catch 吞掉 → **公式恒返回 0**。
+   → 该机制此前**从未生效过**，且不报错。
+2. **`adjustSP` 里"带[加护]/[绝望]就硬钳 -40"** —— 与 Wiki 1091303 的"只对四类来源生效"冲突，
+   使罗佳**永远到不了 -45 → 永远不能恐慌**。已移除，并把下限收窄为**来源白名单**（详见 §6）。
+3. **`skill-level 弹药不足 → 整个技能被取消`** 与 Wiki 插翅虎「攻击也不会取消」冲突 → 改为按 `ammoNoCancel` 标记分流。
+4. **`context.consumedAmount` 跨硬币残留** —— "消耗所有X，并使目标增加相当于消耗量的Y"这类词条
+   在**本枚硬币没消耗**时仍会读到上一枚硬币的旧值，凭空多施加一次。现每枚硬币归零。
+
+---
+
+## 3. ★★★ 剩余任务（按优先级）
+
+### 3.1 鸿璐三条被动（1061601/1061602/1061621）—— **Wiki 侧数据缺失，不是引擎问题**
+人格页 76458 的 `===被动===` 段确实引用这三个 id，但 `Data:Personalitypassives.json` **没有行**。
+本轮用**可用通道**重新确认了 9 条证据（含 2 次精确匹配空结果、1 次命名空间清单证明**不存在备用被动表**），
+详见 `wiki-cache/NOT-FOUND-10616xx.md`。**在 Wiki 补数据前不猜数值**，引擎侧保持 `effects: []`。
+→ 已登记在 `wiki-queue.json`，Wiki 同步后一条命令即可重取。
+
+### 3.1c ✅ 第三轮：良秀复核 + R16/R17（2026-09-13）
+- **P0 清完**（见 3.1b）。
+- **良秀(44770) 逐条双向复核完成**：4 技能 + 3 被动对齐，发现并修 1 处
+  （「如镌刻所示」的「速度≥10→施加1层破裂」从技能级挪到**硬币1**——Wiki 原文限定硬币1，技能级会让硬币2 也多施加一次）。
+  原文落盘 `wiki-cache/44770-liangxiu.md`；断言见 `verify-ryoshu.mjs` §④（重写）与 §⑧（新增）。
+- **R16 记账**：改实现没同步改验证 → §④ 崩溃。已修（重写 §④）。
+- **R17 记账 + 修复**：「造成的伤害+X%」类**持有型**被动（良秀 1041101 ×2 / 奥提斯 1111201 / 浮士德 1021202）
+  挂在 `on_hit`/`turn_start` 上 → **实战从未生效**（`on_hit` 在 `applyDamage` 之后触发且被下一枚硬币的快照重置；
+  `turn_start` 的 target 为 null 使 `speed_diff` 恒 0）。已全部改挂 **`on_before_hit`**，
+  并新增端到端断言（真实战斗、单硬币、确定性骰点：基线 88 → 带[脚力] 93，delta 落在 +3~+6 区间）。
+- ⚠ 良秀 1041102 在 `Data:Personalitypassives.json` **无此行**（该人格只有 2 条被动）——引擎侧也是 2 条 ✓。
+- 基线更新：`verify-ryoshu` 29 → **36**；`verify-editor-ui` 48 → **49**；其余不变，全套 + 7×4 战斗矩阵全绿。
+
+### 3.1b ✅ P0 已清：3 个 verifier 的 loadData() 违规（2026-09-13 第三轮）
+| 文件 | 原状 | 处理 |
+|---|---|---|
+| `verify-editor-ui.mjs:45` | `unitDatabase = createDefaultDB().concat(...)` 且全文无 loadData，状态库手工置空 | 改为 `window.loadData()`；**新增断言**：状态库必须被填充（48→49 项） |
+| `verify-heart-heaven.mjs:122` | 已 loadData 但 §③ 又手拼局部 `db` | 删除局部 `db`，改用 `window.unitDatabase` |
+| `verify-honglu.mjs:35` | 手拼库声明后从未使用（死代码） | 删除 |
+验证：`grep -rn "createDefaultDB()" .dsh-battle-test/*.mjs` 只剩注释 + `_audit-db-divergence.mjs:37`
+（后者是**测量 R01 的探针本身**，必须手拼库才能量差异，属对照组不是违规）。
+
+### 3.2 ~~攻击容量~~ → **已实现**（本轮）
+`attackCapacityOf()` + `mod_attack_weight` + 群体技能结算（次要目标追加攻击、只与主要目标拼点、
+次要目标可用守备技能应对、按速度从低到高自动选取）已在 `battle_system` 落地，`verify-aoe.mjs` 18 项覆盖。
+编辑器把「攻击权重」正名为「初始攻击容量」并内嵌 Wiki《攻击容量》(7549) 的定义（初始/最终、群体技能、主要/次要目标）。
+
+### 3.2b ✅ counter 技能的「修正值」归属 —— 已依 Wiki 定案并落地（N04，2026-09-13）
+**Wiki 依据**（规则页《技能与拼点》，逐字见 `wiki-cache/技能与拼点-counter修正值.md`）：
+> 「{{防御}}、{{闪避}}、{{强化防御}}类型守备技能…受双方技能**防攻等级差值**的修正补点，
+>   而{{反击}}和{{强化反击}}类型守备技能的最终点数则**使用双方攻击等级差值**进行修正补点。」
+> 「反击技能在进行回击时，其最终威力使用双方的攻击等级差值进行修正补点。」
+
+**结论**：counter 的「修正值」属于**攻击等级**（放 `offenseOffset` 是对的），但引擎在防御方拼点时
+用 `skillDefense`（防御等级+`defenseOffset`）算等级差 → 修正值实际丢失。
+**修法**：`rollSkill` 的 `levelContrib` 按"正在拼点的技能类型"分流 ——
+counter → `skillOffense(unit,skill) − skillOffense(target,…)`（攻对攻）；
+guard/evade → `skillDefense(unit,skill) − skillOffense(target,…)`（维持"防攻等级差值"）。
+进攻方一侧同理（对方用 counter 拼点时取其攻击等级）。
+**断言**：`verify-faust` §⑫ —— 「遵命」作为防御方拼点，计入修正值后等级补点恰好多 1 点（计入=6 不计入=5）。
+**相邻新登记（未实现）**：同页还有「**强化反击技能在进行攻击时，最终威力不使用双方攻击等级差值进行修正补点**」
+⇒ 本项目全部 counter 都是 `subtype:'enhanced'`，它们**拼点胜利后的攻击**不应再吃 `applyDamage` 的 levelBonus。
+属独立改动（影响 5 个 counter 的伤害），待取证后单独做，勿顺手改。
+
+### 3.3 全人格机制逐条比对的状态
+- **已完成**：罗佳（逐条对齐 8 技能 + 5 被动，含 [加护]/[绝望] 状态本体）、罗佳的双剑/泪锋/深泪链路、
+  **良秀 44770（2026-09-13：4 技能 + 3 被动双向对齐，修「如镌刻所示」硬币1 归属；1041102 数据页无此行）**、
+  六人格的**技能数值表**（`verify-wiki-data.mjs` 覆盖浮士德 6 条 + 鸿璐 4 条，罗佳 8 条在 `verify-rodya` ⑭；
+  良秀 4 条已并入 `verify-wiki-data.mjs`）。
+- **R17 端到端 A/B 已覆盖三条持有型增伤被动**：良秀 1041101（`verify-ryoshu` §⑧）、
+  奥提斯 1111201（`verify-outis` §⑧，91→105 = +15% 封顶）、浮士德 1021202（`verify-faust` §⑪，74→81 = +10% 封顶）。
+- **已完成（追加）**：默尔索 53414（2026-09-13：4阶数值表 M_FIX 与原文一致；N05 弹药双扣已修——技能级 ammoCost 3→0，
+  断言 verify-meursault §⑫；「令人热血沸腾。」弹药为0的「或」语义已修 all→any，断言 §⑬；
+  原文落盘 wiki-cache/53414-meursault.md；verify-meursault 61→69）。
+- **已完成（追加2）**：奥提斯 44769（2026-09-13：4技能+2被动双向对齐，**零缺口无需改码**；数值钉进 verify-wiki-data 14→19；
+  原文落盘 wiki-cache/44769-outis.md）。
+- **已完成（追加3）**：鸿璐 76458（2026-09-13：4技能 4阶机制层逐条对齐，**零缺口无需改码**——Breath→poise /
+  Combustion→burn / 点穴→point_hl / DefenseDown→defense_down 映射齐全；原文落盘 wiki-cache/76458-honglu.md。
+  被动 1061601/02/21 维持 effects:[]——Wiki 数据页缺行，见 §3.1）。
+- **§3.3 全部完成**：六个预设人格的技能+被动均已逐条对齐。剩余登记项见 §3.5（N06-2 暗算上下文、强化反击攻击阶段等级差）。
+  （鸿璐三条被动是 Wiki 数据缺失，见 §3.1）。
+  建议做法：`api.php?action=parse&pageid=<44769/53414/76458>&prop=wikitext&format=xml&section=0` 取技能表
+  （section=0 体积小得多），被动用 `{{ask}}` 按 id 精确取，
+  对着 `node .dsh-battle-test/probe-unit.mjs <预设号>` 导出效果清单逐条核（该探针会打印技能/硬币/被动的
+  trigger+action+params+condition，比读源码快得多）。良秀的做法可当范本（`wiki-cache/44770-liangxiu.md`）。
+
+### 3.4 其它仍未实现的（保持登记，不猜）
+- 罗佳 1091301 的 4阶强化：**已实现**。
+- 默尔索 1051201 desc2 的"伤害+10%"已接；**猛虎标弹分支唯一一句是"不可摧毁"**，勿再加威力/伤害（原为臆造，已移除）。
+- 默尔索「超绝猛虎杀击乱斩」同时有 **技能级 ammoCost:3** 与 **3 枚硬币各 ammoCost:1** → 一次使用合计扣 6 发。
+  按技能描述（3 枚硬币各消耗 1 发）应为 3 发；**但本轮没有取到该技能的 Wiki 原文**，故未改 —— 待取数后确认。
+
+### 3.5 隐患处置状态（2026-09-13 更新，反例测试见 verify-n06.mjs）
+- ✅ **N06-1 已统一口径**：`resolveOneSided` 的硬币级伤害修正循环现在同样受 `_coinAmmoShort` 门控
+  （无 ammoNoCancel → 弹药不足的硬币整体跳过含伤害修正；有 ammoNoCancel → 只作废[烧伤]，其余照常）。断言 verify-n06 ①。
+- ✅ **N06-3 已定性**：罗佳 SP 停在 -44 **没有别的钳制**——spHoldAt 每场1次/每回合重置，保命用过之后
+  再受理智伤害会正常到 -45 并陷入全面恐慌（verify-n06 ③ 实测 sp=-45 + panic_full）。
+  镜像战里"看起来停在 -44"只是之后再没有理智伤害来源。
+- ✅ **N06-2 已核实为误报（2026-09-13）**：单方面攻击路径 `resolveOneSided` **不经过 rollSkill**
+  （rollSkill 只被 resolveClash 与 resolveAttackVsEvade 调用），`_oneSidedAction` 在 startCombat:193 置位后
+  存活到 applyDamage → 恐慌·暗算的「单方面攻击」半边**正常生效**。
+  rollSkill:1226 的清除只发生在拼点路径，恰好防止过期标记污染拼点——机制自洽。
+- ✅ **强化反击攻击阶段已落地**（同日）：applyDamage 的 lvlDiff 对 counter/enhanced 置 0
+  （《技能与拼点》④「强化反击技能在进行攻击时，最终威力不使用双方攻击等级差值进行修正补点」）；
+  拼点阶段照吃（rollSkill N04 块）。受影响 5 counter，verify-faust/ryoshu/outis/meursault/rodya + p0/1/3/4 矩阵全绿。
+
+### 3.5-旧 已发现但未处理的隐患（供下一轮判断）
+- `battle_system.resolveOneSided` 里"硬币级伤害修正"循环（~614-627）**不受 `_coinAmmoShort` 门控**，
+  而 `processCoinEffects` 受。即"弹药不足的硬币"其 `mod_coin_dmg` 仍会生效。Wiki 只要求作废[烧伤]，
+  所以当前行为**可能是对的**，但两处门控口径不一致，值得复核。
+- `applyDamage` 的 `clashCount` / `secondMultBonus` 链路里，恐慌·暗算的"单方面攻击"半边靠一次性标记
+  `_oneSidedAction`（`startCombat` 置位 / `rollSkill` 清除）实现 —— 单人格镜像战下没有反例覆盖，
+  写新测试时别把这条当已充分验证。
+- 罗佳镜像战实测：一侧 SP 会稳定爬到 +45 并长期停在[加护]（拼点胜利回理智），另一侧停在 -44。
+  这是加了 spHoldAt(-44) 之后的正常表现（保命锚点每场 1 次、每回合重置），但"−44 之后再也不动"
+  值得确认是否还有别的钳制在起作用（现已无反例覆盖）。
+
+---
+
+## 3.7 UI 改造（进行中，素材与原型已定稿）
+**已定稿**：`assets/ui-prototype.html`（v5，用户已确认视觉方向）+ `assets/icons/` 22 枚状态图标 + `assets/coins/` 硬币素材
+（coin-normal/coin-red基准/coin-severed/coin-tails/coin-shatter-red；**全部 mix-blend-mode:screen 抠深色底 + CSS 滤镜派生变体**：
+反面普通=深褐 brightness(.34)+sepia、反面红币/碎红币=暗红 brightness(.34)、碎红币加三道裂纹渐变；**摧毁的硬币直接消失，无碎裂动画**）。
+**接下来两步（都不动底层逻辑）**：
+1. 硬币条（任务#13）：新增 `js/coin-bar.js`（纯渲染模块，读一个 `window.coinVisualLog` 记录数组）+ 在
+   `battle_system` 硬币结算处加**一行**记录调用（additive，模块缺席时零影响）+ index.html 引入。渲染用真实素材图。
+2. 积木编辑器（任务#12）：重写 `renderEffectParams`/`renderConditionBuilder` 为句子积木
+   （模板表: 动作→中文句式; 来源/状态/轴=嵌套药丸下拉; **数字=内嵌 input[type=number]**; 逻辑文字一律下拉）。
+   **数据模型/保存格式/updateXXX 保存函数/executeAction 零改动**——积木只是新皮肤，复用既有 setter。
+**验收（B 协议）**：`render-preview.mjs` 静态快照 + 用户截图确认，不许无截图自称已验收。
+
+## 3.8 ★ 积木式编辑器 · 核心设计铁律（用户确认，做之前必读）
+1. **语句顺序必须与 Wiki 原文语序完全一致**：
+   「⟦命中时⟧ 使 ⟦目标▾⟧ 增加 ⟦2级⟧ 的 ⟦破裂▾ ▪ 强度▾⟧」——
+   顺序 = 触发时机 → (若条件子块) → 动作 → 来源 → 数值 → 状态 → 轴。
+   模板表（动作→句式）里每个参数槽的位置必须照抄 Wiki 例句的语序，不许按引擎参数顺序排。
+2. 逻辑文字**只用下拉/默认填充**；**只有数字**是内嵌 input[type=number]。
+3. 来源（自身/目标）与 状态/轴 都是**可嵌套子药丸**（v3 已定稿，见 assets/ui-prototype.html v5）。
+4. 硬币条（#13 已实装）：被摧毁的硬币直接消失（无碎裂动画）；红币=不可摧毁基准图，
+   变体全走 CSS 滤镜（反面普通=深褐 brightness(.34)+sepia；反面红/碎红=暗红同亮度）。
+5. 渲染层重写（renderEffectParams/renderConditionBuilder），数据模型/保存格式/updateXXX/executeAction 零改动。
+6. 待办 bug：新恐慌类型 bug + 操作反人类（任务#14，待定位——先查 editor 单位页恐慌类型下拉与 PANIC_FX 接线）。
+
+## 3.9 架构方向（用户建议）：**功能模块多时，宁新建 HTML 页也不要往现有页面里塞 section**
+- 本应用是多页结构（index/editor/status_editor/data_manager），每页职责单一——这正是恐慌区 bug 的病根：
+  恐慌编辑区被动态 append 进别的页面的容器，造成跨页污染。
+- 已做最小修复：panic 区只在 status_editor.html 挂载（页面守卫）。
+- **重构候选**：自定义恐慌类型管理可独立成 `panic_editor.html`（它已有独立的列表/表单/存档，天然是个单页模块）。
+- 以后新增大型功能模块时，默认**新建 HTML 页**，只在真正内嵌于既有页面的场景才往里加 section。
+
+## 3.10 ★ 页面拆分方案（用户确认方向，替代 §3.7 里"改 editor_system.js 渲染函数"的原路径）
+**积木式技能编辑器独立成新页面 `skill_editor.html` + 新 JS `js/skill-blocks.js`**：
+- 从零写全新的积木渲染（v5 原型定稿样式：来源/状态/轴嵌套药丸、逻辑全下拉、数字内嵌 input），
+  **完全不碰 editor_system.js 的旧渲染函数**——旧函数标 deprecated 暂留，渐进迁移。
+- 数据经 localStorage 传递：编辑目标持久化为 `editingTarget = {unitIndex, skillIndex}`
+  （editor.html 技能列表点「积木编辑」→ 存 target → 跳 skill_editor.html → 读 target 开始编辑 → 保存回 localStorage）。
+- editor.html 保留：单位基础信息 + 技能列表管理 + 恐慌类型选择；恐慌管理后续可再拆 panic_editor.html。
+- 铁律不变（§3.8）：语句顺序照 Wiki 语序；逻辑全下拉；数字内嵌 input。
+**拆分注意**：
+1. editingTarget 跨页持久化（新增 localStorage 键）。
+2. 15 个 verifier 中 editor-ui 的断言要跟随迁移（新页面用新断言文件 verify-blocks.mjs）。
+3. 每拆一页跑三件套；js/coin-bar.js 已是独立模块可直接复用。
+**执行顺序**：新会话从零开始建 skill_editor.html + skill-blocks.js（上下文充足），完成后再动 editor.html 的入口按钮。
+
+## 3.10b ★ 积木编辑器实施（下会话第一步，精确到函数）
+
+**改什么**：editor_system.js 的 renderEffectParams(eff, cIdx, eIdx)（1118 行起）
+
+**怎么改**：
+1. 函数开头加模板查询：const tpl = BLOCK_TEMPLATES[eff.action]
+2. 有模板 → 走积木渲染路径（Wiki 语序嵌套药丸）
+3. 无模板 → 现有逻辑兜底
+
+**BLOCK_TEMPLATES**（放 renderEffectParams 之前）：
+每个动作 → 有序槽位数组。槽位类型：
+- {txt:'使目标增加'} —— 固定文字
+- {pill:'target'} —— 来源下拉（自身/目标）
+- {pill:'num', key:'potency_base', suffix:'级'} —— 数字输入
+- {pill:'status', key:'status_id'} —— 状态+轴嵌套下拉
+- {pill:'mode', key:'potency_mode'} —— 数值模式切换
+
+**先覆盖这 10 个动作**（按使用频率）：
+apply_status / gain_status / consume_status / mod_damage_mult / mod_coin_power /
+mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
+
+**getEffectSentence(eff)**：效果语句预览，放在积木块上方当只读文档。
+从 eff.action + eff.params 生成 Wiki 风格中文句子。
+
+**CSS**：css/style.css 末尾的 .param-grid 覆盖保留（已加）。
+
+**注意**：
+- 条件子块（renderConditionBuilder 1243 行起）第二轮改
+- onchange 复用既有 updateEffectParam/updateConditionVal —— 数据层零改动
+- 高级参数（per_turn_max 等）藏「⚙ 高级」折叠区
+
+---
+
+## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
+
+### 4.1 通道可用性（2026-09-13 实测）
+| 通道 | 结果 |
+|---|---|
+| `WebFetch` → `api.php?action=expandtemplates…&format=xml` | ✅ **可用**（本轮用它复核了 1091301/1091303 等原文） |
+| `WebFetch` → `api.php?action=parse&pageid=…&prop=wikitext&format=xml` | ✅ **可用**（取到 76458 整页） |
+| `WebFetch` → `api.php?action=query&list=allpages…` | ✅ 可用 |
+| `WebFetch` → `index.php?title=…&action=raw`（大 JSON） | ⚠ **会被头尾截断**（326KB 只看到首尾）→ **不可用于"确认某 id 不存在"** |
+| `workbuddy_sites_deploy` | ❌ 只能部署**自己工作区**的项目，不能访问任意网页 |
+| `browser_page` / `browser_inspect` 等 | ❌ 本轮会话**未注入**（来自 browser-skill 插件） |
+
+> **更正旧结论**：旧文档写的"灰机对 `web_fetch` 一律 403"只对**页面路由**成立；
+> **`api.php` 这条 API 通道在 WorkBuddy 环境下是可用的**。取到就用，取不到再登记。
+
+### 4.2 取数语法（照抄）
+```
+# 模板 / SMongo（推荐，体积最小）
+https://limbuscompany.huijiwiki.com/api.php?action=expandtemplates&prop=wikitext&format=xml&text=<urlencoded>
+   text = {{ask|query=_id@Data:Personalitypassives.json;id::1091301|mainlabel=-|?name=n|?desc1=d1|limit=3}}
+   · 多个 {{ask}} 可串在同一次调用（用换行分隔，已实测 3 连可用；用 node -e 拼 encodeURIComponent 最省事）
+
+# 页面原文
+https://limbuscompany.huijiwiki.com/api.php?action=parse&pageid=<ID>&prop=wikitext&format=xml&disablelimitreport=1
+```
+**硬约束**
+- 用 `format=xml`（**不是 json**）：中文不被转义、体积小 ~6×。不要 `prop=text`（多 49KB 导航壳）。
+- `Data:Personalitypassives.json` **没有 schema** → 必须走**方法 2**：**不带 `table=`**，只用 `_id@Data:<页名>;<字段>::<值>`。
+- 该表上：**`@` 正则不可用**（返回占位空行）；**`>`/`<` 比较运算符也不可用**（实测 `id::>1061599` 返回一堆异想体名字 + 26 行空行）。
+  → **只能做精确 `::` 匹配**。别再把"空行"误读成"有数据"，也别再把"运算符没生效"当成"没找到"。
+
+常用 pageid：
+| 内容 | pageid |
+|---|---|
+| 浮士德黑兽-卯魁首 | 48431 |
+| 良秀黑兽-卯 | 44770 |
+| 奥提斯黑兽-卯 | 44769 |
+| 鸿璐 Cinq协会东部3科 | 76458 |
+| 罗佳 E.G.O::泪锋之剑 | 53757 |
+| 默尔索拇指东部指挥官IIII | 53414 |
+| Data:Personalitypassives.json | 75931 |
+| 通用增益状态 | 56103（48 项） |
+| 通用减益状态 | 56104（53 项） |
+| 咒杀【迅捷】 | 45064 |
+| 咒杀【破】 | 48807 |
+| Data:Buff.tabx | 351 |
+
+命名空间：Data=3500，Module=828，Template=10，Gadget=2300，Html=274。
+离线缓存与排队清单：`wiki-cache/`（原文/证据）、`wiki-queue.json`（需原文但取不到）。
+
+---
+
+## 5. 每项改动的验收三件套
+
+1. `node --check` 受影响的 js 文件（7 个全过）。
+2. 相关验证脚本：`node .dsh-battle-test\verify-<人格>.mjs`（faust/ryoshu/outis/honglu/rodya/meursault/curse/trait/heart-heaven/status-wiring/editor-ui），恐慌 `node .dsh-panic-check\verify-panic.mjs`，`audit-editor-coverage.mjs`（应 0 问题），`diff-status.mjs`（应缺失 0）。
+3. 批量战斗：`node .dsh-battle-test\battle-run.mjs <场数> [预设号] [verbose]`，**0 未结束/异常**；7 预设 × N 场全绿。
+- PowerShell 超时会把 stdout 吃掉（~120s 上限），别把很多 verifier 塞一条命令；`Select-Object -Last` 取尾行判断。
+- 单条 `for` 循环跑全量 verifier 是可行的（本轮实测 ~30s 跑完 12 个）。
+
+## 6. 常见陷阱速查
+- ★ **`getStatusVal()` 对 `破裂`/`沉沦` 返回的是「强度」不是「层数」**：这两个状态在 `constants.js`
+  的 legacy 表里显式写着 `primary:'potency'`（呼吸法同理），而 `层数` 要走原始字段
+  `u.statuses.rupture.count` / `u.statuses.sinking.count`。写"施加了N层"的断言时**必须读原始字段**，
+  否则会看到"明明有 count:1 却返回 0"。`status_count` 条件在这两个状态上同样会读成强度 —— 需要层数时
+  改用 `expression`/原始字段，或显式写成 `status_count` 以外的通道。
+- ★ **`triggerEvents` 的执行顺序是「先被动、后状态」**（本轮改的，原为状态优先）：
+  被动是"授予/移除状态"的一方，状态是被动授予后才该生效的一方。原顺序下被动当回合新加的状态
+  在本次事件里看不到（依赖 for-in 枚举语义），效果会整整晚一回合且不确定。
+- ★ **`per_turn_max`/`per_skill_max` 的计数键含触发点**（`trigger|action|status_id|variant`）：
+  同一状态下挂在两个不同触发点的"每回合最多1次"是**各自计数**的，别写成只按 `动作|状态` 计。
+- ★ **守备技能的「修正值」→ `defenseOffset`**（防御等级修正），不是 `offenseOffset`；
+  两个都写等于同一条修正值被攻防两侧各算一次。
+- ★ **「技能属性」类条件必须同时看 `context.skill` 与 `unit._currentSkill`**（见 `_currentSkillOf`）：
+  硬币级钩子有 `context.skill`（最准，反击场景也可靠）；**技能级钩子（on_use 等）的 context 是空的**，
+  只读 context 会让条件**恒不成立**（本轮踩过：猛虎标弹分支完全失效）。
+- ★ **一个被动里多条效果的条件各自在执行时重判**：
+  "消耗N层并施加"→**先施加后消耗**；"消耗所有→按消耗量施加"→**先消耗后施加**。
+  `context.consumedAmount` 每枚硬币归零。
+- **攻击容量**：`attackCapacityOf(unit, skill)` = `skill.attackWeight`(初始) + `unit._finalAttackWeight`(本次行动加成)。
+  `_finalAttackWeight` 在每次行动开始时清零，所以 `mod_attack_weight` 只在**当次行动**有效。
+- temporary 类状态数值存 **potency** 不是 count（`addStatusNext` 对 temporary 强制 count=0）。Wiki 的「2层[迅捷]」→ `potency_base:2`。
+- 条件类型（引擎 **21** 个）：stat / status_count / status_potency / status_sum / status_count_sum / status_diff / status_count_diff / gained_status / trait / ammo_used / consumed_amount / coin_is_last / **coin_is_first** / skill_type / skill_name / rupture_dealt / skill_uses_ammo / skill_uses_minus_coin / **ammo_is_last** / + 编辑器中 `none`。
+- 动作（**59** 个）：引擎 59 个，编辑器 `EFFECTS` 同步 59 个（audit 0 问题）。`mod_damage_mult` 是**百分比**，`mod_final_power`/`mod_coin_power`/`mod_attack_weight` 是**点数**。
+- `tempModifiers` 每回合在 `startCombat()` 里清空、每枚硬币从 `skillLevelMods` 快照恢复 —— 技能级临时修正是安全的。
+- 动作（57 个）：见 `EFFECTS`。`repeat_effect` 只重放"上一条"；重放"本硬币整组"要用 `repeat_coin_effects`。
+- 恐慌：`PANIC_TYPES` 38、`PANIC_FX` 17 字段全接线；`type==='ABNO'` 豁免；恐慌结算后 SP 归 0。
+- 表达式环境：`self.{hp,max_hp,hp_percent,sp,speed,hp_lost_total,status.X.count|potency}`、`target.*`、`context.*`、`min/max/floor/ceil/abs/round/random`；参数名 `*_formula`；负数写 `(0 - x)`。
+- `flags.spFloor` 的**来源白名单**：只有 `skill / passive / status / ally / death` 会被拦；
+  **`damage`(理智伤害) 与 `forced` 不受下限保护**；未标注来源也不受保护。
+  [沉沦]造成的是理智伤害 → `battle_system` 里已标 `{kind:'damage'}`。
+- `applyExtraUnitWikiFixes` **不再因鸿璐缺失而提前 return**——但鸿璐校正段被 `if(honglu)` 包裹，改那段时保持括号配平。
+
+## 7. 工作流纪律（沿袭）
+- 以 Wiki 为准；不臆造；**逐条比对要双向看**（既找缺失，也找多余 —— 已抓出多处"引擎有、Wiki 没有"的臆造效果）。
+- 每项改动落到验证脚本新增断言，再跑全套回归，**不得留卡死/异常**。
+- 找不到就登记在 `wiki-cache/` / `wiki-queue.json` / 本文件，**不要猜**。
+- 用户正在玩本作游戏时降载跑矩阵、别长期占用浏览器会话。

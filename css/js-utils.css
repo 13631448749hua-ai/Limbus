@@ -1,0 +1,117 @@
+/* css/js-utils.css —— P3-c：JS 模板串/拼接串里**静态** style= 属性外提出的语义化 class
+ *
+ * 与 css/page-utils.css 同策略：选择器写成 `.iu2-x.iu2-x` 取 (0,2,0) 特异性，
+ * 以复现内联样式"只输给作者 !important"的层叠地位；不使用 !important，
+ * 保证 JS 的 element.style 行内覆盖（血条宽度、显隐等）依然生效。
+ *
+ * 未外提的是 **13 处真动态样式**（width:${hpPct}% / left:${pos}% / margin-left:拼接 等），
+ * 它们本来就依赖运行时数值，保留为行内。判定脚本见 survey-js-style-attrs.mjs。
+ */
+.iu2-alignself-end.iu2-alignself-end { align-self:end; }
+.iu2-bc-555.iu2-bc-555 { border-color:#555; }
+.iu2-bc-coinyellow--c-coinyellow.iu2-bc-coinyellow--c-coinyellow { border-color:var(--coin-yellow); color:var(--coin-yellow); }
+.iu2-bc-coinyellow--mb-8px.iu2-bc-coinyellow--mb-8px { border-color:var(--coin-yellow); margin-bottom:8px; }
+.iu2-bc-d4a017.iu2-bc-d4a017 { border-color:#d4a017; }
+.iu2-bc-f88.iu2-bc-f88 { border-color:#f88; }
+.iu2-bd-none.iu2-bd-none { border:none; }
+.iu2-bg-113--bc-448--c-8cf.iu2-bg-113--bc-448--c-8cf { background:#113;border-color:#448;color:#8cf; }
+.iu2-bg-222--pad-4px--br-4px--mb-5px.iu2-bg-222--pad-4px--br-4px--mb-5px { background:#222; padding:4px; border-radius:4px; margin-bottom:5px; }
+.iu2-borderleft-3pxsolidgold--mb-5px.iu2-borderleft-3pxsolidgold--mb-5px { border-left:3px solid var(--gold); margin-bottom:5px; }
+.iu2-c-888--fs-06rem.iu2-c-888--fs-06rem { color:#888; font-size:0.6rem; }
+.iu2-c-888--fs-07rem.iu2-c-888--fs-07rem { color:#888; font-size:0.7rem; }
+.iu2-c-8cf.iu2-c-8cf { color:#8cf; }
+.iu2-c-ally--fs-07rem--fw-bold.iu2-c-ally--fs-07rem--fw-bold { color:var(--ally); font-size:0.7rem; font-weight:bold; }
+.iu2-c-c9c4b8--d-flex--ai-center--gap-4px.iu2-c-c9c4b8--d-flex--ai-center--gap-4px { color:#c9c4b8; display:flex; align-items:center; gap:4px; }
+.iu2-c-coinyellow.iu2-c-coinyellow { color:var(--coin-yellow); }
+.iu2-c-d8963c.iu2-c-d8963c { color:#d8963c; }
+.iu2-c-e56b6b.iu2-c-e56b6b { color:#e56b6b; }
+.iu2-c-enemy.iu2-c-enemy { color:var(--enemy); }
+.iu2-c-enemy--fs-07rem--fw-bold.iu2-c-enemy--fs-07rem--fw-bold { color:var(--enemy); font-size:0.7rem; font-weight:bold; }
+.iu2-c-f88.iu2-c-f88 { color:#f88; }
+.iu2-c-fe8.iu2-c-fe8 { color:#fe8; }
+.iu2-c-fff.iu2-c-fff { color:#fff; }
+.iu2-c-gold.iu2-c-gold { color:var(--gold); }
+.iu2-c-goldbright--fw-bold.iu2-c-goldbright--fw-bold { color:var(--gold-bright); font-weight:bold; }
+.iu2-c-goldbright--fw-bold--overflow-hidden--te-ellipsis.iu2-c-goldbright--fw-bold--overflow-hidden--te-ellipsis { color:var(--gold-bright); font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.iu2-c-golddim--fs-07em.iu2-c-golddim--fs-07em { color:var(--gold-dim); font-size:0.7em; }
+.iu2-d-flex--ai-center--gap-4px.iu2-d-flex--ai-center--gap-4px { display:flex; align-items:center; gap:4px; }
+.iu2-d-flex--gap-2px--flexwrap-wrap--ai-center.iu2-d-flex--gap-2px--flexwrap-wrap--ai-center { display:flex; gap:2px; flex-wrap:wrap; align-items:center; }
+.iu2-d-flex--gap-2px--mb-5px--ai-center--bg-111--pad-3px.iu2-d-flex--gap-2px--mb-5px--ai-center--bg-111--pad-3px { display:flex; gap:2px; margin-bottom:5px; align-items:center; background:#111; padding:3px; border-radius:4px; flex-wrap:wrap; }
+.iu2-d-flex--gap-3px.iu2-d-flex--gap-3px { display:flex; gap:3px; }
+.iu2-d-flex--gap-4px--flexwrap-wrap--mb-8px.iu2-d-flex--gap-4px--flexwrap-wrap--mb-8px { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+.iu2-d-flex--gap-5px--mb-5px.iu2-d-flex--gap-5px--mb-5px { display:flex; gap:5px; margin-bottom:5px; }
+.iu2-d-flex--gap-6px--ai-center.iu2-d-flex--gap-6px--ai-center { display:flex; gap:6px; align-items:center; }
+.iu2-d-flex--gap-8px--ai-center.iu2-d-flex--gap-8px--ai-center { display:flex; gap:8px; align-items:center; }
+.iu2-d-flex--jc-spacebetween--ai-center--fs-072rem--c-gol.iu2-d-flex--jc-spacebetween--ai-center--fs-072rem--c-gol { display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:var(--gold); letter-spacing:0.25em; padding:4px 8px; border:1px solid rgba(201,163,92,0.3); border-radius:2px; background:#12100c; margin-bottom:8px; }
+.iu2-d-flex--jc-spacebetween--mb-2px.iu2-d-flex--jc-spacebetween--mb-2px { display:flex; justify-content:space-between; margin-bottom:2px; }
+.iu2-d-grid--gridtemplatecolumns-1fr1fr--gap-8px.iu2-d-grid--gridtemplatecolumns-1fr1fr--gap-8px { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.iu2-d-inlineflex--ai-center--gap-4px--m-04px.iu2-d-inlineflex--ai-center--gap-4px--m-04px { display:inline-flex;align-items:center;gap:4px;margin:0 4px; }
+.iu2-d-none--mt-14px.iu2-d-none--mt-14px { display:none; margin-top:14px; }
+.iu2-fl-1.iu2-fl-1 { flex:1; }
+.iu2-fl-1--fs-075rem.iu2-fl-1--fs-075rem { flex:1; font-size:0.75rem; }
+.iu2-fl-1--fs-07rem.iu2-fl-1--fs-07rem { flex:1; font-size:0.7rem; }
+.iu2-fl-15--fs-07rem.iu2-fl-15--fs-07rem { flex:1.5; font-size:0.7rem; }
+.iu2-fl-2.iu2-fl-2 { flex:2; }
+.iu2-fs-062rem--c-888.iu2-fs-062rem--c-888 { font-size:0.62rem;color:#888; }
+.iu2-fs-062rem--c-999--lh-145.iu2-fs-062rem--c-999--lh-145 { font-size:0.62rem; color:#999; line-height:1.45; }
+.iu2-fs-066rem--c-coinyellow--ls-005em--mb-4px.iu2-fs-066rem--c-coinyellow--ls-005em--mb-4px { font-size:0.66rem; color:var(--coin-yellow); letter-spacing:0.05em; margin-bottom:4px; }
+.iu2-fs-068rem--c-textdim--ff-uimonospacemonospace.iu2-fs-068rem--c-textdim--ff-uimonospacemonospace { font-size:0.68rem; color:var(--text-dim); font-family:ui-monospace,monospace; }
+.iu2-fs-068rem--c-textdim--ff-uimonospacemonospace--overf.iu2-fs-068rem--c-textdim--ff-uimonospacemonospace--overf { font-size:0.68rem; color:var(--text-dim); font-family:ui-monospace,monospace; overflow:hidden; text-overflow:ellipsis; }
+.iu2-fs-06rem--c-888.iu2-fs-06rem--c-888 { font-size:0.6rem;color:#888; }
+.iu2-fs-072rem--c-c9a35c--mb-4px--pad-2px0.iu2-fs-072rem--c-c9a35c--mb-4px--pad-2px0 { font-size:0.72rem;color:#c9a35c;margin-bottom:4px;padding:2px 0; }
+.iu2-fs-075rem.iu2-fs-075rem { font-size:0.75rem; }
+.iu2-fs-078rem--c-d8c9a8--lh-15.iu2-fs-078rem--c-d8c9a8--lh-15 { font-size:0.78rem; color:#d8c9a8; line-height:1.5; }
+.iu2-fs-07rem--fl-1.iu2-fs-07rem--fl-1 { font-size:0.7rem; flex:1; }
+.iu2-fs-07rem--w-100px.iu2-fs-07rem--w-100px { font-size:0.7rem; width:100px; }
+.iu2-fs-08rem.iu2-fs-08rem { font-size:0.8rem; }
+.iu2-gridcolumn-span2.iu2-gridcolumn-span2 { grid-column:span 2; }
+.iu2-gridcolumn-span2--mt-10px.iu2-gridcolumn-span2--mt-10px { grid-column:span 2; margin-top:10px; }
+.iu2-h-50px.iu2-h-50px { height:50px; }
+.iu2-m-0--bc-rgba2011639204--cursor-pointer--pad-10px.iu2-m-0--bc-rgba2011639204--cursor-pointer--pad-10px { margin:0; border-color:rgba(201,163,92,0.4); cursor:pointer; padding:10px; }
+.iu2-m-0--pad-10px--cursor-pointer.iu2-m-0--pad-10px--cursor-pointer { margin:0; padding:10px; cursor:pointer; }
+.iu2-mb-0.iu2-mb-0 { margin-bottom:0; }
+.iu2-mb-10px.iu2-mb-10px { margin-bottom:10px; }
+.iu2-mb-10px--borderleft-2pxsolidrgba2011639204--pl-8px.iu2-mb-10px--borderleft-2pxsolidrgba2011639204--pl-8px { margin-bottom:10px; border-left:2px solid rgba(201,163,92,0.4); padding-left:8px; }
+.iu2-mb-4px.iu2-mb-4px { margin-bottom:4px; }
+.iu2-mb-8px.iu2-mb-8px { margin-bottom:8px; }
+.iu2-minw-0--fl-1.iu2-minw-0--fl-1 { min-width:0; flex:1; }
+.iu2-ml-2px.iu2-ml-2px { margin-left:2px; }
+.iu2-mt-15px.iu2-mt-15px { margin-top:15px; }
+.iu2-mt-15px--d-grid--gridtemplatecolumns-1fr1fr--gap-10p.iu2-mt-15px--d-grid--gridtemplatecolumns-1fr1fr--gap-10p { margin-top:15px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.iu2-mt-4px.iu2-mt-4px { margin-top:4px; }
+.iu2-mt-5px.iu2-mt-5px { margin-top:5px; }
+.iu2-mt-5px--w-100.iu2-mt-5px--w-100 { margin-top:5px; width:100%; }
+.iu2-mt-6px.iu2-mt-6px { margin-top:6px; }
+.iu2-op-06.iu2-op-06 { opacity:0.6; }
+.iu2-op-55.iu2-op-55 { opacity:.55; }
+.iu2-op-6.iu2-op-6 { opacity:.6; }
+.iu2-ta-center--lh-36px--textdecoration-none.iu2-ta-center--lh-36px--textdecoration-none { text-align:center; line-height:36px; text-decoration:none; }
+.iu2-w-100--mt-14px.iu2-w-100--mt-14px { width:100%; margin-top:14px; }
+.iu2-w-100--mt-20px.iu2-w-100--mt-20px { width:100%; margin-top:20px; }
+.iu2-w-100--mt-6px.iu2-w-100--mt-6px { width:100%; margin-top:6px; }
+.iu2-w-110px.iu2-w-110px { width:110px; }
+.iu2-w-110px--fs-07rem.iu2-w-110px--fs-07rem { width:110px; font-size:0.7rem; }
+.iu2-w-118px--fs-07rem.iu2-w-118px--fs-07rem { width:118px; font-size:0.7rem; }
+.iu2-w-120px.iu2-w-120px { width:120px; }
+.iu2-w-120px--fs-066rem.iu2-w-120px--fs-066rem { width:120px; font-size:0.66rem; }
+.iu2-w-132px--fs-07rem.iu2-w-132px--fs-07rem { width:132px; font-size:0.7rem; }
+.iu2-w-150px--fs-07rem.iu2-w-150px--fs-07rem { width:150px; font-size:0.7rem; }
+.iu2-w-40px.iu2-w-40px { width:40px; }
+.iu2-w-40px--fs-07rem.iu2-w-40px--fs-07rem { width:40px; font-size:0.7rem; }
+.iu2-w-42px.iu2-w-42px { width:42px; }
+.iu2-w-46px.iu2-w-46px { width:46px; }
+.iu2-w-48px.iu2-w-48px { width:48px; }
+.iu2-w-48px--h-48px--br-50--bg-222--bd-2pxsolid444--d-fle.iu2-w-48px--h-48px--br-50--bg-222--bd-2pxsolid444--d-fle { width:48px;height:48px;border-radius:50%;background:#222;border:2px solid #444;display:flex;align-items:center;justify-content:center;color:#666; }
+.iu2-w-48px--h-48px--br-50--objectfit-cover--bd-2pxsolid4.iu2-w-48px--h-48px--br-50--objectfit-cover--bd-2pxsolid4 { width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #444; }
+.iu2-w-50px--fs-07rem.iu2-w-50px--fs-07rem { width:50px; font-size:0.7rem; }
+.iu2-w-52px.iu2-w-52px { width:52px; }
+.iu2-w-56px.iu2-w-56px { width:56px; }
+.iu2-w-60px.iu2-w-60px { width:60px; }
+.iu2-w-70px--fs-07rem.iu2-w-70px--fs-07rem { width:70px; font-size:0.7rem; }
+.iu2-w-72px.iu2-w-72px { width:72px; }
+.iu2-w-72px--fs-07rem.iu2-w-72px--fs-07rem { width:72px; font-size:0.7rem; }
+.iu2-w-74px.iu2-w-74px { width:74px; }
+.iu2-w-88px--fs-066rem.iu2-w-88px--fs-066rem { width:88px; font-size:0.66rem; }
+.iu2-w-96px--fs-07rem.iu2-w-96px--fs-07rem { width:96px; font-size:0.7rem; }
+.iu2-w-98px--fs-07rem.iu2-w-98px--fs-07rem { width:98px; font-size:0.7rem; }
+.iu2-w-auto.iu2-w-auto { width:auto; }

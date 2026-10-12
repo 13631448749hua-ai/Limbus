@@ -1,0 +1,11 @@
+/* css/status-editor.css —— 由 status_editor.html 的 <style> 块外提（P3 样式外提，语义等值搬运）
+   来源页面: status_editor.html
+   归一化内容哈希: 1bd19b86fc3a32da
+   ⚠ 搬迁不改写声明；如需改动请同时更新 .dsh-battle-test/baseline/inline-styles-baseline.json 的口径说明 */
+.logic-card { background: linear-gradient(180deg, #1c1910, #15130c); border: 1px solid rgba(201,163,92,0.5); border-top: 1px solid var(--gold); }
+.condition-badge { background: #22222a; color: var(--gold-bright); padding: 2px 6px; border-radius: 2px; font-size: 0.75rem; margin-right: 5px; border: 1px solid rgba(201,163,92,0.3); }
+.param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px; }
+.type-select-card { background: #14141a; padding: 10px; border-radius: 3px; margin-bottom: 10px; border: 1px solid var(--card-border); }
+.type-desc { font-size: 0.75rem; color: #a8a49a; margin-top: 5px; font-style: italic; }
+.cat-opt { display: flex; align-items: center; gap: 6px; }
+.cat-dot { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); flex-shrink: 0; }

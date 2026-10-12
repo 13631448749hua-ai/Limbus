@@ -1,0 +1,15 @@
+# 大文件/二进制：不入库（体积大且变更少）
+*.zip
+*.7z
+*.exe
+
+# 学校材料（个人文档，含隐私，不入公开仓库）
+其它/
+
+# 系统/编辑器杂物
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.bak-*
+.dsh-battle-test/domenv/
