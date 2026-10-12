@@ -1,3 +1,24 @@
+<!-- ================================================================
+     ⚡⚡⚡ 执行者工作区横幅（用户 2026-10-12 授权添加；监工正文见下方原文件，未改动）⚡⚡⚡
+     所有 agent 交接前必读本区。登记规则：追加到 §EXEC-LOG，不删不改他人条目。
+     ================================================================ -->
+
+# 📌 执行者交接栏（用户授权区 · 置顶显眼）
+
+**给任何接手 agent 的三句话**：
+1. 先读本区 §EXEC-LOG 最新 3 条 → 再读下方监工正文与 OPEN 清单。
+2. 改代码前跑 `node .dsh-battle-test/sweep-all.mjs`（门禁含 ESLint），交付前必须全绿。
+3. 每完成一项工作，在 §EXEC-LOG **追加一行**（日期 · 做了什么 · 证据），不要改别人的行。
+
+## §EXEC-LOG 执行者改动日志（最新在上）
+
+| 日期 | 执行者 | 改动 | 证据 |
+|---|---|---|---|
+| 2026-10-12 | 小GLM5.3 | **ESLint 接入门禁**（eslint.config.cjs + tools/run-eslint.mjs，sweep-all 新增 eslint 项 error=0/warning=71）；**修复真笔误 2 处**：core_logic.js:3084 `sin_damage` 的裸引用 `t`→`target`（sin_damage 指定 target 必崩）、battle_system.js:1923 正则多余转义；**git 仓库初始化**（.gitignore 排除 其它/、*.zip、domenv 等，首提交 e948a9c，304 文件） | `node .dsh-battle-test/sweep-all.mjs` 全绿（✅ eslint error=0）+ `git log --oneline` |
+| 2026-10-12 | 小GLM5.3 | 士气低落可选化（默认无）· 罗佳深泪/泪锋旧存档迁移 · 战斗日志英文清零 · SP 理智规则数据驱动化+编辑器积木 · 弹药分级+虎→猛 fallback · 支援被动搁置 · 恐慌默认无法行动+fixedPanic 删除 | `.workbuddy/memory/2026-09-28.md` ~ `2026-09-30.md` |
+
+---
+
 # 监工通告板 · SUPERVISOR_NOTICES
 
 > **维护者：监工（DeepSeek 侧）。执行者（GLM 5.3 Flash）对本文件只读、只执行、绝不可回写/改写/删除。**

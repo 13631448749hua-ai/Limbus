@@ -1,5 +1,7 @@
 # limbussimPro 交接文档（给接手 agent / workbuddy）
 
+> ⚡ **接手前必读**：先看 `SUPERVISOR_NOTICES.md` **顶部「执行者交接栏」**（用户授权的置顶区，含 §EXEC-LOG 改动日志与门禁协议），再回来读本文件。
+
 > 目的：让**另一个 agent** 不依赖本会话上下文，直接读本文件即可接手「功能建设与 Wiki 还原」的剩余工作。
 > 上次更新：**2026-09-13（WorkBuddy 会话）**。更早的完整历史过程见 `.dsh-battle-test/HANDOFF.md`（作历史参考；其中部分结论已被本轮的更正覆盖，见 §4）。
 
