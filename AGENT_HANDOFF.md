@@ -31,7 +31,7 @@
 ```
 syntax 7/7 OK
 verify-curse 27  verify-faust 45  verify-ryoshu 29  verify-outis 38
-verify-honglu 22  verify-rodya 202  verify-meursault 61  verify-editor-ui 48
+verify-honglu 22  verify-rodya 202  verify-meursault 77  verify-editor-ui 48
 verify-heart-heaven 18  verify-trait 14  verify-status-wiring 15  **verify-aoe 18**  **verify-wiki-data 14**
 .dsh-panic-check/verify-panic 11
 audit-editor-coverage 0 问题  diff-status 缺失 0
@@ -144,7 +144,8 @@ guard/evade → `skillDefense(unit,skill) − skillOffense(target,…)`（维持
   奥提斯 1111201（`verify-outis` §⑧，91→105 = +15% 封顶）、浮士德 1021202（`verify-faust` §⑪，74→81 = +10% 封顶）。
 - **已完成（追加）**：默尔索 53414（2026-09-13：4阶数值表 M_FIX 与原文一致；N05 弹药双扣已修——技能级 ammoCost 3→0，
   断言 verify-meursault §⑫；「令人热血沸腾。」弹药为0的「或」语义已修 all→any，断言 §⑬；
-  原文落盘 wiki-cache/53414-meursault.md；verify-meursault 61→69）。
+  原文落盘 wiki-cache/53414-meursault.md；verify-meursault 61→**77**（2026-10-12 任务#4 复核结案：
+  删臆造+10% / 快刀+50%补 ammo_used 条件 / 天退星(我方)三空壳接线 / 过热幽灵 id 补定义+"下回合获得"）。
 - **已完成（追加2）**：奥提斯 44769（2026-09-13：4技能+2被动双向对齐，**零缺口无需改码**；数值钉进 verify-wiki-data 14→19；
   原文落盘 wiki-cache/44769-outis.md）。
 - **已完成（追加3）**：鸿璐 76458（2026-09-13：4技能 4阶机制层逐条对齐，**零缺口无需改码**——Breath→poise /
