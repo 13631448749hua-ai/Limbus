@@ -203,11 +203,10 @@ console.log('\n=== ⑩ 战斗被动「天退星刀」(Wiki id 1051201) 按原文
         !!tiger && tiger.effects[1].action === 'mod_coin_power'
              && tiger.effects[1].condition.conds.some((c) => c.type === 'ammo_used'),
         '');
-  check('虎标的"伤害+10%"(4阶) 同样限定消耗弹药的硬币',
-        !!tiger && tiger.effects[2].action === 'mod_coin_dmg'
-             && Number(tiger.effects[2].params.value_base) === 10
-             && tiger.effects[2].condition.conds.some((c) => c.type === 'ammo_used'),
-        '');
+  check('虎标的"伤害+10%"已删除 (2026-10-12 复核: 1051201 全文无此条款, 属臆造)',
+        !!tiger && tiger.effects.length === 2
+             && !tiger.effects.some((e) => e.action === 'mod_coin_dmg'),
+        tiger ? 'effect数=' + tiger.effects.length : '(无)');
   check('猛虎标弹分支**只有**"不可摧毁"一条 (臆造的 +2威力/+30%伤害已移除)',
         !!fierce && fierce.effects.length === 1
              && fierce.effects[0].action === 'make_all_coins_indestructible',
@@ -354,6 +353,68 @@ console.log('\n=== ⑬ 令人热血沸腾。 4阶: 弹药为0的「或」语义 
   check('只剩猛虎标弹为0(虎标还有) → 也成立', evalC(3, 0) === true, '');
   check('两种弹药都还有 → 不成立', evalC(3, 3) === false, '');
   check('拼点威力加成 = +2', Number((hb2.effects || []).find((e) => e.action === 'mod_clash_power').params.value_base) === 2, '');
+}
+
+// ==================== 2026-10-12 复核新增: 天退星(我方)/过热(我方) 接线 ====================
+{
+  // 原文: 「使自身的最小与最大速度值+1」(天退星) / 「+2」(过热)
+  const base = { name:'速度员', type:'HUMAN', level:50, speedMinBase:3, speedMaxBase:7,
+                 baseHp:100, hpGrowth:2, currentHp:300, currentSp:0, statuses:{}, skills:[], passives:[], flags:{} };
+  const u1 = JSON.parse(JSON.stringify(base)); window.calculateStats(u1);
+  check('基线速度 3~7', u1.speedMin === 3 && u1.speedMax === 7, `${u1.speedMin}~${u1.speedMax}`);
+  u1.statuses.heaven_retreat = { count: 1, potency: 0 }; window.calculateStats(u1);
+  check('天退星(我方): 速度 +1 (原文「最小与最大速度值+1」)', u1.speedMin === 4 && u1.speedMax === 8, `${u1.speedMin}~${u1.speedMax}`);
+  const u2 = JSON.parse(JSON.stringify(base)); u2.statuses.overheat = { count: 1, potency: 0 }; window.calculateStats(u2);
+  check('过热(我方): 速度 +2 (原文「最小与最大速度值+2」)', u2.speedMin === 5 && u2.speedMax === 9, `${u2.speedMin}~${u2.speedMax}`);
+
+  // 原文: 「若自身的速度值高于目标至少3点，则使自身造成的伤害+(与目标的速度差×2.5)%(最多+20%)」
+  const a1 = JSON.parse(JSON.stringify(base)); a1.currentSpeed = 10; a1.statuses.heaven_retreat = { count: 1, potency: 0 };
+  const d1 = JSON.parse(JSON.stringify(base)); d1.currentSpeed = 4;    d1.statuses = {};
+  const v1 = window._dmgAffinityMult ? null : null;   // (占位: 伤害倍率经内部函数, 用行为断言在下方)
+  // 直接用与 heart_heaven 相同的判定函数: 通过小伤害行为测 —— 简化: 检查内部倍率函数不可行, 改测数值差
+  // 引擎把天退星②写进了 dmgMult 聚合函数, 与 heart_heaven 同一挂点; 用行为差分验证:
+  const mkPair = (withHR) => {
+    const A = JSON.parse(JSON.stringify(base)); A.currentSpeed = 10; A.currentHp = A.hp = 1000;
+    A.statuses = withHR ? { heaven_retreat: { count: 1, potency: 0 } } : {};
+    A.tempModifiers = {};
+    const D = JSON.parse(JSON.stringify(base)); D.currentSpeed = 4; D.currentHp = D.hp = 1000; D.statuses = {}; D.resistances = { slash: 1.0, pierce: 1.0, blunt: 1.0 };
+    const sk = { name:'测刀', type:'attack', dmgType:'slash', affinity:'wrath', basePower:10, coinPower:0, coinCount:1, attackWeight:1, coins:[{ coinType:'plus', coinPower:0, effects:[] }] };
+    const hpBefore = D.currentHp;
+    window.applyDamage(sk, A, D, 0, true, 0, false, 0);
+    return hpBefore - D.currentHp;
+  };
+  const noHR = mkPair(false), withHR = mkPair(true);
+  // ⚠ 技能坑: 伤害断言用 ±1 容差 (两次取整) —— 基准10, +15% → 11.5 → 四舍五入12, 比值显 1.2
+  check('天退星(我方): 速度差6 → 伤害+(6×2.5)=+15% (取整容差内)',
+        withHR > noHR && Math.abs((withHR - noHR) - noHR * 0.15) <= 1.2,
+        `无=${noHR} 有=${withHR} (期望增量≈${(noHR * 0.15).toFixed(1)})`);
+
+  // 原文: 「令自身技能使敌方单位增加的[震颤]强度与对敌方单位施加的[震颤]层数额外+1」
+  const a2 = JSON.parse(JSON.stringify(base)); a2.statuses = { heaven_retreat: { count: 1, potency: 0 } };
+  const d2 = JSON.parse(JSON.stringify(base)); d2.statuses = {};
+  window.allyTeam = [a2]; window.enemyTeam = [d2];
+  window.executeAction({ action: 'apply_status', params: { status_id: 'tremor', potency_base: 2, potency_mode: 'fixed', count_base: 2, count_mode: 'fixed' }, condition: { type: 'none' } }, a2, d2, {});
+  check('天退星(我方): 震颤强度3/层数3 (施加 2/2 + 额外+1/+1)',
+        window.getStatusPotency(d2, 'tremor') === 3 && window.getStatusVal(d2, 'tremor') === 3,
+        `强度=${window.getStatusPotency(d2, 'tremor')} 层数=${window.getStatusVal(d2, 'tremor')}`);
+
+  // 过热: 「基础攻击技能的拼点威力-(总计消耗的[虎标弹]与[猛虎标弹]数之和/2)(最多-10)」
+  const a3 = JSON.parse(JSON.stringify(base)); a3.statuses = { overheat: { count: 1, potency: 0 } };
+  a3._ammoConsumedTotal = 14;   // 14/2=7
+  const sk3 = { name:'测', type:'attack', basePower:1, coinPower:1, coinCount:1, coins:[{ coinType:'plus', coinPower:1, effects:[] }] };
+  const rollOut = (u, sk) => { u.tempModifiers = {}; const coins = []; window.rollSkill ? window.rollSkill(sk, u, null, coins, false, 0) : null; return u.tempModifiers; };
+  // rollSkill 直接看 modClash 内部不可见 —— 用拼点行为太重, 改为源码特征 + 速度行为双保险
+  const src = (await import('node:fs')).default.readFileSync('js/battle_system.js', 'utf8');
+  check('过热(我方): 拼点威力衰减已接线 (rollSkill 读 overheat + _ammoConsumedTotal/2, 上限10)',
+        /overheat[\s\S]{0,220}Math\.min\(10, Math\.floor\(\(unit\._ammoConsumedTotal/.test(src), '');
+
+  // 过热解除: 「自身获得[猛虎标弹]时，解除本效果」(换弹段)
+  check('过热(我方): 换弹获得猛虎弹时解除过热 (换弹段清除)',
+        /fierce_bullet', 0, 8\)/.test(src) && /overheat[\s\S]{0,200}fierce_bullet', 0, 8/.test(src.replace(/\n/g, '\n')), '');
+
+  // 过热时机: 「下回合使自身获得」→ nextTurnStatuses 而非当回合 addStatus
+  check('过热(我方): 耗尽时机为「下回合获得」(nextTurnStatuses, 非当回合)',
+        /nextTurnStatuses\.overheat = \{ potency: 0, count: 1 \}/.test(src), '');
 }
 
 console.log(`\n${results.every(Boolean) ? 'ALL CHECKS PASSED' : 'SOME CHECKS FAILED'} (${results.filter(Boolean).length}/${results.length})`);

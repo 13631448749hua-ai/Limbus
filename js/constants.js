@@ -226,6 +226,23 @@ decay: { mode:'clear_turn_end', timing:'turn_end', amount:1 },
 settle: { trigger:'flag_only' },
 primary:'potency',
     },
+    // ★ 2026-10-12 复核(任务#4): 过热(我方) 此前 addStatus('overheat') 挂的是**幽灵状态**
+    //   (id 未注册 → 状态栏「未知状态」+ 全部机制静默失效)。Wiki《过热（我方）》原文:
+    //   「- 自身获得[猛虎标弹]时，解除本效果
+    //    - 使自身的最小与最大速度值+2
+    //    - 基础攻击技能的拼点威力-(总计消耗的[虎标弹]与[猛虎标弹]数之和/2)(最多-10)，并获得以下效果(所有效果均会触发)：
+    //      · 累计消耗弹药数：{0}
+    //      · 消耗的弹药数不低于8:回合开始时，自身每失去体力上限10%的体力，使自身获得1层[守护](最多5层)
+    //      · 消耗的弹药数不低于14:拼点失败时，使自身基础攻击技能中的不可摧毁的硬币造成的伤害+(75+自身已损失体力比例)%(最多+150%)
+    //      · 消耗的弹药数不低于20:使自身对剩余体力比例高于自身的目标造成的伤害+(体力比例差)%(最多+50%，不包括E.G.O技能)」
+    //   已接线: 速度+2(calculateStats) / 拼点威力衰减(resolveClash) / 获得猛虎弹时解除(换弹段)。
+    //   三档消耗量效果(≥8守护/≥14不可摧毁伤害/≥20体力差伤害)登记待实现 —— 依赖体力损失快照与
+    //   "不可摧毁硬币伤害"挂点, 本轮未做, 原文已归档 wiki-cache/53414-meursault-wikitext.md。
+    "overheat": { name: "过热", category: 'resource', maxPotency: 99, maxCount: 1
+,dims: { potency: {on:false, max:0}, count: {on:true, max:1} },
+settle: { trigger:'flag_only' },
+primary:'count',
+    },
     "protection": { name: "守护", category: 'temporary', maxPotency: 99
 ,dims: { potency: {on:true, max:99}, count: {on:false, max:0} },
 decay: { mode:'clear_turn_end', timing:'turn_end', amount:1 },

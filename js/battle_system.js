@@ -1123,6 +1123,13 @@ function secondMultBonus(attacker, defender, skill, isCrit) {
         const _sd = Number(attacker.currentSpeed || 0) - Number(defender.currentSpeed || 0);
         if (_sd >= 3) v += Math.min(_sd * 0.05, 0.20);
     }
+    // ★★★ 2026-10-12 复核(任务#4) 接线: Wiki《天退星（我方）》原文 ——
+    //   「若自身的速度值高于目标至少3点，则使自身造成的伤害+(与目标的速度差×2.5)%(最多+20%)」
+    //   此前该状态只有描述文本, 四条机制全是空壳 (装了天退星速度不加/伤害不加/震颤不加成)。★★★
+    if (attacker.statuses && attacker.statuses.heaven_retreat) {
+        const _sd2 = Number(attacker.currentSpeed || 0) - Number(defender.currentSpeed || 0);
+        if (_sd2 >= 3) v += Math.min(_sd2 * 0.025, 0.20);
+    }
     return v;
 }
 
@@ -1389,7 +1396,14 @@ function coinSignOf(skill) {
 }
 
 function rollSkill(skill, unit, target, coins, isDef, startCoinIdx = 0) {
-    const modClash = (unit.tempModifiers && unit.tempModifiers.mod_clash_power) || 0;
+    let modClash = (unit.tempModifiers && unit.tempModifiers.mod_clash_power) || 0;
+    // ★ 2026-10-12 复核(任务#4): Wiki《过热（我方）》原文 ——
+    //   「基础攻击技能的拼点威力-(总计消耗的[虎标弹]与[猛虎标弹]数之和/2)(最多-10)」
+    //   (unit._ammoConsumedTotal = 本场该单位累计消耗的弹药数, 消耗点已有累计)
+    if (unit.statuses && unit.statuses.overheat && unit.statuses.overheat.count > 0
+        && skill && skill.type === 'attack') {
+        modClash -= Math.min(10, Math.floor((unit._ammoConsumedTotal || 0) / 2));
+    }
 
     // ★★★ 修复：攻击/防御等级差影响拼点值 (含技能自带等级修正) ★★★
     // ★★★ Wiki《攻击等级》: 拼点时, 攻击等级更高一方的拼点点数获得
@@ -1640,9 +1654,12 @@ function processTurnEnd(unit, target) {
         unit._reloaded = true;
         unit._autoReloaded = true;
         if (unit.statuses.tiger_bullet) { unit.statuses.tiger_bullet.count = 0; unit.statuses.tiger_bullet.potency = 0; }
+        // ★ 2026-10-12 复核(任务#4): Wiki《过热（我方）》原文「自身获得[猛虎标弹]时，解除本效果」
+        //   —— 换弹是当前唯一获得猛虎标弹的路径, 在此解除过热。
+        if (unit.statuses.overheat) { unit.statuses.overheat.count = 0; unit.statuses.overheat.potency = 0; }
         window.addStatus(unit, 'fierce_bullet', 0, 8);
         window.addStatus(unit, 'heaven_retreat', 0, 1);
-        log(`${unit.name} 装填8猛虎标弹+天退星`, 'info');
+        log(`${unit.name} 装填8猛虎标弹+天退星${unit._overheated ? ' (过热解除)' : ''}`, 'info');
     }
     // ★★★ 混乱解除: 通用逻辑 (下方统一处理), 此处不再与弹药装填耦合 ★★★
     // (原 984-992 行将"混乱解除"硬绑弹药装填, 导致任何混乱单位被错误套上弹药 → 已移除)
@@ -1653,8 +1670,12 @@ function processTurnEnd(unit, target) {
     if (hasAmmoSkill(unit) && unit._reloaded && !unit._overheated
         && (!unit.statuses || !unit.statuses.fierce_bullet || unit.statuses.fierce_bullet.count <= 0)) {
         unit._overheated = true;
-        window.addStatus(unit, 'overheat', 0, 1);
-        log(`${unit.name} 猛虎标弹耗尽→过热!`, 'warn');
+        // ★ 2026-10-12 复核(任务#4): Wiki desc2 原文是「**下回合**使自身获得[过热（我方）]」——
+        //   原实现当回合末直接 addStatus, 早了一个回合。改为 nextTurnStatuses (下回合开始时落地)。
+        //   能消耗[猛虎标弹]的只有攻击技能(超绝), 原文"使用基础攻击技能消耗"限定自然满足。
+        if (!unit.nextTurnStatuses) unit.nextTurnStatuses = {};
+        unit.nextTurnStatuses.overheat = { potency: 0, count: 1 };
+        log(`${unit.name} 猛虎标弹耗尽 → 下回合获得[过热]`, 'warn');
     }
     // 天退星→心-天退星: 累计消耗≥8, 仅弹药单位
     //   ★ 监工修复(09-14): 判据由 battleGlobals.totalAmmoConsumed(每回合重建, 只统计单回合)

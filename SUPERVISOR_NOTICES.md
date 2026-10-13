@@ -12,6 +12,7 @@
 
 ## §EXEC-LOG 执行者改动日志（最新在上）
 
+| 2026-10-12 | 小GLM5.3 | **#4 默尔索复核结案**: 双向核对通过；修复5处(删臆造+10%/快刀+50%补条件/天退星三空壳接线/过热幽灵id补定义+下回合获得/三档登记待实现) | verify-meursault 77/77 · sweep-all 全绿 |
 | 日期 | 执行者 | 改动 | 证据 |
 |---|---|---|---|
 | 2026-10-12 | 小GLM5.3 | **ESLint 接入门禁**（eslint.config.cjs + tools/run-eslint.mjs，sweep-all 新增 eslint 项 error=0/warning=71）；**修复真笔误 2 处**：core_logic.js:3084 `sin_damage` 的裸引用 `t`→`target`（sin_damage 指定 target 必崩）、battle_system.js:1923 正则多余转义；**git 仓库初始化**（.gitignore 排除 其它/、*.zip、domenv 等，首提交 e948a9c，304 文件） | `node .dsh-battle-test/sweep-all.mjs` 全绿（✅ eslint error=0）+ `git log --oneline` |
