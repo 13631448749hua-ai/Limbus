@@ -266,9 +266,8 @@ window.startCombat = async () => {
                 // ★★★ 单方面攻击触发器 ★★★
                 triggerAllEvents('on_one_sided', action.unit, primaryTarget);
                 processSkillEffects(action.skill, 'on_one_sided', action.unit, primaryTarget);
-                // ★★★ 恐慌·暗算需要知道"本次行动是否为单方面攻击": 在声明处打标记,
-                //     secondMultBonus 消费, 该单位转为拼点时由 rollSkill 清除。★★★
-                action.unit._oneSidedAction = true;
+                // ★★★ 恐慌·暗算的"单方面攻击"标记改由 resolveOneSided / resolveAttackVsEvade
+                //     按**结算路径**推导 (N06-2 复查修复, 任务#11) —— 此处不再置位。★★★
                 await resolveInteraction(action.skill, action.unit, defSkill || {type:'none'}, primaryTarget);
             }
             
@@ -664,6 +663,14 @@ const SPECIAL_AMMO_TYPES = ['tiger_bullet', 'fierce_bullet'];
 const isGenericAmmoType = (t) => !t || !SPECIAL_AMMO_TYPES.includes(t);
 
 async function resolveOneSided(skill, attacker, defender, activeCoins, clashCount, isCounter = false) {    if (!defender || !isAlive(defender)) return;
+    // ★★★ N06-2 复查修复 (任务#11): 「本次伤害是否来自**单方面攻击**」由**结算路径**推导, 不再依赖
+    //   外部一次性标记。恐慌·暗算 secondMultBonus 读它 (`_oneSidedAction`)。
+    //   语义 = 既非拼点追击 (clashCount > 0) 也非反击/回击 (isCounter)。
+    //   原实现在行动循环里置位、在 rollSkill 里清除 —— 但 rollSkill 同时服务于"闪避应对"
+    //   (resolveAttackVsEvade, 亦是单方面攻击), 会把标记提前清掉 ⇒ 暗算 +10% 在打闪避时静默丢失。
+    //   改为在此处按路径推导后, 三个来源各自正确: 单方面攻击/群体次要目标/援护追击 = true;
+    //   拼点追击 / 普通·强化反击 = false。
+    attacker._oneSidedAction = (clashCount === 0 && !isCounter);
     activeCoins = Math.min(activeCoins, skill.coinCount);
     const startIndex = skill.coinCount - activeCoins; 
 
@@ -1336,6 +1343,10 @@ function applyDamage(skill, attacker, defender, coinSeqIdx, isHeads, clashCount,
 }
 
 function resolveAttackVsEvade(atkSkill, attacker, evSkill, evader) {
+    // ★★★ N06-2 复查修复 (任务#11): "攻击 vs 闪避" 仍是**单方面攻击** (目标未与攻击者拼点,
+    //   只是用守备技能应对) —— 但下面的 rollSkill() 会清掉 _oneSidedAction (那是为真拼点设计的)。
+    //   此处按路径显式置位, 保证恐慌·暗算的"单方面攻击 +10%"不丢失。★★★
+    attacker._oneSidedAction = true;
     let evCoins = evSkill.coinCount;
     for (let i = 0; i < atkSkill.coinCount; i++) {
         if (!isAlive(evader)) break;
@@ -1445,8 +1456,9 @@ function rollSkill(skill, unit, target, coins, isDef, startCoinIdx = 0) {
         val += _bleed > 0 ? _bsFx : -_bsFx;
     }
     let prob = 50 + unit.currentSp + (window.getStatusPotency(unit, 'mod_heads_prob') || 0);
-    // 拼点不是单方面攻击 → 清除暗算用的标记(该标记在 startCombat 的单方面分支里被置位)
-    unit._oneSidedAction = false;
+    // ★★★ N06-2 复查修复 (任务#11): 原先在此清除 _oneSidedAction —— 但 rollSkill 同时被
+    //   "闪避应对"(resolveAttackVsEvade) 调用, 而"攻击 vs 闪避"仍是单方面攻击, 会被误清。
+    //   现改由 resolveOneSided / resolveAttackVsEvade 在结算入口按路径显式推导, 此处不再清除。★★★
     // ★★★ 恐慌: 苍白恐慌 / 噪音恐慌 = 所有硬币朝向必定是反面 ★★★
     if (window.panicAllCoinsTails && window.panicAllCoinsTails(unit)) prob = -1;
     

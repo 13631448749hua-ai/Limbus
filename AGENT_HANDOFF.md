@@ -164,30 +164,43 @@ guard/evade → `skillDefense(unit,skill) − skillOffense(target,…)`（维持
 - 默尔索「超绝猛虎杀击乱斩」同时有 **技能级 ammoCost:3** 与 **3 枚硬币各 ammoCost:1** → 一次使用合计扣 6 发。
   按技能描述（3 枚硬币各消耗 1 发）应为 3 发；**但本轮没有取到该技能的 Wiki 原文**，故未改 —— 待取数后确认。
 
-### 3.5 隐患处置状态（2026-09-13 更新，反例测试见 verify-n06.mjs）
-- ✅ **N06-1 已统一口径**：`resolveOneSided` 的硬币级伤害修正循环现在同样受 `_coinAmmoShort` 门控
-  （无 ammoNoCancel → 弹药不足的硬币整体跳过含伤害修正；有 ammoNoCancel → 只作废[烧伤]，其余照常）。断言 verify-n06 ①。
-- ✅ **N06-3 已定性**：罗佳 SP 停在 -44 **没有别的钳制**——spHoldAt 每场1次/每回合重置，保命用过之后
+### 3.5 隐患处置状态（**2026-10-15 任务#11 复查更新**；反例测试见 verify-n06.mjs，现 **14/14**）
+- ✅ **N06-1 已统一口径**：`resolveOneSided` 的硬币级伤害修正循环（`battle_system.js:857` `coinData.effects && !attacker._coinAmmoShort`）
+  与 `processCoinEffects`（`:950/:956` `coinData && !attacker._coinAmmoShort`）**同受一个门控变量**。
+  ⚠ **2026-10-15 更正**：原先断言 verify-n06 ① 是**假断言**（只判 `typeof number` + grep 源码字符串，任何实现都能通过）。
+  已改为**真实战斗 A/B/C 三态**：弹药不足=15 / 充足=20（比值 1.333，即 +30% 生效）/ 插翅虎豁免=20（只作废[烧伤]）⇒ 三条均 PASS。
+- ✅ **N06-2 已修（2026-10-15 复查，**推翻** 2026-09-13 的"误报"结论）**：
+  「恐慌·暗算」的"单方面攻击 +10%"判据 `_oneSidedAction` **确实存在缺陷**，且 **09-13 的"已核实为误报"是错的**。
+  - **缺陷**：该标记原先在**行动循环**置位、在 **`rollSkill`** 清除（`battle_system.js:1449`）。但 `rollSkill` 同时被
+    **`resolveAttackVsEvade`** 调用 —— 而"攻击 vs 闪避"**仍是单方面攻击**（目标未与攻击者拼点，只是用守备技能应对）
+    ⇒ 打闪避时标记被提前清掉，**+10% 静默丢失**。
+  - **实证**（一次性探针）：同一攻击者/同速（隔离速度条件），打闪避时掉血 **10**、走 `resolveOneSided` 时掉血 **11** ⇒ 差值 = 那 10%。
+  - **修法（源头治理）**：标记改由**结算路径推导**，不再依赖外部一次性置位 ——
+    `resolveOneSided` 入口 `attacker._oneSidedAction = (clashCount === 0 && !isCounter)`（单方面攻击/群体次要目标/援护追击=true；
+    拼点追击/普通·强化反击=false）；`resolveAttackVsEvade` 入口置 `true`。**移除了 `rollSkill` 的清除**与行动循环里的置位。
+  - **断言**（verify-n06 ② 7 条）：三种路径的标记值 + 打闪避后标记仍为 true + 端到端「有暗算=11 vs 无暗算=10」+ 纯函数 delta=0.10。
+- ✅ **N06-3 已定性（复核沿用）**：罗佳 SP 停在 -44 **没有别的钳制**——spHoldAt 每场1次/每回合重置，保命用过之后
   再受理智伤害会正常到 -45 并陷入全面恐慌（verify-n06 ③ 实测 sp=-45 + panic_full）。
   镜像战里"看起来停在 -44"只是之后再没有理智伤害来源。
-- ✅ **N06-2 已核实为误报（2026-09-13）**：单方面攻击路径 `resolveOneSided` **不经过 rollSkill**
-  （rollSkill 只被 resolveClash 与 resolveAttackVsEvade 调用），`_oneSidedAction` 在 startCombat:193 置位后
-  存活到 applyDamage → 恐慌·暗算的「单方面攻击」半边**正常生效**。
-  rollSkill:1226 的清除只发生在拼点路径，恰好防止过期标记污染拼点——机制自洽。
-- ✅ **强化反击攻击阶段已落地**（同日）：applyDamage 的 lvlDiff 对 counter/enhanced 置 0
-  （《技能与拼点》④「强化反击技能在进行攻击时，最终威力不使用双方攻击等级差值进行修正补点」）；
-  拼点阶段照吃（rollSkill N04 块）。受影响 5 counter，verify-faust/ryoshu/outis/meursault/rodya + p0/1/3/4 矩阵全绿。
+- ✅ **N04（counter 修正值归属）** 已闭环（见 §3.2b）：`rollSkill` N04 块 —— counter 走攻对攻、guard 走防对攻；
+  断言 `verify-faust` §⑫。本次未改动。（P2-1 结案。）
+- ✅ **强化反击攻击阶段已落地**（2026-09-13）：applyDamage 的 lvlDiff 对 counter/enhanced 置 0
+  （《技能与拼点》④）；拼点阶段照吃（rollSkill N04 块）。受影响 5 counter，全套 verifier + 矩阵全绿。
+
+### 3.5a 🆕 门禁可信度修复（2026-10-15，任务#11 附带发现）
+- **`sweep-skills` 原先不可复现**：harness 跑**真实战斗**却用**未播种**的 `Math.random` ⇒ 「完全留痕」
+  计数在一份**未改动**的代码上连跑 4 次得到 **38 / 38 / 37 / 39**（抖动源 =「瞬步」的 `trigger_reuse_coin`
+  依赖硬币朝向命中）。
+- **修法**：`sweep-skills.mjs` 装 **mulberry32 确定性 PRNG**（默认 `seed=1`，可用 `--seed=N` 覆盖）。
+  实测 seed=1 **连跑 3 次恒为 39/39**；seed 1/7/42/123 → 39/38/37/38（不同硬币序列）。
+- **更强口径（未实施，已登记）**：若要证明"某效果在**任何**硬币序列下都不触发"（真正的空壳判定），
+  应跑多 seed 取**并集**再判留痕 —— 属 harness 增强，非引擎问题。
+- ⚠ 这解释了为何「sweep-skills 39/39」此前被记为"稳定"却偶发 38：**门禁本身非确定性**，不是数据回归。
 
 ### 3.5-旧 已发现但未处理的隐患（供下一轮判断）
-- `battle_system.resolveOneSided` 里"硬币级伤害修正"循环（~614-627）**不受 `_coinAmmoShort` 门控**，
-  而 `processCoinEffects` 受。即"弹药不足的硬币"其 `mod_coin_dmg` 仍会生效。Wiki 只要求作废[烧伤]，
-  所以当前行为**可能是对的**，但两处门控口径不一致，值得复核。
-- `applyDamage` 的 `clashCount` / `secondMultBonus` 链路里，恐慌·暗算的"单方面攻击"半边靠一次性标记
-  `_oneSidedAction`（`startCombat` 置位 / `rollSkill` 清除）实现 —— 单人格镜像战下没有反例覆盖，
-  写新测试时别把这条当已充分验证。
-- 罗佳镜像战实测：一侧 SP 会稳定爬到 +45 并长期停在[加护]（拼点胜利回理智），另一侧停在 -44。
-  这是加了 spHoldAt(-44) 之后的正常表现（保命锚点每场 1 次、每回合重置），但"−44 之后再也不动"
-  值得确认是否还有别的钳制在起作用（现已无反例覆盖）。
+- ~~`resolveOneSided` 硬币级伤害修正循环不受 `_coinAmmoShort` 门控~~ → **已闭环**（N06-1，断言已由假断言升级为真行为测试）。
+- ~~恐慌·暗算"单方面攻击"半边无反例覆盖~~ → **已闭环且抓到真缺陷**（N06-2，见上）。
+- ~~罗佳 -44 之后是否还有别的钳制~~ → **已定性**（N06-3）。
 
 ---
 

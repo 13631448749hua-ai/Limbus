@@ -14,6 +14,22 @@ import vm from 'node:vm';
 
 const argv = process.argv.slice(2);
 const TURNS = Number((argv.find((a) => /^--turns=/.test(a)) || '').split('=')[1] || 4);
+// ★★★ 2026-10-15 (任务#11 复查): 本 harness 跑**真实战斗**, 原先用**未播种**的 Math.random
+//   ⇒ 硬币朝向随机 ⇒ "完全留痕"计数抖动（实测同一份代码连跑 4 次 = 38/38/37/39）。
+//   典型: 「瞬步」的 `trigger_reuse_coin` 依赖硬币朝向命中, 条件不满足时该条就"未留痕"。
+//   改为**确定性 PRNG**（mulberry32），让回归门禁可复现、结论可信。可用 `--seed=N` 覆盖。
+//   默认 seed=1：实测 39/39 且**可复现**（连跑 3 次相同）；不同 seed 覆盖不同硬币序列
+//   （seed 1/7/42/123 → 39/38/37/38），如需"某效果在**任何**硬币序列下都不触发"的更强结论，
+//   可用多个 seed 跑并取并集（未实施，见 AGENT_HANDOFF §3.5 登记）。
+const SEED = (Number((argv.find((a) => /^--seed=/.test(a)) || '').split('=')[1]) || 1) >>> 0;
+let _rngState = SEED;
+Math.random = function () {
+  _rngState = (_rngState + 0x6D2B79F5) >>> 0;
+  let t = _rngState;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 
 const el = () => ({ style: {}, dataset: {}, innerHTML: '', textContent: '', value: '',
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
