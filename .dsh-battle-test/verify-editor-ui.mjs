@@ -202,14 +202,40 @@ check('单位标签条件渲染为下拉框 (非自由文本)',
       '');
 check('标签下拉框候选来自单位库现有标签', traitCond.includes('value="鸿璐"'), '');
 
-// 条件下拉框必须含引擎支持的全部 9 种
+// 条件下拉框必须含引擎支持的**全部用户面**条件类型 (2026-10-15 任务#6 补齐 5 个)
+//   ⚠ `formula` 有意不暴露 (引擎内部/高级, 用户面由 `level_compare` 取代) —— 见 audit-editor-coverage 的 ENGINE_ONLY_CONDS
 const condListHtml = evalIn(`renderConditionBuilder({}, -1, 0)`);
 const needConds = ['none', 'stat', 'status_count', 'status_potency', 'status_sum', 'status_count_sum',
-                   'status_diff', 'status_count_diff', 'gained_status', 'trait'];
+                   'status_diff', 'status_count_diff', 'gained_status', 'trait',
+                   'consumed_amount', 'ammo_used', 'coin_is_last', 'coin_is_first', 'skill_type', 'skill_name',
+                   'rupture_dealt', 'skill_uses_ammo', 'skill_uses_minus_coin', 'ammo_is_last',
+                   // 2026-10-15 新增
+                   'has_tag', 'sin_resource', 'level_compare', 'sp_change_kind', 'coin_ammo_used'];
 const missConds = needConds.filter((c) => !condListHtml.includes(`value="${c}"`));
-check('条件下拉框含全部引擎条件类型', missConds.length === 0, missConds.length ? '缺: ' + missConds.join(',') : '');
+check('条件下拉框含全部用户面引擎条件类型', missConds.length === 0, missConds.length ? '缺: ' + missConds.join(',') : '');
 check('「本次获得的状态」条件渲染出状态下拉框',
       evalIn(`renderConditionBuilder({type:'gained_status', status_id:'burn'}, -1, 0)`).includes('<select'), '');
+
+// ★★★ 2026-10-15 (任务#6): 5 个"引擎有、编辑器没有"的条件补齐后, 各自的参数 UI 必须真的渲染出来 ★★★
+const tagCondHtml = evalIn(`renderConditionBuilder({type:'has_tag', target:'target', tag:'鸿璐', op:'==', value:1}, -1, 0)`);
+check('单位标签(包含匹配)条件渲染出标签下拉 (含单位库现标签)',
+      tagCondHtml.includes('<select') && tagCondHtml.includes('value="鸿璐"'), '');
+const sinCondHtml = evalIn(`renderConditionBuilder({type:'sin_resource', resource_id:'envy', op:'>=', value:2}, -1, 0)`);
+check('罪孽资源条件渲染出罪孽下拉 (含 嫉妒=envy)',
+      sinCondHtml.includes('value="envy"') && sinCondHtml.includes('嫉妒'), '');
+const lvlCondHtml = evalIn(`renderConditionBuilder({type:'level_compare', side:'target', op:'>='}, -1, 0)`);
+check('等级比较条件渲染出"自身/目标"比较方下拉',
+      lvlCondHtml.includes('value="target" selected') && lvlCondHtml.includes('自身等级'), '');
+const spKindCondHtml = evalIn(`renderConditionBuilder({type:'sp_change_kind', kind:'hit'}, -1, 0)`);
+check('理智变动来源条件渲染出来源下拉 (含 攻击命中=hit)',
+      spKindCondHtml.includes('value="hit" selected') && spKindCondHtml.includes('攻击命中'), '');
+const ammoUsedCondHtml = evalIn(`renderConditionBuilder({type:'coin_ammo_used', op:'==', value:1}, -1, 0)`);
+check('本硬币消耗过弹药条件渲染出说明 (无额外参数)',
+      ammoUsedCondHtml.includes('本枚硬币实际消耗了弹药'), '');
+// mod_sp_delta 的 select_sp_op 参数原先**完全不渲染** ⇒ 用户配不出拦截方式
+const spDeltaHtml = renderParam('mod_sp_delta', { op: 'percent', value_base: 50, value_mode: 'fixed' });
+check('mod_sp_delta 渲染出"变动方式"下拉 (select_sp_op 分支补齐)',
+      spDeltaHtml.includes('value="percent" selected') && spDeltaHtml.includes('归零'), '');
 
 // ★★★ 「乘法值 A×B÷因子」的 A/B 来源与状态选择 (原先落到"不渲染", 界面上根本配不出来) ★★★
 //   注意: 本文件没有调 loadData(), customStatusDatabase 初始是空的 ——

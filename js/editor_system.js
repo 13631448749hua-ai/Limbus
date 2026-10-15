@@ -1391,6 +1391,8 @@ function renderEffectParams(eff, cIdx, eIdx) {
         if (type === 'select_resource')       return sel(SIN_TYPES);          // E.G.O/罪孽资源 = 七宗罪
         if (type === 'select_dmg_type')       return sel(DMG_TYPE_OPTIONS);
         if (type === 'select_sp_kind')        return sel(SP_KIND_OPTIONS);
+        // ★ 2026-10-15 (任务#6): mod_sp_delta 的 op —— 原缺此分支 ⇒ 参数静默不渲染 (用户配不出拦截方式)。
+        if (type === 'select_sp_op')          return sel(SP_OP_OPTIONS);
         if (type === 'select_flag')           return sel(UNIT_FLAG_OPTIONS);
         if (type === 'select_tremor_variant') return sel(getTremorVariantOptions());
         if (type === 'select_trait')          return sel(getAllTraitOptions());
@@ -1505,6 +1507,11 @@ function renderConditionBuilder(cond, cIdx, eIdx) {
             <option value="ammo_is_last" ${type==='ammo_is_last'?'selected':''}>本技能耗尽最后的弹药</option>
             <option value="skill_name" ${type==='skill_name'?'selected':''}>正在结算的技能是(按名)</option>
             <option value="trait" ${type==='trait'?'selected':''}>单位标签</option>
+            <option value="has_tag" ${type==='has_tag'?'selected':''}>单位标签(包含匹配)</option>
+            <option value="sin_resource" ${type==='sin_resource'?'selected':''}>罪孽资源持有量</option>
+            <option value="level_compare" ${type==='level_compare'?'selected':''}>等级比较</option>
+            <option value="sp_change_kind" ${type==='sp_change_kind'?'selected':''}>理智变动来源</option>
+            <option value="coin_ammo_used" ${type==='coin_ammo_used'?'selected':''}>本硬币消耗过弹药</option>
         </select>`;
 
     if (type !== 'none') {
@@ -1579,6 +1586,36 @@ function renderConditionBuilder(cond, cIdx, eIdx) {
             html += `<select class="iu2-w-70px--fs-07rem" onchange="${updateFn}, 'status_id', this.value)"><option value="">-状态-</option>${getAllStatusOptions().map(s => `<option value="${s.id}" ${cond.status_id===s.id?'selected':''}>${s.name}</option>`).join('')}</select>`;
             html += `<span class="iu2-fs-062rem--c-888">目标</span>`;
             html += `<select class="iu2-w-70px--fs-07rem" onchange="${updateFn}, 'status_id_b', this.value)"><option value="">-状态-</option>${getAllStatusOptions().map(s => `<option value="${s.id}" ${cond.status_id_b===s.id?'selected':''}>${s.name}</option>`).join('')}</select>`;
+        } else if (type === 'has_tag') {
+            // ★ 2026-10-15 (任务#6): 引擎 case 'has_tag' —— subject(默认目标/可切自身) 的 traits **包含** cond.tag。
+            //   与上面 'trait'(单位标签) 的区别: trait 用精确匹配、has_tag 用子串包含(如 "远野汉娜" 命中 "远野汉娜(残)")
+            html += `<select class="iu2-w-50px--fs-07rem" onchange="${updateFn}, 'target', this.value)"><option value="self" ${cond.target==='self'?'selected':''}>自身</option><option value="target" ${cond.target==='target'?'selected':''}>目标</option></select>`;
+            html += `<select class="iu2-w-110px--fs-07rem" onchange="${updateFn}, 'tag', this.value)"><option value="">-标签-</option>`
+                 + Object.keys(getAllTraitOptions()).map(t => `<option value="${t}" ${cond.tag===t?'selected':''}>${t}</option>`).join('')
+                 + `</select>`;
+        } else if (type === 'sin_resource') {
+            // ★ 2026-10-15 (任务#6): 引擎 case 'sin_resource' —— 读 battleGlobals.sinResources[resource_id]。
+            //   例: {type:'sin_resource', resource_id:'envy', op:'>=', value:2}
+            html += `<select class="iu2-w-98px--fs-07rem" onchange="${updateFn}, 'resource_id', this.value)"><option value="">-罪孽-</option>`
+                 + Object.entries(SIN_TYPES).map(([k, v]) => `<option value="${k}" ${cond.resource_id===k?'selected':''}>${v}</option>`).join('')
+                 + `</select>`;
+        } else if (type === 'level_compare') {
+            // ★ 2026-10-15 (任务#6): 引擎 case 'level_compare' —— 等级比较 (下拉化, 替代 formula 自由文本框)。
+            //   语义:「比较方」的等级 [op] 「另一方」的等级。side 缺省 self。
+            html += `<select class="iu2-w-98px--fs-07rem" onchange="${updateFn}, 'side', this.value)">
+                <option value="self" ${cond.side==='self'?'selected':''}>自身等级</option>
+                <option value="target" ${cond.side==='target'?'selected':''}>目标等级</option>
+            </select><span class="iu2-fs-062rem--c-888">对比另一方</span>`;
+        } else if (type === 'sp_change_kind') {
+            // ★ 2026-10-15 (任务#6): 引擎 case 'sp_change_kind' —— 本次理智变动的来源 (on_sp_gain/on_sp_loss 的 context.kind)。
+            //   例: {type:'sp_change_kind', kind:'hit'} —— 仅对"攻击命中"来源的理智恢复生效。
+            html += `<select class="iu2-w-118px--fs-07rem" onchange="${updateFn}, 'kind', this.value)"><option value="">-来源-</option>`
+                 + Object.entries(SP_KIND_OPTIONS).map(([k, v]) => `<option value="${k}" ${cond.kind===k?'selected':''}>${v}</option>`).join('')
+                 + `</select>`;
+        } else if (type === 'coin_ammo_used') {
+            // ★ 2026-10-15 (任务#6): 引擎 case 'coin_ammo_used' —— 本枚硬币**实际扣减了弹药**时才成立
+            //   (Wiki 默尔索「天退星刀」: 使消耗[虎标弹]的硬币威力+1, 仅在该硬币有剩余弹药可消耗时)。无额外参数。
+            html += `<span class="iu2-fs-062rem--c-888">(本枚硬币实际消耗了弹药; 配合 op=等于 value=1)</span>`;
         } else {
             // 单状态: 需选目标
             html += `<select class="iu2-w-50px--fs-07rem" onchange="${updateFn}, 'target', this.value)"><option value="self" ${cond.target==='self'?'selected':''}>自身</option><option value="target" ${cond.target==='target'?'selected':''}>目标</option></select>`;

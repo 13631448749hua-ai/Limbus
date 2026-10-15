@@ -12,6 +12,7 @@
 
 ## §EXEC-LOG 执行者改动日志（最新在上）
 
+| 2026-10-15 | 小GLM5.3 | **任务#6 编辑器覆盖收尾**: `audit-editor-coverage` 7 项 → **0**。补齐旧编辑器 `renderConditionBuilder` 的 5 个条件下拉+参数 UI（`has_tag`/`sin_resource`/`level_compare`/`sp_change_kind`/`coin_ammo_used`，均走下拉不引自由文本）；补 `renderEffectParams` 的 `select_sp_op` 分支（`mod_sp_delta` 原参数不可见）；constants 新增 `SP_OP_OPTIONS`；`formula` 以 `ENGINE_ONLY_CONDS` 显式排除并打印（引擎内部/高级，用户面由 `level_compare` 取代）；verify-editor-ui 陈旧清单 10→25 项 + 6 条参数 UI 断言 | audit-editor-coverage **0 问题** · verify-editor-ui **55/55**（原 49） · sweep-all 全绿 |
 | 2026-10-15 | 小GLM5.3 | **任务#11 隐患复查结案 + 抓到 1 真缺陷**: ①N06-1 原断言是**假断言**（只判 typeof+grep 字符串）→ 改为真实战斗 A/B/C 三态（15/20/20）；②**N06-2 推翻"误报"结论** —— `_oneSidedAction` 在**打闪避**时被 `rollSkill` 误清 → 暗算 +10% 丢失（实测 10 vs 11）→ 改为按结算路径推导（`resolveOneSided`/`resolveAttackVsEvade` 入口置位，移除 `rollSkill` 清除）；③N06-3 沿用；④N04 结案。**附带**：`sweep-skills` 装确定性 PRNG（原未播种 Math.random ⇒ 同代码连跑 4 次 38/38/37/39）→ seed=1 恒 39/39 | verify-n06 **14/14**（原 8 条含 1 假断言 → 现全为真行为）· sweep-all 全绿（node --check 11/11 · verifier 32/32 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39） |
 | 2026-10-12 | 小GLM5.3 | **#4 默尔索复核结案**: 双向核对通过；修复5处(删臆造+10%/快刀+50%补条件/天退星三空壳接线/过热幽灵id补定义+下回合获得/三档登记待实现) | verify-meursault 77/77 · sweep-all 全绿 |
 | 日期 | 执行者 | 改动 | 证据 |

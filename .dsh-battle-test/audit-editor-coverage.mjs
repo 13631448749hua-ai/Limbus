@@ -61,10 +61,15 @@ const extraA = diff(editorActions, engineActions);
 if (extraA.length) { console.log(`\n(编辑器有、引擎无对应 case, 可能是别名或引擎在别处处理)`); extraA.forEach((x) => console.log('  ? ' + x)); }
 
 const engineCondsClean = new Set([...engineConds].filter((c) => c !== 'none'));
+// ★ 2026-10-15 (任务#6): `formula` 是**引擎内部/高级**条件 (自由表达式), 用户面已被
+//   `level_compare`(下拉) 取代 —— 用户明确移除过它的自由文本框("逻辑文字只用下拉; 只有数字是输入框")。
+//   故不计入"编辑器应暴露"清单, 但显式登记在此, 以免将来被当成遗漏。
+const ENGINE_ONLY_CONDS = new Set(['formula']);
 console.log(`\n引擎 condition 数: ${engineCondsClean.size}   编辑器条件下拉项数: ${editorConds.size}`);
-const missC = diff(engineCondsClean, editorConds);
+const missC = diff(engineCondsClean, editorConds).filter((c) => !ENGINE_ONLY_CONDS.has(c));
 console.log(`\n=== ② 引擎有、编辑器条件下拉框没有的 condition (${missC.length}) ===`);
 missC.forEach((x) => console.log('  ✗ ' + x));
+if (ENGINE_ONLY_CONDS.size) console.log(`  (引擎内部/高级, 有意不暴露: ${[...ENGINE_ONLY_CONDS].join(', ')})`);
 
 // ---- ③ 非数字却用自由文本输入的项 (要求除数字外一律下拉框) ----
 console.log('\n=== ③ 条件构建器里的自由文本输入 (应改为下拉框) ===');

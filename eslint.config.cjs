@@ -23,7 +23,7 @@ module.exports = [
         navigator: 'readonly', alert: 'readonly', fetch: 'readonly', performance: 'readonly',
         // 项目跨文件全局: constants.js 的 const 常量在其它 <script> 里直接用
         //   (多 script 标签共享全局作用域, ESLint 单文件分析看不见 → 显式登记)
-        TRIGGERS: 'readonly', EFFECTS: 'readonly', SP_KIND_OPTIONS: 'readonly',
+        TRIGGERS: 'readonly', EFFECTS: 'readonly', SP_KIND_OPTIONS: 'readonly', SP_OP_OPTIONS: 'readonly',
         SIN_TYPES: 'readonly', DMG_TYPE_OPTIONS: 'readonly', CONDITION_OPS: 'readonly',
         AMMO_TYPE_OPTIONS: 'readonly', STATUS_TYPES: 'readonly',
         PANIC_TYPES: 'readonly', PANIC_FX: 'readonly', PANIC_LEVELS: 'readonly',

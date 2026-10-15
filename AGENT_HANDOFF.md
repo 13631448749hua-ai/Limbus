@@ -282,6 +282,32 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 
 ---
 
+## 3.11 ✅ 任务#6 编辑器覆盖收尾（2026-10-15）
+
+**问题**：`audit-editor-coverage.mjs` 报 **7 项**（原任务书写的是"1 问题"，已过时）——
+引擎 25 个 condition 里有 **6 个**没进旧编辑器 `renderConditionBuilder` 的下拉框
+（`coin_ammo_used` / `formula` / `has_tag` / `level_compare` / `sin_resource` / `sp_change_kind`，均为后续会话新增），
+外加 `mod_sp_delta` 的 `select_sp_op` 参数在 `renderEffectParams` 里**没有渲染分支**（用户配不出"变动方式"）。
+
+**已修**：
+- `js/constants.js`：新增 `SP_OP_OPTIONS`（`zero/percent/abs_add`，与 `SP_KIND_OPTIONS` 同处登记；原只写死在 skill-blocks.js）。
+- `js/editor_system.js` `renderConditionBuilder`：补齐 **5 个**条件下拉 + 各自参数 UI（`has_tag` 用标签下拉、`sin_resource` 用七宗罪下拉、
+  `level_compare` 用比较方下拉、`sp_change_kind` 用来源下拉、`coin_ammo_used` 为"是/否"说明）——
+  全部走下拉/数字，**不引入自由文本框**（符合"逻辑只用下拉"铁律）。
+- `js/editor_system.js` `renderEffectParams`：补 `select_sp_op` 分支（原先落 `return ''` ⇒ 参数不可见）。
+- `eslint.config.cjs`：`SP_OP_OPTIONS` 登记进跨文件 globals（否则 eslint `no-undef` 挡门禁）。
+- `audit-editor-coverage.mjs`：新增 `ENGINE_ONLY_CONDS = {'formula'}` **显式排除**——
+  `formula` 是引擎内部/高级条件（自由表达式），用户面已被 `level_compare` 下拉取代，
+  用户此前明确移除过它的文本框。排除项会打印出来, 不是静默忽略。
+- `verify-editor-ui.mjs`：把"条件下拉框含全部条件"的**陈旧硬编码清单**（只有 10 项）扩到 25 项用户面条件，
+  并新增 6 条参数 UI 断言（含 `mod_sp_delta`）。**49 → 55/55**。
+
+**验收**：`audit-editor-coverage` **0 项问题**；`sweep-all` 全绿（node --check 11/11 · eslint 0 error · verifier 32/32 ·
+矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39）。
+⚠ 编辑器 UI 改动按 B 协议**仍需用户截图验收**（本次只做到"参数控件会被渲染出来"的结构化断言 + 审计）。
+
+---
+
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 
 ### 4.1 通道可用性（2026-09-13 实测）

@@ -107,6 +107,10 @@ const SP_KIND_OPTIONS = { "forced": "强制(无视理智损失倍率)", "skill":
     //   注意 spFloor(-40 下限)白名单是 ['skill','passive','status','ally','death'] ——
     //   clash_win/kill/hit 等**增加**来源与 clash_lose(罗佳拼点失败减少)不在白名单内, 属预期。
     "hit": "攻击命中", "clash_win": "拼点胜利", "clash_lose": "拼点失败", "kill": "击杀敌方", "ally_kill": "友方击杀敌方" };
+// ★★★ #34 理智变动拦截方式 (mod_sp_delta 的 op) ★★★
+//   与 core_logic 的 mod_sp_delta 分支一一对应: zero=归零 / percent=绝对值减少N% / abs_add=绝对值增减N。
+//   (原先只写死在 skill-blocks.js 里 —— 登记到本表后两个编辑器共用同一份取值。)
+const SP_OP_OPTIONS = { "zero": "归零(该次变动无效化)", "percent": "绝对值减少N%", "abs_add": "绝对值增减N(负值=减少)" };
 // 单位标记: 与引擎里 unit.flags.X 的读取点一一对应
 const UNIT_FLAG_OPTIONS = {
     "dmgTakenMult": "受到伤害倍率 (1=正常, 0.5=减半)",
