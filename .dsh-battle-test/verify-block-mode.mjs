@@ -41,7 +41,7 @@ globalThis.confirm = () => true;
 globalThis.location = { pathname: '/editor.html', href: 'editor.html' };
 
 vm.runInThisContext(['js/icons.js', 'js/constants.js', 'js/core_logic.js', 'js/units_honglu.js', 'js/units_yukari.js',
-                     'js/battle_system.js', 'js/editor_system.js']
+                     'js/battle_system.js', 'js/editor_system.js', 'js/skill-blocks.js']
   .map((f) => fs.readFileSync(f, 'utf8')).join('\n;\n'), { filename: 'limbussim-blockmode-bundle.js' });
 
 globalThis.sleep = () => Promise.resolve();
@@ -115,6 +115,54 @@ console.log('\n=== ⑥ 入口背后仍然照常工作（openBlockEditor 未改�
   const t = store.get('editingTarget');
   check('openBlockEditor 写入 editingTarget', !!t, t || '');
   check('editingTarget 内容正确', t === JSON.stringify({ unitIndex: 2, skillIndex: 3 }), t || '');
+}
+
+console.log('\n=== ⑦ 积木编辑器条件/参数覆盖（任务#12：与引擎条件表对齐）===');
+{
+  // ★ 2026-10-15: 此前本 harness **没有加载 skill-blocks.js** —— 新积木编辑器的
+  //   条件下拉与参数渲染从未被验证过（只有 audit-editor-coverage 查旧编辑器）。
+  //   此处合成一个技能，逐条覆盖本轮补齐的 3 个条件 + 5 个 input type。
+  const synth = {
+    name: '覆盖测试', level: 1, baseHp: 100, hp: 100, currentHp: 100, currentSp: 0, traits: ['W公司'],
+    skills: [{
+      name: '覆盖技能', type: 'attack', basePower: 10, coinPower: 5, coinCount: 1, dmgType: 'slash', affinity: 'wrath',
+      coins: [{ coinType: 'plus', coinPower: 5, effects: [] }],
+      effects: [
+        { trigger: 'on_hit', action: 'set_unit_flag', params: { flag: 'ammoNoCancel' }, condition: { type: 'has_tag', target: 'target', tag: '鸿璐', op: '==', value: 1 } },
+        { trigger: 'on_hit', action: 'consume_sin_resource', params: { resource_id: 'envy' }, condition: { type: 'sin_resource', resource_id: 'envy', op: '>=', value: 2 } },
+        { trigger: 'on_hit', action: 'convert_tremor', params: { variant: 'tremor_sear', factor: 1 }, condition: { type: 'coin_ammo_used', op: '==', value: 1 } },
+        { trigger: 'on_hit', action: 'potency_per_consumed', params: { threshold: 5, status_ids: 'burn,tremor', potency: 1 }, condition: { type: 'none' } },
+        { trigger: 'on_hit', action: 'set_unit_trait', params: { trait: 'W公司' }, condition: { type: 'none' } },
+      ],
+    }],
+    passives: [],
+  };
+  window.unitDatabase.push(synth);
+  const ui = window.unitDatabase.length - 1;
+  store.set('editingTarget', JSON.stringify({ unitIndex: ui, skillIndex: 0 }));
+  window.SkillBlocks.renderAll();
+  const html = getEl('blocks-host').innerHTML;
+
+  const condOpts = ['has_tag', 'sin_resource', 'coin_ammo_used'];
+  const missOpt = condOpts.filter((c) => !html.includes('value="' + c + '"'));
+  check('COND_TYPES 下拉含 3 个新条件 (has_tag/sin_resource/coin_ammo_used)',
+        missOpt.length === 0, missOpt.length ? '缺: ' + missOpt.join(',') : '');
+  check('has_tag 条件渲染出标签下拉 (含单位库标签 鸿璐)',
+        html.includes('value="鸿璐"'), '');
+  check('sin_resource 条件渲染出罪孽下拉 (含 嫉妒=envy)',
+        /value="envy"[^>]*>嫉妒/.test(html), '');
+  check('coin_ammo_used 条件走"是/否"通道 (含 = 与数字框)',
+        html.includes('(是/否判定)'), '');
+  check('set_unit_flag 渲染出单位标记下拉 (含 ammoNoCancel, 原为死文字)',
+        html.includes('value="ammoNoCancel"'), '');
+  check('consume_sin_resource 渲染出罪孽资源下拉 (select_resource)',
+        /value="envy"[^>]*>嫉妒/.test(html), '');
+  check('set_unit_trait 渲染出标签下拉 (select_trait)',
+        html.includes('value="W公司"'), '');
+  check('convert_tremor 渲染出震颤变体下拉 (select_tremor_variant)',
+        /value="tremor_sear"/.test(html), '');
+  check('potency_per_consumed 渲染出多选状态下拉 (select_status_multi, 回填已选项)',
+        html.includes('multiple') && html.includes('value="burn" selected'), '');
 }
 
 const passed = results.filter(Boolean).length;

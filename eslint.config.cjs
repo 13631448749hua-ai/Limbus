@@ -31,6 +31,7 @@ module.exports = [
         UNIT_FLAG_LABELS: 'readonly',
         TREMOR_VARIANTS: 'readonly', VALUE_MODES: 'readonly', STATUS_TEMPLATES: 'readonly',
         STAT_OPTIONS: 'readonly', UNIT_FLAG_OPTIONS: 'readonly', MULTIPLY_SOURCE_OPTIONS: 'readonly',
+        getTremorVariantOptions: 'readonly',
         editingStatusIndex: 'writable',
         // 编辑器/战斗页跨文件函数 (editor_system ↔ skill-blocks ↔ battle_system ↔ HTML onclick)
         editSkillDetail: 'writable', editPassiveDetail: 'writable', startEditUnit: 'writable',

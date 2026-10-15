@@ -71,6 +71,23 @@ console.log(`\n=== ② 引擎有、编辑器条件下拉框没有的 condition (
 missC.forEach((x) => console.log('  ✗ ' + x));
 if (ENGINE_ONLY_CONDS.size) console.log(`  (引擎内部/高级, 有意不暴露: ${[...ENGINE_ONLY_CONDS].join(', ')})`);
 
+// ---- ②b 积木编辑器 (js/skill-blocks.js, 任务#12 的新编辑器) 的条件覆盖 ----
+//   ★ 2026-10-15: 此前本审计**只看 editor_system.js** —— 新积木编辑器完全没被审计过。
+//   它的条件下拉来自 `const COND_TYPES = [...]`, 直接切出该数组再抽 id。
+const sbSrc = fs.readFileSync('js/skill-blocks.js', 'utf8');
+const sbConds = (() => {
+  const i = sbSrc.indexOf('const COND_TYPES = [');
+  if (i < 0) return new Set();
+  const j = sbSrc.indexOf('];', i);
+  return new Set([...sbSrc.slice(i, j).matchAll(/id:\s*'([a-z_]+)'/g)].map((m) => m[1]));
+})();
+console.log(`\n=== ②b 积木编辑器 COND_TYPES 项数: ${sbConds.size} ===`);
+const missSB = diff(engineCondsClean, sbConds).filter((c) => !ENGINE_ONLY_CONDS.has(c));
+console.log(`=== ②b 积木编辑器缺的 condition (${missSB.length}) ===`);
+missSB.forEach((x) => console.log('  ✗ ' + x));
+const extraSB = [...sbConds].filter((c) => !engineCondsClean.has(c) && !ENGINE_ONLY_CONDS.has(c) && !['none', 'all', 'any'].includes(c));
+if (extraSB.length) console.log(`  (积木编辑器有、引擎无对应 case: ${extraSB.join(', ')})`);
+
 // ---- ③ 非数字却用自由文本输入的项 (要求除数字外一律下拉框) ----
 console.log('\n=== ③ 条件构建器里的自由文本输入 (应改为下拉框) ===');
 const textInputs = [...condBuilder.matchAll(/<input(?![^>]*type="number")[^>]*>/g)].map((m) => m[0].slice(0, 110));
@@ -101,7 +118,14 @@ for (const def of Object.values(EFFECTS || {})) for (const inp of (def.inputs ||
 const unhandled = [...allTypes].filter((t) => !handled.has(t)).sort();
 console.log(unhandled.length ? '  未覆盖: ' + unhandled.join(', ') : '  (全部覆盖)');
 
-const fail = missA.length + missC.length + textInputs.length + textParams.length + unhandled.length;
+// ---- ⑤b 积木编辑器 renderSlot 未覆盖的 input type ----
+const sbHandled = new Set(['dynamic', 'number']);
+for (const m of sbSrc.matchAll(/ipt\.type === '([a-z_]+)'/g)) sbHandled.add(m[1]);
+const sbUnhandled = [...allTypes].filter((t) => !sbHandled.has(t)).sort();
+console.log(`\n=== ⑤b 积木编辑器 renderSlot 未覆盖的 input type (${sbUnhandled.length}) ===`);
+console.log(sbUnhandled.length ? '  未覆盖: ' + sbUnhandled.join(', ') : '  (全部覆盖)');
+
+const fail = missA.length + missC.length + missSB.length + textInputs.length + textParams.length + unhandled.length + sbUnhandled.length;
 console.log(`\n${fail === 0 ? 'ALL CHECKS PASSED' : 'SOME CHECKS FAILED'} (${fail} 项问题)`);
 process.exitCode = fail === 0 ? 0 : 1;
 

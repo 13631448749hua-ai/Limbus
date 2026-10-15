@@ -62,6 +62,13 @@
     }));
     return Object.keys(out);
   }
+  // ★ 2026-10-15 (任务#12): 单位标签候选 (从实时单位库汇总) ——
+  //   `trait`(精确) 与 `has_tag`(包含匹配) 两个条件共用同一份候选。
+  function traitList() {
+    const src = [];
+    (window.unitDatabase || []).forEach((u) => (u.traits || []).forEach((t) => { if (t && !src.includes(t)) src.push(t); }));
+    return src;
+  }
   const triggerLabel = (id) => {
     if (typeof TRIGGERS === 'undefined') return id;
     return String(TRIGGERS[id] || id)
@@ -526,6 +533,23 @@
           '<datalist id="sb_skl_' + where + '_' + i + '_' + esc(k) + '">' + skillOptions().map((n) => '<option value="' + esc(n) + '"></option>').join('') + '</datalist></span>';
       } else if (ipt.type === 'number') {
         out += pillNum(where, i, k, 44, ipt.label ? '(' + esc(ipt.label) + ')' : '');
+      } else if (ipt.type === 'select_flag' && typeof UNIT_FLAG_OPTIONS !== 'undefined') {
+        // ★ 2026-10-15 (任务#12): 单位标记下拉 (原先落最后一条分支 → 只渲染成一串**死文字**, 改不了)
+        out += sellOptions(Object.keys(UNIT_FLAG_OPTIONS).map((x) => ({ id: x, name: UNIT_FLAG_OPTIONS[x] })), p[k] || '', upd, 110);
+      } else if (ipt.type === 'select_resource' && typeof SIN_TYPES !== 'undefined') {
+        // E.G.O/罪孽资源 = 七宗罪 (与 editor_system 的 select_resource 口径一致)
+        out += sellOptions(Object.keys(SIN_TYPES).map((x) => ({ id: x, name: SIN_TYPES[x] })), p[k] || '', upd, 90);
+      } else if (ipt.type === 'select_trait') {
+        out += sellOptions(traitList().map((t) => ({ id: t, name: t })), p[k] || '', upd, 110);
+      } else if (ipt.type === 'select_tremor_variant') {
+        const tv = (typeof getTremorVariantOptions === 'function') ? getTremorVariantOptions() : {};
+        out += sellOptions(Object.keys(tv).map((x) => ({ id: x, name: tv[x] })), p[k] || '', upd, 110);
+      } else if (ipt.type === 'select_status_multi') {
+        const picked = String(p[k] || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const multiUpd = 'SkillBlocks.setParam(' + where + ',' + i + ',\'' + esc(k) + '\', Array.from(this.selectedOptions).map(function(o){return o.value}).join(\',\'))';
+        out += '<select class="iu2-w-150px--fs-07rem" multiple size="4" onchange="' + multiUpd + '">' +
+          statusOptions().map((s) => '<option value="' + esc(s.id) + '"' + (picked.indexOf(s.id) >= 0 ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') +
+          '</select>';
       } else {
         out += '<span class="sb-txt iu2-op-6">' + esc(ipt.label || k) + '</span>';
       }
@@ -544,6 +568,9 @@
     { id: 'status_count_diff', name: '层数差(自-敌)' },
     { id: 'stat', name: '属性/资源' },
     { id: 'trait', name: '单位标签' },
+    { id: 'has_tag', name: '单位标签(包含匹配)' },
+    { id: 'sin_resource', name: '罪孽资源持有量' },
+    { id: 'coin_ammo_used', name: '本硬币消耗过弹药' },
     { id: 'ammo_used', name: '本硬币消耗了弹药' },
     { id: 'coin_is_last', name: '本硬币是最后一枚' },
     { id: 'coin_is_first', name: '本硬币是首枚' },
@@ -568,10 +595,10 @@
     let h = '<div class="sb-condpart"' + (depth ? ' style="margin-left:' + (depth * 14) + 'px"' : '') + '>';
     h += '<span class="sb-if">若</span>' +
       sellOptions(COND_TYPES, type, upd('type'), 118);
-    const needTgt = ['status_count', 'status_potency', 'stat', 'trait'].includes(type);
+    const needTgt = ['status_count', 'status_potency', 'stat', 'trait', 'has_tag'].includes(type);
     const needSt = ['status_count', 'status_potency', 'status_sum', 'status_count_sum', 'status_diff', 'status_count_diff', 'gained_status', 'consumed_amount'].includes(type);
     const dual = ['status_sum', 'status_count_sum', 'status_diff', 'status_count_diff'].includes(type);
-    const boolish = ['ammo_used', 'coin_is_last', 'coin_is_first', 'rupture_dealt', 'skill_uses_ammo', 'skill_uses_minus_coin', 'ammo_is_last'].includes(type);
+    const boolish = ['ammo_used', 'coin_is_last', 'coin_is_first', 'rupture_dealt', 'skill_uses_ammo', 'skill_uses_minus_coin', 'ammo_is_last', 'coin_ammo_used'].includes(type);
     if (needTgt) {
       h += sellOptions([{ id: 'self', name: '自身' }, { id: 'target', name: '目标' }], (cond && cond.target) || 'self', upd('target'), 58);
     }
@@ -580,11 +607,24 @@
       h += sellOptions(stats, (cond && cond.stat) || 'sp', upd('stat'), 100);
     }
     if (type === 'trait') {
-      const src = [];
-      (window.unitDatabase || []).forEach((u) => (u.traits || []).forEach((t) => { if (t && !src.includes(t)) src.push(t); }));
+      const src = traitList();
       const cur = (cond && cond.trait) || '';
       if (cur && !src.includes(cur)) src.unshift(cur);
       h += sellOptions([{ id: '', name: '-标签-' }].concat(src.map((t) => ({ id: t, name: t }))), cur, upd('trait'), 90);
+    }
+    if (type === 'has_tag') {
+      // ★ 2026-10-15 (任务#12): 引擎 case 'has_tag' —— subject.traits **包含** cond.tag (子串匹配)。
+      //   与 'trait'(精确相等) 的区别只在匹配方式; 目标是"自身/目标" (见上方 needTgt)。
+      const src = traitList();
+      const cur = (cond && cond.tag) || '';
+      if (cur && !src.includes(cur)) src.unshift(cur);
+      h += sellOptions([{ id: '', name: '-标签-' }].concat(src.map((t) => ({ id: t, name: t }))), cur, upd('tag'), 90);
+    }
+    if (type === 'sin_resource') {
+      // ★ 2026-10-15 (任务#12): 引擎 case 'sin_resource' —— 罪孽资源持有量 (battleGlobals.sinResources[resource_id])。
+      h += (typeof SIN_TYPES !== 'undefined')
+        ? sellOptions([{ id: '', name: '-罪孽-' }].concat(Object.keys(SIN_TYPES).map((k) => ({ id: k, name: SIN_TYPES[k] }))), (cond && cond.resource_id) || '', upd('resource_id'), 90)
+        : '';
     }
     if (type === 'skill_type') {
       h += sellOptions([{ id: 'attack', name: '基础攻击技能' }, { id: 'guard', name: '守备技能' }, { id: 'counter', name: '反击技能' }, { id: 'evade', name: '闪避技能' }, { id: 'ego', name: 'E.G.O技能' }], (cond && cond.skill_type) || 'attack', upd('skill_type'), 110);

@@ -308,6 +308,44 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 
 ---
 
+## 3.12 #12 积木编辑器表达力对齐 + #13 硬币条门禁（2026-10-15 续轮）
+
+### #12 · 新积木编辑器 (`js/skill-blocks.js`) 的**表达力审计盲区**（真缺口，已补）
+- **发现**：`audit-editor-coverage.mjs` 此前**只审计旧渲染器 `editor_system.js`** —— 用户正在迁移过去的
+  新积木编辑器**从未被审计过**。把审计扩到两个渲染器后立刻暴露缺口：
+  - **条件缺 3 个**：`has_tag`（单位标签·包含匹配）、`sin_resource`（罪孽资源持有量）、`coin_ammo_used`（本硬币消耗过弹药）
+  - **参数类型缺 5 个**：`select_flag` / `select_resource` / `select_trait` / `select_tremor_variant` / `select_status_multi`
+    —— 这些是 `renderGeneric`（无模板动作的兜底）里的分支，**未覆盖时只渲染一行死文字，用户根本改不了参数**
+- **已修**：`COND_TYPES` 补 3 项 + 各自参数 UI（标签下拉/七宗罪下拉/是·否判定）；`renderGeneric` 补 5 个 input type 分支；
+  新增 `traitList()` 供 `trait` 与 `has_tag` 共用候选。
+- **审计扩面**：`audit-editor-coverage.mjs` 新增 **②b（skill-blocks 条件覆盖）** 与 **⑤b（skill-blocks input type 覆盖）**，
+  两类渲染器一起纳入门禁；并新增 `getTremorVariantOptions` 进 eslint globals。
+- **验证器**：`verify-block-mode.mjs` 此前**没有加载 `skill-blocks.js`** —— 现在加载了，并新增 §⑦ 9 条断言
+  （3 个条件选项 + 5 个参数控件真实渲染 + 回填已选值）。**17 → 26/26**。
+- ⚠ **仍未做**：积木通道**尚未接入「自定义状态」与「自定义恐慌效果」编辑**（现只接技能 + 单位理智规则 `spRules`）——
+  即 HANDOFF §3.7(c) 的剩余部分，属下一步。
+
+### #13 · 硬币条（`js/coin-bar.js`）新增回归门禁
+- 此前**只有实装、没有门禁**。新增 `verify-coin-bar.mjs`（**17/17**），两层覆盖：
+  - **① 渲染层**：正/反面（`.tails` 走 CSS 派生深褐/暗红）、赤红（`.red`）、不可摧毁（`.indestructible` + ✦）、
+    碎裂（`.shatter` CSS 裂纹）、**被摧毁的硬币直接消失**（8 枚记录 → 只渲染 7 枚）、无记录时清空、正/反下标。
+  - **③ 接线层**：真实 `resolveOneSided` 结算后确实写入 `window.coinVisualLog`，`side` 与引擎实测朝向一致，
+    减算硬币（`coinType==='minus'`）被标为 `red`，渲染层确实消费该记录 —— 防"接了根线但从不触发"。
+- ⚠ 视觉外观仍按 B 协议**待用户截图确认**（断言只证明 DOM 结构与类名正确）。
+
+### 本轮门禁
+`node --check 11/11` · eslint `error=0` · verifier **33/33**（新增 verify-coin-bar）· 矩阵 `7/7` ·
+`sweep-audit 0` · `sweep-actions 42/42` · `sweep-skills 39/39`（确定性 seed=1）· `audit-editor-coverage` **0 问题**。
+
+### 取数通道更正（2026-10-15 实测）
+- ✅ **`WebFetch` → `api.php` 可用**（本轮实测：search / parse 均通）。
+- ❌ **`curl` + Chrome UA 已不通** —— 返回 Cloudflare 「请稍候…」JS 挑战页。HANDOFF §5 旧写「带上 UA 即可直连」
+  **已失效**，请改用 `WebFetch`，或等浏览器控制工具接入。
+- ❌ 本会话**没有**浏览器自动化能力（`workbuddy-browser-use` 未注册、无浏览器 MCP 工具、`agent-browser` CLI 未安装）
+  ⇒ **无法截图**。用户已装 Edge 扩展，但还需在 **设置 → Agent → 浏览器控制** 开启后才会注入工具。
+
+---
+
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 
 ### 4.1 通道可用性（2026-09-13 实测）
