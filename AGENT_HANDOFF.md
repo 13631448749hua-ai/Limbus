@@ -349,6 +349,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 ## 3.13 官方资源接入（2026-10-18 启动 · 长期分批任务）
 
 **计划文件**：`C:\Users\86135\.workbuddy\plans\swift-aurora-einstein-6wFN3r9J.md`
+**★ 本任务已注册为周期性自动化**：`limbussimPro 官方资源接入续跑`
+（id `7c61671e-83ec-49cd-941a-87ed0ce8367f`，`FREQ=HOURLY;INTERVAL=2` 即**每 2 小时**，`ACTIVE`，cwd=`E:\limbussimPro`）。
+自动化每轮按本 §3.13 的批次表取活、尽可能多推、每批必过门禁；全部标 ✅ 后会自动输出完成标记并建议用户暂停。
+**不要重复创建第二条**（会并发改同一批文件）。若发现本表与自动化进度不一致，**以本表为准**并先对齐。
 **数据源（只读）**：`F:\各个版本的limbussim\①主程序-免解压版（推荐）\_internal\assets`
 **管线说明**：`OFFICIAL_IMPORT.md`（表族统计 / 陷阱 / 覆盖率 / id 锚点）
 
