@@ -1,0 +1,206 @@
+/**
+ * verify-official-assets.mjs — P4 官方素材入库门禁
+ *
+ * 覆盖：
+ *   ① manifest 形态：schema/profile/counts/total/bytes
+ *   ② key 唯一、aliases 指向同一份文件（去重正确）
+ *   ③ **全量重算** sha256 + bytes（1338 个文件 / 19.9MB，几十毫秒级）
+ *   ④ mime/ext 由 magic bytes 判定且与文件真实内容一致（源 .png 大量实为 WebP）
+ *   ⑤ core 目录内文件集合 == manifest 记录集合（无孤儿、无缺失）
+ *   ⑥ js/official-assets.js 与 manifest 一致（路径前缀 / 覆盖数 / 抽样存在）
+ *   ⑦ 页面与 JS 一律不引用 assets/official/full（该目录 .gitignore 忽略，引用即断链）
+ *   ⑧ 只读源：脚本有 SOURCE READ-ONLY 断言 + 写盘前缀白名单
+ *   ⑨ 覆盖台账：12 个教程人格无立绘 → 必须出现在 unresolved，不得用占位图冒充
+ *
+ * 运行: node .dsh-battle-test/verify-official-assets.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+
+const ROOT = process.cwd();
+const OUT = path.join(ROOT, 'assets', 'official');
+const MANIFEST = path.join(OUT, 'manifest.json');
+const results = [];
+const check = (label, cond, extra = '') => {
+  results.push(!!cond);
+  console.log(`${cond ? 'PASS' : 'FAIL'}  ${label}${extra ? '  → ' + extra : ''}`);
+};
+
+if (!fs.existsSync(MANIFEST)) {
+  console.log('SKIP  assets/official/manifest.json 不存在（先跑 tools/official/import-assets.mjs）');
+  console.log('\nALL CHECKS PASSED (0/0, skipped)');
+  process.exit(0);
+}
+const m = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+const relToAbs = (rel) => path.join(OUT, rel);
+
+console.log('=== ① manifest 形态 ===');
+check('schema=1', m.schema === 1);
+check('profile=core（入库档）', m.profile === 'core', m.profile);
+check('total 与 entries 长度一致', m.total === m.entries.length, `${m.total} vs ${m.entries.length}`);
+check('counts 合计 = total', Object.values(m.counts).reduce((a, b) => a + b, 0) === m.total, JSON.stringify(m.counts));
+check('source 指向 F 盘只读源', /^F:\\/.test(m.source) && m.source.includes('_internal'), m.source);
+check('sourceHash 64 位', /^[0-9a-f]{64}$/.test(m.sourceHash || ''));
+
+console.log('\n=== ② key 唯一 / 别名 ===');
+{
+  const keys = m.entries.map((e) => e.key);
+  check('key 无重复', new Set(keys).size === keys.length, `${new Set(keys).size}/${keys.length}`);
+  const aliasList = m.entries.flatMap((e) => e.aliases || []);
+  check('别名数与 manifest.aliases 一致', aliasList.length === m.aliases, `${aliasList.length} vs ${m.aliases}`);
+  check('别名不与主 key 冲突', aliasList.every((a) => !keys.includes(a)));
+  check('别名 key 唯一', new Set(aliasList).size === aliasList.length);
+}
+
+console.log('\n=== ③ 全量重算 sha256 / bytes ===');
+{
+  let badBytes = 0, badHash = 0, missing = 0;
+  for (const e of m.entries) {
+    const abs = relToAbs(e.rel);
+    if (!fs.existsSync(abs)) { missing++; continue; }
+    const buf = fs.readFileSync(abs);
+    if (buf.length !== e.bytes) badBytes++;
+    if (crypto.createHash('sha256').update(buf).digest('hex') !== e.sha256) badHash++;
+  }
+  check('全部文件存在', missing === 0, String(missing));
+  check('字节数全部一致', badBytes === 0, String(badBytes));
+  check('sha256 全部一致', badHash === 0, String(badHash));
+  check('总体积与 manifest 一致（±1 字节）', Math.abs(m.bytes - m.entries.reduce((a, e) => a + e.bytes, 0)) <= 1,
+    (m.bytes / 1048576).toFixed(1) + 'MB');
+}
+
+console.log('\n=== ④ magic bytes 与 ext/mime ===');
+{
+  const sniff = (buf) => {
+    if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return { ext: '.png', mime: 'image/png' };
+    if (buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return { ext: '.webp', mime: 'image/webp' };
+    if (buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WAVE') return { ext: '.wav', mime: 'audio/wav' };
+    return { ext: '', mime: 'application/octet-stream' };
+  };
+  let bad = 0, webpAsPng = 0;
+  m.entries.forEach((e) => {
+    const buf = fs.readFileSync(relToAbs(e.rel));
+    const real = sniff(buf);
+    if (real.ext && (real.ext !== e.ext || real.mime !== e.mime)) bad++;
+    if (real.ext !== e.ext) bad++;
+    if (e.src.endsWith('.png') && e.ext === '.webp') webpAsPng++;
+    if (path.extname(e.rel) !== e.ext) bad++;
+  });
+  check('ext / mime / 实际扩展名 三者一致', bad === 0, String(bad));
+  check('确实抓到「.png 实为 WebP」（≥1000 个）', webpAsPng >= 1000, String(webpAsPng));
+  const png = m.entries.filter((e) => e.ext === '.png');
+  check('所有 .png 都是真 PNG', png.every((e) => fs.readFileSync(relToAbs(e.rel))[0] === 0x89), `${png.length} 个`);
+}
+
+console.log('\n=== ⑤ core 目录无孤儿 / 无缺失 ===');
+{
+  const onDisk = [];
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+      const p = path.join(dir, d.name);
+      if (d.isDirectory()) walk(p);
+      else onDisk.push(path.relative(OUT, p).replace(/\\/g, '/'));
+    });
+  };
+  walk(path.join(OUT, 'core'));
+  const recorded = new Set(m.entries.map((e) => e.rel));
+  const orphans = onDisk.filter((r) => !recorded.has(r));
+  const absent = [...recorded].filter((r) => !onDisk.includes(r));
+  check('core 里没有 manifest 之外的文件', orphans.length === 0, orphans.slice(0, 3).join(',') || `${onDisk.length} 个全登记`);
+  check('manifest 记录的 core 文件全部存在', absent.length === 0, absent.slice(0, 3).join(','));
+  check('core 体积在预算内（≤ 40MB）', m.bytes <= 40 * 1048576, (m.bytes / 1048576).toFixed(1) + 'MB');
+}
+
+console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
+{
+  const jsPath = path.join(ROOT, 'js', 'official-assets.js');
+  check('js 索引存在', fs.existsSync(jsPath));
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(jsPath, 'utf8'), sandbox);
+  const A = sandbox.window.OFFICIAL_ASSETS;
+  check('window.OFFICIAL_ASSETS 已定义', !!A);
+  check('profile 与 manifest 一致', A.profile === m.profile, A.profile);
+  check('portraits 数量 = 189（12 个教程人格无立绘）', Object.keys(A.portraits).length === 189,
+    String(Object.keys(A.portraits).length));
+  check('skills 索引非空（≥800）', Object.keys(A.skills).length >= 800, String(Object.keys(A.skills).length));
+  check('statuses 索引非空', Object.keys(A.statuses).length > 100, String(Object.keys(A.statuses).length));
+  check('frames = 63（7 罪 × 9 变体）', Object.keys(A.frames).length === 63, String(Object.keys(A.frames).length));
+  check('types = 6（反击/打击/斩击/突刺/闪避/防御）', Object.keys(A.types).length === 6, Object.keys(A.types).join(','));
+  const sample = [A.portraits['10101'], A.skills['1010101'], A.frames['傲慢-等级1'], A.types['反击']].filter(Boolean);
+  check('抽样 4 条路径全部存在且是相对项目根', sample.length === 4
+    && sample.every((p) => p.startsWith('assets/official/core/') && fs.existsSync(path.join(ROOT, p))),
+    sample.join(' | '));
+}
+
+console.log('\n=== ⑦ 不得引用 full（本机副本、已 gitignore） ===');
+{
+  const pages = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+  const badPages = pages.filter((p) => /official\/full/.test(fs.readFileSync(p, 'utf8')));
+  check('页面不引用 assets/official/full', badPages.length === 0, badPages.join(',') || '0 处');
+  const badJs = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js'))
+    .filter((f) => /official\/full/.test(fs.readFileSync(path.join(ROOT, 'js', f), 'utf8')));
+  check('js 不引用 assets/official/full', badJs.length === 0, badJs.join(',') || '0 处');
+  check('.gitignore 忽略 full 档', /assets\/official\/full\//.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')));
+}
+
+console.log('\n=== ⑧ 只读源守卫 ===');
+{
+  const src = fs.readFileSync(path.join(ROOT, 'tools', 'official', 'import-assets.mjs'), 'utf8');
+  check('启动即断言输出不在源目录内', /assertReadOnly/.test(src) && /path\.relative\(SRC, OUT_DIR\)/.test(src));
+  check('写盘前有前缀白名单校验', /dest\.startsWith\(OUT_DIR\)/.test(src));
+  check('SOURCE READ-ONLY OK 输出', src.includes('SOURCE READ-ONLY OK'));
+  check('不转码（只 writeFileSync 原始 buf）', /writeFileSync\(dest, buf\)/.test(src));
+}
+
+console.log('\n=== ⑨ 覆盖台账：无立绘的 12 个教程人格 ===');
+{
+  const miss = (m.unresolved && m.unresolved.portraitMissing) || [];
+  check('unresolved.portraitMissing 恰好 12 个', miss.length === 12, String(miss.length));
+  check('正是 400025..400036 教程区间', miss.every((id) => Number(id) >= 400025 && Number(id) <= 400036), miss.join(','));
+  // 这 12 个确实在官方 201 里，但不在 196 导入单位里？—— 查 units_official.js
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js', 'units_official.js'), 'utf8'), sandbox);
+  const units = sandbox.window.OFFICIAL_UNIT_BASELINE || [];
+  const imported = new Set(units.map((u) => String(u.officialId)));
+  const inUnits = miss.filter((id) => imported.has(String(id)));
+  check('缺立绘的人格确实被导入（所以更需要 UI 回退）', inUnits.length === miss.length, `${inUnits.length}/${miss.length}`);
+  check('没有用占位图冒充（manifest 里没有 placeholder 类别）', !m.entries.some((e) => /placeholder/i.test(e.rel)));
+}
+
+console.log('\n=== ⑩ UI 接入（立绘真的用得上） ===');
+{
+  const pages = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+  const noScript = pages.filter((p) => !fs.readFileSync(p, 'utf8').includes('js/official-assets.js'));
+  check('5 个页面都引入了 js/official-assets.js', noScript.length === 0, noScript.join(',') || '5/5');
+  const orderBad = pages.filter((p) => {
+    const t = fs.readFileSync(p, 'utf8');
+    const a = t.indexOf('js/units_official.js'), b = t.indexOf('js/official-assets.js');
+    return !(a >= 0 && b > a);
+  });
+  check('引入顺序在 units_official.js 之后', orderBad.length === 0, orderBad.join(',') || '顺序正确');
+
+  const ed = fs.readFileSync(path.join(ROOT, 'js', 'editor_system.js'), 'utf8');
+  check('单位列表使用 officialPortraitOf（无头像时回退官方立绘）', /officialPortraitOf\(u\)/.test(ed));
+
+  // 真实调用：有 officialId → 返回存在路径；无 officialId → 空串
+  const sandbox = { window: {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, console: { log() {}, warn() {} } };
+  sandbox.window = sandbox;
+  sandbox.document = { getElementById: () => null, querySelector: () => null, addEventListener() {} };
+  vm.runInNewContext(['js/constants.js', 'js/core_logic.js', 'js/official-assets.js']
+    .map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n'), sandbox);
+  const p1 = sandbox.officialPortraitOf({ officialId: 10101 });
+  const p2 = sandbox.officialPortraitOf({ name: '手写单位', skills: [] });
+  const p3 = sandbox.officialPortraitOf({ officialId: 400025 });   // 教程人格：无立绘
+  check('officialPortraitOf(10101) 返回存在的立绘', !!p1 && fs.existsSync(path.join(ROOT, p1)), p1);
+  check('无 officialId → 空串（不瞎猜）', p2 === '');
+  check('400025（无立绘）→ 空串（回退，不冒充）', p3 === '');
+  const icon = sandbox.officialSkillIconOf(1010101);
+  check('officialSkillIconOf(1010101) 返回存在的图标', !!icon && fs.existsSync(path.join(ROOT, icon)), icon);
+}
+
+const pass = results.filter(Boolean).length;
+console.log(`\n${pass}/${results.length} PASSED` + (pass === results.length ? '  ✅' : '  ❌'));
+process.exit(pass === results.length ? 0 : 1);

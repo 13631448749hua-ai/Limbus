@@ -2172,6 +2172,20 @@ window.statusName = function(id) {
     const d = window.getStatusDef(id);
     return (d && d.name) || '未知状态';
 };
+// ★ P4: 官方立绘查找（数据来自 js/official-assets.js 的 window.OFFICIAL_ASSETS）
+//   5 个手写预设也带 officialId（P2 打的锚点），所以同样能借官方立绘显示，不必各存一份 base64。
+//   12 个教程人格（400025..400036）官方素材库里没有立绘 → 返回空串，由调用方回退，不用占位图冒充。
+window.officialPortraitOf = function(u) {
+    if (!u || !window.OFFICIAL_ASSETS || !window.OFFICIAL_ASSETS.portraits) return '';
+    const id = (u.officialId !== undefined && u.officialId !== null) ? String(u.officialId) : null;
+    if (!id) return '';
+    return window.OFFICIAL_ASSETS.portraits[id] || '';
+};
+window.officialSkillIconOf = function(skillId) {
+    if (!window.OFFICIAL_ASSETS || !window.OFFICIAL_ASSETS.skills) return '';
+    const id = (skillId !== undefined && skillId !== null) ? String(skillId) : '';
+    return id ? (window.OFFICIAL_ASSETS.skills[id] || '') : '';
+};
 // 罪孽(属性)中文名: 愤怒/色欲/怠惰/暴食/忧郁/傲慢/嫉妒
 window.sinName = function(id) {
     if (id === undefined || id === null || id === '') return '';

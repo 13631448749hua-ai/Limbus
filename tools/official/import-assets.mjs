@@ -1,0 +1,312 @@
+#!/usr/bin/env node
+/**
+ * import-assets.mjs — 官方素材入库（P4）
+ *
+ * 源（**只读**）：`F:\各个版本的limbussim\①主程序-免解压版（推荐）\_internal\assets`
+ * 输出：
+ *   assets/official/core/   入库（portrait + skill_icon + status_icon + 技能框/类型，约 20MB）
+ *   assets/official/full/   本机全量副本（约 207MB，.gitignore 已忽略）
+ *   assets/official/manifest.json   {key, category, src, rel, ext, mime, bytes, sha256, aliases}
+ *   js/official-assets.js           window.OFFICIAL_ASSETS（页面用它取路径，不硬编码）
+ *
+ * ★ 三条硬规则
+ *   1. **按 magic bytes 判真实格式**：.png 后缀里大量实际是 WebP（10470/11424），
+ *      **不转码**（转 PNG 体积涨 5–10 倍），只把扩展名改对，代码一律走 manifest 取路径。
+ *   2. **只读源**：启动即断言输出不在源目录内；对源只 `readdir/readFile/stat`。
+ *   3. **幂等 + 去重**：同一输入重复运行结果完全一致（已存在的文件默认不重写，--force 才覆盖）；
+ *      同 sha256 只复制一份，其余记 alias 并展开进 js 索引（否则 UI 按 id 查不到）。
+ *
+ * core 的取舍（实测体积，计划里写的 20–30MB 与实测一致）
+ *   · portrait   : 196 个官方人格各 1 张（`_normal` > `_portrait` > `_gacksung_profile`），约 3MB
+ *   · skill      : 只入**本项目 196 人格实际引用**的 skillId（约 870 个），约 13MB
+ *   · status     : status_icon + status_icon_official 全量 213 张，约 3MB
+ *   · frame/type : skill_frame_ref(7) + skill_type_ref(6)，约 0.2MB
+ *   `--profile=full` 时改为**全量**（含 ui_kit/chibi/ego_art/misc_art/item_icon/official_ui/audio/sd_chibi）。
+ *
+ * 用法：
+ *   node tools/official/import-assets.mjs --dry-run
+ *   node tools/official/import-assets.mjs --profile=core
+ *   node tools/official/import-assets.mjs --profile=full
+ *   node tools/official/import-assets.mjs --profile=core --force
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
+import crypto from 'node:crypto';
+
+const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
+const SRC = 'F:\\各个版本的limbussim\\①主程序-免解压版（推荐）\\_internal\\assets';
+const OUT_DIR = path.join(ROOT, 'assets', 'official');
+const CORE = path.join(OUT_DIR, 'core');
+const FULL = path.join(OUT_DIR, 'full');
+// ★ core 与 full 各写各的 manifest —— 绝不能互相覆盖，否则 verify-official-assets 的
+//   「profile=core / portrait=189」断言会被一次 --profile=full 打红。
+// ⚠ 必须是函数：PROFILE 在下方 args 解析处才赋值（写成 const 路径会 TDZ 崩）
+const manifestPath = () => path.join(OUT_DIR, PROFILE === 'full' ? 'manifest.full.json' : 'manifest.json');
+const JS_INDEX = path.join(ROOT, 'js', 'official-assets.js');
+
+const args = process.argv.slice(2);
+const getArg = (n, d) => {
+  const hit = args.find((a) => a.startsWith('--' + n + '='));
+  return hit ? hit.split('=')[1] : d;
+};
+const PROFILE = getArg('profile', 'core');
+const DRY = args.includes('--dry-run');
+const FORCE = args.includes('--force');
+
+// ---------- 只读源保证 ----------
+(function assertReadOnly() {
+  const rel = path.relative(SRC, OUT_DIR);
+  if (!rel.startsWith('..') && !path.isAbsolute(rel)) {
+    console.error('❌ 输出目录位于源目录内，拒绝执行：' + OUT_DIR);
+    process.exit(2);
+  }
+  if (!fs.existsSync(SRC)) {
+    console.error('❌ 源目录不存在（F 盘未挂载？）：' + SRC);
+    process.exit(2);
+  }
+  console.log('SOURCE READ-ONLY OK → ' + SRC);
+})();
+
+// ---------- magic bytes ----------
+function sniff(buf) {
+  if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return { ext: '.png', mime: 'image/png' };
+  if (buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return { ext: '.webp', mime: 'image/webp' };
+  if (buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WAVE') return { ext: '.wav', mime: 'audio/wav' };
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return { ext: '.jpg', mime: 'image/jpeg' };
+  if (buf.length >= 6 && buf.toString('ascii', 0, 3) === 'GIF') return { ext: '.gif', mime: 'image/gif' };
+  return { ext: '', mime: 'application/octet-stream' };
+}
+
+const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const readFileBuf = (p) => fs.readFileSync(p);
+
+// ---------- 需要保留的 skillId（本项目 196 人格实际引用的） ----------
+function wantedSkillIds() {
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'official', 'index', 'personalities.normalized.json'), 'utf8'));
+  const link = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'official', 'maps', 'link.json'), 'utf8')).links;
+  const skip = new Set(link.filter((l) => l.officialId != null).map((l) => String(l.officialId)));
+  const ids = new Set();
+  idx.items.forEach((p) => {
+    if (skip.has(String(p.officialId))) return;
+    (p.skillSlots || []).forEach((s) => ids.add(String(s.skillId)));
+    (p.defenseSkillIdList || []).forEach((id) => ids.add(String(id)));
+  });
+  return ids;
+}
+
+// ---------- 官方人格 id → 立绘文件名 ----------
+function wantedPortraitIds() {
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'official', 'index', 'personalities.normalized.json'), 'utf8'));
+  const link = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'official', 'maps', 'link.json'), 'utf8')).links;
+  const skip = new Set(link.filter((l) => l.officialId != null).map((l) => String(l.officialId)));
+  // 5 个预设同样需要立绘（只是不重复导入数据）→ 一并收
+  const ids = new Set(idx.items.map((p) => String(p.officialId)));
+  void skip;
+  return ids;
+}
+
+const PORTRAIT_SUFFIX = ['_normal', '_portrait', '_gacksung_profile', '_profile_summary'];
+
+// ---------- 收集任务清单 ----------
+console.log('=== import-assets ===');
+console.log('  profile=' + PROFILE + (DRY ? '  [dry-run]' : '') + (FORCE ? '  [force]' : ''));
+
+const tasks = [];   // {key, category, srcRel, outRel}
+let portraitMissing = [];   // 顶层声明: else 块里的是块作用域, manifest 读不到(踩过)
+const dirOf = (cat) => path.join(PROFILE === 'full' ? 'full' : 'core', cat);
+
+if (PROFILE === 'full') {
+  const cats = fs.readdirSync(SRC, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'static_data').map((d) => d.name);
+  cats.forEach((cat) => {
+    fs.readdirSync(path.join(SRC, cat)).forEach((f) => {
+      tasks.push({ key: 'full/' + cat + '/' + f, category: cat, srcRel: path.join(cat, f), outRel: path.join('full', cat, f) });
+    });
+  });
+} else {
+  // portrait
+  const allPortraitIds = wantedPortraitIds();
+  portraitMissing = [];
+  const artDir = path.join(SRC, 'personality_art');
+  const artFiles = fs.readdirSync(artDir);
+  const byId = new Map();
+  artFiles.forEach((f) => {
+    const m = /^(\d+)(_[a-z_]+)\.(png|webp|jpg)$/i.exec(f);
+    if (!m) return;
+    const id = m[1], suf = '_' + m[2].replace(/^_/, '');
+    if (!PORTRAIT_SUFFIX.includes(suf)) return;
+    if (!byId.has(id)) byId.set(id, new Map());
+    byId.get(id).set(suf, f);
+  });
+  allPortraitIds.forEach((id) => {
+    const cand = byId.get(id);
+    if (!cand) { portraitMissing.push(id); return; }
+    for (const suf of PORTRAIT_SUFFIX) {
+      const f = cand.get(suf);
+      if (f) {
+        tasks.push({ key: 'portrait/' + id, category: 'portrait', srcRel: path.join('personality_art', f), outRel: path.join(dirOf('portrait'), id + path.extname(f)) });
+        break;
+      }
+    }
+  });
+  // skill_icon（只入被引用 id）
+  const wantSkills = wantedSkillIds();
+  const siDir = path.join(SRC, 'skill_icon');
+  fs.readdirSync(siDir).forEach((f) => {
+    const id = f.replace(/\.(png|webp|jpg)$/i, '');
+    if (!wantSkills.has(id)) return;
+    tasks.push({ key: 'skill/' + id, category: 'skill', srcRel: path.join('skill_icon', f), outRel: path.join(dirOf('skill'), id + path.extname(f)) });
+  });
+  // status icon（全量）
+  ['status_icon', 'status_icon_official'].forEach((cat) => {
+    fs.readdirSync(path.join(SRC, cat)).forEach((f) => {
+      const base = f.replace(/\.(png|webp|jpg)$/i, '');
+      tasks.push({ key: 'status/' + base, category: 'status', srcRel: path.join(cat, f), outRel: path.join(dirOf('status'), base + path.extname(f)) });
+    });
+  });
+  // 技能框（一级目录 = 七宗罪，内含 <罪>-<类型/等级>.png）→ 扁平化成 <罪>-<变体>.png
+  const frameDir = path.join(SRC, 'skill_frame_ref');
+  fs.readdirSync(frameDir, { withFileTypes: true }).forEach((sin) => {
+    if (!sin.isDirectory()) return;
+    fs.readdirSync(path.join(frameDir, sin.name)).forEach((f) => {
+      const base = f.replace(/\.(png|webp|jpg)$/i, '');
+      tasks.push({ key: 'frame/' + base, category: 'frame',
+                   srcRel: path.join('skill_frame_ref', sin.name, f),
+                   outRel: path.join(dirOf('frame'), base + '.png') });
+    });
+  });
+  // 技能类型（中文名裸文件名，靠 magic 判格式）
+  const typeDir = path.join(SRC, 'skill_type_ref');
+  fs.readdirSync(typeDir).forEach((f) => {
+    const base = f.replace(/\.(png|webp|jpg)$/i, '');
+    tasks.push({ key: 'type/' + base, category: 'type',
+                 srcRel: path.join('skill_type_ref', f), outRel: path.join(dirOf('type'), base + '.png') });
+  });
+}
+
+console.log('  待处理条目: ' + tasks.length);
+
+// ---------- 抽样 sniff 判断格式 ----------
+const entries = [];
+const digestToEntry = new Map();
+let copied = 0, aliasCount = 0, bytesOut = 0;
+const extMismatch = [];
+
+for (const t of tasks) {
+  const abs = path.join(SRC, t.srcRel);
+  let buf;
+  try { buf = readFileBuf(abs); } catch (e) { console.log('  ⚠ 读取失败 ' + t.srcRel + ': ' + e.message); continue; }
+  const { ext, mime } = sniff(buf);
+  const realExt = ext || path.extname(t.srcRel).toLowerCase() || '.bin';
+  const declared = path.extname(t.srcRel).toLowerCase();
+  if (declared && declared !== realExt) extMismatch.push(t.srcRel + ' → ' + realExt);
+  const digest = sha256(buf);
+  const outRel = profile_ext(t.outRel, realExt);
+
+  const dup = digestToEntry.get(digest);
+  if (dup) {
+    dup.aliases = dup.aliases || [];
+    dup.aliases.push(t.key);
+    aliasCount++;
+    continue;
+  }
+  const entry = {
+    key: t.key, category: t.category, src: t.srcRel.replace(/\\/g, '/'), rel: outRel.replace(/\\/g, '/'),
+    ext: realExt, mime, bytes: buf.length, sha256: digest,
+  };
+  digestToEntry.set(digest, entry);
+  entries.push(entry);
+
+  if (!DRY) {
+    // entry.rel 相对 assets/official/（如 core/portrait/10101.webp）
+    const dest = path.join(OUT_DIR, entry.rel);
+    if (!dest.startsWith(OUT_DIR)) { console.error('❌ 写盘越界: ' + dest); process.exit(3); }
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    if (!fs.existsSync(dest) || FORCE) fs.writeFileSync(dest, buf);
+    copied++;
+  }
+  bytesOut += buf.length;
+}
+
+function profile_ext(p, realExt) {
+  const dir = path.dirname(p);
+  const base = path.basename(p, path.extname(p));
+  return path.join(dir, base + realExt);
+}
+
+console.log('  唯一文件 ' + entries.length + '（去重别名 ' + aliasCount + '，体积 ' + (bytesOut / 1048576).toFixed(1) + ' MB）');
+console.log('  后缀与真实格式不符（已按 magic 改正）: ' + extMismatch.length);
+if (extMismatch.length) console.log('    例: ' + extMismatch.slice(0, 3).join(' | '));
+
+if (DRY) {
+  console.log('  [dry-run] 未写盘。');
+  process.exit(0);
+}
+
+// ---------- manifest ----------
+const counts = {};
+entries.forEach((e) => { counts[e.category] = (counts[e.category] || 0) + 1; });
+// sourceHash：源目录「路径+大小」的指纹（不读内容，避免 200MB 全量哈希）
+const fp = crypto.createHash('sha256');
+tasks.forEach((t) => {
+  try { fp.update(t.srcRel + ':' + fs.statSync(path.join(SRC, t.srcRel)).size + ';'); } catch { /* 忽略 */ }
+});
+const sourceHash = fp.digest('hex');
+
+const manifest = {
+  schema: 1,
+  profile: PROFILE,
+  source: SRC,
+  sourceHash,
+  counts,
+  unresolved: {
+    portraitMissing: portraitMissing,
+    note: '这些 officialId 在 personality_art 里没有 _normal/_portrait/_gacksung_profile 任一形态 → 不猜、不用占位图冒充，由 UI 回退到首字/图标。',
+  },
+  total: entries.length,
+  aliases: aliasCount,
+  bytes: bytesOut,
+  note: 'ext/mime 由 magic bytes 判定（源 .png 大量实为 WebP），**未转码**；路径一律从本 manifest / js/official-assets.js 取。',
+  entries,
+};
+const MANIFEST = manifestPath();
+fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1), 'utf8');
+console.log('  写入 ' + path.relative(ROOT, MANIFEST).replace(/\\/g, '/') + '（' + (fs.statSync(MANIFEST).size / 1024).toFixed(1) + ' KB）');
+
+// full 档只做本机副本：不写 js 索引（页面永远引用 core，避免 gitignore 目录被引用）
+if (PROFILE === 'full') {
+  console.log('  [full] 跳过 js/official-assets.js（页面只索引 core 档）');
+  console.log('=== done ===');
+  process.exit(0);
+}
+
+// ---------- js 索引 ----------
+const groups = { portrait: {}, skill: {}, status: {}, frame: {}, type: {}, full: {} };
+const putKey = (key, rel) => {
+  const i = key.indexOf('/');
+  if (i < 0) return;
+  const cat = key.slice(0, i), name = key.slice(i + 1);
+  if (!name || !groups[cat]) return;
+  // ⚠ 这里要给**相对项目根**的路径（页面在根目录），而 e.rel 是相对 assets/official/
+  groups[cat][name] = 'assets/official/' + rel;
+};
+entries.forEach((e) => {
+  putKey(e.key, e.rel);
+  // ★ 去重别名（同 sha256）也必须能查到 —— 否则 UI 按 officialId 取立绘会命中空值
+  (e.aliases || []).forEach((k) => putKey(k, e.rel));
+});
+const jsOut = [
+  '/* AUTO-GENERATED by tools/official/import-assets.mjs — 请勿手改。',
+  ' * profile=' + PROFILE + ' · ' + entries.length + ' 个文件 · sourceHash=' + sourceHash.slice(0, 12),
+  ' * 路径全部相对项目根目录；full 档只在本机存在（.gitignore 忽略），页面不要引用 full。',
+  ' */',
+  'window.OFFICIAL_ASSETS = ' + JSON.stringify({
+    schema: 1, profile: PROFILE, counts, aliasCount: aliasCount,
+    portraits: groups.portrait, skills: groups.skill,
+    statuses: groups.status, frames: groups.frame, types: groups.type,
+  }) + ';',
+  '',
+].join('\n');
+fs.writeFileSync(JS_INDEX, jsOut, 'utf8');
+console.log('  写入 js/official-assets.js（' + (fs.statSync(JS_INDEX).size / 1024).toFixed(1) + ' KB）');
+console.log('=== done ===');

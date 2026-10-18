@@ -371,10 +371,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P8** | #12 恐慌适配层 + 积木 UI | ✅ 完成（`5333670`，verify-panic-blocks **41/41**，28 条内置×两档往返 56/56） |
 | **P3a-d** | 201 人格分批生成（**实际 B1 49 / B2 47 / B3 52 / B4 48**，5 个 link 已跳过） | ✅ 完成（verify-official-units **37/37**，四批逐批过门禁） |
 | **P6** | #13 翻转/碎裂动画 | ✅ 完成（verify-coin-bar 30→**40**） |
-| **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ 下一批 |
-| **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
+| **P4** | 官方素材入库（core 入库 / full 本机） | ✅ 完成（verify-official-assets **47/47**；core 19.9MB / full 192.8MB） |
+| **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ 下一批 |
 
-**门禁现状（P3 后）**：`node --check 13/13` · eslint `0 error` · verifier **39/39** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P4 后）**：`node --check 14/14` · eslint `0 error` · verifier **40/40** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -475,17 +475,35 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - `verify-coin-bar` **30 → 40/40**（新增：3 个 keyframes、3 条绑定、7 条错峰、无障碍、零行内、单层结构）。
 - ⚠ 视觉仍需用户截图验收（B 协议；本轮无浏览器自动化能力）。
 
-### 下一批入口（P4 · 官方素材入库）
+### P4 已完成（2026-10-18）：官方素材入库 + 立绘接入
 
-1. `tools/official/import-assets.mjs`：遍历 `assets/static_data` 同级素材目录，
-   **按 magic bytes 判真实格式**（11424 个 `.png` 里 10470 个实际是 WebP，不转码），
-   复制到 `assets/official/core`（portrait + skill_icon + status_icon + 技能框，约 20–30MB）
-   或 `assets/official/full`（本机副本，约 250MB，`.gitignore` 忽略）。
-2. 写 `assets/official/manifest.json`：`{key,path,mime,bytes,sha256,aliases}`；`coin-crimson-tails.png`
-   与 `coin-shatter-red.png` md5 相同 → 合并为一条 + alias。
-3. `js/official-assets.js`（生成物）：`window.OFFICIAL_ASSETS` 索引，页面用它的路径，别硬编码。
-4. `verify-official-assets.mjs`：数量/去重/sha256 抽样/路径存在/core 与 full 不互相引用。
-5. ⚠ 写盘前缀白名单校验，源目录只 readdir/readFile；先 `--dry-run` 统计再真拷。
+- **`tools/official/import-assets.mjs`**（零依赖、只读源、magic bytes 判格式、**不转码**）
+  - `--profile=core` → `assets/official/core`：**1338 个文件 / 19.9MB**
+    （portrait 189 · skill 873 · status 207 · frame 63 · type 6；另有 9 个同 sha256 别名）
+  - `--profile=full` → `assets/official/full`：**10653 个文件 / 192.8MB**（本机副本，gitignore 忽略）
+  - **core 与 full 写各自的 manifest**（`manifest.json` / `manifest.full.json`）——
+    共用一份会把 `profile=core / portrait=189` 的断言打红。
+- **magic bytes 结论**：`personality_art` 的 `.png` 几乎全是 **WebP**（core 里 1062 个被改名 `.webp`），
+  只有 276 个真 PNG。扩展名一律按内容修正，代码只认 manifest 路径。
+- `js/official-assets.js`：`window.OFFICIAL_ASSETS = {portraits, skills, statuses, frames, types}`；
+  **去重别名也展开进去**（否则 UI 按 officialId 取立绘会命中空值）。
+- UI 接入（零风险版）：`core_logic.officialPortraitOf(unit)` / `officialSkillIconOf(id)`；
+  `renderUnitList` 在单位没有自定义头像时回退官方立绘。5 个页面均引入 `js/official-assets.js`。
+- **不猜**：`unresolved.portraitMissing` = **12 个教程人格（400025..400036）** 官方素材库里就没有立绘 →
+  返回空串回退，**不会拿占位图冒充**。
+- 门禁：`verify-official-assets` **47/47**（全量重算 1338 个文件的 sha256/bytes、magic 三处一致、
+  无孤儿、别名一致、js 索引与 manifest 一致、不引用 full、只读源守卫、UI 接入真实调用）。
+  `sweep-all` 全绿（verifier 39→**40**，`node --check` 14/14）。
+
+### 下一批入口（P9 · 长尾）
+
+1. **script-map 扩容**：`data/official/unresolved.json.scripts` 现有 **1338 个 scriptName**（按频次排序）。
+   取数：灰机 `api.php` + `expandtemplates` 的 `{{ask}}`（见 §4），或直接用 `buff.txt` 的 `ability` 字段；
+   **只有 `status:'approved'` 且带 `evidence` 的映射才准生成 effects**，其余继续留台账。
+2. **被动逐条**：`personality-passive.json` 只有 passiveID、`passive.txt` 只有触发条件没有效果体
+   → 必须逐条读 Wiki 人格页「被动」段，产出 `data/official/maps/passive-effects.json`。
+3. **EGO catalog**：`ego.json`(125) + `ego-skill.json`(228) 目前只抽未用，可先做只读目录页/索引。
+4. 每完成一类，跑 `build-units.mjs` 重新生成 + `verify-official-units` + `sweep-all`。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 

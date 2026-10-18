@@ -362,9 +362,13 @@ window.renderUnitList = function(keyword) {
     const cards = list.length === 0
         ? `<div class="empty-hint">${window.icon('search')}没有匹配「${keyword}」的单位</div>`
         : list.map(({ u, i }) => {
+            // ★ P4: 没有自定义头像时，若该单位有 officialId 就用官方立绘（196 个官方人格 + 5 个预设）
+            const _off = window.officialPortraitOf ? window.officialPortraitOf(u) : '';
             const thumb = u.avatar
                 ? `<img src="${u.avatar}" class="unit-thumb" onerror="this.outerHTML='<div class=\\'unit-thumb\\'>?</div>'">`
-                : `<div class="unit-thumb">?</div>`;
+                : (_off
+                    ? `<img src="${_off}" class="unit-thumb" onerror="this.outerHTML='<div class=\\'unit-thumb\\'>?</div>'">`
+                    : `<div class="unit-thumb">?</div>`);
             return `
         <div class="unit-list-card${u.type==='ABNO' ? ' abno' : ''}">
             ${thumb}
