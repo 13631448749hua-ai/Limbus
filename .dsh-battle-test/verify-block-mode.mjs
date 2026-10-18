@@ -107,7 +107,7 @@ console.log('\n=== ⑤ 开关不触碰编辑数据（纯入口层）===');
   check('技能数据未被开关改写', before === after);
 }
 
-console.log('\n=== ⑥ 入口背后仍然照常工作（openBlockEditor 未改行为）===');
+console.log('\n=== ⑥ 入口背后仍然照常工作（openBlockEditor 不再跳页，改本页内嵌）===');
 {
   window.setBlockMode(true);
   store.delete('editingTarget');
@@ -115,6 +115,13 @@ console.log('\n=== ⑥ 入口背后仍然照常工作（openBlockEditor 未改�
   const t = store.get('editingTarget');
   check('openBlockEditor 写入 editingTarget', !!t, t || '');
   check('editingTarget 内容正确', t === JSON.stringify({ unitIndex: 2, skillIndex: 3 }), t || '');
+  // ★ 2026-10-18: 合并后 openBlockEditor 应在本页渲染，而不是跳 skill_editor.html
+  check('openBlockEditor 不再写 location.href（不跳独立页）',
+        !/location\.href\s*=\s*['"]skill_editor\.html/.test(fs.readFileSync('js/editor_system.js', 'utf8')), '');
+  check('技能详情里生成了积木容器 #blocks-host',
+        !!getEl('blocks-host') && getEl('blocks-host').innerHTML.includes('sb-block'),
+        String(getEl('blocks-host').innerHTML.length) + ' 字符');
+  check('#blocks-section 被展开', getEl('blocks-section').open === true, String(getEl('blocks-section').open));
 }
 
 console.log('\n=== ⑦ 积木编辑器条件/参数覆盖（任务#12：与引擎条件表对齐）===');
