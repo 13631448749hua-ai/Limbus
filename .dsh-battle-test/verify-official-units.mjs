@@ -16,6 +16,7 @@
  * 运行: node .dsh-battle-test/verify-official-units.mjs [--batch=1|2|3|4]
  */
 import fs from 'node:fs';
+import path from 'node:path';
 import vm from 'node:vm';
 
 const ROOT = process.cwd();
@@ -159,16 +160,45 @@ console.log('\n=== ⑥ 修正值归属 ===');
     anchor ? anchor.type + '/' + anchor.defenseOffset : 'missing');
 }
 
-console.log('\n=== ⑦ 效果策略：不猜 ===');
+console.log('\n=== ⑦ 效果策略：只生成 approved 文法 ===');
 {
+  // P9b 起策略由「一律为空」升级为「只生成 script-map 里 approved 的文法」。
+  // 断言从"数量为 0"改成"每一条生成的效果都能溯源到 approved 规则 + 已落地的状态 id"。
+  const smap = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/official/maps/script-map.json'), 'utf8'));
+  const kwmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/official/maps/buff-keywords.json'), 'utf8'));
+  const approved = new Set(smap.scripts.filter((s) => s.status === 'approved').map((s) => s.scriptName));
+  const okStatus = new Set(kwmap.keywords.filter((k) => k.statusId).map((k) => k.statusId));
+  const evGate = smap.grammar;
+  const evEvents = new Set(Object.values(evGate.when).map((w) => w.event));
+  const evActions = new Set(Object.values(evGate.target).map((t) => t.action));
+
   let effCount = 0;
+  let badEvent = 0;
+  let badAction = 0;
+  let badStatus = 0;
+  const byEvent = {};
   BASE.forEach((u) => u.skills.forEach((s) => {
-    effCount += (s.effects || []).length;
-    (s.coins || []).forEach((c) => { effCount += (c.effects || []).length; });
+    const all = [...(s.effects || [])];
+    (s.coins || []).forEach((c) => all.push(...(c.effects || [])));
+    effCount += all.length;
+    all.forEach((e) => {
+      byEvent[e.trigger] = (byEvent[e.trigger] || 0) + 1;
+      if (!evEvents.has(e.trigger)) badEvent++;
+      if (!evActions.has(e.action)) badAction++;
+      if (!okStatus.has(e.params && e.params.status_id)) badStatus++;
+    });
   }));
-  check('所有效果数组为空（官方无本地化描述，未取证不生成）', effCount === 0, String(effCount));
-  check('unresolved.scripts 有台账', !!unresolved.scripts && unresolved.scripts.count > 0,
-    unresolved.scripts ? unresolved.scripts.count + ' 个脚本名' : '缺失');
+  check('生成了效果（P9b 有产出）', effCount > 0, effCount + ' 条');
+  check('生成量与 META.effectsGenerated 一致', effCount === META.effectsGenerated, effCount + ' vs ' + META.effectsGenerated);
+  check('所有效果的 trigger 都属于 approved 文法时点', badEvent === 0, String(badEvent));
+  check('所有效果的 action 都属于目标映射（gain_status/apply_status）', badAction === 0, String(badAction));
+  check('所有效果的 status_id 都在已落地的 52 个关键字内', badStatus === 0, String(badStatus));
+  check('approved 文法只有 12 个（不多不少）', approved.size === 12, String(approved.size));
+  check('效果只在 on_hit / on_use / on_clash_win 等已注册触发器上',
+    Object.keys(byEvent).every((k) => evEvents.has(k)), Object.keys(byEvent).join(','));
+  check('unresolved.scripts 仍是全量台账（1338 个脚本名）', !!unresolved.scripts && unresolved.scripts.count === 1338,
+    unresolved.scripts ? String(unresolved.scripts.count) : '缺失');
+  check('台账每条都带 generated 计数', (unresolved.scripts.byFrequency || []).every((x) => typeof x.generated === 'number'));
   check('台账按频次降序', (unresolved.scripts.byFrequency || []).every((x, i, a) => i === 0 || a[i - 1].refs >= x.refs));
 }
 
