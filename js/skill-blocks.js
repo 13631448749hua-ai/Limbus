@@ -988,6 +988,18 @@
     channel,
     channelKind,
     clearChannel() { _channel = null; _spUnit = null; _statusObj = null; return true; },
+    /**
+     * ★ 2026-10-18: 合并独立页 skill_editor.html —— 由 editor.html 的技能详情直接指定编辑目标并重绘。
+     *   （注意：不要叫 setTarget，那个名字已被"条件的 自身/目标"下拉占用）
+     *   清掉可能粘住的 sp / status / panic 通道，否则 renderAll 会继续渲染上一个面板。
+     */
+    focusSkill(unitIndex, skillIndex) {
+      _channel = null; _spUnit = null; _statusObj = null;
+      try { localStorage.setItem('editingTarget', JSON.stringify({ unitIndex, skillIndex })); } catch (e) { }
+      _target = { unitIndex, skillIndex };
+      renderAll();
+      return true;
+    },
     saveChannel,
     // —— 条件
     startCond(where, i) {

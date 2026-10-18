@@ -52,7 +52,7 @@ node .dsh-battle-test\sweep-all.mjs
 limbus-combat-sim/
 ├── index.html              ← 主入口（战斗页）
 ├── editor.html             ← 单位/技能编辑器
-├── skill_editor.html       ← 积木式技能编辑器
+├── editor.html             ← 单位/技能编辑器（技能详情内嵌积木式编辑）
 ├── status_editor.html      ← 状态编辑器
 ├── data_manager.html       ← 数据管理
 ├── css/                    (1 file, 29KB)
@@ -188,7 +188,7 @@ node .dsh-battle-test\static-server.mjs 8788
 |---|---|
 | `index.html` | **战斗模拟**：编队 → 选技能 → 开战，右侧看战斗日志 |
 | `editor.html` | 单位与技能编辑（含积木式技能编辑入口） |
-| `skill_editor.html` | 积木式技能编辑器（下拉化，不需写 JSON） |
+| `editor.html` | 单位/技能编辑器（技能详情内**内嵌积木式编辑**；原独立页 `skill_editor.html` 已于 2026-10-18 合并删除） |
 | `status_editor.html` | 状态（Buff/Debuff）编辑 |
 | `data_manager.html` | 数据导入/导出、统计 |
 

@@ -30,7 +30,7 @@ const check = (label, cond, extra = '') => {
   console.log(`${cond ? 'PASS' : 'FAIL'}  ${label}${extra ? '  → ' + extra : ''}`);
 };
 
-const PAGES = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+const PAGES = ['index.html', 'editor.html', 'status_editor.html', 'data_manager.html'];
 const CSS_DIR = 'css';
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 

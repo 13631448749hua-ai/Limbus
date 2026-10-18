@@ -152,7 +152,7 @@ console.log('\n合计改写 ' + grand + ' 处');
 
 // ---- 3. 把 css/js-utils.css 挂到页面与预览生成器上 --------------------------
 if (!CHECK) {
-  const PAGES = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+  const PAGES = ['index.html', 'editor.html', 'status_editor.html', 'data_manager.html'];
   for (const p of PAGES) {
     const abs = path.join(ROOT, p);
     let t = fs.readFileSync(abs, 'utf8');

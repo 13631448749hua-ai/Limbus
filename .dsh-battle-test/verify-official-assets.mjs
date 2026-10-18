@@ -137,7 +137,8 @@ console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
 
 console.log('\n=== ⑦ 不得引用 full（本机副本、已 gitignore） ===');
 {
-  const pages = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+  // ★ 2026-10-18: 改为动态发现根目录页面（原先硬编码 5 个，删掉 skill_editor.html 后会 ENOENT）
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
   const badPages = pages.filter((p) => /official\/full/.test(fs.readFileSync(p, 'utf8')));
   check('页面不引用 assets/official/full', badPages.length === 0, badPages.join(',') || '0 处');
   const badJs = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js'))
@@ -172,7 +173,8 @@ console.log('\n=== ⑨ 覆盖台账：无立绘的 12 个教程人格 ===');
 
 console.log('\n=== ⑩ UI 接入（立绘真的用得上） ===');
 {
-  const pages = ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'];
+  // ★ 2026-10-18: 改为动态发现根目录页面（原先硬编码 5 个，删掉 skill_editor.html 后会 ENOENT）
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
   const noScript = pages.filter((p) => !fs.readFileSync(p, 'utf8').includes('js/official-assets.js'));
   check('5 个页面都引入了 js/official-assets.js', noScript.length === 0, noScript.join(',') || '5/5');
   const orderBad = pages.filter((p) => {

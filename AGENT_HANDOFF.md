@@ -464,7 +464,8 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 修正值归属沿用 §6：guard/evade → `defenseOffset`，attack/counter → `offenseOffset`（锚点 1010104 = -2）。
 - **分批实际分布**（计划里的 58/47/49/47 是估值，官方表实测）：B1 49 · B2 47 · B3 52 · B4 48 = 196
   （201 − 5 个 link 已锚定）。四批**逐批** `build → verify --batch=N → sweep-all` 全绿。
-- `js/units_official.js` 已接入 5 个页面（index/editor/skill_editor/status_editor/data_manager），
+- `js/units_official.js` 已接入 4 个页面（index/editor/status_editor/data_manager）——
+  原第 5 个页面 `skill_editor.html` **已于 2026-10-18 合并删除**（见 §3.14），
   但**不加入任何 verifier 的 bundle**（保持 39 技能矩阵不变）。
 - 门禁：`verify-official-units` **37/37**；`sweep-all` 全绿（verifier 38→**39**，`node --check` 13/13）。
 
@@ -565,6 +566,33 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 - **不要用「面板数值巧合」当 id 映射证据**：我一开始把 `10606` 当成默尔索（其实是鸿璐 W公司），
   真正的默尔索拇指是 `10512`。映射必须靠"名称 + 面板 + 阈值"三重核对。
 - `static_data` 的 `.png` 后缀不可信（11424 张里 10470 张实际是 WebP），P4 必须按 magic bytes 判格式。
+
+---
+
+## 3.14 skill_editor.html 合并进 editor.html（2026-10-18）
+
+**背景（用户提出）**：`skill_editor.html` 直开是空页（靠 `localStorage.editingTarget` 定目标），
+入口又藏在「积木模式」开关后面（默认关），而 `editor.html` 自己也加载了 `skill-blocks.js` —— 独立页显得"意义不明"。
+**决策：合并进单位编辑器，删除独立页。**
+
+**改动**：
+- `js/skill-blocks.js`：新增 `focusSkill(unitIndex, skillIndex)` —— 清 `_channel/_spUnit/_statusObj`（防面板粘住）→
+  写 `editingTarget` → `renderAll()`。**不能叫 `setTarget`**（该名字已被"条件的 自身/目标"下拉占用）。
+- `js/editor_system.js`：
+  - `editSkillDetail` 末尾插入 `<details id="blocks-section">` + `#blocks-host` + `#coins-host`，
+    并在 `editor.scrollIntoView` 前调 `SkillBlocks.focusSkill(editingUnitIndex, sIdx)`。
+  - `openBlockEditor` **不再 `location.href` 跳页**：改为设 `editingUnitIndex` → `editSkillDetail` → 展开 `#blocks-section` → 滚动。
+- 删除 `skill_editor.html`；`index.html` / `editor.html` / `status_editor.html` 导航去掉「积木」项（4 个页面：战斗/单位/状态/数据）。
+- `css/page-utils.css`：清掉 13 条只服务该页的死规则（`iu-sb-*` / `iu-card-*`）。
+- `verify-styles.mjs` PAGES → 4 个页面；`verify-official-assets.mjs` 的页面清单改为**动态发现**（原硬编码 5 个会 ENOENT）；
+  `audit-style-attr-conflicts` / `audit-visual-equivalence` / `build-js-classes` / `build-page-utils` 的引用一并清理。
+
+**验收**：`verifier 41/41`（`verify-official-assets` 47/47、`verify-styles` 86/86、`verify-block-mode` 26/26）·
+矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+
+**注意**：
+- **积木模式开关仍然保留**（默认关），但它现在只控制 `<details>` 是否默认展开，**不再是进入积木的唯一门槛**。
+- 旧书签指向 `skill_editor.html` 会 404；如需要可后续加一个 `location.replace('editor.html')` 的空壳重定向。
 
 ---
 

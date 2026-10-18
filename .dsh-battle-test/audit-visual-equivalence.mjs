@@ -32,7 +32,7 @@ const { Window } = await import(pathToFileURL(
  *             是 JS 侧样式外提唯一可自动观测的窗口）
  */
 const GROUPS = [
-  { key: 'p3b', label: 'P3-a/P3-b 手写页面', dir: '.dsh-battle-test/baseline/html-pre-p3b', pages: ['index.html', 'editor.html', 'status_editor.html', 'skill_editor.html', 'data_manager.html'] },
+  { key: 'p3b', label: 'P3-a/P3-b 手写页面', dir: '.dsh-battle-test/baseline/html-pre-p3b', pages: ['index.html', 'editor.html', 'status_editor.html', 'data_manager.html'] },
   { key: 'p3c', label: 'P3-c JS 侧（预览页）', dir: '.dsh-battle-test/baseline/html-pre-p3c', pages: ['.dsh-battle-test/preview.html', '.dsh-battle-test/preview-panic.html'] },
 ].filter((g) => groupArg === 'all' || g.key === groupArg);
 

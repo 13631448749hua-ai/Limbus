@@ -22,7 +22,6 @@ const PAGES = [
   { html: 'index.html',        css: ['css/style.css', 'css/battle.css'] },
   { html: 'editor.html',       css: ['css/style.css'] },
   { html: 'status_editor.html', css: ['css/style.css', 'css/status-editor.css'] },
-  { html: 'skill_editor.html', css: ['css/style.css'] },
   { html: 'data_manager.html', css: ['css/style.css', 'css/data-manager.css'] },
 ];
 

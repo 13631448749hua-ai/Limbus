@@ -14,8 +14,6 @@
 .iu-btn-danger-sub.iu-btn-danger-sub { background:#2a1210; color:#e56b6b; border-color:#5e2a26; font-size:0.65rem; padding:8px; }
 .iu-btn-gold-outline.iu-btn-gold-outline { border-color:rgba(201,163,92,0.5); color:var(--gold-bright); }
 .iu-btn-gold-outline-mt.iu-btn-gold-outline-mt { border-color:rgba(201,163,92,0.5); color:var(--gold-bright); margin-top:10px; }
-.iu-card-dim.iu-card-dim { border-color:#5a4a2a; }
-.iu-card-gold.iu-card-gold { border-color:#c9a35c; }
 .iu-check-label.iu-check-label { font-size:0.72rem; display:block; margin-bottom:8px; }
 .iu-editor-area.iu-editor-area { margin-top:20px; display:none; }
 .iu-faint.iu-faint { color:var(--text-faint); }
@@ -40,17 +38,6 @@
 .iu-page-pad-15.iu-page-pad-15 { padding:15px; }
 .iu-row-g10.iu-row-g10 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
 .iu-row-g6.iu-row-g6 { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
-.iu-sb-btn-block.iu-sb-btn-block { width:100%;margin-bottom:8px; }
-.iu-sb-faint.iu-sb-faint { font-size:0.68rem;color:#8b8b9e; }
-.iu-sb-faint-07.iu-sb-faint-07 { font-size:0.7rem;color:#8b8b9e; }
-.iu-sb-input-wide.iu-sb-input-wide { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px 8px;font-size:0.84rem;flex:1;min-width:120px; }
-.iu-sb-label.iu-sb-label { color:#9a9ab0;font-size:0.78rem; }
-.iu-sb-num-48.iu-sb-num-48 { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;width:48px;text-align:center; }
-.iu-sb-num-56.iu-sb-num-56 { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;width:56px;text-align:center; }
-.iu-sb-row.iu-sb-row { display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
-.iu-sb-row-mb.iu-sb-row-mb { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px; }
-.iu-sb-select.iu-sb-select { background:#17171d;color:#e8e8f0;border:1px solid #3a3a4a;border-radius:8px;padding:4px;font-size:0.78rem; }
-.iu-sb-wiki.iu-sb-wiki { background:#141419;border:1px solid #3a3a4a;border-radius:8px;padding:8px 10px;line-height:1.55;min-height:40px; }
 .iu-section-sep.iu-section-sep { margin-top:20px; border-top: 1px dashed rgba(201,163,92,0.35); padding-top:10px; }
 .iu-section-title.iu-section-title { color:var(--gold-bright); margin:0 0 10px 0; font-size:0.9rem; }
 .iu-select-block.iu-select-block { width:100%; margin-top:5px; padding:6px; background:#0c0c0f; color:#e6e2d8; border:1px solid #3c3c44; border-radius:3px; }

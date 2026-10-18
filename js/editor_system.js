@@ -569,7 +569,14 @@ window.openBlockEditor = function(unitIdx, skillIdx) {
     try {
         localStorage.setItem('editingTarget', JSON.stringify({ unitIndex: unitIdx, skillIndex: skillIdx }));
     } catch (e) { alert('无法写入 localStorage，积木编辑器可能读不到目标'); }
-    location.href = 'skill_editor.html';
+    // ★ 2026-10-18: 合并独立页 —— 不再跳 skill_editor.html，直接在本页展开积木区编辑。
+    if (typeof unitIdx === 'number') editingUnitIndex = unitIdx;
+    if (typeof editSkillDetail === 'function') editSkillDetail(skillIdx);
+    const sec = document.getElementById('blocks-section');
+    if (sec) {
+        sec.open = true;
+        if (sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 };
 window.editSkillDetail = (sIdx) => {
     editingSkillIndex = sIdx;
@@ -712,9 +719,24 @@ window.editSkillDetail = (sIdx) => {
                     ${renderEffectList(c.effects, i)}
                 </div>`).join('')}
         </div>
+        <!-- ★ 2026-10-18: 合并 skill_editor.html —— 积木直接内嵌在本页，不再跳独立页。
+             与上方表单是**同一份数据**（skill-blocks 直接改 skill.effects / coins[i].effects）。 -->
+        <details class="editor-section" id="blocks-section"${window.isBlockMode() ? ' open' : ''}>
+            <summary class="section-header">
+                <span>积木式编辑（Wiki 语序：时机 → 若(条件) → 动作 → 数值）</span>
+                <span class="iu2-fs-062rem--c-888">展开后编辑；与上方表单是同一份数据</span>
+            </summary>
+            <div id="blocks-host"></div>
+            <div id="coins-host"></div>
+        </details>
         <button class="btn btn-danger iu2-w-100--mt-20px" onclick="if(confirm('删除?')) { window.unitDatabase[editingUnitIndex].skills.splice(editingSkillIndex,1); window.saveData(); startEditUnit(editingUnitIndex); }">删除技能</button>
         <div class="iu2-h-50px"></div>
     </div>`;
+    // ★ 合并后：把积木目标指到本技能并渲染（会清掉 sp/status/panic 通道，避免面板粘住）
+    if (window.SkillBlocks && typeof window.SkillBlocks.focusSkill === 'function') {
+        try { window.SkillBlocks.focusSkill(editingUnitIndex, sIdx); }
+        catch (e) { console.warn('[blocks] 技能积木渲染失败:', e && e.message); }
+    }
     editor.scrollIntoView({behavior:'smooth'});
 }
 
