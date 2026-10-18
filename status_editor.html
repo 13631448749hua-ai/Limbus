@@ -161,9 +161,14 @@
                     </div>
 
                     <div class="iu-section-sep">
-                        <h4 class="iu-section-title">逻辑事件脚本 (Events)</h4>
-                        <div id="event-list-container"></div>
-                        <button class="btn btn-add iu-btn-gold-outline-mt" onclick="addStatusEvent()"><span data-icon="plus"></span> 添加逻辑事件</button>
+                        <h4 class="iu-section-title">逻辑事件脚本 (Events) · 积木式</h4>
+                        <!-- ★ P7: 状态逻辑事件走与技能完全同构的积木编辑器（js/skill-blocks.js 的 status 通道） -->
+                        <div id="status-blocks-host"></div>
+                        <details>
+                            <summary>传统表单编辑（备用）</summary>
+                            <div id="event-list-container"></div>
+                            <button class="btn btn-add iu-btn-gold-outline-mt" onclick="addStatusEvent()"><span data-icon="plus"></span> 添加逻辑事件</button>
+                        </details>
                     </div>
 
                     <button class="btn btn-danger iu-btn-block-mt20" onclick="deleteCurrentStatus()"><span data-icon="trash"></span> 删除此状态</button>

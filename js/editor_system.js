@@ -952,6 +952,12 @@ window.renderStatusEvents = function() {
             <button class="btn btn-danger btn-sm iu2-mt-5px--w-100" onclick="removeStatusEvent(${i})">移除</button>
         </div>
     `).join('');
+    // ★★★ P7 (2026-10-18): 逻辑事件同时渲染成**积木**（#status-blocks-host）★★★
+    //   与技能积木共用 renderBlock/setter/条件编辑器，保存走 saveStatusData()（不写单位库）。
+    //   旧表单仍完整保留在下方 <details> 里作 fallback —— 两套 UI 改的是同一个 status.events 数组。
+    if (window.SkillBlocks && typeof window.SkillBlocks.renderStatus === 'function') {
+        try { window.SkillBlocks.renderStatus(editingStatusIndex); } catch (e) { console.warn('[status-blocks] 渲染失败:', e && e.message); }
+    }
     // ★★★ 监工整改(09-14): 状态事件的 Wiki 风格整句描述（与技能侧同一句子组装器）★★★
     if (window.SkillBlocks && typeof window.SkillBlocks.refreshStatusDesc === 'function') {
         window.SkillBlocks.refreshStatusDesc();

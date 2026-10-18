@@ -444,21 +444,21 @@
             ? p[rawKey]
             : ((p[fallback] !== undefined && p[fallback] !== '') ? p[fallback] : ((p[key] !== undefined && p[key] !== '') ? p[key] : 0));
     return '<span class="sb-pill sb-num"><input type="number" value="' + esc(v) + '" style="width:' + w + 'px" ' +
-      'onchange="SkillBlocks.setNum(' + where + ',' + i + ',\'' + esc(key) + '\', this.value' + (raw ? ',true' : '') + ')" title="' + esc(key) + '">' +
+      'onchange="SkillBlocks.setNum(' + wArg(where) + ',' + i + ',\'' + esc(key) + '\', this.value' + (raw ? ',true' : '') + ')" title="' + esc(key) + '">' +
       (suf ? '<span>' + esc(suf) + '</span>' : '') + '</span>';
   }
   function pillTarget(where, i) {
     const eff = getEff(where, i);
     const cur = (eff && eff.params && (eff.params.target === 'target' || eff.params.target === 'enemy')) ? 'target' : 'self';
     return '<span class="sb-pill">' + sellOptions([{ id: 'self', name: '自身' }, { id: 'target', name: '目标' }], cur,
-      'SkillBlocks.setTarget(' + where + ',' + i + ', this.value)', 58) + '</span>';
+      'SkillBlocks.setTarget(' + wArg(where) + ',' + i + ', this.value)', 58) + '</span>';
   }
   function pillStatus(where, i) {
     const eff = getEff(where, i);
     const sid = (eff && eff.params && eff.params.status_id) || '';
     const opts = [{ id: '', name: '-状态-' }].concat(statusOptions().map((s) => ({ id: s.id, name: s.name })));
     return '<span class="sb-pill sb-status">' +
-      sellOptions(opts, sid, 'SkillBlocks.setStatusId(' + where + ',' + i + ', this.value)', 96) + '</span>';
+      sellOptions(opts, sid, 'SkillBlocks.setStatusId(' + wArg(where) + ',' + i + ', this.value)', 96) + '</span>';
   }
   function pillTrait(where, i) {
     const eff = getEff(where, i);
@@ -467,7 +467,7 @@
     (window.unitDatabase || []).forEach((u) => (u.traits || []).forEach((t) => { if (t && !src.includes(t)) src.push(t); }));
     if (cur && !src.includes(cur)) src.unshift(cur);
     const opts = [{ id: '', name: '-标签-' }].concat(src.map((t) => ({ id: t, name: t })));
-    return '<span class="sb-pill">' + sellOptions(opts, cur, 'SkillBlocks.setParam(' + where + ',' + i + ',\'trait\', this.value)', 84) + '</span>';
+    return '<span class="sb-pill">' + sellOptions(opts, cur, 'SkillBlocks.setParam(' + wArg(where) + ',' + i + ',\'trait\', this.value)', 84) + '</span>';
   }
   // ★ #34 动态数值药丸: fixed → 数字框; expression → 公式文本框。
   //   防坑: 原 pillNum+setNum 会把 expression 模式静默改写成 fixed(公式丢失) —— 种子规则
@@ -478,7 +478,7 @@
     if (p[key + '_mode'] === 'expression' || (p[key + '_formula'] !== undefined && p[key + '_base'] === undefined)) {
       const f = p[key + '_formula'] || '';
       return '<span class="sb-pill sb-num"><input type="text" value="' + esc(f) + '" style="width:' + ((w || 48) + 70) + 'px" ' +
-        'onchange="SkillBlocks.setFormula(' + where + ',' + i + ',\'' + esc(key) + '\', this.value)" title="' + esc(key) + '_formula (表达式, 变量: self/target/context/clash_count)">' +
+        'onchange="SkillBlocks.setFormula(' + wArg(where) + ',' + i + ',\'' + esc(key) + '\', this.value)" title="' + esc(key) + '_formula (表达式, 变量: self/target/context/clash_count)">' +
         (suf ? '<span>' + esc(suf) + '</span>' : '') + '</span>';
     }
     return pillNum(where, i, key, w, suf);
@@ -489,7 +489,7 @@
     const eff = getEff(where, i);
     const cur = (eff && eff.params && eff.params.kind) || '';
     const opts = [{ id: '', name: '(不标来源)' }].concat(Object.keys(SP_KIND_OPTIONS).map((x) => ({ id: x, name: SP_KIND_OPTIONS[x] })));
-    return '<span class="sb-txt iu2-op-55">(来源)</span>' + sellOptions(opts, cur, 'SkillBlocks.setParam(' + where + ',' + i + ',\'kind\', this.value)', 100);
+    return '<span class="sb-txt iu2-op-55">(来源)</span>' + sellOptions(opts, cur, 'SkillBlocks.setParam(' + wArg(where) + ',' + i + ',\'kind\', this.value)', 100);
   }
 
   function renderSlot(slot, where, i) {
@@ -510,7 +510,7 @@
     let out = '';
     def.inputs.forEach((ipt) => {
       const k = ipt.k, p = eff.params || {};
-      const upd = 'SkillBlocks.setParam(' + where + ',' + i + ',\'' + esc(k) + '\', this.value)';
+      const upd = 'SkillBlocks.setParam(' + wArg(where) + ',' + i + ',\'' + esc(k) + '\', this.value)';
       if (ipt.type === 'dynamic') {
         // ★ #34: dynamic → 动态药丸 (expression 公式不再被数字框覆盖)
         out += pillDyn(where, i, k, 48, ipt.label ? '(' + esc(ipt.label) + ')' : '');
@@ -520,7 +520,7 @@
         out += sellOptions([{ id: 'zero', name: '归零(无效化)' }, { id: 'percent', name: '绝对值减少(%)' }, { id: 'abs_add', name: '绝对值增减' }], p[k] || 'abs_add', upd, 110);
       } else if (ipt.type === 'select_status') {
         out += sellOptions([{ id: '', name: '-状态-' }].concat(statusOptions().map((s) => ({ id: s.id, name: s.name }))),
-          p[k], 'SkillBlocks.setParam(' + where + ',' + i + ',\'' + esc(k) + '\', this.value)', 88);
+          p[k], 'SkillBlocks.setParam(' + wArg(where) + ',' + i + ',\'' + esc(k) + '\', this.value)', 88);
       } else if (ipt.type === 'select_target') {
         out += sellOptions([{ id: 'self', name: '自身' }, { id: 'target', name: '目标' }], p[k] || 'self', upd, 58);
       } else if (ipt.type === 'select_sin' && typeof SIN_TYPES !== 'undefined') {
@@ -546,7 +546,7 @@
         out += sellOptions(Object.keys(tv).map((x) => ({ id: x, name: tv[x] })), p[k] || '', upd, 110);
       } else if (ipt.type === 'select_status_multi') {
         const picked = String(p[k] || '').split(',').map((s) => s.trim()).filter(Boolean);
-        const multiUpd = 'SkillBlocks.setParam(' + where + ',' + i + ',\'' + esc(k) + '\', Array.from(this.selectedOptions).map(function(o){return o.value}).join(\',\'))';
+        const multiUpd = 'SkillBlocks.setParam(' + wArg(where) + ',' + i + ',\'' + esc(k) + '\', Array.from(this.selectedOptions).map(function(o){return o.value}).join(\',\'))';
         out += '<select class="iu2-w-150px--fs-07rem" multiple size="4" onchange="' + multiUpd + '">' +
           statusOptions().map((s) => '<option value="' + esc(s.id) + '"' + (picked.indexOf(s.id) >= 0 ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') +
           '</select>';
@@ -590,7 +590,7 @@
 
   function renderCondPart(cond, where, i, path, depth) {
     // path: 'c' 本体 或 'c.j' 第 j 个子条件
-    const upd = (k) => 'SkillBlocks.setCond(' + where + ',' + i + ',\'' + path + '\',\'' + k + '\', this.value)';
+    const upd = (k) => 'SkillBlocks.setCond(' + wArg(where) + ',' + i + ',\'' + path + '\',\'' + k + '\', this.value)';
     const type = (cond && cond.type) || 'none';
     let h = '<div class="sb-condpart"' + (depth ? ' style="margin-left:' + (depth * 14) + 'px"' : '') + '>';
     h += '<span class="sb-if">若</span>' +
@@ -669,14 +669,14 @@
       h += pillCondNum(where, i, path, 44);
     }
     if (path !== 'c') {
-      h += ' <button class="sb-del" onclick="SkillBlocks.delCond(' + where + ',' + i + ',\'' + path + '\')">✕</button>';
+      h += ' <button class="sb-del" onclick="SkillBlocks.delCond(' + wArg(where) + ',' + i + ',\'' + path + '\')">✕</button>';
     }
     h += '</div>';
     if (type === 'all' || type === 'any') {
       (cond.conds || []).forEach((sub, j) => {
         h += renderCondPart(sub, where, i, path + '.' + j, depth + 1);
       });
-      h += '<button class="sb-addsub" onclick="SkillBlocks.addCondSub(' + where + ',' + i + ',\'' + path + '\')">＋ 子条件</button>';
+      h += '<button class="sb-addsub" onclick="SkillBlocks.addCondSub(' + wArg(where) + ',' + i + ',\'' + path + '\')">＋ 子条件</button>';
     }
     return h;
   }
@@ -684,7 +684,7 @@
     const cond = getOrMakeCond(where, i, path, false);
     const v = cond && cond.value !== undefined ? cond.value : 1;
     return '<span class="sb-pill sb-num"><input type="number" value="' + esc(v) + '" style="width:' + w + 'px" ' +
-      'onchange="SkillBlocks.setCond(' + where + ',' + i + ',\'' + path + '\',\'value\', this.value)"></span>';
+      'onchange="SkillBlocks.setCond(' + wArg(where) + ',' + i + ',\'' + path + '\',\'value\', this.value)"></span>';
   }
 
   // ============ 效果块渲染 ============
@@ -692,30 +692,61 @@
     const trgSel = sellOptions(
       Object.keys(typeof TRIGGERS !== 'undefined' ? TRIGGERS : {}).map((k) => ({ id: k, name: TRIGGERS[k] })),
       eff.trigger || 'on_use',
-      'SkillBlocks.setTrigger(' + where + ',' + idx + ', this.value)', 110);
+      'SkillBlocks.setTrigger(' + wArg(where) + ',' + idx + ', this.value)', 110);
     const actSel = sellOptions(
       Object.keys(typeof EFFECTS !== 'undefined' ? EFFECTS : {}).map((k) => ({ id: k, name: EFFECTS[k].name })),
       eff.action || 'mod_coin_power',
-      'SkillBlocks.setAction(' + where + ',' + idx + ', this.value)', 130);
+      'SkillBlocks.setAction(' + wArg(where) + ',' + idx + ', this.value)', 130);
     const tpl = T[eff.action];
     const body = tpl
       ? tpl.map((slot) => renderSlot(slot, where, idx)).join(' ')
       : renderGeneric(where, idx, eff);
     const cond = eff.condition && eff.condition.type && eff.condition.type !== 'none'
       ? '<div class="sb-cond">' + renderCondPart(eff.condition, where, idx, 'c', 0) + '</div>'
-      : '<button class="sb-addcond" onclick="SkillBlocks.startCond(' + where + ',' + idx + ')">＋ 若(条件)</button>';
+      : '<button class="sb-addcond" onclick="SkillBlocks.startCond(' + wArg(where) + ',' + idx + ')">＋ 若(条件)</button>';
     return '<div class="sb-block">' +
       '<div class="sb-row">' + trgSel + actSel + body +
-      ' <button class="sb-del" title="移除" onclick="SkillBlocks.delEffect(' + where + ',' + idx + ')">✕</button></div>' +
+      ' <button class="sb-del" title="移除" onclick="SkillBlocks.delEffect(' + wArg(where) + ',' + idx + ')">✕</button></div>' +
       cond + '</div>';
   }
 
-  // ============ 目标定位 ============
+  // ============ 目标定位（P7: 通道泛化） ============
+  //  原来的写法是 "_target(技能) + _spUnit(理智规则)" 两个布尔式开关，每加一类编辑对象就要再加一个
+  //  布尔量，且保存时到处硬编码 window.saveData()。现在统一成一条 channel:
+  //    { kind: 'skill'  | 'sp'     | 'status' | 'panic',
+  //      index: <对应数组下标> }
+  //  规则:
+  //    · channel 为空 → **回落技能模式**（verify-block-mode §⑦ 依赖：无通道时仍读 editingTarget 渲染 #blocks-host）
+  //    · 保存一律走 saveChannel()：skill/sp → saveData()，status → saveStatusData()，panic → savePanicData()
+  //  兼容: _target / _spUnit 保留（旧调用点 renderSpRules 与外部探针仍直接读它们）。
   let _target = null;
-  // ★ #34 理智值规则编辑目标 (单位对象) —— 非空时 renderAll/setter 全部走 spRules 通道,
-  //   与技能积木共用 renderBlock/setter/条件编辑器 (用户要求: 编辑方式与技能、状态一致)。
-  let _spUnit = null;
+  let _spUnit = null;       // 理智值规则通道的载体（单位对象）
+  let _statusObj = null;    // 状态通道的载体（customStatusDatabase 里的定义对象）
+  let _channel = null;      // {kind, index}
   function target() { return _target; }
+  function channel() { return _channel ? JSON.parse(JSON.stringify(_channel)) : null; }
+  function channelKind() {
+    if (_channel && _channel.kind) return _channel.kind;
+    if (_spUnit) return 'sp';           // 旧路径兼容
+    return 'skill';
+  }
+  // onclick 参数加引号: 数字通道(-1/0/1)直接写，字符串通道('sp'/'status')必须带引号，
+  // 否则会生成 SkillBlocks.setTrigger(sp,0,...) —— 浏览器里点一下就是 ReferenceError。
+  function wArg(w) { return typeof w === 'number' ? String(w) : ("'" + String(w) + "'"); }
+  // 统一保存入口（P7 核心）——通道决定落哪个存储键
+  function saveChannel() {
+    const kind = channelKind();
+    if (kind === 'status') {
+      if (window.saveStatusData) window.saveStatusData();
+      if (window.refreshStatusTypes) window.refreshStatusTypes();
+      return;
+    }
+    if (kind === 'panic') {
+      if (window.savePanicData) window.savePanicData();
+      return;
+    }
+    window.saveData();                 // skill / sp：都落在单位库
+  }
   function refreshTarget() {
     try { _target = JSON.parse((typeof localStorage !== 'undefined') ? (localStorage.getItem('editingTarget') || 'null') : 'null'); }
     catch (e) { _target = null; }
@@ -728,11 +759,19 @@
     return u && (u.skills || [])[t.skillIndex] || null;
   }
   function getEffArr(where) {
-    // ★ #34: where==='sp' → 单位的理智值规则数组 (editor.html 单位面板的 #sp-rules-host)
-    if (where === 'sp') {
+    const kind = channelKind();
+    // ★ #34: sp → 单位的理智值规则数组 (editor.html 单位面板的 #sp-rules-host)
+    if (kind === 'sp' || where === 'sp') {
       if (!_spUnit) return null;
       return (_spUnit.spRules || (_spUnit.spRules = []));
     }
+    // ★ P7: status → 状态定义的 events 数组 (与技能效果同形: trigger/action/params/condition)
+    if (kind === 'status') {
+      if (!_statusObj) return null;
+      return (_statusObj.events || (_statusObj.events = []));
+    }
+    // ★ P8 预留: panic → 恐慌效果（尚未接入，此处显式返回 null 而不是误写技能效果）
+    if (kind === 'panic') return null;
     const sk = getSkill();
     if (!sk) return null;
     return Number(where) === -1 ? (sk.effects || (sk.effects = [])) : ((sk.coins[where] || {}).effects || ((sk.coins[where] = sk.coins[where] || {}).effects = []));
@@ -760,7 +799,7 @@
   // ★ #34 单位理智值规则区渲染 (editor.html 单位面板内嵌)
   function renderSpRulesInto() {
     const host = document.getElementById('sp-rules-host');
-    if (!host || !_spUnit) return;
+    if (!host || !_spUnit) return false;
     const arr = _spUnit.spRules || [];
     const blocks = arr.length
       ? arr.map((e, i) => renderBlock(e, i, 'sp')).join('')
@@ -768,10 +807,27 @@
     host.innerHTML = blocks +
       ' <button class="sb-addcond" onclick="SkillBlocks.addEffect(\'sp\')">＋ 添加规则</button>' +
       '<div class="sb-empty">◈ 基础理智值条件组（拼点胜负/击杀/友方击杀/友方阵亡）已按 Wiki《理智值》栏位预置，可增删改；规则与技能效果同一套积木语法。</div>';
+    return true;
+  }
+  // ★ P7 状态通道: 自定义状态的逻辑事件 (status.events) 用同一套积木渲染
+  function renderStatusInto() {
+    const host = document.getElementById('status-blocks-host');
+    if (!host || !_statusObj) return false;
+    const arr = _statusObj.events || [];
+    const blocks = arr.length
+      ? arr.map((e, i) => renderBlock(e, i, 'status')).join('')
+      : '<div class="sb-empty">（当前无逻辑事件 —— 「＋ 添加事件」新建，句式与技能积木完全一致）</div>';
+    host.innerHTML = blocks +
+      ' <button class="sb-addcond" onclick="SkillBlocks.addEffect(\'status\')">＋ 添加事件</button>' +
+      '<div class="sb-empty">◈ 触发时机 / 条件 / 动作 / 数值与技能积木同构；保存写入状态库（不写单位库），旧表单仍在下方备用。</div>';
+    return true;
   }
   function renderAll() {
+    const kind = channelKind();
     // ★ #34: 理智值规则编辑模式 —— 单位面板内渲染, 不走技能页 DOM
-    if (_spUnit) { renderSpRulesInto(); return; }
+    if (kind === 'sp') { if (renderSpRulesInto()) return; }
+    // ★ P7: 状态逻辑事件编辑模式 —— status_editor 页内渲染
+    if (kind === 'status') { if (renderStatusInto()) return; }
     refreshTarget();
     const host = document.getElementById('blocks-host');
     if (!host) return;
@@ -823,36 +879,48 @@
     conditionSentence, effectSentence, effectFullSentence, describeSkill, describeStatus, refreshStatusDesc,
     // —— 技能元数据
     setMeta(k, v) {
+      // ★ P7: 技能元数据只属于技能通道 —— 状态/sp 通道下直接忽略，
+      //   否则 getSkill() 仍会按 editingTarget 命中某个技能，把改动写进单位库（跨通道污染）。
+      if (channelKind() !== 'skill') return;
       const sk = getSkill(); if (!sk) return;
       sk[k] = ['basePower', 'coinPower', 'coinCount', 'ammoCost'].includes(k) ? (Number(v) || 0) : v;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setCoinAmmo(ci, v) {
+      if (channelKind() !== 'skill') return;   // ★ P7 同上：硬币弹药只属于技能通道
       const sk = getSkill(); if (!sk || !sk.coins[ci]) return;
       sk.coins[ci].ammoCost = Number(v) || 0;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     // —— 效果增删
     addEffect(where) {
       const arr = getEffArr(where); if (!arr) return;
       const cur = arr.length ? arr[arr.length - 1] : null;
-      arr.push(cur ? JSON.parse(JSON.stringify(cur)) : (where === 'sp'
+      let seed;
+      if (cur) seed = JSON.parse(JSON.stringify(cur));
+      else if (channelKind() === 'sp') {
         // ★ #34: 理智值规则的新建默认 (拼点胜利+10, 与 Wiki 标准组同款)
-        ? { trigger: 'on_clash_win', action: 'heal_sp', params: { value_base: 10, value_mode: 'fixed', kind: 'clash_win' }, condition: { type: 'none' } }
-        : { trigger: 'on_use', action: 'mod_coin_power', params: { value_base: 1, value_mode: 'fixed' }, condition: { type: 'none' } }));
-      window.saveData(); renderAll();
+        seed = { trigger: 'on_clash_win', action: 'heal_sp', params: { value_base: 10, value_mode: 'fixed', kind: 'clash_win' }, condition: { type: 'none' } };
+      } else if (channelKind() === 'status') {
+        // ★ P7: 状态逻辑事件的新建默认 (回合结束时对自身施加 1 层, 用户再换成目标状态)
+        seed = { trigger: 'turn_end', action: 'gain_status', params: { status_id: '', count_base: 1, count_mode: 'fixed', potency_mode: 'fixed' }, condition: { type: 'none' } };
+      } else {
+        seed = { trigger: 'on_use', action: 'mod_coin_power', params: { value_base: 1, value_mode: 'fixed' }, condition: { type: 'none' } };
+      }
+      arr.push(seed);
+      saveChannel(); renderAll();
     },
     delEffect(where, i) {
       const arr = getEffArr(where); if (!arr) return;
-      arr.splice(i, 1); window.saveData(); renderAll();
+      arr.splice(i, 1); saveChannel(); renderAll();
     },
     // —— 效果字段
-    setTrigger(where, i, v) { const e = getEff(where, i); if (e) { e.trigger = v; window.saveData(); renderAll(); } },
+    setTrigger(where, i, v) { const e = getEff(where, i); if (e) { e.trigger = v; saveChannel(); renderAll(); } },
     setAction(where, i, v) {
       const e = getEff(where, i); if (!e) return;
       e.action = v;
       if (!e.params || !Object.keys(e.params).length) e.params = { value_base: 1, value_mode: 'fixed' };
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setNum(where, i, key, v, raw) {
       const e = getEff(where, i); if (!e) return;
@@ -862,25 +930,25 @@
         e.params[key + '_base'] = Number(v) || 0;
         if (!e.params[key + '_mode']) e.params[key + '_mode'] = 'fixed';
       }
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setParam(where, i, key, v) {
       const e = getEff(where, i); if (!e) return;
       e.params = e.params || {};
       if (/^\d+$/.test(String(v))) e.params[key] = Number(v); else e.params[key] = v;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setTarget(where, i, v) {
       const e = getEff(where, i); if (!e) return;
       e.params = e.params || {};
       if (v === 'target') e.params.target = 'target'; else delete e.params.target;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setStatusId(where, i, v) {
       const e = getEff(where, i); if (!e) return;
       e.params = e.params || {};
       e.params.status_id = v;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     // ★ #34: 表达式数值编辑 (expression 模式专用, 不碰 value_mode)
     setFormula(where, i, key, v) {
@@ -888,24 +956,46 @@
       e.params = e.params || {};
       e.params[key + '_mode'] = 'expression';
       e.params[key + '_formula'] = String(v || '0');
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     // ★ #34: 进入「理智值规则」编辑模式 (editor.html 单位面板调用)
     //   顺带做一次幂等种子 (seedSpBaseRules) —— 保证面板里始终能看到 Wiki 标准条件组。
     renderSpRules(unitIdx) {
+      // ⚠ 这里**不**按容器存在与否提前返回: sp 与 skill 共用同一个存储键(saveData),
+      //   即使页面没有 #sp-rules-host 也不会造成"写错库"；而 verify-sp-rules 依赖
+      //   "未渲染也能 addEffect('sp')" 这一行为。
       _spUnit = (window.unitDatabase || [])[unitIdx] || null;
+      _statusObj = null;
+      _channel = _spUnit ? { kind: 'sp', index: Number(unitIdx) } : null;
       if (_spUnit && typeof window.seedSpBaseRules === 'function') {
         try { if (window.seedSpBaseRules(_spUnit)) window.saveData(); } catch (e) {}
       }
       renderSpRulesInto();
+      return _spUnit ? _spUnit.name : null;
     },
+    // ★ P7: 进入「状态逻辑事件」积木编辑模式 (status_editor.html 调用)
+    //   statusIdx 是 customStatusDatabase 的下标；返回状态 id 便于断言。
+    renderStatus(statusIdx) {
+      if (!document.getElementById('status-blocks-host')) return null;  // 非状态编辑页 → 不切通道
+      _statusObj = (window.customStatusDatabase || [])[statusIdx] || null;
+      _spUnit = null;
+      _channel = _statusObj ? { kind: 'status', index: Number(statusIdx) } : null;
+      if (!_statusObj) return null;
+      renderStatusInto();
+      return _statusObj.id || null;
+    },
+    // —— 通道查询/复位（调试与验证用；复位后 renderAll 回到技能模式）
+    channel,
+    channelKind,
+    clearChannel() { _channel = null; _spUnit = null; _statusObj = null; return true; },
+    saveChannel,
     // —— 条件
     startCond(where, i) {
       const e = getEff(where, i); if (!e) return;
       if (!e.condition || !e.condition.type || e.condition.type === 'none') {
         e.condition = { type: 'status_count', target: 'self', status_id: '', op: '>=', value: 3 };
       }
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     setCond(where, i, path, k, v) {
       const node = getOrMakeCond(where, i, path, true); if (!node) return;
@@ -913,17 +1003,17 @@
         node.type = v;
         if (v === 'none') { const e = getEff(where, i); e.condition = { type: 'none' }; }
         else if ((v === 'all' || v === 'any') && !Array.isArray(node.conds)) node.conds = [];
-        window.saveData(); renderAll(); return;
+        saveChannel(); renderAll(); return;
       }
       if (k === 'value') node.value = Number(v);
       else node[k] = v;
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     addCondSub(where, i, path) {
       const node = getOrMakeCond(where, i, path, true); if (!node) return;
       if (!Array.isArray(node.conds)) node.conds = [];
       node.conds.push({ type: 'status_count', target: 'self', status_id: '', op: '==', value: 0 });
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     delCond(where, i, path) {
       const eff = getEff(where, i); if (!eff || !eff.condition) return;
@@ -934,7 +1024,7 @@
         for (let s = 1; s < segs.length - 1; s++) { node = node.conds[Number(segs[s])]; }
         node.conds.splice(Number(segs[segs.length - 1]), 1);
       }
-      window.saveData(); renderAll();
+      saveChannel(); renderAll();
     },
     renderAll,
     TEMPLATES: T

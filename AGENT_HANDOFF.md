@@ -366,9 +366,9 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P5** | #13 硬币条容器修正 + 生产者接线 | ✅ 完成（`2efddc5`，verify-coin-bar 17→**30**） |
 | **P0** | 官方数据抽取 + manifest + 混乱阈值取证 | ✅ 完成（`5087c14`，verify-official-manifest **11/11**） |
 | **P1** | 名称映射 + link + unresolved 台账 | ✅ 完成（`26b814a`，verify-official-names **22/22**） |
-| **P2** | localStorage 分层 + 官方单位隔离 | ✅ 完成（verify-official-storage **40/40**，verifier 35→36） |
-| **P7** | #12 通道泛化 + 自定义状态积木 | ⬜ |
-| **P8** | #12 恐慌适配层 + 积木 UI | ⬜ |
+| **P2** | localStorage 分层 + 官方单位隔离 | ✅ 完成（`e95bf1c`，verify-official-storage **40/40**，verifier 35→36） |
+| **P7** | #12 通道泛化 + 自定义状态积木 | ✅ 完成（verify-status-blocks **34/34**，verifier 36→37；verify-block-mode 26/26） |
+| **P8** | #12 恐慌适配层 + 积木 UI | ⬜ 下一批 |
 | **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ |
 | **P6** | #13 翻转/碎裂动画 | ⬜ |
 | **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ |
@@ -408,6 +408,36 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
    `getEffArr` / `renderAll` 判定统一；17 处硬编码 `window.saveData()` → `saveChannel()`。
 2. 状态通道：`renderStatusInto()` + `status_editor.html` 加 `#status-blocks-host`；旧表单保留 fallback。
 3. 新增 `verify-status-blocks.mjs`；`verify-block-mode` 现有 26 条必须继续全绿。
+
+### P7 已完成（2026-10-18）：积木编辑器通道泛化 + 自定义状态积木
+
+- **通道模型**：`_target` + `_spUnit` 两个布尔式开关 → `_channel = {kind, index}`；
+  `channelKind()` / `channel()` / `clearChannel()` / `saveChannel()` 全部导出。
+  `saveChannel()` 按通道落键：`skill|sp → saveData()`、`status → saveStatusData()`（`panic` 位已预留，P8 接）。
+  `renderAll()` 分派顺序：sp → status → 技能（**无通道时仍读 `editingTarget` 落 `#blocks-host`**，
+  `verify-block-mode` §⑦ 依赖这点）。
+- **★ 修掉一个真 bug**：`renderBlock`/`renderCondPart` 把通道参数直接拼进 onclick ——
+  数值通道是 `-1/0/1`（正常），但字符串通道会生成 `SkillBlocks.setTrigger(sp,0,...)`，
+  **浏览器里点一下就 ReferenceError**。新增 `wArg(where)`（数字裸写、字符串带引号），
+  17 处拼接全部改过。SP 规则积木此前"能看不能点"，现已可交互。
+- **状态通道**：`renderStatus(statusIdx)` 渲染 `status.events`（与技能效果同形），
+  `status_editor.html` 新增 `#status-blocks-host`，**旧表单整体移进 `<details>` 作 fallback**
+  （两套 UI 改同一个数组）。`renderStatusEvents()` 末尾调 `SkillBlocks.renderStatus(editingStatusIndex)`。
+- **跨通道守卫**：`setMeta` / `setCoinAmmo` 只在 `kind==='skill'` 时生效 ——
+  否则状态模式下 `getSkill()` 仍按 `editingTarget` 命中某个技能，改动会写进单位库。
+- **页面隔离**：`renderStatus()` 在没有 `#status-blocks-host` 的页面直接返回 null 且**不切通道**
+  （防止跨页把保存路径污染成状态库）。SP 通道不设此守卫（sp/skill 同键，无写错库风险，
+  且 `verify-sp-rules` 依赖"未渲染也能 addEffect('sp')"）。
+- 门禁：`verify-status-blocks` **34/34**；`verify-block-mode` 26/26；`verify-sp-rules` 30/30；
+  `audit-editor-coverage` 0 问题；`sweep-all` 全绿（verifier 36→**37**）。
+
+### 下一批入口（P8 · 恐慌适配层）
+
+1. 新增 `js/panic-blocks.js`：16 个合成动作（`panic_apply_status{when,status_id,potency,count}` /
+   `panic_hp_loss` / `panic_all_coins_tails` …）↔ `PANIC_FX` 双向转换 + `describePanic()` 中文句式。
+2. `#panic-edit-area` 顶部插积木；**15 个原始字段收进 `<details>`** → `verify-editor-ui` 的字符串断言继续通过。
+3. `skill-blocks.js` 的 `kind:'panic'` 通道接上（`getEffArr` 现在显式返回 null 占位）。
+4. 新增 `verify-panic-blocks.mjs`，含**内置 `PANIC_FX` 双向 28/28 往返**。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
