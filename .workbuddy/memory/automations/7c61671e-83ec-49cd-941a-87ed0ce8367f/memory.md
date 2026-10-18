@@ -25,3 +25,15 @@
 - 收尾门禁：`node --check 14/14` · eslint 0 error · verifier 41/41 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
 - 停止原因：剩余 P9b（script-map 1338 个脚本名）/ P9c（被动逐条）需要 Wiki 逐条取证，本轮不再开新批以免半成品。
 - 下一轮入口：`AGENT_HANDOFF §3.13` 的「下一批入口（P9b · script-map 扩容）」。
+
+## 2026-10-19 第三轮（自动化续跑）
+
+- 开场基线：sweep-all 全绿（verifier 41/41）。
+- 推进 2 批，各自过门禁后提交：
+  - **P9b** script-map 台账 + 1507 条官方技能效果 → `9b529be`，verify-official-scriptmap 34/34（verifier 42）
+    · 关键取证：官方 buffData `stack`=强度、`turn`=层数（三处 Wiki 原文锚点）
+    · 1366 脚本名 → 12 个整词文法 approved，2045 条已过文法出现里 1567 可生成（76.6%）
+  - **P9c-a** 被动台账（202 人格 / 920 引用 / 665 被动）→ `94946c5`，verify-official-passives 24/24（verifier 43）
+- 收尾门禁：check 14/14 · eslint 0 · verifier 43/43 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 停止原因：上下文余量不足；P9c-b（665 条被动逐条取证+手写效果）不适合在余量不足时开批。
+- 下一轮入口：`AGENT_HANDOFF §3.13`「下一批入口（P9c-b · 被动逐条取证）」，按 refs 降序每轮 15–25 条。

@@ -373,10 +373,11 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P6** | #13 翻转/碎裂动画 | ✅ 完成（verify-coin-bar 30→**40**） |
 | **P4** | 官方素材入库（core 入库 / full 本机） | ✅ 完成（verify-official-assets **47/47**；core 19.9MB / full 192.8MB） |
 | **P9a** | 长尾 · EGO catalog（只读目录） | ✅ 完成（verify-official-ego **24/24**，121 条 / 侵蚀 104） |
-| **P9b** | 长尾 · script-map 扩容（1338 个脚本名） | ⬜ 下一批 |
-| **P9c** | 长尾 · 被动逐条（202 条 passiveRefs） | ⬜ |
+| **P9b** | 长尾 · script-map 扩容（1366 个脚本名） | ✅ 完成（`9b529be`，verify-official-scriptmap **34/34**，生成 **1507** 条效果） |
+| **P9c-a** | 长尾 · 被动台账（202 条 passiveRefs 结构化） | ✅ 完成（`94946c5`，verify-official-passives **24/24**） |
+| **P9c-b** | 长尾 · 被动逐条取证（Wiki 逐个 passiveID → 生成 effects） | ⬜ 依赖 P9c-a |
 
-**门禁现状（P9a 后）**：`node --check 14/14` · eslint `0 error` · verifier **41/41** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-a 后）**：`node --check 14/14` · eslint `0 error` · verifier **43/43** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -511,15 +512,62 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 只读目录：**不导入为可战斗单位**（引擎没有 EGO 槽），断言 `_src:'ego'` 在 js 里零出现、EGO id 与人格 id 无重叠。
 - 门禁：`verify-official-ego` **24/24**；`sweep-all` 全绿（verifier 40→**41**）。
 
-### 下一批入口（P9b · script-map 扩容）
+### P9b 已完成（2026-10-19）：script-map 台账 + 1507 条效果
 
-1. 台账：`data/official/unresolved.json.scripts` 现有 **1338 个 scriptName**（按 4810 次引用降序）。
-2. 取数通道（见 §4）：`WebFetch` → `api.php?action=expandtemplates&format=xml` 的 `{{ask}}`；
-   或先读 `data/official/tables/buff.json` 的 `list[].ability`（2071 条 buff 的能力名）。
-3. **门槛**：只有 `status:'approved'` 且写了 `evidence`（Wiki 原文/字段路径）的映射才准生成 effects；
-   生成后必须 `build-units.mjs` 重跑 + `verify-official-units` + `sweep-all`。
-4. P9c（被动）另起：`personality-passive.json` 只有 passiveID、`passive.txt` 只有触发条件没有效果体
-   → 必须逐条读 Wiki 人格页「被动」段，产出 `data/official/maps/passive-effects.json`。
+- **`tools/official/build-script-map.mjs`**（零依赖）→ `data/official/maps/script-map.json`(480KB) +
+  `buff-keywords.json`(93KB)。1366 个脚本名 / 5003 次引用全部结构化，**无一个静默丢弃**。
+- **★ 数值维度取证（反直觉，必须记住）**：官方 `buffData` 的 **`stack` = 强度(级)**、
+  **`turn` = 层数(count)**。三处 Wiki 原文锚点（`wiki-cache/76458-honglu.md`）：
+  | 单位 | Wiki 原文 | 官方字段 |
+  |---|---|---|
+  | 1061604 身轻如云 | 战斗开始 **+3层**Breath | `GiveBuffOnBattleStart{Breath, stack:0, turn:3, turnLimit:1}` |
+  | 1061601 | 使用 **+3层**Breath / 硬币1 **+1级**Combustion | `{Breath,0,3}` / `{Combustion,1,0}` |
+  | 1061603 | 拼点胜利 **+5级**Breath / 硬币3 **1层**Combustion | `{Breath,5,0}` / `{Combustion,0,1}` |
+  ⇒ `potency = stack`、`count = turn`。**不要再按字段名直觉反过来。**
+- **文法白名单 12 个 approved**：`GiveBuffOn{SucceedAttack, SucceedAttackHead, SucceedAttackTail,
+  SuccessCriticalAttack, WinDuel, LoseDuel, SucceedEvade, BattleStart, Use, EndAttack, EndSkill, KillTarget}`。
+  **必须整词命中** —— `SucceedAttackIfHasStack_Combustion6` / `UseByAccumulatedXxx` 这类名字里带条件的，
+  句子结构已不是"何时→施加什么"，一律 pending。
+- **buffKeyword 223 → 52 落地**：对齐 `wiki-cache/Data-Buff.tabx.full.json`（211/223 有 Wiki 行），
+  名字归一（去括注）+ 38 条人工别名（每条带 Wiki 行证据）。未落地的 171 个多为**人格专属 buff**
+  （孢子/符咒/染血的剪刃…），项目没有对应状态 → 不猜、不新建。
+- **逐出现判定**（不是按名字一刀切）：同名脚本在同一技能里挂不同 buff/目标很常见。
+  每条 occurrence 各自校验；跳过原因进 `skipHistogram`（88 类）。
+  覆盖率：**2045 条已过文法的出现里 1567 条可生成 = 76.6%**；占全部 5003 次的 **31.3%**。
+- **生成 1507 条 effects**（196 单位的技能级 + 硬币级），`units_official.js` 380KB→646KB。
+  不可表达的（`activeRound>0` 延迟到下一回合 190 条、`turnLimit` 每回合限次 57 条、
+  `EveryAlly/LowestHpRatioAlly` 等目标选择器 19 条）→ 留空并记账。
+- **verify-official-units ⑦ 策略升级**：从「effects 必须为空」改为「每条效果必须溯源到
+  approved 文法 + 已落地 status id + 与官方 stack/turn 逐个相等」→ **43/43**。
+- 新增 **`verify-official-scriptmap.mjs` 34/34**：台账可重算（`--check`）、223 关键字出处、
+  别名 id 真实存在、**三处数值锚点逐条重算**、pending 全带 reason、逐出现判定的反例、
+  units ↔ 官方原始数据的 potency/count/trigger/action 对账。
+- 门禁：`sweep-all` 全绿（verifier 41→**42**）。
+
+### P9c-a 已完成（2026-10-19）：被动台账
+
+- **`tools/official/build-passive-index.mjs`** → `data/official/maps/passive-index.json`：
+  **202 人格 / 920 条引用（战斗 689 · 支援 231）/ 665 个唯一被动**。
+- 官方确实**没有效果体**：`personality-passive` 只有 passiveID + 解锁等级；
+  `passive.txt` 只有 `CheckAwakenLevel{2,3,4}`（499 个）+ 七罪孽资源条件（351 个）。
+- 每条台账自带**可用的取数 URL**（§4.2 的 `action=expandtemplates` + 精确 `id::`），
+  下一轮直接照着取，不用再拼参数。
+- **不预填**：665 条全 `status:'needs-wiki'`、`effects/evidence` 全 null；单位库 `passives` 仍全空（已断言）。
+- 如实记录两处官方数据瑕疵：**孤儿人格 400005**（personality-passive 有、personality 表没有）、
+  **passive.txt 重复 id 3 个**（113502 / 9006102 / 9100904）。
+- 门禁：`verify-official-passives` **24/24**；`sweep-all` 全绿（verifier 42→**43**）。
+
+### 下一批入口（P9c-b · 被动逐条取证）
+
+1. `personality-passive.json`（202 条）只有 `passiveID`；`passive.json`（2666 条）只有
+   `attributeStockCondition`（罪孽资源门槛）+ `requireIDList`（如 `CheckAwakenLevel2`）—— **没有效果体**。
+2. 直接读 `data/official/maps/passive-index.json` 的 `passives[].wikiQuery`（已拼好 URL），
+   按 `refs` 降序逐条取 Wiki `Data:Personalitypassives.json`（`id::` 精确匹配，见 §4.2）。
+3. 取到的原文落 `wiki-cache/passive-<id>.md`；取不到的登记 `wiki-queue.json`（**不要猜**）。
+4. 生成 `data/official/maps/passive-effects.json`：`{passiveId, status:'approved', evidence, effects[]}`。
+   **只有 approved + evidence 的条目**才准进 units；生成后重跑 `build-units.mjs` + `sweep-all`。
+5. ⚠ 665 条被动逐个都要**手写引擎效果**（不是套模板），建议每轮 15–25 条、按 `refs` 降序推，
+   每批都过门禁；`verify-official-passives` ⑧ 会盯着"别偷偷预填"。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
