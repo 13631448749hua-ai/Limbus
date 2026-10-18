@@ -75,5 +75,5364 @@
    9994
   ]
  },
- "linkIssues": []
+ "linkIssues": [],
+ "scripts": {
+  "note": "官方技能脚本名 → 引擎效果 的映射尚未取证。P9 按频次逐条消化；**未取证前不生成任何效果**。",
+  "updatedFor": "P3 (--through=4)",
+  "count": 1338,
+  "byFrequency": [
+   {
+    "scriptName": "GiveBuffOnSucceedAttack",
+    "refs": 1344
+   },
+   {
+    "scriptName": "GiveBuffOnUse",
+    "refs": 239
+   },
+   {
+    "scriptName": "SuperCoin",
+    "refs": 141
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHead",
+    "refs": 128
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheck",
+    "refs": 77
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessCriticalAttack",
+    "refs": 70
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuel",
+    "refs": 65
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheck",
+    "refs": 59
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart",
+    "refs": 31
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackAndLoseTargetVibrationTurn1",
+    "refs": 31
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit2",
+    "refs": 30
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit2",
+    "refs": 28
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheck",
+    "refs": 26
+   },
+   {
+    "scriptName": "AddTauntOnUse5",
+    "refs": 23
+   },
+   {
+    "scriptName": "GiveBuffOnLoseDuel",
+    "refs": 22
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedEvade",
+    "refs": 21
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheck",
+    "refs": 19
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheckDevideByStack",
+    "refs": 18
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheck",
+    "refs": 18
+   },
+   {
+    "scriptName": "AddTauntOnUse3",
+    "refs": 16
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckAndUse",
+    "refs": 16
+   },
+   {
+    "scriptName": "DmgUpByBuff",
+    "refs": 15
+   },
+   {
+    "scriptName": "SwitchVibrationOnSucceedAttack",
+    "refs": 15
+   },
+   {
+    "scriptName": "MarkGiveChargeBodyArtTurn",
+    "refs": 14
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelfViaBuffCheck",
+    "refs": 14
+   },
+   {
+    "scriptName": "GiveBuffOnKillTarget",
+    "refs": 13
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfUsableInDuel",
+    "refs": 13
+   },
+   {
+    "scriptName": "IgnoreDefenseSkill",
+    "refs": 13
+   },
+   {
+    "scriptName": "UseBuffAllStackOnEndAttack",
+    "refs": 13
+   },
+   {
+    "scriptName": "AddTauntOnUse4",
+    "refs": 12
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheck",
+    "refs": 12
+   },
+   {
+    "scriptName": "CannotReusedSkill",
+    "refs": 12
+   },
+   {
+    "scriptName": "HiddenSkill",
+    "refs": 12
+   },
+   {
+    "scriptName": "AttackDmgUpOnUseViaBuffCheckDivideByStack",
+    "refs": 11
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnDivideBySumOfTwoBuffStack_Combustion_Vibration",
+    "refs": 11
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttack",
+    "refs": 11
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackTail",
+    "refs": 11
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnUseViaBuffDevide",
+    "refs": 11
+   },
+   {
+    "scriptName": "UseBullet[necessary:Bullet:1]",
+    "refs": 11
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackThenLoseTargetVibrationTurn1",
+    "refs": 11
+   },
+   {
+    "scriptName": "DealRandomTargetAmongTargetsMTFirst",
+    "refs": 10
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit30",
+    "refs": 9
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaLacerationAndVibrationStackSumDivision",
+    "refs": 9
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttack",
+    "refs": 9
+   },
+   {
+    "scriptName": "AttackDmgMultiplierOnUseDivideByLessThenTargetNum_1",
+    "refs": 8
+   },
+   {
+    "scriptName": "AttackDmgUpIndexMark",
+    "refs": 8
+   },
+   {
+    "scriptName": "CoinScaleAdderViaSelfBreathAndBuffDivide",
+    "refs": 8
+   },
+   {
+    "scriptName": "CriticalDmgUpByJsonValue",
+    "refs": 8
+   },
+   {
+    "scriptName": "SkillPowerResultAdderDivideBySumOfTwoBuffStack_Combustion_Laceration",
+    "refs": 8
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackViaBuffCheckAndLoseTargetVibrationTurn1",
+    "refs": 8
+   },
+   {
+    "scriptName": "AddShieldOnDiscardedByHpRatioViaBuffCheckDeivdeByStack",
+    "refs": 7
+   },
+   {
+    "scriptName": "AttackDmgUp100PerNegativeBuffCountWithLimit300",
+    "refs": 7
+   },
+   {
+    "scriptName": "CoinScaleAdderDevideCombustionAndVibrationOnStartTurn",
+    "refs": 7
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio50",
+    "refs": 7
+   },
+   {
+    "scriptName": "DiscardLowestSkillOnUse1",
+    "refs": 7
+   },
+   {
+    "scriptName": "ESolemnLamentBlankSinking",
+    "refs": 7
+   },
+   {
+    "scriptName": "MarkSubKeywordChargeBodyArt",
+    "refs": 7
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheckDevideByTurn",
+    "refs": 7
+   },
+   {
+    "scriptName": "WCorpRipSpace",
+    "refs": 7
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaBurstAndBuffDivide",
+    "refs": 6
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit3",
+    "refs": 6
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByTurnWithLimit2",
+    "refs": 6
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioViaBuffCheck",
+    "refs": 6
+   },
+   {
+    "scriptName": "EmptyBody",
+    "refs": 6
+   },
+   {
+    "scriptName": "GiveBuffOnSuccedAttackIfHasSwordBuff11115",
+    "refs": 6
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackUsingBuffTurn_Charge2",
+    "refs": 6
+   },
+   {
+    "scriptName": "GiveNoirNailUseCharge1031502_over12_add1_use4_2",
+    "refs": 6
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinViaBuffCheck",
+    "refs": 6
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Vibration",
+    "refs": 6
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaBuffCheck",
+    "refs": 6
+   },
+   {
+    "scriptName": "VibrationExplosionOSAIfBuffCheckAndLoseTargetVibrationTurn1",
+    "refs": 6
+   },
+   {
+    "scriptName": "AddShieldOnBS1101204_1",
+    "refs": 5
+   },
+   {
+    "scriptName": "AttackDmgMultiplierDivideByLessThenTargetNum_1",
+    "refs": 5
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit50",
+    "refs": 5
+   },
+   {
+    "scriptName": "ChangeSkillOnBeforeTurnViaBuffCheck",
+    "refs": 5
+   },
+   {
+    "scriptName": "CheckAdditionalBuff20509",
+    "refs": 5
+   },
+   {
+    "scriptName": "CoinScaleAdder11212_10_1_2",
+    "refs": 5
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTPerSpeedDiff2WithMax2",
+    "refs": 5
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnDivideBySumOfTwoBuffStack_Laceration_Sinking",
+    "refs": 5
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaBurstAndBuffCheck",
+    "refs": 5
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaVibrationAndBuffDivide",
+    "refs": 5
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio30",
+    "refs": 5
+   },
+   {
+    "scriptName": "DiscardHighestSkillOnUse1",
+    "refs": 5
+   },
+   {
+    "scriptName": "Empty",
+    "refs": 5
+   },
+   {
+    "scriptName": "ForceToActivateBuffOSA",
+    "refs": 5
+   },
+   {
+    "scriptName": "GiveBuffOnEndSkill",
+    "refs": 5
+   },
+   {
+    "scriptName": "GiveBuffOnRoundEndAlive",
+    "refs": 5
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttack[necessary:Bullet:1]",
+    "refs": 5
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackAfterWinDuel",
+    "refs": 5
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion6",
+    "refs": 5
+   },
+   {
+    "scriptName": "KeywordForUI",
+    "refs": 5
+   },
+   {
+    "scriptName": "RingFingerBodyOnUseBuffTier2Shared",
+    "refs": 5
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheck",
+    "refs": 5
+   },
+   {
+    "scriptName": "SkillPowerAdderViaBuffCheck",
+    "refs": 5
+   },
+   {
+    "scriptName": "SkillPowerResultAdderIndexMark",
+    "refs": 5
+   },
+   {
+    "scriptName": "TagetNumAdderOnUseViaBuffCheck",
+    "refs": 5
+   },
+   {
+    "scriptName": "UseBullet[necessary:MeursaultSporeBulletLong:1]",
+    "refs": 5
+   },
+   {
+    "scriptName": "UseBullet[optional:AccelBullet:1]",
+    "refs": 5
+   },
+   {
+    "scriptName": "UseBullet[optional:Bullet:1]",
+    "refs": 5
+   },
+   {
+    "scriptName": "103100101",
+    "refs": 4
+   },
+   {
+    "scriptName": "1040102_2",
+    "refs": 4
+   },
+   {
+    "scriptName": "AddShieldOnBattleStartSelfByHpRatioViaBuffStack",
+    "refs": 4
+   },
+   {
+    "scriptName": "AttackDmgMultiplierToSubTarget",
+    "refs": 4
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio50ViaNegativeBuffCntWithLimit300",
+    "refs": 4
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit15",
+    "refs": 4
+   },
+   {
+    "scriptName": "AttackDmgUpIfFasterThanEachTargetByRatio20",
+    "refs": 4
+   },
+   {
+    "scriptName": "AttackLevelAdder1101203Reinforced_3_100",
+    "refs": 4
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMainTargetMinDiff1",
+    "refs": 4
+   },
+   {
+    "scriptName": "CoinScaleAdderViaCombustionAndBuffCheck",
+    "refs": 4
+   },
+   {
+    "scriptName": "CriticalDmgUpByBuffStack",
+    "refs": 4
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio20",
+    "refs": 4
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio70",
+    "refs": 4
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSAByDmgRatioWithOnes5",
+    "refs": 4
+   },
+   {
+    "scriptName": "ForceToActivateBuffOSACritical",
+    "refs": 4
+   },
+   {
+    "scriptName": "FullStopHongluSkillPowerAdder",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveAdditionalAtkDmgOnSucceedAttackDivideBySumOfTwoBuffStackRatio_Combustion_Laceration_SLASH",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveAdditionalDmgOnSuccessAttackViaBuffCheck",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveAdditionalPenetrateDmgOnSATargetByRatio",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgOnSuccessAttackAllTargetByRatio",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnBeforeAttackByCoinNum",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnBreakOrKillTarget",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnDiscarded",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnStartTurnToAllTargets",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStackAddedByValue_Charge",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Laceration7",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_LineCuttingPersonality1",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOnUseByAccumulatedBloodDinner1091103",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveBuffOSAIfUsedChargeTurnNotLessThanValueByThisSkill",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndAttackSelf",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf15",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveSinkingWhitePerConsumedBulletLamentToHitedTarget[necessary:BulletLament:::BulletLament1]",
+    "refs": 4
+   },
+   {
+    "scriptName": "GiveSlashDmgOSACByRatioViaBuffDiv",
+    "refs": 4
+   },
+   {
+    "scriptName": "LastCoinDmgUpOnSucceedAttackHeadByRatio10",
+    "refs": 4
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinViaBuffCheck_3",
+    "refs": 4
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelfViaBuffDevide",
+    "refs": 4
+   },
+   {
+    "scriptName": "RingFingerFavuismTestEffectOnSetTarget",
+    "refs": 4
+   },
+   {
+    "scriptName": "SkillLevelAdderOnStartTurnDivideByResonance_6",
+    "refs": 4
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit2",
+    "refs": 4
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Laceration_Sinking",
+    "refs": 4
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckDevideByStackWithLimit3",
+    "refs": 4
+   },
+   {
+    "scriptName": "TagetNumAdderOnUseDivideByBuff",
+    "refs": 4
+   },
+   {
+    "scriptName": "UseBuffAllStackOnEndSkill",
+    "refs": 4
+   },
+   {
+    "scriptName": "UseBullet[necessary:MeursaultSporeBulletShort:1]",
+    "refs": 4
+   },
+   {
+    "scriptName": "10416DmgMultiplierOSTByUseBuffTurn",
+    "refs": 3
+   },
+   {
+    "scriptName": "1071003",
+    "refs": 3
+   },
+   {
+    "scriptName": "AddShieldOnBattleStart1111504_1",
+    "refs": 3
+   },
+   {
+    "scriptName": "AddTauntOnUse10",
+    "refs": 3
+   },
+   {
+    "scriptName": "AddTauntOnUse6",
+    "refs": 3
+   },
+   {
+    "scriptName": "AddTauntOnUse8",
+    "refs": 3
+   },
+   {
+    "scriptName": "atkmulMeur50And25",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio100IfFasterThanMTPerSpeedDiff1WithMax500",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit100",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit30",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit60",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpIfTargetVibrationConvertedOrMerged",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackDmgUpOnUseViaBuffDivide",
+    "refs": 3
+   },
+   {
+    "scriptName": "AttackLevelAdder10814Reinforced_3_100",
+    "refs": 3
+   },
+   {
+    "scriptName": "BuffToAlly1091701",
+    "refs": 3
+   },
+   {
+    "scriptName": "CanDealOnlyOneByMainTargetPriority",
+    "refs": 3
+   },
+   {
+    "scriptName": "ChangeToSuperCoinViaBuffCheckUnderIndex1111502",
+    "refs": 3
+   },
+   {
+    "scriptName": "CheckAdditionalBuffOnEquipEgo",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinPowerAdder1031303_6_1_2",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfSpeedNotLessThan6",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderCheckSumOfTwoBuffStack_Combustion_Laceration",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderDivideBySumOfTwoBuffStack_Combustion_Laceration",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnCheckSumOfTwoBuffStack_Sinking_Combustion",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnDivideBySumOfSelfAndTargetBuffStack10615_Breath_Laceration",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnDivideBySumOfTwoBuffStack_Vibration_Sinking",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit3",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaCombustionAndBuffDivide",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaSelfBreathAndBuffDivide",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOnUseViaBuffDevide",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderOSTViaBuffCheckDivideByStackWithLimitAndSelfBreathStack3",
+    "refs": 3
+   },
+   {
+    "scriptName": "CoinScaleAdderViaMyBreathYourSinking_div6_limit2",
+    "refs": 3
+   },
+   {
+    "scriptName": "CommonSkillSlotEffect",
+    "refs": 3
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioViaBuffCheckDevideByStack",
+    "refs": 3
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSAByDmgRatioWithOnes10",
+    "refs": 3
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttackByDamageRatio3",
+    "refs": 3
+   },
+   {
+    "scriptName": "DestroyBuffOnEndAttack",
+    "refs": 3
+   },
+   {
+    "scriptName": "DestroySpecificBuffOnRoundEnd",
+    "refs": 3
+   },
+   {
+    "scriptName": "Discard10813",
+    "refs": 3
+   },
+   {
+    "scriptName": "DiscardRandomSkillOnUseByAscending2",
+    "refs": 3
+   },
+   {
+    "scriptName": "EleventhSinclairCoinAdderSkillAbility10And6And1And2",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveAdditionalDmgOnSuccessAttackTargetHead10",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveAdditionalHitDmgOnSATargetByRatio",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgByChargeStack",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffDamageOnSucceedAttackHeadCheckCurrentHp",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSACThenKillEnemyOnEndCoin",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnStartDuel",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSuccedAttack1111505_ReinforcedTattooSpiderOutis",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Burst1",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_DevyatDimensionalSackSinclair15",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_FireBulletPropellant1",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_ReinforcedTattooIshmael1",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_ReinforcedTattooSpiderOutis1",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasTurn_Vibration5",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackUsingBuffTurn_Charge3",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnUse10216",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOnUseAddStackByIndexUnlockRank",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffOrExplosionOnSucceedAttack1041405",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveBuffToAllAttackedTargetsOnEndAttack",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndSkillSelf15",
+    "refs": 3
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf10",
+    "refs": 3
+   },
+   {
+    "scriptName": "HealMpOnSucceedEvadeSelf3",
+    "refs": 3
+   },
+   {
+    "scriptName": "HealMpOnUseSelf5",
+    "refs": 3
+   },
+   {
+    "scriptName": "HealMpOnWinDuelSelf10",
+    "refs": 3
+   },
+   {
+    "scriptName": "LoseBuffOnSucceedAttack",
+    "refs": 3
+   },
+   {
+    "scriptName": "LoseFutureEyeOnWinDuel10916",
+    "refs": 3
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnStartTurnCheckUnlock_coin1",
+    "refs": 3
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnStartTurnCheckUnlock_coin2",
+    "refs": 3
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinViaBuffCheck_2",
+    "refs": 3
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnUseDivideByBuff",
+    "refs": 3
+   },
+   {
+    "scriptName": "ParryingPowerResultReducerTarget2",
+    "refs": 3
+   },
+   {
+    "scriptName": "RerollLastCoin10216",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillLevelAdderOnBattleStartDivideByResonance_6",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillLevelAdderOnStartTurnDivideByResonance_3",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit3",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByTurnWithLimit2",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdder2IfSelfHpRatioLessThan50",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Burst_DimensionRift",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit3",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaNailSumDivide1031501_3",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckAndUse",
+    "refs": 3
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckDevideByStackWithLimit2",
+    "refs": 3
+   },
+   {
+    "scriptName": "SupportiveDefense",
+    "refs": 3
+   },
+   {
+    "scriptName": "TenthRodionCoinAdderSkillAbility10And6And1And2",
+    "refs": 3
+   },
+   {
+    "scriptName": "UseBullet[necessary:BulletGodok:1]",
+    "refs": 3
+   },
+   {
+    "scriptName": "UseBullet[optional:FireBulletPropellant:1]",
+    "refs": 3
+   },
+   {
+    "scriptName": "VEOnSAGiveCrimsonDmgByBgUpRatio30WithLimit20",
+    "refs": 3
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttack10216_1_3",
+    "refs": 3
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackViaBuffCheckThenLoseTargetVibrationTurn1",
+    "refs": 3
+   },
+   {
+    "scriptName": "VibrationExplosionOnWinDuel",
+    "refs": 3
+   },
+   {
+    "scriptName": "WeaponFor10115_base75_karmaDiv2",
+    "refs": 3
+   },
+   {
+    "scriptName": "1010103_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "1010503_coin",
+    "refs": 2
+   },
+   {
+    "scriptName": "10111baseNoGiveBuff",
+    "refs": 2
+   },
+   {
+    "scriptName": "10111baseNoGiveBuffSkillPowerAdder",
+    "refs": 2
+   },
+   {
+    "scriptName": "1030603_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "1030904",
+    "refs": 2
+   },
+   {
+    "scriptName": "103100101[20]",
+    "refs": 2
+   },
+   {
+    "scriptName": "1040503_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "1040603",
+    "refs": 2
+   },
+   {
+    "scriptName": "10416DmgMultiplierByRealisationOST_useMax60_div30_perAdder1",
+    "refs": 2
+   },
+   {
+    "scriptName": "1050703_3",
+    "refs": 2
+   },
+   {
+    "scriptName": "10511baseNoUseTurnNoGiveBuff",
+    "refs": 2
+   },
+   {
+    "scriptName": "10610AdditionalCoinScaleAdder",
+    "refs": 2
+   },
+   {
+    "scriptName": "106130301",
+    "refs": 2
+   },
+   {
+    "scriptName": "106130302",
+    "refs": 2
+   },
+   {
+    "scriptName": "106130501",
+    "refs": 2
+   },
+   {
+    "scriptName": "1070103_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "1070203_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "1071005_21",
+    "refs": 2
+   },
+   {
+    "scriptName": "1071104",
+    "refs": 2
+   },
+   {
+    "scriptName": "1080802_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "1081501CoinRerollOSA_agilityCondition3",
+    "refs": 2
+   },
+   {
+    "scriptName": "10816LoseHpBAAndAttackDmgUp_20_40",
+    "refs": 2
+   },
+   {
+    "scriptName": "1100905_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "11011ReplaceBuff_DefenseDown2",
+    "refs": 2
+   },
+   {
+    "scriptName": "1121605SkillUndo",
+    "refs": 2
+   },
+   {
+    "scriptName": "11216GiveProtectionOnStartTurn_stack2_activeRound1",
+    "refs": 2
+   },
+   {
+    "scriptName": "11216HpRecoverUsingCombustion_max15_start15",
+    "refs": 2
+   },
+   {
+    "scriptName": "AdditionalDmg1081403_30",
+    "refs": 2
+   },
+   {
+    "scriptName": "AddShieldOnBattleStart1071504_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "AddShieldOnBattleStartViaBuffStackCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "AddShieldOnUseViaBuffTurnCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "AddTauntOnUse2",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgMultiplierDivideByBuffStackTargetIfHasBuff10216_Firstlight",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgMultiplierSumOfTwoBuffStack_Combustion_Laceration",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUp100PerNegativeBuffCountWithLimit1000",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUp1011402",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUp1121102",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUp200PerNegativeBuffCountWithLimit600",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByIndexUnlockRankWithLimit120",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio100ViaNegativeBuffCntWithLimit1000",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio100ViaNegativeBuffCntWithLimit500",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio10IfBreak",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio20IfHpRatioNotLessThan50",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfAndTargetWithMax_500_10",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfAndTargetWithMax_500_20",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit105",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit110",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit60",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOSTByUseBuffIfHasStack_BlackTearsAlly15",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStack",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit20",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit40",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit45",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit50",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpByUsedArrow10213",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpForAGradeFourHpRatioNotGreaterThan20",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpNegativeBuffCountDivideWithLimit_10_30_2",
+    "refs": 2
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio30",
+    "refs": 2
+   },
+   {
+    "scriptName": "BrokenUnitCriticalDmgUpByJsonValue",
+    "refs": 2
+   },
+   {
+    "scriptName": "CanDealOnlyMainTarget",
+    "refs": 2
+   },
+   {
+    "scriptName": "CanDealOnlySubTarget1011303",
+    "refs": 2
+   },
+   {
+    "scriptName": "ChangeBuffAndAttackDmgUp1071103",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdder10213",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdder1121401_3_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTPerSpeedDiff1WithMax1",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfNextSkillIsAtkType_HIT",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan10",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderCheckSumOfPerfectResonance_VIOLET_6",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn1",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn2",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBothBuffSumCheckDevideByStackWithLimit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStack",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit1",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit4",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit5",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaNailSumDivide1031502_2",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderOnUseViaBuffCheckAndUse",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderSelfViaTargetSinkingAndWhite_div6_limit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit4",
+    "refs": 2
+   },
+   {
+    "scriptName": "CoverMeFullStopHeath",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalChanceUpByRatioViaBuff",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalDmgUp10812",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalDmgUpByBuff1071103",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnCriticalActivatedViaBuffCheckDevideByStackWithLimit30",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalDmgUpByResist1071103_500",
+    "refs": 2
+   },
+   {
+    "scriptName": "CriticalDmgUpIndexMark",
+    "refs": 2
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack10",
+    "refs": 2
+   },
+   {
+    "scriptName": "DieciHongluCoinScaleAdderAbility",
+    "refs": 2
+   },
+   {
+    "scriptName": "DiscardLowestSkillOnUse2",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBuffStack",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit25",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit45",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit60",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit75",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByBullet11114",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByReso1101202_3",
+    "refs": 2
+   },
+   {
+    "scriptName": "DmgUpByReso1101203_30",
+    "refs": 2
+   },
+   {
+    "scriptName": "EleventhOutisTargetNumAdder10",
+    "refs": 2
+   },
+   {
+    "scriptName": "Empty[necessary:Bullet:1]",
+    "refs": 2
+   },
+   {
+    "scriptName": "ForceToDestroyBuffOnEndSkill",
+    "refs": 2
+   },
+   {
+    "scriptName": "ForceToUnlock10314",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluAttackDmgUpByRatioUseOneBullet",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluAttackDmgUpByRatioUseThreeBullet",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluAttackDmgUpByRatioUseTwoBullet",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluBSGuage",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluBSGuageByUsableBulletCount",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluCriticalAttackDmgUpByRatio",
+    "refs": 2
+   },
+   {
+    "scriptName": "FullStopHongluGiveBuffOnSucceedAttack",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalAtkDmgOnSucceedAttackDivideBySumOfTwoBuffStackRatio_Combustion_Laceration_HIT",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalAtkDmgOnSucceedAttackDivideBySumOfTwoBuffStackRatio_Combustion_Laceration_PENETRATE",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalBuff10814_1_2_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalBuffStackAttributeDmgOnSuccessAttackWithLimit30_AZURE",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalBuffStackAttributeDmgOnSuccessAttackWithLimit30_CRIMSON",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalHitDamageByVioletResonance1071505_30",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAdditionalHitDmgOnSuccessAttackTarget5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveAzureDmgOSAViaBuffDiv",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuff1091304",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart1011605_Charge",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartByDuplicateStack_Charge",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttackByBuffDiv_Agility1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttackIfCounter",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnKillEnemy",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnKillMainTarget",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSACIfHasStack_RedApricotBlossom10",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSACIfHasStack_SnakeStance1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfRerolled",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfTargetNegativeBuffCntNotLessThan5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnStartTurnDivideByStack_StigmaWorkshopCelloCaseOne",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttack1071603_1_1_1_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_Charge",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_DarkFlame",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_KnowledgeExplored",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_SojiRyoshuEchoPast",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHeadIfHasStack_NailPersonality5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Burst6",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_NailPersonality1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_NailPersonality5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_RetaliationBook1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasTurn_Charge10",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfMainTarget",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfSelfHpRatioLessThan50",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfSelfHpRatioLessThan75",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackLastCoinViaOnUseBuffCheck10615_TiedRopeHonglu",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfNotHasStack_DevyatDimensionalSack15",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfNotHasStack_DevyatDimensionalSackSinclair15",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackIfSkillUsedBuffStackThisAction_FirePunchFuel1",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackUsingBuffTurn_Vibration5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUse1091103",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUseByDuplicateStack_BoseProjektil",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfStackLess_WornHeartGreg5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUsePerBuffStack_Laceration3_Limit10",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUsePerBuffTurn_Vibration2_Limit3",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOnUsePerBuffTurn_Vibration2_Limit5",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOSAConditional",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffOSAHeadConditional",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveBuffToEnemyAttackerIfUsedThisSkill",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveChargedStingOnSA11215",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveHpDmgOnSucceedAttackHeadTarget3",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndSkillSelfViaBuffCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveMpDmgOnLoseDuelSelf20",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveMpDmgOnSucceedEvadeTarget3",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf7",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveRandomBuffOnSucceedAttack10216_Combustion_Vibration",
+    "refs": 2
+   },
+   {
+    "scriptName": "GiveRandomDebuffSinTurnWithoutKeyword3",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealAbnormalityNSelfOnSuccessAttackByDmgRatioViaBuffCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttack5",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttackByDamageRatio6",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttackViaBuffCheckDevideByStack",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOSAWithoutBreak_5",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealMpLowestTargetsOnBattleStart1071504_3_10_40_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealMpLowetMpAllyOnKT6",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealMpOnKillEnemy15",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealMpOnSucceedAttackSelf5",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealMpOnSucceedAttackSelfViaBuffCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealSelfOnSuccessAttackByRatio50",
+    "refs": 2
+   },
+   {
+    "scriptName": "HealSelfOnSuccessAttackHeadByRatio30",
+    "refs": 2
+   },
+   {
+    "scriptName": "LastCoinDmgUpOnSucceedAttackAfterWinDuelByRatio10",
+    "refs": 2
+   },
+   {
+    "scriptName": "LastCoinDmgUpOnSucceedAttackByRatio10",
+    "refs": 2
+   },
+   {
+    "scriptName": "LastCoinDmgUpOnSucceedAttackHeadByRatio5",
+    "refs": 2
+   },
+   {
+    "scriptName": "LastCoinResultAdderOnBAViaMaxResonanceToLimit1031502_1_4",
+    "refs": 2
+   },
+   {
+    "scriptName": "LoseBuffOnWinDuel",
+    "refs": 2
+   },
+   {
+    "scriptName": "LoseMp1011303",
+    "refs": 2
+   },
+   {
+    "scriptName": "OnSucceedAttackHead",
+    "refs": 2
+   },
+   {
+    "scriptName": "OverwriteToSuperCoin1101403",
+    "refs": 2
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnStartTurnCheckUnlock_coin3",
+    "refs": 2
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinViaBuffCheck_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdder10412",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdder1IfFasterThanMTPerSpeedDiff2WithMax3",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdder1OnStartTurnSelfDevideByLostHpRatioWithMax3",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderByNegativeBuffCountOnStartTurn",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelf3",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelfForBulletLament",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingResultAdderIndexMark",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingResultAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Vibration",
+    "refs": 2
+   },
+   {
+    "scriptName": "ParryingResultPowerAdder1OnUseNegativeBuffCount3",
+    "refs": 2
+   },
+   {
+    "scriptName": "Reinforce1071204",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollCoin1071204_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollCoin1071204_2",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollCoinByValue",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollCoinSupport1071204",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollLastCoinOnStartTurnDivideByBuffStack10216",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollOnSAH1101402",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollOnSAViaBuffCheckUpto1",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollOnSAViaConditionalBuffCheckAndUseResult",
+    "refs": 2
+   },
+   {
+    "scriptName": "RerollViaBuffCheckUpto1",
+    "refs": 2
+   },
+   {
+    "scriptName": "ReserveRetreatOnBattleStart",
+    "refs": 2
+   },
+   {
+    "scriptName": "ResultAdderIfCounter10814",
+    "refs": 2
+   },
+   {
+    "scriptName": "RingFingerBodyOnUseBuffTier3Shared",
+    "refs": 2
+   },
+   {
+    "scriptName": "ShieldOnBSIndexPersonality",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillOnEndAttack1091303",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillOnUse1091307_5_1",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderOnOwnMpIsNegative1",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderOnStartTurnByUseBuffTurn",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderOnSTViaBurstAndBuffCheck",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit4",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerAdderViaBuffDevide",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdder1IfFasterThanMainTargetMinDiff1",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderByCombustionVibrationStackDivOnStartTurn",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderByIndexUnlockRankWithLimit3",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderDivideByResonance_VIOLET_2_3",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Laceration",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckDevideByStackWithLimit5",
+    "refs": 2
+   },
+   {
+    "scriptName": "SkillPowerResultUpOnLoseDuel",
+    "refs": 2
+   },
+   {
+    "scriptName": "Snipe10213",
+    "refs": 2
+   },
+   {
+    "scriptName": "SpecificBuffStackAndTurnAdderOnLoseDuel",
+    "refs": 2
+   },
+   {
+    "scriptName": "SwitchVibrationOnSucceedAttack10216",
+    "refs": 2
+   },
+   {
+    "scriptName": "TagetNumAdder1OnBSPerViaBuffCheckWithLimit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "TagetNumAdderBBPerViaBuffCheck1WithLimit2",
+    "refs": 2
+   },
+   {
+    "scriptName": "TargetNumAdderOnStartTurnBySumOfPerfectResonanceCount_VIOLET_6",
+    "refs": 2
+   },
+   {
+    "scriptName": "TenthGregorHpRecover50And100",
+    "refs": 2
+   },
+   {
+    "scriptName": "TenthHeathcliffFifthSkillMpHealAbility0And10And2And50",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBuffAllStackOnEndAttackToEveryAttackedTargets",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBuffAllStackOnUse",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBullet[necessary:LCA_Bullet:2]",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBullet[optional:Bullet:::FullStopHongluThree1]",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBullet[optional:Bullet:::FullStopHongluTwo1]",
+    "refs": 2
+   },
+   {
+    "scriptName": "UseBurstPoisonOnSAC",
+    "refs": 2
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttack10716",
+    "refs": 2
+   },
+   {
+    "scriptName": "VibrationExplosionOnWinDuelAndLoseTargetVibrationTurn1",
+    "refs": 2
+   },
+   {
+    "scriptName": "1010202_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010202_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010402",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010503",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010603_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010603_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010603_3_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010603_3_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010603_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1010604",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011303Target",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011404",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011405BattlefieldHorse",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011504ForcedUnlock_karma5",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011505BuffBlocker",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011505CoinScaleAdderConverter_adderPer5",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011505RandomActionOSA",
+    "refs": 1
+   },
+   {
+    "scriptName": "1011505SkillUndo",
+    "refs": 1
+   },
+   {
+    "scriptName": "1020202_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1020203_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "1020503_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1020803",
+    "refs": 1
+   },
+   {
+    "scriptName": "1021003",
+    "refs": 1
+   },
+   {
+    "scriptName": "1021103_special_skill",
+    "refs": 1
+   },
+   {
+    "scriptName": "1021305UpgradeAttribute",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030203",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030602_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030604_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030703_3_4_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030703_3_4_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030802_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030803_3_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030803_3_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "10309_base",
+    "refs": 1
+   },
+   {
+    "scriptName": "1030902_1_1_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100201[10:1:20:2]",
+    "refs": 1
+   },
+   {
+    "scriptName": "1031003Payback",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100401",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100503",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100601_100:75",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100602[10:1:20:2]",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100701[100:100]",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100702[10:30]",
+    "refs": 1
+   },
+   {
+    "scriptName": "103100802",
+    "refs": 1
+   },
+   {
+    "scriptName": "103120702",
+    "refs": 1
+   },
+   {
+    "scriptName": "10320703_80",
+    "refs": 1
+   },
+   {
+    "scriptName": "10320704",
+    "refs": 1
+   },
+   {
+    "scriptName": "1040403_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "1040503",
+    "refs": 1
+   },
+   {
+    "scriptName": "1040802_Targetting",
+    "refs": 1
+   },
+   {
+    "scriptName": "1040803_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041004_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041004_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041005_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041005_3_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041005_3_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1041206Target",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416AddShieldByMaxHpRatioOBSIfUseBuffTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416BuffTurnChargingOSAByBuffStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416DmgMultiplierAndPowerAdderOSTIfUseBuffTurn_power1_scale0_parrying0",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416DmgMultiplierByRealisationOST_useMax15",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416DmgMultiplierByRealisationOST_useMax20",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416NoirSuitConvertOREGiveOBS",
+    "refs": 1
+   },
+   {
+    "scriptName": "10416RealisationConvertOREGiveOBS",
+    "refs": 1
+   },
+   {
+    "scriptName": "1050503_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1050604_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1050702_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1050703_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "10508012",
+    "refs": 1
+   },
+   {
+    "scriptName": "10508022",
+    "refs": 1
+   },
+   {
+    "scriptName": "1051003_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1051003_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1051103OnWinDuel",
+    "refs": 1
+   },
+   {
+    "scriptName": "10511baseNoUseTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "10511CoinTypo",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060202",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060302_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060303_4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060402_2_gaksung",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060403_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060603_Charge10",
+    "refs": 1
+   },
+   {
+    "scriptName": "1060903_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1061003",
+    "refs": 1
+   },
+   {
+    "scriptName": "10610LoseLaceration",
+    "refs": 1
+   },
+   {
+    "scriptName": "1061202_5",
+    "refs": 1
+   },
+   {
+    "scriptName": "106130101",
+    "refs": 1
+   },
+   {
+    "scriptName": "106130201",
+    "refs": 1
+   },
+   {
+    "scriptName": "106130401",
+    "refs": 1
+   },
+   {
+    "scriptName": "106130402",
+    "refs": 1
+   },
+   {
+    "scriptName": "106130403",
+    "refs": 1
+   },
+   {
+    "scriptName": "1070204_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1070502_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1070603_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1070702_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1070804",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071004",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071004_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071004_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071103_special_skill",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071403GiveAdditionalShamrockDmgToAllTargetsOnSucceedAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071405OnSucceedAttackToAllTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071405RecoveryHpOnEndSkillConsumeBuffOverStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "1071405RerollOnSucceedAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "1080203_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1080301_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1080302",
+    "refs": 1
+   },
+   {
+    "scriptName": "1080801_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "10808024_MAR_20_T",
+    "refs": 1
+   },
+   {
+    "scriptName": "10808031_3_30",
+    "refs": 1
+   },
+   {
+    "scriptName": "10808034_2_10",
+    "refs": 1
+   },
+   {
+    "scriptName": "10808044",
+    "refs": 1
+   },
+   {
+    "scriptName": "1081003",
+    "refs": 1
+   },
+   {
+    "scriptName": "1081506CoinCriDmgUpByBuffOvered_condition15_per5_limit25",
+    "refs": 1
+   },
+   {
+    "scriptName": "1081506CoinRerollOSACri_agilityCondition5",
+    "refs": 1
+   },
+   {
+    "scriptName": "1090403_gaksung_4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1090502_2_gaksung",
+    "refs": 1
+   },
+   {
+    "scriptName": "1090703",
+    "refs": 1
+   },
+   {
+    "scriptName": "1091004",
+    "refs": 1
+   },
+   {
+    "scriptName": "10910base",
+    "refs": 1
+   },
+   {
+    "scriptName": "10910baseBlockOnlyLose",
+    "refs": 1
+   },
+   {
+    "scriptName": "1091103_special_skill",
+    "refs": 1
+   },
+   {
+    "scriptName": "1091104OnUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "1091403FirstCoinNormalCondition",
+    "refs": 1
+   },
+   {
+    "scriptName": "1091403FirstCoinReinforceCondition",
+    "refs": 1
+   },
+   {
+    "scriptName": "11000902",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100703_1_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100803_3_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100803_3_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100904",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100905_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1100905_2_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "1101103GiveBuffOnSucceedAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "1101103LastCoinDmgUp_Burst15",
+    "refs": 1
+   },
+   {
+    "scriptName": "1101104",
+    "refs": 1
+   },
+   {
+    "scriptName": "11011NoGiveBuffLastCoinScaleAdder",
+    "refs": 1
+   },
+   {
+    "scriptName": "1110503",
+    "refs": 1
+   },
+   {
+    "scriptName": "1110503_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1110702_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "1110703",
+    "refs": 1
+   },
+   {
+    "scriptName": "1110903",
+    "refs": 1
+   },
+   {
+    "scriptName": "1111002",
+    "refs": 1
+   },
+   {
+    "scriptName": "1111003",
+    "refs": 1
+   },
+   {
+    "scriptName": "1111003_4_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "1120503_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "112090341_50",
+    "refs": 1
+   },
+   {
+    "scriptName": "1121505_1_0",
+    "refs": 1
+   },
+   {
+    "scriptName": "1121606OverwriteToSuperCoin",
+    "refs": 1
+   },
+   {
+    "scriptName": "11216ActiveCombationOnLastCoinIfStigmaHand_condition20_usedTurn1",
+    "refs": 1
+   },
+   {
+    "scriptName": "11216AddCoinAndExplosionIfStigmaHand_condition20_coin3_loseTurn1",
+    "refs": 1
+   },
+   {
+    "scriptName": "11216AddCoinIfStigmaHand_condition20_coin2",
+    "refs": 1
+   },
+   {
+    "scriptName": "11216DmgMultiplierByBothTotalCombustion_limit30",
+    "refs": 1
+   },
+   {
+    "scriptName": "11216GiveProtectionOnBattleStart_stack2",
+    "refs": 1
+   },
+   {
+    "scriptName": "ActionableCheckByOppFaction",
+    "refs": 1
+   },
+   {
+    "scriptName": "ActiveBuffOnSucceedAttackRerollCoin10615",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBloodDinnerOnBreakOrKillTarget20",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBloodDinnerOnBreakOrKillTargetViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBloodDinnerOnKillTarget100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBloodDinnerOnKillTarget20",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBloodDinnerOnKillTarget60",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddBulletLamentByResonancePlus_basiclimit6_perfectmul2_perfectlimit12_reloadcondition4",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddCoinOnUse1041507",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddDinnerOnEndSkillViaKillCount",
+    "refs": 1
+   },
+   {
+    "scriptName": "AdditionalActionOnSA1061402",
+    "refs": 1
+   },
+   {
+    "scriptName": "AdditionalAttackDamageOnWinDuel1021504",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddShield1091304_3_15",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddShieldOnBattleStartSelfViaTotalButterfly",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddShieldOnLoseDuelViaBuffStackCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddShieldOnUseSelfByHpRatioViaBuffStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddTauntOnBattleStart1081604",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddTauntOnBattleStart5",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddTauntOnUse4SetValueIfBuffLessThan",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddTauntOSA4",
+    "refs": 1
+   },
+   {
+    "scriptName": "AddThirdSkill10713SelfChargeTurnLessThan",
+    "refs": 1
+   },
+   {
+    "scriptName": "AtackDmgUp1121103",
+    "refs": 1
+   },
+   {
+    "scriptName": "atkDmgMultiplier10donki0to1areHead",
+    "refs": 1
+   },
+   {
+    "scriptName": "AtkDmgUp1101503",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackAfterEvade1091608",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgAdderByTargetLostHpRatio5Max20",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierByBuffStackBoth10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierByBuffStackTarget10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierByLoseHpRatio10216_50",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierByTargetLostHpRatio50Max50",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierDevideCombustionAndVibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierIfHasThreeBullet",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierIfTargetIsBreak",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierIfTargetShieldFor11213",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierOnUseByLessThenTargetNumWithSingleBonus_1_100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierOnUseByLessThenTargetNumWithSingleBonus_1_25",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierOSTViaLacerationAndVibrationStackTarget_100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgMultiplierOSTViaLacerationAndVibrationStackTarget_40",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp100PerNegativeBuffCountWithLimit400",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp100PerNegativeBuffCountWithLimit500",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp1021103_200_100_300",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp1041205",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp125PerNegativeBuffCountWithLimit500",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp150PerNegativeBuffCountWithLimit900",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp50PerNegativeBuffCountWithLimit150",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUp60PerNegativeBuffCountWithLimit300",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByBuff1061203",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByIndexUnlockRankWithLimit45",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByIndexUnlockRankWithLimit60",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByNegativeBuffCount_limit15",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByNegativeBuffCount_limit20",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByNegativeBuffCount_limit60",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByPrevDmg1011303_100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByPrevLoseHpRatio1041206_100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio100IfReuseSkillHead",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio100IfTargetIsOne",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio1021103",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio10IfTargetHasUnitKeyword_MACHINE_BOUND_ORGANISM",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio20PerConcentratedAttackTurnWithMax60",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio250ViaNegativeBuffCntWithLimit1250",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio25IfSelfSpeedNotLessThan7",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio30IfHpRatioLessThan30",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio50",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio50IfHead",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio50IfMainTargetHpRatioNotMoreThan50",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatio50IfReuseCoinHead",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioBBViaBuffCheckAndUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelf",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfWithMax200",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfWithMax300",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit120",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit150",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit20",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit45",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit75",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDivideByStackWithMinCondition2",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit80",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit90",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDivideByStackWithLimitAllTargets",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpByResult1061203_150",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpFailed1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpIfHasSpecialTarget1111509",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpKilled1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnBSViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio10PerParryingCountWithLimit100",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio40",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio50IfFaster",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio5PerParryingCountWithLimit50",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnUse1071404_3_30",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpOnUse1121103",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpPerShieldIfShieldNotLessThanValue",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttackDmgUpViaMyAgilityYourBinding_limit60",
+    "refs": 1
+   },
+   {
+    "scriptName": "AttckDmgUp1101404_10_300",
+    "refs": 1
+   },
+   {
+    "scriptName": "BlockAddSinStock",
+    "refs": 1
+   },
+   {
+    "scriptName": "BlockChangeMp1041505",
+    "refs": 1
+   },
+   {
+    "scriptName": "BlockLoseBuffByReactIfCritical_RedApricotBlossom",
+    "refs": 1
+   },
+   {
+    "scriptName": "BlockLoseSinBuffByReactWithActionOnWinDuel_Breath",
+    "refs": 1
+   },
+   {
+    "scriptName": "BlockWildHunt1041505",
+    "refs": 1
+   },
+   {
+    "scriptName": "BloodArmorGainViaBrokenTargetCountIfFourthCoinUsable",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffStackAdderOnStartBattle1",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffStackAdderOnWinDuel2",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffStackAndTurnAdderWithBuffInfoIfSelfSpeedNotLessThan7",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffToChargeAlly1091701",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffToTwoAllyAndSelf10917",
+    "refs": 1
+   },
+   {
+    "scriptName": "BuffToTwoAllyAndSelf10917_AttackUp1",
+    "refs": 1
+   },
+   {
+    "scriptName": "CalculateMaxRollCnt1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "Cancel1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "CanDealOnlyMainTarget1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeAllCoinToSuperCoinOnStartTurn10716_DuelEdgeAlly_EvolvingManual",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeAsSuperCoinInCaseHasThreeBullet",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeDefense10213",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeLastCoinToSuperCoinAndDmgUpOnBSViaBuffCheck_1_5_15",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSkillOnBeforeDefenseViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSkillOnBeforeTurn10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSkillOnBeforeTurnViaBuffCheckWithTurnLimit",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSkillOnBTIfTargetNegativeBuffCntNotLessThan6",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSuperCoinOnBSViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeSwordBuff1111508",
+    "refs": 1
+   },
+   {
+    "scriptName": "ChangeToSpecialSkillOnBeforeTurn1071606",
+    "refs": 1
+   },
+   {
+    "scriptName": "Chaser11213Tier2",
+    "refs": 1
+   },
+   {
+    "scriptName": "Chaser11213Tier3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckGivingBuffRootSoupKimPersonal",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckHasThreeBullet",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckMainTarget1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckMainTarget1041206",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckMainTargetAllyDeadPrevCoin1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "CheckMainTargetCriticalPrevCoin1041206",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinAdderForAG_per1_limit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1021103_300_1_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1021103_300_1_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1081203",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1121203_8_1_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfARNotLessThan_VIOLET4",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMainTargetMinDiff2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMainTargetMinDiff3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTPerSpeedDiff2WithMax3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTPerSpeedDiff3WithMax2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTSpeedPerDiff2Max2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterThanMTSpeedPerDiff2Max3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfFasterViaSpeedDiffMax3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfPRSumNotLessThan_VIOLET6",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1IfSelfHpRatioLessThan50",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1OnStartTurnIfSkillUsedBuffStack_BloodyHandGregFirst10",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1OnUseDevideMTNegativeBuffCount2WithLimit3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder1OnUseNegativeBuffCount5",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfFasterThanMainTargetMinDiff1",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfFasterThanMainTargetMinDiff3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSelfHpRatioLessThan50",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSelfHpRatioNotLessThan80",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSelfShieldNotLessThan15",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan6",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan7",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder2OnUseDevideMTNegativeBuffCount3WithLimit6",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder3IfFasterThanMainTargetMinDiff3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdder3IfSpeedNotLessThan10",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderBeforeRollCoinAndUseBuffTurnMax",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderByIndexUnlockRankWithLimit3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderCheckUnlock_adder2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderIfMainTargetNotDamagedThisTurn3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn3",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderIndexMark",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnBattleStartViaBuffCheckDivideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartCoinDivideByBuff",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaAllTargetNailSumDivide1031506_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit10",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByTurnWithLimit2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnSTViaVibrationAndBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnTryEvadeViaCombustionAndBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOnUseViaUsingBuffAmount",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOSTViaBuffCheckAndSelfBreathStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderOSTViaBuffCheckDivideByStackWithLimitAndSelfBreathStack2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderSelfViaTargetSinkingAndWhite_div6_limit1",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheck1011603_7_15_7",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit1",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit5",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderViaMyBreathYourLacerationOnStartTurn_div6_limit2",
+    "refs": 1
+   },
+   {
+    "scriptName": "CoinScaleAdderViaUsedBuffCheckDevideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "ConsumeAllBulletLamentWithoutNecessary[necessary:BulletLament:::BulletLament1]",
+    "refs": 1
+   },
+   {
+    "scriptName": "CounterShieldViaBuff",
+    "refs": 1
+   },
+   {
+    "scriptName": "CreateSpecialSkill1091607",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByBreathCombustionStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByBuffStackIfAlly",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio10",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio100",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio130",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio60",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio80",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatio90",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioIfTargetBreak40",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnCriticalActivatedViaBuffCheckDevideByStackWithLimit15",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnCriticalActivatedViaBuffCheckDevideByStackWithLimit25",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnCriticalActivatedViaBuffCheckDevideByStackWithLimit75",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnStartTurnViaBuffCheckDevideByStackWithLimit30",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpByRatioOnStartTurnViaBuffCheckDevideByStackWithLimit50",
+    "refs": 1
+   },
+   {
+    "scriptName": "CriticalDmgUpOnSCViaSelfBreathAndBuffDivide",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack1ByDamageRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack2ByDamageRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack3ByDamageRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack4ByDamageRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttack5",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessAttackByDamageRatio5",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageFirstBreakSectionOnSuccessCriticalAttackByDamageRatio2",
+    "refs": 1
+   },
+   {
+    "scriptName": "DamageMultiplierPerConsumeBulletLament_mul4",
+    "refs": 1
+   },
+   {
+    "scriptName": "DealNoTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "DestroyBuff1041506",
+    "refs": 1
+   },
+   {
+    "scriptName": "DestroyBuff1041507",
+    "refs": 1
+   },
+   {
+    "scriptName": "DieciHongluParryingResultAdderAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "DieciHongluRerollCoinAbility2",
+    "refs": 1
+   },
+   {
+    "scriptName": "DieciMeursaultFirstSkillAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "DieciMeursaultSecondSkillAbility_KnowledgeExplored",
+    "refs": 1
+   },
+   {
+    "scriptName": "DieciMeursaultThirdSkillThirdCoinAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "DiscardAllSkillsDescendingOnUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "DiscardLowestSkillOnBattleStart",
+    "refs": 1
+   },
+   {
+    "scriptName": "DistoryIgnoreNaturalBreak",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMul10115IfAtkType_HIT",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMul10115IfAtkType_PENETRATE",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMul10115IfAtkType_SLASH",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMul1121403",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMulByFauvismClawWound_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgMultiplierIfHasPanicChangeViaStackWithLimit_10_30",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUp1021305",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUp10812",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuff1091303",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuff1121203_200",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStack1021403_9",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit100",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit120",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit15",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit280",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimit70",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBuffStackWithLimitIfAlly49",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByBullet1091607_50[optional:AccelBullet:::ThumbFatherRodionFive1]",
+    "refs": 1
+   },
+   {
+    "scriptName": "DmgUpByResist10611_500",
+    "refs": 1
+   },
+   {
+    "scriptName": "EighthOutisThirdSkillSecondCoinAbility_gaksung4th",
+    "refs": 1
+   },
+   {
+    "scriptName": "EleventhOutisHpRecover10And10",
+    "refs": 1
+   },
+   {
+    "scriptName": "EleventhOutisHpRecover20And20",
+    "refs": 1
+   },
+   {
+    "scriptName": "EleventhOutisHpRecover30And20",
+    "refs": 1
+   },
+   {
+    "scriptName": "EleventhOutisPayback",
+    "refs": 1
+   },
+   {
+    "scriptName": "EleventhOutisThirdSkillFourthCoinAbility10And30And570And20And40And1200",
+    "refs": 1
+   },
+   {
+    "scriptName": "ESolemnLamentAdditionalAzureDmg100",
+    "refs": 1
+   },
+   {
+    "scriptName": "ForceToActivateBuffOSAValueTimes",
+    "refs": 1
+   },
+   {
+    "scriptName": "ForTrigger",
+    "refs": 1
+   },
+   {
+    "scriptName": "FullStopHongluReload",
+    "refs": 1
+   },
+   {
+    "scriptName": "FullStopHongluUpgrade2ndSkillBeforeUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "FullStopHongluUpgrade3rdSkillBeforeUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "GetIgnoreNaturalBreakOnUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "GetIsReloadedSkill11114",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalAtkDmgOnSucceedAttack1111502_Combustion_Laceration_HIT",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalAzureDmgByRatioOnSuccessAttackTargetViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalBuff10814_1_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalBuffOnStartTurn10716_DuelEdgeAlly",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalCrimsonDmgOnSAHTargetByRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalCrimsonDmgOnSATargetByRatioByBuffStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalDmgOnSuccedAttack1111508_ReinforcedTattooSpiderOutis_SLASH",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalDmgOnSuccessAttackTargetIfBreak25",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalHitDamageByVioletResonance1071505_42",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalShamrockDmgOnSAHTargetByRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalShamrockDmgOnSAHToAllTargetByRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgOnSACHRatio25",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgOnSAIfHasBuffReinforce_25_50",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgOnSAViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAdditionalSlashDmgOnSuccessAttackTargetByRatio15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAttributeDmgOSADivideByBuffStackRatio_SCARLET",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveAttributeStockByKilleedTargetCount1071505",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBloodArmorByMaxResonanceAndAdditionalOnUse_limit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuff10713SelfChargeTurnLessThan",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuff1091307",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuff111130202",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffAndActiveNotHigherVampAllyOnUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffAndAdditionalDmgOnSA1051403",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffAndRecoverMp1121403",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffAndTakeHpDamage1121404",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffAndUseBuffAllStackOnEndAttack10716_DuelEdgeAlly",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffBCC1031504",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffBeforeAttackIfOnesideAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffCheckBattleStart1091306_PenetratingSword1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffCheckBattleStart1091306_PenetratingSword2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffConditionalOnEndAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffConditionalOnStartTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffFailed1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffKilled1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart1021604",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart1081104",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart1091101_BloomingThornsRodionFirst1_Laceration5[10:20:10]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStart1091102_BloomingThornsRodionFirst1_Enhancement1_BloomingThornsRodionFirst2_Laceration5[10:30:10]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartByDeuplicateStack_Breath",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartByDuplicateStackWithZero_Charge",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartByProb",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartExceptSelf1081102_5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartToBothSideAllies",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBattleStartWithBloodDinnerGainBuffStackIfFailed_Laceration10[10:50:10]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBreakOrKillTargetIfHasStack_LineCuttingPersonality1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnBreakTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEA1061406",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttack1041503",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttackIfHas_Agility",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttackIfKillAlly1111509",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndAttackToAllAttackedTargets10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndSkill1111303",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnEndTurnIfHas_Agility",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnKill1121103",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnRE1121404",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSA1051401",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSA1091506",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSA1091506_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSA1091506_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAddStackByBuffStackDivide_ProtectiveSword1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAddStackByBuffStackDivide_ProtectiveSword2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAddStackByValueIfNegativeBuffCntNotLessThanLimit",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAddTurnByValueIfNegativeBuffCntNotLessThanLimit",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAddTurnByValueIfRerolled",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAAndUseChargeTurn1091402_8_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSACH",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfBuffTurnLack1091402_8_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfHasPanicChangeBuff",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfTargetHasBurstReactive",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfTargetNotHasBurstReactive",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAIfTurnNotGreaterThan_Burst2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSAOnNthCoin1091506",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnStartBattle1041204",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttack1011601",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttack10511",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_Burst",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_FreischutzShotCount",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackDevideByValue_Burst",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackDevideByValue_Laceration",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackDevideByValue_ProtectiveSword",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackMultipliedByValue_Charge",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackMultipliedByValue_KnowledgeExplored",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStack_KCorpSerum",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStackAdderByValue_Charge",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStackMultipliedByValue_Charge",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackDevideByStackWithLimit3_DevyatDimensionalSackSinclair10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackDevideByStackWithLimit4_DevyatDimensionalSackSinclair8",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackDevideByStackWithLimitEastDonqui5_Combustion6",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackDevideByTurnWithLimit4_Charge5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackDevideByTurnWithLimit4_Vibration2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHead1081102_Vulnerable2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHeadByDuplicateTurn_Burst",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHeadIfHasStack_Burst5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackHeadSetStackAsValueIfHasStack_DevyatDimensionalSack15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Burst4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Charge2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_CriHurtNightStiletto1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_DefenseUp8",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_DianxueDonQuixote1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_EchoOfMansion1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_FocusOnActing2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Laceration1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Laceration5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_LegStrengthHorseYisang2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Sinking5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Talisman1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_TiedRopeHonglu1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_TimeRentalTwoPersonality1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Vibration5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_VibrationIgnition10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_WanderingFootsteps1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasTurn_TimeRentalTwoPersonality1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasTurn_Vibration6",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfNotHas_TiedRopeHonglu",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackRerollCoin10615",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfHasStack_BreakthroughHorse3",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfHasStack_Charge2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfHasStack_Combustion1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfNotHasStack_BearClawWoundAlly1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackAsValueIfNotHasStack_EagleClawWoundAlly1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetStackBySpeedDiffIfFasterThanTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetTurnAsValueIfHasStack_Combustion1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackSetTurnBySpeedDiffIfFasterThanTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackIfSkillUsedBuffTurnThisAction_Vibration1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackUsingBuffStack_FirePunchFuel15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnSuccessAttackUsingBuffStack_Talisman5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnTakeAttackDamage1041204",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseAddStackByBlessingOfIndex",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfHas_IntenseColorsRodion",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfHas_TheUdjatOutis",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfSelfHpRatioNotLessThan50",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfSelfHpRatioNotLessThan80",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfSelfShieldNotLessThan15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfStackLess_DevyatDimensionalSackSinclair31",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfTurnLess_Charge10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseIfUnderPercentHpSelf50",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUsePerBuffStack_AimForTheGoal1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUsePerBuffTurn_Vibration2_Limit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseSetStackAsValueIfStackLess_DevyatDimensionalSack15",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerGainBuffStackIfFailed_Laceration10[10:50:10]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerGainBuffStackIfFailed_Laceration5[10:50:10]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerGainBuffStackIfFailed_Laceration5[5:50:5]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerGainBuffStackIfFailed_Laceration5[6:60:6]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerGainBuffTurnIfFailed_Laceration2[8:40:8]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnUseWithBloodDinnerIfHasStack_WornHeartGreg5[6:60:6]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuel1091203",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelByDuplicateStack_Burst",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelEastDonqui3rdSkill",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelEastDonquiProportionalIncrease",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelIfHasStack_Burst5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelIfHasStack_DuelEdgeAlly1",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuelStackByParryingCountWithMax10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOSAByStack1121102_FirePunchFuel10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOSAByTurn1121102_FirePunchFuel10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveBuffOSAIfSelfSpeedNotLessThanLimit10511",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveChargeTurnOnBattleStart1011604",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveChargeTurnOnUseToSelfAndLeastChargeLeNoirAlly1031501_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveHpDmgOnSucceedAttackHeadTarget7",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndSkillSelf3",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndSkillSelf6",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnEndSkillSelfViaBuffCheckDevideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnLoseDuelSelf10",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnLoseDuelSelf30",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnOnSuccessCriticalAttackTarget8",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnSucceedAttackTarget5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf5",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf5ViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnUseSelf8",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveMpDmgOnWinDuelTarget3",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveRandomDebuffSinStackWithoutKeyword2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveRandomDebuffSinStackWithoutKeyword3",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveRandomDebuffSinTurnWithoutKeywordHead2",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveSinking1111404_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveSinkingWhitePerConsumedBulletLamentToHitedTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveSinkingWhitePerConsumedBulletLamentToHitedTarget[necessary:BulletLament:::BulletLament5]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveSinkingWhitePerConsumedBulletLamentToHitedTarget[necessary:BulletLament:::BulletLament6]",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveSpecificBuffOnSucceedAttackDivideByBuffStack10216_Combustion_Vibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "GiveVibrationOnTakeAttackDmg",
+    "refs": 1
+   },
+   {
+    "scriptName": "GivingLacerationAndVibrationStackAdderViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealAbnormalityNSelfOnSuccessAttackByDmgRatio50AddValuePerBuffStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttack10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttack6",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttackByDamageRatio5",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOnSuccessAttackViaBuffCheckDevideByTurnWithLimit10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealFirstBreakSectionOSAWithoutBreak_10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpOnBattleStartSelfByRatio100",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpOnEndSkillSelfByRatio10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpOnRoundEndByShieldLimitByMaxHpRatio10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpOnSucceedAttackViaBuffStackCheckByRatioMax20",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpOnWinDuelSelf4",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealHpSelfAsDmgOnSuccessCriticalAttackIfSelfHpRatioLessThan25",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpBCCToSelfAndLowestMpLeNoirAlly1031504_6",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnBattleStartSelf5Between10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnEndSkillSelf30",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnKillTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnKillTarget15",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnKillTargetEveryAlly10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnSucceedAttackHeadSelf6",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnSucceedAttackHeadSelfViaBuffCheckDevideByStackWithLimit10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnSucceedEvadeSelf5",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnUse1101201_5_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnUseSelf3",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpOnWinDuelSelf5",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealMpSelfOnBreakOrKillTarget10",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealSelfOnSuccessAttackByRatio100",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealSelfOnSuccessAttackViaBuffCheckByMaxHp",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealSelfRerollOnSuccessAttackByHpRatioPerChargeStackWithLimit3",
+    "refs": 1
+   },
+   {
+    "scriptName": "HealSelfRerollOnSuccessAttackByHpRatioPerChargeStackWithLimit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "HeishouSupportiveDefense_10613",
+    "refs": 1
+   },
+   {
+    "scriptName": "Immortal1021103",
+    "refs": 1
+   },
+   {
+    "scriptName": "ImmortalTargetUntilSkillEnd1031505",
+    "refs": 1
+   },
+   {
+    "scriptName": "IsActionable1041505",
+    "refs": 1
+   },
+   {
+    "scriptName": "KillAllySpider1041504_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "KillSpider1041505",
+    "refs": 1
+   },
+   {
+    "scriptName": "LastCoinResultAdderOnBAViaMaxResonanceToLimit1031502_2_8",
+    "refs": 1
+   },
+   {
+    "scriptName": "LastCoinScaleAdderOnSTViaBuffDivide",
+    "refs": 1
+   },
+   {
+    "scriptName": "LCAOutisVEOnSA_AzureTakeDamageUp1",
+    "refs": 1
+   },
+   {
+    "scriptName": "LiuRodionSecondSkillThirdCoinAbility_Combustion6",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseBuffOnEndAttackPerBuffStackPlusValue_AimForTheGoal1",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseBuffOnEndTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseBuffOnStartTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseBuffOnSucceedEvade",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseBuffSelfOnUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseFutureEye1091603",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseFutureEyeOnEndTurn10916",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseFutureEyeOnStartTurn10916",
+    "refs": 1
+   },
+   {
+    "scriptName": "LoseHpOnUseAttackSelf5",
+    "refs": 1
+   },
+   {
+    "scriptName": "MariachiCriticalChanceAdderByTargetMp",
+    "refs": 1
+   },
+   {
+    "scriptName": "MaxStackAdderOnEndAttack1041507",
+    "refs": 1
+   },
+   {
+    "scriptName": "MLD50",
+    "refs": 1
+   },
+   {
+    "scriptName": "MpHealOnKill10112_1_15_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "NinthHeathcliffSecondSkillAbility5And10And20",
+    "refs": 1
+   },
+   {
+    "scriptName": "NoirNailBurst1031506_nail3_lose1_ratio300_cap9000",
+    "refs": 1
+   },
+   {
+    "scriptName": "OneShotOneKill1021305",
+    "refs": 1
+   },
+   {
+    "scriptName": "OnStartCoin1111303_1_100",
+    "refs": 1
+   },
+   {
+    "scriptName": "OnUse1041505_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteResist1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteTargetHitResistResult",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoin1071303",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinAndParryingResultAdderViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnBattleStart",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnBattleStartIfHpRatioLessThanValueOrBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnBSViaBuffCheckAndDmgUp",
+    "refs": 1
+   },
+   {
+    "scriptName": "OverwriteToSuperCoinOnStartTurnCheckUnlock_coin4",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParriyingAdder10213",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdder1OnStartTurnSelfDevideByLostHpRatioWithMax2",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnAsStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelf_adder3",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelf1IfTargetNotHas_BearClawWoundAlly",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOnUseNegativeBuffCountPer_2_2_6",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderOSTSelfViaBuffStepAndUse",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelf1IfARNotLessThan_VIOLET3",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingPowerResultAdderSelf2IfSelfShieldNotLessThan1",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingResultAdderIfTargetHasSpecialVibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingResultAdderOnStartTurnCheckSumOfSelfAndTargetBuffStack10615_Breath_Laceration_6",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingResultAdderOnSTViaSumOfTwoBuffStackDivide_Laceration_Sinking",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingResultPowerAdder1121401_3_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "ParryingResultPowerAdder1OnUseNegativeBuffCount5",
+    "refs": 1
+   },
+   {
+    "scriptName": "Passive1041301SetMotion",
+    "refs": 1
+   },
+   {
+    "scriptName": "Passive1041303SetVoice",
+    "refs": 1
+   },
+   {
+    "scriptName": "Payback1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "Produce1041404",
+    "refs": 1
+   },
+   {
+    "scriptName": "Produce1041507",
+    "refs": 1
+   },
+   {
+    "scriptName": "RecoverBullet1051403_2_6_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "RecoverHpOnSE1051404_10_5",
+    "refs": 1
+   },
+   {
+    "scriptName": "RegisterAsAttackOnSkillChange1031506",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReleaseBloodArmorByMaxResonanceAndAdditionalOnUse_limit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "Reload1091604",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReloadOnBS1051404",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReloadOnEA1051402",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReloadOnEA1051403",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReloadOnEndAttack1111404_5",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReloadOnKill1091607",
+    "refs": 1
+   },
+   {
+    "scriptName": "RemoveBSGuage1041508",
+    "refs": 1
+   },
+   {
+    "scriptName": "RemoveBSGuage10713SelfChargeTurnLessThan",
+    "refs": 1
+   },
+   {
+    "scriptName": "RemoveNegativeBuffOnWinDuel",
+    "refs": 1
+   },
+   {
+    "scriptName": "Reroll1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "Reroll1091307",
+    "refs": 1
+   },
+   {
+    "scriptName": "Reroll1091501_Upto1",
+    "refs": 1
+   },
+   {
+    "scriptName": "Reroll1091506_Upto2",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReRoll1101502",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollLastCoinOnStartTurnViaBuffCheck10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSACUpto2",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSACUpto3",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSAHViaBuffCheckUpto1",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSAViaConditionalBuffCheckAndUseResultIfAnyTargetAlive",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSucceedAttack10615",
+    "refs": 1
+   },
+   {
+    "scriptName": "RerollOnSuccessCriticalAttackHead",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReserveCocoonOnBattleStartCheckHpRatio",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReserveReloadBulletLament",
+    "refs": 1
+   },
+   {
+    "scriptName": "ResonanceLevelUpToAllLeNoirAlliesOBS1031506_2_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "ResonanceLevelUpToFastestLeNoirOBS1031503_2_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "Retreat10212",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReuseOnKillTargetOnce",
+    "refs": 1
+   },
+   {
+    "scriptName": "ReuseSkillOnKillOrDestroyTargetOnceToRandomTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerBodyOnUseBuff1021503",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerBodyOnUseBuffTier3DefaultSuperCoin",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerOutisSecondSkillCoinAbility40And20And2",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerOutisThirdSkillCoinAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerYisangSecondSkillCoinAbility40And20And2",
+    "refs": 1
+   },
+   {
+    "scriptName": "RingFingerYisangThirdSkillCoinAbility2And2",
+    "refs": 1
+   },
+   {
+    "scriptName": "Shiel10213",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShieldByNoirShieldUpBCC1031504",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShieldToAlly1091701",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShieldToAllyAndSelf1091704_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShootArrow1021305",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShowSkillSlotUIEffectViaBuffCheck10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShuffleHand1081304",
+    "refs": 1
+   },
+   {
+    "scriptName": "ShuffleHand1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "SinkingSurgeOnSucceedAttackViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "Skill1051503CoinAdder",
+    "refs": 1
+   },
+   {
+    "scriptName": "Skill1051503FourthCoinSpecialAction_div3_perMax3",
+    "refs": 1
+   },
+   {
+    "scriptName": "Skill1051503SuperCoinChanger",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialBCC1031504",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialTo1041606",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialTo1051305",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialTo1121306",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialTo1121605",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillChangeSpecialTo1121607",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillLevelAdderOnBattleStartDivideByResonance_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillLevelAdderOnSTByAccumulatedLostHp",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillNameCheck11000905",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdder10111_1_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdder1091608",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdder11114",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdder1121502",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdder5IfSpeedNotLessThan10",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderCheckSumOfTwoBuffStack_Combustion_Laceration",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderIfHasThreeBullet",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderIfTargetHasNotLessThenTenSpecialVibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Laceration",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Vibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit10",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit5",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByTurnWithLimit10",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderSelfForBulletLament",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderViaBuffCheckDevideByTurnWithLimit2",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderViaBuffCheckDevideByTurnWithLimit3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerAdderViaUsedBuffCheckDevideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerReducerBB6ByBrokenCoinWithLimit18",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdder1011601_6_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdder10313_3_1_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdder1OnUseNegativeBuffCount3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdder2IfHpRatioLessThan50",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderDivideByAllTargetBuffStack1041406",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnBattleStartViaBuffCheckDivideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnLoseDuel10111_1_3",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnLoseDuel10111_2_6",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStack_Laceration_Sinking",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnUse2IfSelfMpLessThanMinus25",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderOnUse3IfSelfMpLessThanMinus15",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStack",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit4",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaSelfBreathAndBuffDivide",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillPowerUp1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillResultAdderViaMyBreathYourSinking_div6_limit2",
+    "refs": 1
+   },
+   {
+    "scriptName": "SkillTier3EffectOnSetTarget10716",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialAbility1121304",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1011403",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1041203",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1071405",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1071504",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill10814",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1091504",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1101204_4_6",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1111504",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpecialSkill1121503",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpreadBloodArmorToHighestMaxHpOnStartTurn_activeRound0[5:10:5]",
+    "refs": 1
+   },
+   {
+    "scriptName": "SpreadBloodArmorToLowestMaxHpOnStartTurn_activeRound0[5:10:5]",
+    "refs": 1
+   },
+   {
+    "scriptName": "SubTargetSet1041205",
+    "refs": 1
+   },
+   {
+    "scriptName": "SuperCoinFutureEye1091606",
+    "refs": 1
+   },
+   {
+    "scriptName": "SuperCoinOnBSAndDmgUpPerIndexUnlockRankIfRankNotLessThan",
+    "refs": 1
+   },
+   {
+    "scriptName": "SupportiveDefenseAndHealOriginTargetMp",
+    "refs": 1
+   },
+   {
+    "scriptName": "SupportiveDefenseAndHealTargetMp10716",
+    "refs": 1
+   },
+   {
+    "scriptName": "SwitchVibration1111302",
+    "refs": 1
+   },
+   {
+    "scriptName": "SwitchVibrationOnSAIfNotConverted",
+    "refs": 1
+   },
+   {
+    "scriptName": "SwitchVibrationOnSucceedAttackIfFasterThanTarget",
+    "refs": 1
+   },
+   {
+    "scriptName": "SwitchVibrationOnSucceedAttackIfUsableInDuel",
+    "refs": 1
+   },
+   {
+    "scriptName": "SwitchVibrationOnSucceedAttackViaVibrationSumOfStackAndTurn",
+    "refs": 1
+   },
+   {
+    "scriptName": "TacticalReloadBulletLamentOnBattleStart",
+    "refs": 1
+   },
+   {
+    "scriptName": "TagetNumAdder1081205",
+    "refs": 1
+   },
+   {
+    "scriptName": "TagetNumAdder1BBDevide5NegativeBuffCountWithLimit1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TagetNumAdderBBViaBuffCheck1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TagetNumAdderOnCompleteCommandUsingBuffTurn1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TagetNumAdderOnCompleteCommandUsingBuffTurn1RepeatUpto2",
+    "refs": 1
+   },
+   {
+    "scriptName": "TakeAim10213",
+    "refs": 1
+   },
+   {
+    "scriptName": "TakeBuffOnKillTarget1041505",
+    "refs": 1
+   },
+   {
+    "scriptName": "TargetNumAdder1021103_200_1_4",
+    "refs": 1
+   },
+   {
+    "scriptName": "TargetNumAdderOnStartTurnDivideByBuffStack10716",
+    "refs": 1
+   },
+   {
+    "scriptName": "TargetNumOverwrite1041506",
+    "refs": 1
+   },
+   {
+    "scriptName": "TCorpDonQuixoteSecondSkillSecondCoinAbility1And1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TCorpDonQuixoteThirdSkillCoinAbility_Vibration10",
+    "refs": 1
+   },
+   {
+    "scriptName": "TCorpPersonalityGiveBuffOnRE",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthFaustSecondSkillAbility0And10And30",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthFaustSecondSkillAbility0And15And30",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthFaustSecondSkillAbility5And10And20",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthFaustSecondSkillSecondCoinFirstAbility3And40And1800",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorDefensSkillMainAbility_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorDefensSkillSubAbility[1:20:1]",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorHpRecover40And80",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorThirdSkillDmgUp10And15And900",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorThirdSkillHpRecover",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorThirdSkillReroll",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthGregorThirdSkillRerollCoinAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRodionSecondSkillThirdCoinAbility5And5",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRodionThirdSkillAbility1And10And0",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRodionThirdSkillRerollCoinAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRodionThirdSkillSecondCoinAbility10",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuFifthSkillThirdCoinDamageUpAbility40And1600",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuFifthSkillThirdCoinFirstAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuFifthSkillThirdCoinSecondAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuSecondSkillFirstAbility15And1",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuSecondSkillThirdCoinAbility_RedEyeFirst7",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuThirdSkillFirstAbility15",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuThirdSkillThirdAbility2And1And15",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuThirdSkillThirdCoinFirstAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthRyoshuThirdSkillThirdCoinSecondAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthSinclairSecondSkillSecondCoinAbility_DefenseUp2",
+    "refs": 1
+   },
+   {
+    "scriptName": "TenthSinclairThirdSkillThirdCoinAbility",
+    "refs": 1
+   },
+   {
+    "scriptName": "ThumbSoldatoSinclair1",
+    "refs": 1
+   },
+   {
+    "scriptName": "ToWideAreaRampageOnUseIfLessChargeTurn1091403_5_10_5",
+    "refs": 1
+   },
+   {
+    "scriptName": "TwelfthDonquiSeventhSkillMpHealAbility0And10And2And50",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseAllChargeTurnOnUse1091403",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuff1011303",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuff1041206",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuff1111303",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffAndHealHpRatioOnEndAttack10216",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffOnEAViaTargetNumAdder1101503",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffOnEndAttack",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffOnEndSkill",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffOnUse1011605_15_1_2",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffSelfOnUseEvenIfLackBuff",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBuffStackOnEndSkill",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBullet[necessary:Bullet_LogicAtelier:1]",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBullet[necessary:Bullet:1::FullStopHeathForThreeSkill]",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseBurstPoisonOnSA",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseChageTurnOnBattleStart1011604",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseChargeTurnOnBattleStart1081605Upgrade_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "UseNewCounterFirst_1050805",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosion1081305",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosion1091603",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosion1091607",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackIfRerollCoin10216_1_1",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackIfUsingBuffTurnAndLoseTargetVibrationTurn1",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackTail",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackThenGiveBuffIfTargetHasStack_Vibration5",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackThenLoseTargetVibrationTurn4ThenGiveBuff",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackViaBuffCheck",
+    "refs": 1
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackViaBuffCheckThenLoseTargetVibrationTurn2",
+    "refs": 1
+   },
+   {
+    "scriptName": "WCorpOutisThirdSkillSecondAbility2And7And15And2",
+    "refs": 1
+   },
+   {
+    "scriptName": "WCorpRyoshuThirdSkillAbility_ConditionTurnLessThan15",
+    "refs": 1
+   },
+   {
+    "scriptName": "WeaponFor1011505",
+    "refs": 1
+   },
+   {
+    "scriptName": "WideAreaRampageDealAllAtLastCoin",
+    "refs": 1
+   },
+   {
+    "scriptName": "YurodivyHongluThirdSkillCoinFirstAbility_VibrationNesting",
+    "refs": 1
+   },
+   {
+    "scriptName": "YurodivyHongluThirdSkillCoinSecondAbility10And1",
+    "refs": 1
+   },
+   {
+    "scriptName": "YurodivyHongluThirdSkillCoinThirdAbility10And1And15",
+    "refs": 1
+   },
+   {
+    "scriptName": "YurodivyRyoshuFirstSkillCoinAbility_Vibration",
+    "refs": 1
+   },
+   {
+    "scriptName": "YurodivyRyoshuSecondSkillCoinAbility",
+    "refs": 1
+   }
+  ]
+ }
 }

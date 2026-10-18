@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+/**
+ * build-units.mjs — 官方索引 → js/units_official.js（P3）
+ *
+ * 生成物：`window.OFFICIAL_UNIT_BASELINE = [ ... ]`
+ *   · `_src: 'official'` —— P2 的存储分层 / WikiFixes 隔离都靠这个标记
+ *   · officialId / officialKey / officialName{sinner,title,display}
+ *   · 面板 100% 来自官方表（baseHp / hpGrowth / defenseVar / 速度 / 抗性）
+ *   · 混乱阈值按 P0 取证口径换算（sectionList = 最大 HP 百分比；[0] = 无阈值）
+ *   · 技能壳 100%（威力 / 硬币 / 容量 / 类型 / 修正值）
+ *   · **effects 一律为空** —— 官方表没有本地化描述，脚本→效果映射尚无取证；
+ *     按「无原文不猜」，全部脚本进 data/official/unresolved.json 的 scripts 台账（P9 消化）
+ *
+ * 分批：`--through=N`（1..4）按 characterId 累积输出；B4 = 全部 201。
+ *   实际分布（官方表实测，计划里的 58/47/49/47 是估值）：
+ *   B1 charId 1-3 = 50 · B2 4-6 = 50 · B3 7-9 = 52 · B4 10-12 = 49
+ *
+ * 用法：
+ *   node tools/official/build-units.mjs --through=1|2|3|4
+ *   node tools/official/build-units.mjs --verify      # 只校验现有文件与重算结果一致
+ *   node tools/official/build-units.mjs --dry-run
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
+
+const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
+const OUT = path.join(ROOT, 'data', 'official');
+const TARGET = path.join(ROOT, 'js', 'units_official.js');
+const args = process.argv.slice(2);
+const getArg = (name, def) => {
+  const hit = args.find((a) => a.startsWith('--' + name + '='));
+  return hit ? hit.split('=')[1] : def;
+};
+const THROUGH = Math.max(1, Math.min(4, Number(getArg('through', '4')) || 4));
+const DRY = args.includes('--dry-run');
+const VERIFY = args.includes('--verify');
+
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(OUT, rel), 'utf8'));
+
+// ---------- 映射表（计划 §5，10616 已反证） ----------
+// ⚠ 官方实际取值是 GUARD（不是 DEFEND）—— 漏映射会把 95 个守备技能静默变成普通攻击
+const DEF_TYPE = { ATTACK: 'attack', GUARD: 'guard', DEFEND: 'guard', COUNTER: 'counter', EVADE: 'evade' };
+const ATK_TYPE = { SLASH: 'slash', PENETRATE: 'pierce', HIT: 'blunt' };
+const AFFINITY = {
+  CRIMSON: 'wrath', SCARLET: 'lust', AMBER: 'sloth', SHAMROCK: 'gluttony',
+  AZURE: 'gloom', INDIGO: 'pride', VIOLET: 'envy',
+};
+const BATCH_OF_CHAR = { 1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4, 12: 4 };
+const MAX_LEVEL = 60;
+
+const idxSkills = readJson('index/skills.merged.json').skills;
+const idxPers = readJson('index/personalities.normalized.json').items;
+const namesAuto = readJson('maps/names.auto.json').names || [];
+const namesManual = readJson('maps/names.manual.json').names || [];
+const link = readJson('maps/link.json').links || [];
+
+const nameById = new Map();
+[...namesAuto, ...namesManual].forEach((n) => nameById.set(String(n.officialId), n));
+const linkedIds = new Set(link.filter((l) => l.officialId !== null && l.officialId !== undefined).map((l) => String(l.officialId)));
+
+/** 混乱阈值：P0 取证口径 —— sectionList 是最大 HP 的百分比 */
+function staggerOf(pers) {
+  const pcts = (pers.breakSectionPct || []).filter((x) => Number(x) > 0);
+  if (!pcts.length) return '';
+  const maxHp = Math.round((Number(pers.baseHp) || 0) + (Number(pers.hpGrowth) || 0) * MAX_LEVEL);
+  return pcts.map((p) => Math.round(maxHp * Number(p) / 100)).sort((a, b) => b - a).join(', ');
+}
+
+const unresolvedScripts = new Map();   // scriptName → 引用次数（P9 台账）
+const stats = { coinsOp: {}, coinListMissing: 0, skillMissing: 0, effectsSkipped: 0, affinityMissing: 0 };
+
+function buildSkill(skillId) {
+  const raw = idxSkills[String(skillId)];
+  if (!raw) { stats.skillMissing++; return null; }
+  const type = DEF_TYPE[raw.defType] || 'attack';
+  const atk = ATK_TYPE[raw.atkType];
+  const aff = AFFINITY[raw.attributeType];
+  const coinList = Array.isArray(raw.coinList) ? raw.coinList : [];
+  if (!coinList.length) stats.coinListMissing++;
+  // 脚本 → 效果：暂无取证映射，只记台账
+  const scripts = [];
+  (raw.abilityScriptList || []).forEach((s) => { if (s && s.scriptName) scripts.push(s.scriptName); });
+  coinList.forEach((c) => (c.abilityScriptList || []).forEach((s) => { if (s && s.scriptName) scripts.push(s.scriptName); }));
+  scripts.forEach((n) => unresolvedScripts.set(n, (unresolvedScripts.get(n) || 0) + 1));
+  stats.effectsSkipped += scripts.length;
+
+  const sk = {
+    name: '技能 #' + skillId,
+    officialSkillId: skillId,
+    skillTier: raw.skillTier === undefined ? null : raw.skillTier,
+    type: type,
+    basePower: Number(raw.defaultValue) || 0,
+    coinPower: coinList.length ? (Number(coinList[0].scale) || 0) : 0,
+    coinCount: coinList.length,
+    attackWeight: Number(raw.targetNum) || 1,
+    effects: [],
+    coins: coinList.map((c) => {
+      const op = String(c.operatorType || 'ADD');
+      stats.coinsOp[op] = (stats.coinsOp[op] || 0) + 1;
+      return {
+        coinType: /MINUS|SUB/.test(op) || Number(c.scale) < 0 ? 'minus' : 'plus',
+        coinPower: Number(c.scale) || 0,
+        effects: [],
+      };
+    }),
+    passives: [],
+  };
+  if (atk) sk.dmgType = atk;
+  if (aff) sk.affinity = aff; else stats.affinityMissing++;
+  // 修正值归属：攻击/反击 → 攻击等级修正；守备/闪避 → 防御等级修正（HANDOFF §6）
+  const corr = Number(raw.skillLevelCorrection) || 0;
+  if (corr) {
+    if (type === 'guard' || type === 'evade') sk.defenseOffset = corr;
+    else sk.offenseOffset = corr;
+  }
+  return sk;
+}
+
+function buildUnit(pers) {
+  const nm = nameById.get(String(pers.officialId)) || {};
+  const display = nm.displayName || ('官方人格 #' + pers.officialId);
+  const skills = [];
+  // ⚠ 不要用 attributeList[].number 排序：官方表里它是**倒序**的（10101: skillId ...01 → number 3）。
+  //   按 skillId 升序即「一技能→二技能→三技能」，与项目预设顺序（1061601→1061602→1061603→守备）一致。
+  (pers.skillSlots || []).slice().sort((a, b) => (a.skillId || 0) - (b.skillId || 0)).forEach((slot) => {
+    const s = buildSkill(slot.skillId);
+    if (s) skills.push(s);
+  });
+  (pers.defenseSkillIdList || []).forEach((id) => {
+    const s = buildSkill(id);
+    if (s) skills.push(s);
+  });
+  const unit = {
+    officialId: pers.officialId,
+    officialKey: (pers.characterId === null ? 'x' : pers.characterId) + '-' + pers.officialId,
+    officialName: { sinner: nm.sinner || null, title: nm.title || null, display: display },
+    officialBatch: BATCH_OF_CHAR[pers.characterId] || 1,
+    _src: 'official',
+    name: display,
+    type: 'HUMAN',
+    level: MAX_LEVEL,
+    baseHp: Number(pers.baseHp) || 0,
+    hpGrowth: Number(pers.hpGrowth) || 0,
+    offenseOffset: 0,
+    defenseVar: Number(pers.defenseVar) || 0,
+    speedMinBase: pers.speedMinBase === null ? 3 : pers.speedMinBase,
+    speedMaxBase: pers.speedMaxBase === null ? 7 : pers.speedMaxBase,
+    staggerThresholds: staggerOf(pers),
+    resistances: pers.resistances || { slash: 1, pierce: 1, blunt: 1 },
+    skills: skills,
+    passives: [],
+  };
+  // 官方原始恐慌类型数值（9999/9994 语义未取证 → 不写 panicType，只留痕迹供 P9 对照）
+  if (pers.panicTypeRaw !== null) unit.officialPanicTypeRaw = pers.panicTypeRaw;
+  if (nm._unresolved) unit.officialNameUnresolved = true;
+  return unit;
+}
+
+// ---------- 组装 ----------
+const all = idxPers
+  .filter((p) => !linkedIds.has(String(p.officialId)))     // 5 个预设已锚定，不重复导入
+  .map(buildUnit)
+  .sort((a, b) => a.officialId - b.officialId);
+
+const batchCount = { 1: 0, 2: 0, 3: 0, 4: 0 };
+all.forEach((u) => { batchCount[u.officialBatch] = (batchCount[u.officialBatch] || 0) + 1; });
+const units = all.filter((u) => u.officialBatch <= THROUGH);
+
+console.log('=== build-units ===');
+console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length));
+console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B3=' + batchCount[3] + ' B4=' + batchCount[4] + ' 合计 ' + all.length);
+console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' 个');
+console.log('  硬币 operatorType: ' + JSON.stringify(stats.coinsOp));
+console.log('  无 coinList 的技能: ' + stats.coinListMissing + ' / 技能表缺失: ' + stats.skillMissing);
+console.log('  未映射脚本（进 unresolved，P9 消化）: ' + unresolvedScripts.size + ' 个名，共 ' + stats.effectsSkipped + ' 次引用');
+
+const header = [
+  '/* AUTO-GENERATED by tools/official/build-units.mjs — 请勿手改。',
+  ' * 源: F:\\各个版本的limbussim\\①主程序-免解压版（推荐）\\_internal\\assets\\static_data（只读）',
+  ' * 口径: 面板/技能壳 100% 自动；effects 一律为空（脚本→效果无取证映射，进 unresolved，不猜）。',
+  ' * 分批: --through=' + THROUGH + '，本文件含 ' + units.length + ' 个人格。',
+  ' */',
+  '(function () {',
+  "  'use strict';",
+  '  window.OFFICIAL_UNIT_META = ' + JSON.stringify({
+    schema: 1,
+    generatedBy: 'tools/official/build-units.mjs',
+    through: THROUGH,
+    count: units.length,
+    batchCount: batchCount,
+    maxLevel: MAX_LEVEL,
+    staggerRule: 'Math.round(maxHp * pct/100)，maxHp = round(baseHp + hpGrowth*60)',
+    effectsPolicy: 'none — 官方无本地化描述，脚本→效果映射未取证（unresolved.scripts）',
+  }) + ';',
+  '  window.OFFICIAL_UNIT_BASELINE = [',
+  units.map((u) => JSON.stringify(u)).join(',\n'),
+  '  ];',
+  '})();',
+  '',
+].join('\n');
+
+if (DRY) {
+  console.log('  [dry-run] units_official.js 将约 ' + (Buffer.byteLength(header) / 1024).toFixed(1) + ' KB');
+} else if (VERIFY) {
+  const cur = fs.existsSync(TARGET) ? fs.readFileSync(TARGET, 'utf8') : '';
+  console.log(cur === header ? '  ✅ 现有文件与重算结果一致' : '  ❌ 不一致（需重新生成）');
+  process.exit(cur === header ? 0 : 1);
+} else {
+  fs.writeFileSync(TARGET, header, 'utf8');
+  console.log('  写入 js/units_official.js（' + (fs.statSync(TARGET).size / 1024).toFixed(1) + ' KB）');
+}
+
+// ---------- unresolved 台账（只增不删，保留 P9 需要的信息） ----------
+if (!DRY && !VERIFY) {
+  const up = path.join(OUT, 'unresolved.json');
+  const obj = fs.existsSync(up) ? JSON.parse(fs.readFileSync(up, 'utf8')) : {};
+  obj.scripts = {
+    note: '官方技能脚本名 → 引擎效果 的映射尚未取证。P9 按频次逐条消化；**未取证前不生成任何效果**。',
+    updatedFor: 'P3 (--through=' + THROUGH + ')',
+    count: unresolvedScripts.size,
+    byFrequency: [...unresolvedScripts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([scriptName, refs]) => ({ scriptName, refs })),
+  };
+  fs.writeFileSync(up, JSON.stringify(obj, null, 1), 'utf8');
+  console.log('  更新 data/official/unresolved.json（scripts ' + unresolvedScripts.size + ' 条）');
+}
+console.log('=== done ===');

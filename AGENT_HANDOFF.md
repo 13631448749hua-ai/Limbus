@@ -368,13 +368,13 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P1** | 名称映射 + link + unresolved 台账 | ✅ 完成（`26b814a`，verify-official-names **22/22**） |
 | **P2** | localStorage 分层 + 官方单位隔离 | ✅ 完成（`e95bf1c`，verify-official-storage **40/40**，verifier 35→36） |
 | **P7** | #12 通道泛化 + 自定义状态积木 | ✅ 完成（`47506b7`，verify-status-blocks **34/34**，verifier 36→37） |
-| **P8** | #12 恐慌适配层 + 积木 UI | ✅ 完成（verify-panic-blocks **41/41**，28 条内置×两档往返 56/56） |
-| **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ 下一批 |
-| **P6** | #13 翻转/碎裂动画 | ⬜ |
+| **P8** | #12 恐慌适配层 + 积木 UI | ✅ 完成（`5333670`，verify-panic-blocks **41/41**，28 条内置×两档往返 56/56） |
+| **P3a-d** | 201 人格分批生成（**实际 B1 49 / B2 47 / B3 52 / B4 48**，5 个 link 已跳过） | ✅ 完成（verify-official-units **37/37**，四批逐批过门禁） |
+| **P6** | #13 翻转/碎裂动画 | ⬜ 下一批 |
 | **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ |
 | **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
 
-**门禁现状（P8 后）**：`node --check 12/12` · eslint `0 error` · verifier **38/38** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P3 后）**：`node --check 13/13` · eslint `0 error` · verifier **39/39** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -446,15 +446,33 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 门禁：`verify-panic-blocks` **41/41**（28 条内置 × 两档往返 **56/56**）；`verify-styles` 94/94；
   `verify-editor-ui` 55/55；`verify-panic-custom` 22/22；`sweep-all` 全绿（verifier 37→**38**）。
 
-### 下一批入口（P3 · 201 人格分批生成）
+### P3 已完成（2026-10-18）：201 人格分批生成
 
-1. `tools/official/build-index.mjs`：tables → `index/`（**`gaksungLevel` 1..4 merge：高阶为准，低阶只补缺失键**）。
-2. `tools/official/build-units.mjs`：index + maps → `js/units_official.js`（基线数组 `window.OFFICIAL_UNIT_BASELINE`）。
-   字段映射见计划 §5；`breakSection` 换算用 P0 结论；`sectionList:[0]` → 无阈值。
-3. 分批：B1 李箱/浮士德/堂吉诃德+教程 58 / B2 良秀/默尔索/鸿璐 47 / B3 希斯克利夫/以实玛利/罗佳 49 / B4 辛克莱/奥提斯/格里高尔+10315 47。
-   每批 `--batch=N` 生成后跑 `verify-official-units --batch=N` + `sweep-all`。
-4. **link.json 命中的 5 个 officialId 不导入**（`stampPresetOfficialIds` 已在 P2 打好锚点）。
-5. 效果冷启动只认 `script-inventory` 里 `approved` + 有 `evidence` 的项；其余进 `unresolved.scripts`。
+- **`tools/official/build-index.mjs`**：`tables/` → `index/skills.merged.json`(921 技能) +
+  `index/personalities.normalized.json`(201)。
+  合并规则 = `gaksungLevel` 升序**浅覆盖**（高阶为准、数组整体替换、低阶只补缺失键）。
+  实证锚点：1061604「身轻如云」1 阶 `{dv:3, coins:[10], corr:2}` + 4 阶 `{dv:4}` → 合并后 `dv=4` 且 `coins` 保留。
+- **`tools/official/build-units.mjs`** → `js/units_official.js`（380KB，196 单位，`--through=1..4` 累积）。
+  面板/技能壳 100%；**effects 一律为空**（官方无本地化描述，脚本→效果无取证 → 1338 个 scriptName
+  进 `unresolved.json.scripts`，按频次降序，P9 消化）。
+- **踩到并修掉的映射坑**：
+  1. `defType` 实际取值是 **`GUARD`**（不是 `DEFEND`）—— 漏映射会把 **95 个守备技能变成普通攻击**；
+  2. `attributeList[].number` 是**倒序**（`skillId …01 → number 3`），按它排序会技能乱序 → 改按 skillId 升序；
+  3. `atkType: NONE`（148 个）不能映射成任何伤害类型 → 省略 `dmgType`；`attributeType: NEUTRAL`(9) → 省略 `affinity`。
+- 修正值归属沿用 §6：guard/evade → `defenseOffset`，attack/counter → `offenseOffset`（锚点 1010104 = -2）。
+- **分批实际分布**（计划里的 58/47/49/47 是估值，官方表实测）：B1 49 · B2 47 · B3 52 · B4 48 = 196
+  （201 − 5 个 link 已锚定）。四批**逐批** `build → verify --batch=N → sweep-all` 全绿。
+- `js/units_official.js` 已接入 5 个页面（index/editor/skill_editor/status_editor/data_manager），
+  但**不加入任何 verifier 的 bundle**（保持 39 技能矩阵不变）。
+- 门禁：`verify-official-units` **37/37**；`sweep-all` 全绿（verifier 38→**39**，`node --check` 13/13）。
+
+### 下一批入口（P6 · #13 翻转/碎裂动画）
+
+1. `js/coin-bar.js` 的 CSS 字符串里加 `@keyframes cb-flip` / `cb-shatter`（**运行时注入的 `<style>`，
+   零 `style="..."`**；verify-styles 对 coin-bar 的预算是 0）。
+2. 硬币条渲染时给正/反面切换加错峰延迟（`animation-delay` 只能写在 CSS 类上，不能写行内）。
+3. `verify-coin-bar` 增断言：动画类名存在、`@keyframes` 存在、不新增行内样式。
+4. ⚠ 视觉仍需用户截图验收（B 协议）。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
