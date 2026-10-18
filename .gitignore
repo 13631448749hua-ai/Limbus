@@ -13,3 +13,11 @@ Desktop.ini
 *.bak
 *.bak-*
 .dsh-battle-test/domenv/
+
+# ── 官方资源接入（P0/P4）──────────────────────────────
+# 全量素材（约 250MB）：本机按需用 import-assets.mjs --profile=full 生成，不入库
+assets/official/full/
+# 抽取中间产物
+data/official/.tmp/
+data/official/.tmp-*/
+data/official/diff/
