@@ -37,7 +37,34 @@
   .cb-coin.indestructible::before { content:"✦"; position:absolute; top:-8px; right:-5px;
                                     color:#7fd4ff; font-size:.7rem; z-index:2; }
   .cb-coin .cb-i { position:absolute; bottom:-13px; left:50%; transform:translateX(-50%);
-                   font-size:.58rem; color:#9a9ab8; white-space:nowrap; }`;
+                   font-size:.58rem; color:#9a9ab8; white-space:nowrap; }
+
+  /* ★★★ P6 (#13): 翻转 / 碎裂动画 ★★★
+     全部写在**运行时注入的 <style>** 里 —— verify-styles 对 coin-bar 的行内样式预算是 0，
+     所以错峰延迟只能用 :nth-child 写死，绝不写行内动画延迟。 */
+  @keyframes cb-flip { from { transform: rotateY(180deg) scale(.86); opacity:.12; }
+                       to   { transform: rotateY(0deg)   scale(1);   opacity:1; } }
+  @keyframes cb-flip-tails { from { transform: rotateY(-180deg) scale(.86); opacity:.12; }
+                             to   { transform: rotateY(0deg)    scale(1);   opacity:1; } }
+  @keyframes cb-shatter-in { 0% { opacity:0; transform:scale(1.4); }
+                             60% { opacity:1; transform:scale(1); }
+                             100% { opacity:1; transform:scale(1); } }
+  .cb-coin img { animation: cb-flip .34s cubic-bezier(.2,.7,.3,1) both;
+                 transform-origin:50% 50%; backface-visibility:hidden; }
+  .cb-coin.tails img { animation-name: cb-flip-tails; }
+  .cb-coin.shatter::after { animation: cb-shatter-in .45s ease-out both; }
+  /* 错峰：第 2~8 枚顺延 50ms —— 只用 nth-child，不碰行内样式 */
+  .cb-group .cb-coin:nth-child(2) img { animation-delay:.05s; }
+  .cb-group .cb-coin:nth-child(3) img { animation-delay:.10s; }
+  .cb-group .cb-coin:nth-child(4) img { animation-delay:.15s; }
+  .cb-group .cb-coin:nth-child(5) img { animation-delay:.20s; }
+  .cb-group .cb-coin:nth-child(6) img { animation-delay:.25s; }
+  .cb-group .cb-coin:nth-child(7) img { animation-delay:.30s; }
+  .cb-group .cb-coin:nth-child(8) img { animation-delay:.35s; }
+  /* 无障碍：系统要求减少动态效果时全部关掉（不看动画也要能读硬币朝向） */
+  @media (prefers-reduced-motion: reduce) {
+    .cb-coin img, .cb-coin.shatter::after { animation: none; }
+  }`;
 
   function ensureStyle() {
     if (document.getElementById('coin-bar-style')) return;

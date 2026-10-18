@@ -203,5 +203,26 @@ console.log('\n=== ⑧ 清空生命周期（P5）===');
   check('clearCombatLog 清空 #coin-bar', bar().innerHTML === '', JSON.stringify(bar().innerHTML.slice(0, 30)));
 }
 
+console.log('\n=== ⑨ 翻转/碎裂动画（P6）===');
+{
+  // 动画全部写在运行时注入的 CSS 模板串里 —— 直接读源码断言，DOM 侧只验"没有新增行内样式"。
+  const src = fs.readFileSync('js/coin-bar.js', 'utf8');
+  check('存在 @keyframes cb-flip（正面翻转）', /@keyframes\s+cb-flip\s*\{/.test(src));
+  check('存在 @keyframes cb-flip-tails（反面反向翻转）', /@keyframes\s+cb-flip-tails\s*\{/.test(src));
+  check('存在 @keyframes cb-shatter-in（碎裂淡入）', /@keyframes\s+cb-shatter-in\s*\{/.test(src));
+  check('.cb-coin img 绑定翻转动画', /\.cb-coin img\s*\{[^}]*animation:\s*cb-flip/.test(src));
+  check('.cb-coin.tails 用反向翻转', /\.cb-coin\.tails img\s*\{\s*animation-name:\s*cb-flip-tails/.test(src));
+  check('.cb-coin.shatter::after 绑定碎裂动画', /\.cb-coin\.shatter::after\s*\{[^}]*animation:\s*cb-shatter-in/.test(src));
+  const stagger = (src.match(/nth-child\([2-8]\) img\s*\{\s*animation-delay/g) || []).length;
+  check('错峰延迟用 :nth-child(2..8) 写死（7 条，不占行内样式预算）', stagger === 7, String(stagger));
+  check('尊重 prefers-reduced-motion（关掉动画）', /prefers-reduced-motion:\s*reduce/.test(src));
+  check('coin-bar.js 无任何行内 style 属性', !/\sstyle\s*=\s*"/.test(src));
+  // 渲染结果仍是单层 .cb-coin，且不带行内样式（P5 的 30 条依赖这个结构）
+  window.coinVisualRecord({ unit: 'x', coins: [{ side: 'heads', type: 'red', shatter: true }] });
+  const html = bar().innerHTML;
+  check('渲染结果仍是单层 .cb-coin 且无 style=', html.includes('class="cb-coin') && !/\sstyle\s*=/.test(html),
+    html.slice(0, 90));
+}
+
 console.log(`\n${results.every(Boolean) ? 'ALL CHECKS PASSED' : 'SOME CHECKS FAILED'} (${results.filter(Boolean).length}/${results.length})`);
 process.exitCode = results.every(Boolean) ? 0 : 1;

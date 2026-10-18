@@ -370,8 +370,8 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P7** | #12 通道泛化 + 自定义状态积木 | ✅ 完成（`47506b7`，verify-status-blocks **34/34**，verifier 36→37） |
 | **P8** | #12 恐慌适配层 + 积木 UI | ✅ 完成（`5333670`，verify-panic-blocks **41/41**，28 条内置×两档往返 56/56） |
 | **P3a-d** | 201 人格分批生成（**实际 B1 49 / B2 47 / B3 52 / B4 48**，5 个 link 已跳过） | ✅ 完成（verify-official-units **37/37**，四批逐批过门禁） |
-| **P6** | #13 翻转/碎裂动画 | ⬜ 下一批 |
-| **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ |
+| **P6** | #13 翻转/碎裂动画 | ✅ 完成（verify-coin-bar 30→**40**） |
+| **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ 下一批 |
 | **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
 
 **门禁现状（P3 后）**：`node --check 13/13` · eslint `0 error` · verifier **39/39** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
@@ -466,13 +466,26 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
   但**不加入任何 verifier 的 bundle**（保持 39 技能矩阵不变）。
 - 门禁：`verify-official-units` **37/37**；`sweep-all` 全绿（verifier 38→**39**，`node --check` 13/13）。
 
-### 下一批入口（P6 · #13 翻转/碎裂动画）
+### P6 已完成（2026-10-18）：硬币翻转 / 碎裂动画
 
-1. `js/coin-bar.js` 的 CSS 字符串里加 `@keyframes cb-flip` / `cb-shatter`（**运行时注入的 `<style>`，
-   零 `style="..."`**；verify-styles 对 coin-bar 的预算是 0）。
-2. 硬币条渲染时给正/反面切换加错峰延迟（`animation-delay` 只能写在 CSS 类上，不能写行内）。
-3. `verify-coin-bar` 增断言：动画类名存在、`@keyframes` 存在、不新增行内样式。
-4. ⚠ 视觉仍需用户截图验收（B 协议）。
+- `js/coin-bar.js` 的 CSS 模板串新增 `@keyframes cb-flip` / `cb-flip-tails`（反面从 -180° 翻起）/
+  `cb-shatter-in`（碎裂纹路淡入），`prefers-reduced-motion: reduce` 时全部关闭。
+- **错峰延迟只用 `.cb-group .cb-coin:nth-child(2..8) img { animation-delay }` 写死 7 条**
+  —— coin-bar 的行内样式预算是 0，`style="animation-delay:..."` 一律不允许。
+- `verify-coin-bar` **30 → 40/40**（新增：3 个 keyframes、3 条绑定、7 条错峰、无障碍、零行内、单层结构）。
+- ⚠ 视觉仍需用户截图验收（B 协议；本轮无浏览器自动化能力）。
+
+### 下一批入口（P4 · 官方素材入库）
+
+1. `tools/official/import-assets.mjs`：遍历 `assets/static_data` 同级素材目录，
+   **按 magic bytes 判真实格式**（11424 个 `.png` 里 10470 个实际是 WebP，不转码），
+   复制到 `assets/official/core`（portrait + skill_icon + status_icon + 技能框，约 20–30MB）
+   或 `assets/official/full`（本机副本，约 250MB，`.gitignore` 忽略）。
+2. 写 `assets/official/manifest.json`：`{key,path,mime,bytes,sha256,aliases}`；`coin-crimson-tails.png`
+   与 `coin-shatter-red.png` md5 相同 → 合并为一条 + alias。
+3. `js/official-assets.js`（生成物）：`window.OFFICIAL_ASSETS` 索引，页面用它的路径，别硬编码。
+4. `verify-official-assets.mjs`：数量/去重/sha256 抽样/路径存在/core 与 full 不互相引用。
+5. ⚠ 写盘前缀白名单校验，源目录只 readdir/readFile；先 `--dry-run` 统计再真拷。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
