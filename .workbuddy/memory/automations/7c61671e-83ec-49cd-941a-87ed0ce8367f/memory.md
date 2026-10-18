@@ -15,3 +15,13 @@
 - 收尾门禁：`node --check 13/13` · eslint 0 error · verifier 39/39 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
 - 停止原因：上下文余量不足，主动停在完整批次边界（未开 P4）。
 - 下一轮入口：`AGENT_HANDOFF §3.13` 的「下一批入口（P4 · 官方素材入库）」；P4 完成后仅剩 P9 长尾。
+## 2026-10-18 第二轮（自动化续跑）
+
+- 开场基线：sweep-all 全绿（verifier 40/40）。
+- 推进 2 批，各自过门禁后提交：
+  - **P4** 官方素材入库 + 立绘接入 → `48c89f9`（+`chore` 排除 full manifest），verify-official-assets 47/47（verifier 40）
+    core 1338 文件/19.9MB，full 10653 文件/192.8MB（gitignore）
+  - **P9a** EGO 只读目录 → `5191be2`，verify-official-ego 24/24（verifier 41）
+- 收尾门禁：`node --check 14/14` · eslint 0 error · verifier 41/41 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 停止原因：剩余 P9b（script-map 1338 个脚本名）/ P9c（被动逐条）需要 Wiki 逐条取证，本轮不再开新批以免半成品。
+- 下一轮入口：`AGENT_HANDOFF §3.13` 的「下一批入口（P9b · script-map 扩容）」。
