@@ -346,6 +346,80 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 
 ---
 
+## 3.13 官方资源接入（2026-10-18 启动 · 长期分批任务）
+
+**计划文件**：`C:\Users\86135\.workbuddy\plans\swift-aurora-einstein-6wFN3r9J.md`
+**数据源（只读）**：`F:\各个版本的limbussim\①主程序-免解压版（推荐）\_internal\assets`
+**管线说明**：`OFFICIAL_IMPORT.md`（表族统计 / 陷阱 / 覆盖率 / id 锚点）
+
+### 用户已定决策
+全量数据 + 全量素材入库；**一次性导入 201 人格**；恐慌积木走**适配层**（句子像 Wiki）。
+
+### 批次进度
+
+| 批 | 内容 | 状态 |
+|---|---|---|
+| **P5** | #13 硬币条容器修正 + 生产者接线 | ✅ 完成（`2efddc5`，verify-coin-bar 17→**30**） |
+| **P0** | 官方数据抽取 + manifest + 混乱阈值取证 | ✅ 完成（`5087c14`，verify-official-manifest **11/11**） |
+| **P1** | 名称映射 + link + unresolved 台账 | ✅ 完成（`26b814a`，verify-official-names **22/22**） |
+| **P2** | localStorage 分层 + 官方单位隔离 | ⬜ 下一批 |
+| **P7** | #12 通道泛化 + 自定义状态积木 | ⬜ |
+| **P8** | #12 恐慌适配层 + 积木 UI | ⬜ |
+| **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ |
+| **P6** | #13 翻转/碎裂动画 | ⬜ |
+| **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ |
+| **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
+
+**门禁现状**：`node --check 11/11` · eslint `0 error` · verifier **35/35** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+
+### P0 关键结论（★ 已取证，不要再重新怀疑）
+
+**官方 `breakSection.sectionList` = 最大 HP 百分比。**
+决定性证据：`10512 默尔索 拇指` → hp `82 + 2.82×60 = 251`，`sectionList:[65]` → `251×65% ≈ 163`，
+与项目现有 `staggerThresholds: "163"` **完全吻合**。另核 10212→134 ✓ / 11112→146,84,42（项目 147,84,42）/ 10411→138,74（项目 136,73）。
+
+```js
+maxHp = Math.round(baseHp + hpGrowth * 60);
+thresholds = sectionList.map(p => Math.round(maxHp * p / 100)).sort((a,b)=>b-a).join(', ');
+// sectionList:[0] → 无混乱阈值（12 个人格）
+```
+
+### ⚠ 已登记的数据差异（P2/P3 时处理）
+
+**鸿璐 10616 面板与官方不符**：项目 `74 / 2.5 / 0 / 4-7` vs 官方 `82 / 2.82 / 2 / 3-7`；
+阈值项目 `"179, 90"` vs 官方 `[70,40,20] → 176/100/50`。高度疑似人工估值旧数据。
+已写入 `data/official/maps/link.json` 的 `mismatch:true`，**未擅自改动引擎数据**。
+
+### 产物与命令
+
+```bash
+node tools/official/extract.mjs --dry-run|--verify|--force   # 数据抽取（幂等 sourceHash）
+node tools/official/build-names.mjs [--check]                # 名称映射 + unresolved
+node .dsh-battle-test/verify-official-manifest.mjs           # 11/11
+node .dsh-battle-test/verify-official-names.mjs              # 22/22
+```
+
+- `data/official/tables/`：11 表族（personality 389 / personality-skill 922 / personality-passive 202 /
+  passive 2666 / ego 125 / ego-skill 228 / ego-gift 736 / buff 2071 / panic-buff 121 / battle-effect 253 / misc 44661）
+- `data/official/maps/`：`names.auto.json`(188) / `names.manual.json`(13 缺口) / `link.json`(7 预设，5 命中)
+- `data/official/unresolved.json`：技能无名 922 / 被动无效果体 665 / panicType 仅 9999,9994
+
+### 下一批入口（P2）
+
+1. `core_logic.js:1876 saveData()` 拆三份：主库（非官方）/ `lc_sim_official_overrides_v1` / `lc_sim_official_hidden_v1`，
+   `safeSet` 捕获 `QuotaExceededError` 并告警。
+2. `applyExtraUnitWikiFixes()`（`:1338`）与 `seedSpBaseRules()` 开头过滤 `_src === 'official'` ——
+   否则 `/罗佳/`、`/鸿[璐路]/` 会把预设专属接线注入到 201 个官方人格。
+3. `migrateOfficialStorage()` 幂等迁移 + `deleteUnit` 写墓碑。
+4. 新增 `.dsh-battle-test/verify-official-storage.mjs`；**现有 35 个 verifier 必须全绿**。
+
+### 教训（本轮新增）
+- **不要用「面板数值巧合」当 id 映射证据**：我一开始把 `10606` 当成默尔索（其实是鸿璐 W公司），
+  真正的默尔索拇指是 `10512`。映射必须靠"名称 + 面板 + 阈值"三重核对。
+- `static_data` 的 `.png` 后缀不可信（11424 张里 10470 张实际是 WebP），P4 必须按 magic bytes 判格式。
+
+---
+
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 
 ### 4.1 通道可用性（2026-09-13 实测）
