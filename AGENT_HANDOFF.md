@@ -372,9 +372,11 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P3a-d** | 201 人格分批生成（**实际 B1 49 / B2 47 / B3 52 / B4 48**，5 个 link 已跳过） | ✅ 完成（verify-official-units **37/37**，四批逐批过门禁） |
 | **P6** | #13 翻转/碎裂动画 | ✅ 完成（verify-coin-bar 30→**40**） |
 | **P4** | 官方素材入库（core 入库 / full 本机） | ✅ 完成（verify-official-assets **47/47**；core 19.9MB / full 192.8MB） |
-| **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ 下一批 |
+| **P9a** | 长尾 · EGO catalog（只读目录） | ✅ 完成（verify-official-ego **24/24**，121 条 / 侵蚀 104） |
+| **P9b** | 长尾 · script-map 扩容（1338 个脚本名） | ⬜ 下一批 |
+| **P9c** | 长尾 · 被动逐条（202 条 passiveRefs） | ⬜ |
 
-**门禁现状（P4 后）**：`node --check 14/14` · eslint `0 error` · verifier **40/40** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9a 后）**：`node --check 14/14` · eslint `0 error` · verifier **41/41** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -495,15 +497,28 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
   无孤儿、别名一致、js 索引与 manifest 一致、不引用 full、只读源守卫、UI 接入真实调用）。
   `sweep-all` 全绿（verifier 39→**40**，`node --check` 14/14）。
 
-### 下一批入口（P9 · 长尾）
+### P9a 已完成（2026-10-18）：EGO 只读目录
 
-1. **script-map 扩容**：`data/official/unresolved.json.scripts` 现有 **1338 个 scriptName**（按频次排序）。
-   取数：灰机 `api.php` + `expandtemplates` 的 `{{ask}}`（见 §4），或直接用 `buff.txt` 的 `ability` 字段；
-   **只有 `status:'approved'` 且带 `evidence` 的映射才准生成 effects**，其余继续留台账。
-2. **被动逐条**：`personality-passive.json` 只有 passiveID、`passive.txt` 只有触发条件没有效果体
+- **`tools/official/build-ego-catalog.mjs`** → `data/official/index/ego.catalog.json`（156KB）
+  - **121 条有效 EGO**（原始 125 − 4 条 `ego-empty-a1c10p1.txt` 空壳占位；空壳登记 `unresolved.emptyRecords`，不静默丢）
+  - 类型分布 ZAYIN 27 / TETH 34 / HE 40 / WAW 20
+  - 每条：`characterId` / `egoType` / 9 项属性抗性 / 所需罪孽资源 / 侵蚀区间 / 觉醒技能壳（威力/硬币/容量/理智消耗/修正值）
+  - **侵蚀技能 104 条**：官方表里**没有**反向字段 → 只能按 skillId 前 5 位对齐 egoId，
+    **每条显式标 `inferred:true`**（verifier 断言该标记），绝不伪装成事实。
+  - 5 条（`ego-a1c9p3` 联动）官方本身缺 `attributeResistList` → 保留空对象 + 登记 `unresolved.incompleteResist`，
+    **不补值**。
+- 只读目录：**不导入为可战斗单位**（引擎没有 EGO 槽），断言 `_src:'ego'` 在 js 里零出现、EGO id 与人格 id 无重叠。
+- 门禁：`verify-official-ego` **24/24**；`sweep-all` 全绿（verifier 40→**41**）。
+
+### 下一批入口（P9b · script-map 扩容）
+
+1. 台账：`data/official/unresolved.json.scripts` 现有 **1338 个 scriptName**（按 4810 次引用降序）。
+2. 取数通道（见 §4）：`WebFetch` → `api.php?action=expandtemplates&format=xml` 的 `{{ask}}`；
+   或先读 `data/official/tables/buff.json` 的 `list[].ability`（2071 条 buff 的能力名）。
+3. **门槛**：只有 `status:'approved'` 且写了 `evidence`（Wiki 原文/字段路径）的映射才准生成 effects；
+   生成后必须 `build-units.mjs` 重跑 + `verify-official-units` + `sweep-all`。
+4. P9c（被动）另起：`personality-passive.json` 只有 passiveID、`passive.txt` 只有触发条件没有效果体
    → 必须逐条读 Wiki 人格页「被动」段，产出 `data/official/maps/passive-effects.json`。
-3. **EGO catalog**：`ego.json`(125) + `ego-skill.json`(228) 目前只抽未用，可先做只读目录页/索引。
-4. 每完成一类，跑 `build-units.mjs` 重新生成 + `verify-official-units` + `sweep-all`。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
