@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-10-18T13:43:11.575Z",
+ "counts": {
+  "realPersonalities": 201,
+  "named": 188,
+  "unnamed": 13
+ },
+ "names": [
+  {
+   "officialId": 10315,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400025,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400026,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400027,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400028,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400029,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400030,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400031,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400032,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400033,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400034,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400035,
+   "reason": "Wiki 数据页无该 id"
+  },
+  {
+   "officialId": 400036,
+   "reason": "Wiki 数据页无该 id"
+  }
+ ],
+ "skillsWithoutName": {
+  "total": 922,
+  "note": "官方表无本地化文本 ⇒ 首版用「技能 #<id>」占位"
+ },
+ "passivesWithoutEffect": {
+  "total": 665,
+  "note": "被动表只有 passiveID，没有效果体 ⇒ 0% 可自动，只入 passiveRefs"
+ },
+ "panicTypes": {
+  "note": "官方 panicType 取值只有 9999/9994，不是 PANIC_TYPES 语义 ⇒ 一律留空",
+  "distinct": [
+   9999,
+   9994
+  ]
+ },
+ "linkIssues": []
+}
