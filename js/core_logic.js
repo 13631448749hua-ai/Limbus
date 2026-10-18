@@ -1215,6 +1215,10 @@ db.forEach(u => u.skills.forEach(s => { s.coins.forEach(c => { if(c.coinPower===
 //     Wiki 1091303「友方阵亡失去理智值受下限保护」), 其余减少/增加来源不在白名单内, 属预期。
 window.seedSpBaseRules = function(unit) {
     if (!unit || unit.type === 'ABNO') return false;
+    // ★★★ P2 官方单位隔离 (2026-10-18) ★★★
+    //   官方 201 人格的理智值规则由 mentalConditionInfo 单独生成 (P3 随 units_official.js 落地),
+    //   不能套用这里写死的「六预设标准组」—— 否则 201 个官方人格全部凭空获得 +10 拼点胜利回蓝。
+    if (unit._src === 'official') return false;
     if (unit._spBaseSeeded) return false;
     unit._spBaseSeeded = true;
     const rules = [
@@ -1256,6 +1260,10 @@ window.seedSpBaseRules = function(unit) {
 };
 
 window.loadData = function() {
+    // ★★★ P2 幂等迁移 (2026-10-18) ★★★
+    //   旧存档把官方单位混在主键里 (未来 P3 导入后也会出现"用户手改存档") → 先剥离到覆盖层,
+    //   再把主键重写成"仅非官方单位"。无官方单位时是一次 no-op (直接返回 0), 不写盘。
+    if (window.migrateOfficialStorage) window.migrateOfficialStorage();
     try {
         const u = localStorage.getItem('lc_sim_units_v40'); 
         window.unitDatabase = u ? JSON.parse(u) : window.createDefaultDB();
@@ -1316,6 +1324,12 @@ window.loadData = function() {
             }
         });
     }
+    // ★ P2 预设 → 官方 id 锚点 (必须在 mergeOfficialUnits 之前: 否则基线里 id=10616 的官方鸿璐会被重复导入)
+    if (window.stampPresetOfficialIds) window.stampPresetOfficialIds();
+    // ★★★ P2 官方单位合并 (2026-10-18) ★★★
+    //   顺序必须在 EXTRA_DEFAULT_UNITS 之后 —— 鸿璐/橘雪莉要先在库里占位, 基线里 id=10616 的
+    //   官方鸿璐才会被"已被预设锚定"判据跳过, 不然会出现两个鸿璐。
+    if (window.mergeOfficialUnits) window.mergeOfficialUnits();
     if(window.refreshStatusTypes) window.refreshStatusTypes();
     // ★★★ 追加人格的 Wiki 校正 (必须在合并之后 —— createDefaultDB() 里拿不到 EXTRA_DEFAULT_UNITS) ★★★
     if (window.applyExtraUnitWikiFixes) window.applyExtraUnitWikiFixes();
@@ -1324,6 +1338,8 @@ window.loadData = function() {
     // ★★★ #34 理智值规则种子 (Wiki《理智值》基础条件组 → unit.spRules), 幂等 ★★★
     if (window.seedSpBaseRules) window.unitDatabase.forEach((u) => window.seedSpBaseRules(u));
     window.unitDatabase.forEach(u => window.calculateStats(u));
+    // ★ P2: 计算完派生属性后再给官方基线拍指纹（顺序错了会把 maxHp 当成"用户改动"）
+    if (window.snapshotOfficialBaseline) window.snapshotOfficialBaseline();
 }
 
 // ★★★ Wiki《鸿璐Cinq协会东部3科》(pageid 76458) 4阶 校正 ★★★
@@ -1336,7 +1352,13 @@ window.loadData = function() {
 //   "自身呼吸法 + 目标**燃烧**"(目标身上通常没有呼吸法, 所以原条件实际等价于只看自身强度)。
 //   幂等: 每次 loadData 都会重设同样的值。
 window.applyExtraUnitWikiFixes = function() {
-    const list = window.unitDatabase || [];
+    // ★★★ P2 官方单位隔离 (2026-10-18) ★★★
+    //   本函数通篇按**名字正则**全库过滤 (`/罗佳/`、`/鸿[璐路]/`、`/^奥提斯/`…) 并注入预设专属接线
+    //   (深泪/誓约/天退星刀/插翅虎…)。导入 201 个官方人格后, 17 个罗佳会全部被 `applyRodyaTearWiring`
+    //   污染、每个官方默尔索都会吃「插翅虎」豁免。
+    //   ⇒ 只对**非官方**单位执行。官方单位仅由 units_official.js 的生成数据描述。
+    //   ⚠ 注意: 既有 5 个预设虽然带 officialId (link 锚点), 但 _src 不是 'official' —— 它们仍然照常校正。
+    const list = (window.unitDatabase || []).filter((u) => u && u._src !== 'official');
     // ⚠ 预设里写的是「鸿**路**」, Wiki 用的是「鸿**璐**」—— 两种都匹配, 否则会静默失配
     const honglu = list.find((u) => /鸿[璐路]/.test(u.name || ''));
     // ⚠⚠ 原实现在这里直接 `return` —— 一旦列表里没有鸿璐(例如只加载 core_logic 的回归脚本),
@@ -1873,7 +1895,238 @@ window.migrateStatusAxes = function() {
     if (changed && window.saveStatusData) window.saveStatusData();
 }
 
-window.saveData = function() { localStorage.setItem('lc_sim_units_v40', JSON.stringify(window.unitDatabase)); }
+// ===============================================
+// ★★★ P2 存储分层 + 官方单位隔离 (2026-10-18) ★★★
+//   问题: saveData() 原先把**整个** unitDatabase 序列化进 lc_sim_units_v40。导入 201 个官方人格
+//   (每个带 4~5 个技能 + 硬币 + 效果) 后体积必超 5MB 配额 → setItem 抛 QuotaExceededError →
+//   原实现没有任何 try/catch ⇒ **静默丢失全部存档**(用户改的东西全部回到上一次成功写入的状态)。
+//   方案: 拆三个键
+//     lc_sim_units_v40               主库 = 只存**非官方**单位 (7 预设 + 用户自建)
+//     lc_sim_official_overrides_v1   覆盖层 = 只存**与基线不同的**官方单位 (用户改过/新增)
+//     lc_sim_official_hidden_v1      墓碑   = 被用户删掉的官方 officialId
+//   基线由 js/units_official.js (P3) 提供 window.OFFICIAL_UNIT_BASELINE; 基线缺失时(P2 阶段)
+//   覆盖层退化为"库里所有官方单位" —— 行为仍然正确, 只是体积不最优。
+//   写盘一律走 safeSetItem: 配额不足时**报错 + 广播事件**, 绝不静默。
+// ===============================================
+window.OFFICIAL_STORAGE_KEYS = {
+    main: 'lc_sim_units_v40',
+    overrides: 'lc_sim_official_overrides_v1',
+    hidden: 'lc_sim_official_hidden_v1',
+    migrated: 'lc_sim_official_migrated_v1'
+};
+window.officialHiddenIds = Array.isArray(window.officialHiddenIds) ? window.officialHiddenIds : [];
+
+window.isOfficialUnit = function(u) { return !!(u && u._src === 'official'); };
+window.officialUnitId = function(u) {
+    if (!u) return null;
+    if (u.officialId !== undefined && u.officialId !== null) return String(u.officialId);
+    if (u._officialId !== undefined && u._officialId !== null) return String(u._officialId);
+    return null;
+};
+// 官方基线(P3 生成物)；接受 数组 或 {units:[...]} 两种形态
+window.officialBaselineList = function() {
+    const b = window.OFFICIAL_UNIT_BASELINE;
+    if (!b) return null;
+    if (Array.isArray(b)) return b;
+    if (Array.isArray(b.units)) return b.units;
+    return null;
+};
+
+// ★ 统一写盘口: 配额不足不再静默
+window.safeSetItem = function(key, value, meta) {
+    const text = String(value == null ? '' : value);
+    try {
+        localStorage.setItem(key, text);
+        return true;
+    } catch (err) {
+        const name = err && err.name;
+        const code = err && err.code;
+        const quota = name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || code === 22 || code === 1014;
+        const info = { key: key, chars: text.length, kb: Math.round(text.length / 1024), quota: !!quota,
+                       message: err && err.message, meta: meta || null };
+        window.__storageQuotaError = info;
+        console.error('[storage] 写入失败 ' + key + '（约 ' + info.kb + ' KB）: ' + (err && err.message) +
+                      (quota ? ' —— 已超出 localStorage 配额，请先导出备份' : ''));
+        try {
+            if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+                window.dispatchEvent(new window.CustomEvent('lc-storage-error', { detail: info }));
+            }
+        } catch { /* 非浏览器环境忽略 */ }
+        return false;
+    }
+};
+
+window.storageGetJSON = function(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const v = JSON.parse(raw);
+        return v == null ? fallback : v;
+    } catch { return fallback; }
+};
+
+// 把「整库」拆成 主库 / 覆盖层。与基线完全一致(baseline 的 JSON 快照相等)的官方单位不入盘。
+window.splitUnitsForStorage = function(units) {
+    const list = Array.isArray(units) ? units : [];
+    const baseline = window.officialBaselineList();
+    const snap = window._officialBaselineSnap;
+    const baseSnap = new Map();
+    (baseline || []).forEach((b) => {
+        const id = window.officialUnitId(b);
+        if (id) baseSnap.set(id, JSON.stringify(b));
+    });
+    const main = [], overrides = [];
+    list.forEach((u) => {
+        if (!window.isOfficialUnit(u)) { main.push(u); return; }
+        const id = window.officialUnitId(u);
+        if (!id) { main.push(u); return; }          // 无 id 锚点的官方单位属异常数据, 保守留主库
+        const cur = JSON.stringify(u);
+        // 优先用"跑过 calculateStats 的基线指纹"(见 snapshotOfficialBaseline), 否则退回原始基线比对
+        if (snap && snap.has(id)) { if (snap.get(id) === cur) return; }
+        else if (baseSnap.has(id) && baseSnap.get(id) === cur) return;
+        overrides.push(u);
+    });
+    return { main: main, overrides: overrides };
+};
+
+window.saveOfficialHidden = function() {
+    return window.safeSetItem(window.OFFICIAL_STORAGE_KEYS.hidden,
+        JSON.stringify(window.officialHiddenIds || []), { kind: 'hidden' });
+};
+window.hideOfficialUnit = function(id) {
+    if (id === undefined || id === null) return false;
+    const key = String(id);
+    if (!Array.isArray(window.officialHiddenIds)) window.officialHiddenIds = [];
+    if (window.officialHiddenIds.indexOf(key) < 0) window.officialHiddenIds.push(key);
+    window.saveOfficialHidden();
+    return true;
+};
+
+// ★ 幂等迁移: 旧存档(主键里混着官方单位) → 主库剥离 + 覆盖层合并
+window.migrateOfficialStorage = function() {
+    const keys = window.OFFICIAL_STORAGE_KEYS;
+    const raw = window.storageGetJSON(keys.main, null);
+    if (!Array.isArray(raw)) return 0;                       // 无存档 / 形态异常 → no-op
+    const off = raw.filter((u) => window.isOfficialUnit(u));
+    if (!off.length) return 0;                               // 已迁移过 → no-op(不写盘)
+
+    const main = raw.filter((u) => !window.isOfficialUnit(u));
+    const ov = window.storageGetJSON(keys.overrides, []);
+    const merged = Array.isArray(ov) ? ov.slice() : [];
+    const have = new Set(merged.map((u) => window.officialUnitId(u)).filter(Boolean));
+    const parts = window.splitUnitsForStorage(off);
+    parts.overrides.forEach((u) => {
+        const id = window.officialUnitId(u);
+        if (!id || have.has(id)) return;
+        merged.push(u);
+        have.add(id);
+    });
+    window.safeSetItem(keys.overrides, JSON.stringify(merged), { kind: 'migrate-overrides', units: merged.length });
+    window.safeSetItem(keys.main, JSON.stringify(main), { kind: 'migrate-main', units: main.length });
+    window.safeSetItem(keys.migrated, String(Date.now()), { kind: 'migrate-flag' });
+    console.log('[storage] 迁移完成: 主库剥离官方单位 ' + off.length + ' 个 → 覆盖层新增 ' +
+                parts.overrides.length + ' 个（其余与基线一致，由基线重建）');
+    return off.length;
+};
+
+// ★ 既有 7 预设 ↔ 官方人格 id（P1 取证结论 data/official/maps/link.json，逐条证据见该文件）
+//   作用: ① 让 P3 生成时"命中者不再导入"，避免出现两个鸿璐；
+//         ② 给预设单位打 officialId 以便对照官方面板（不改手写数据）。
+//   只打锚点，**不写面板** —— 鸿璐 10616 的面板差异仍待用户裁决（link.mismatch=true）。
+window.PRESET_OFFICIAL_LINKS = [
+    { name: '浮士德 黑兽-卯魁首', officialId: 10212 },
+    { name: '良秀 黑兽-卯', officialId: 10411 },
+    { name: '奥提斯 黑兽-卯', officialId: 11112 },
+    { name: '罗佳 泪锋之剑 EGO', officialId: null },
+    { name: '默尔索 拇指东部指挥官 IIII', officialId: 10512 },
+    // ⚠ 预设名用的是「鸿**路**」（units_honglu.js:34），link.json 写的是「鸿**璐**」——以实际预设名为准
+    { name: '鸿路 东部5协会3科 科长', officialId: 10616 },
+    { name: '魔女岛的魔女 橘雪莉', officialId: null }
+];
+// 幂等: 已有 officialId 不覆盖（用户可能手动改过锚点）
+window.stampPresetOfficialIds = function(db) {
+    const list = db || window.unitDatabase || [];
+    let n = 0;
+    (window.PRESET_OFFICIAL_LINKS || []).forEach((link) => {
+        if (link.officialId === null || link.officialId === undefined) return;
+        const u = list.find((x) => x && x.name === link.name && x._src !== 'official');
+        if (!u) return;
+        if (u.officialId === undefined || u.officialId === null) { u.officialId = link.officialId; n++; }
+    });
+    return n;
+};
+// ★ 基线指纹: "与基线一致就不落盘"必须排除 calculateStats 产生的派生字段。
+//   calculateStats 会往单位上写 maxHp 等计算值, 若直接和原始基线 JSON 比, 每个官方单位都会"看起来被改过"
+//   → 201 个单位全进覆盖层, 分层就白做了。
+//   做法: 取一份基线副本, 对它跑同样的 calculateStats, 记下指纹 (officialId → JSON)。
+//   每轮 loadData 结束(calculateStats 之后)调用, 幂等、不写盘。
+window.snapshotOfficialBaseline = function() {
+    const map = new Map();
+    (window.officialBaselineList() || []).forEach((b) => {
+        const id = window.officialUnitId(b);
+        if (!id) return;
+        try {
+            const probe = JSON.parse(JSON.stringify(b));
+            if (window.calculateStats) window.calculateStats(probe);
+            map.set(id, JSON.stringify(probe));
+        } catch { /* 单条异常不影响其它 */ }
+    });
+    window._officialBaselineSnap = map;
+    return map.size;
+};
+
+// ★ 合并: 基线 → 覆盖层 → 剔除墓碑。既有的预设(按 officialId 锚定)优先, 不重复导入。
+window.mergeOfficialUnits = function(db) {
+    const keys = window.OFFICIAL_STORAGE_KEYS;
+    const list = db || window.unitDatabase || [];
+    const hidden = window.storageGetJSON(keys.hidden, []);
+    window.officialHiddenIds = (Array.isArray(hidden) ? hidden : []).map(String);
+    const hiddenSet = new Set(window.officialHiddenIds);
+
+    // 已占用的 officialId(含 5 个手写预设) → 基线不再重复导入
+    const taken = new Set();
+    list.forEach((u) => { const id = window.officialUnitId(u); if (id) taken.add(id); });
+
+    let added = 0, overridden = 0;
+    (window.officialBaselineList() || []).forEach((b) => {
+        const id = window.officialUnitId(b);
+        if (!id || hiddenSet.has(id) || taken.has(id)) return;
+        list.push(JSON.parse(JSON.stringify(b)));
+        taken.add(id);
+        added++;
+    });
+
+    const ov = window.storageGetJSON(keys.overrides, []);
+    (Array.isArray(ov) ? ov : []).forEach((o) => {
+        const id = window.officialUnitId(o);
+        if (!id || hiddenSet.has(id)) return;
+        const idx = list.findIndex((u) => window.officialUnitId(u) === id);
+        if (idx >= 0) { list[idx] = o; overridden++; }
+        else { list.push(o); taken.add(id); added++; }
+    });
+    if (added || overridden) console.log('[storage] 官方单位合并: 新增 ' + added + ' / 覆盖 ' + overridden +
+                                          ' / 墓碑 ' + hiddenSet.size);
+    return { added: added, overridden: overridden, hidden: hiddenSet.size };
+};
+
+window.saveData = function() {
+    const keys = window.OFFICIAL_STORAGE_KEYS;
+    const parts = window.splitUnitsForStorage(window.unitDatabase);
+    const okMain = window.safeSetItem(keys.main, JSON.stringify(parts.main), { kind: 'main', units: parts.main.length });
+    const okOv = window.safeSetItem(keys.overrides, JSON.stringify(parts.overrides), { kind: 'overrides', units: parts.overrides.length });
+    const okHidden = window.saveOfficialHidden();
+    return okMain && okOv && okHidden;
+};
+
+// ★ "恢复默认"必须清掉**全部四个键** —— 只清主库的话, 覆盖层/墓碑会把官方单位再带回来。
+window.resetUnitStorage = function() {
+    const keys = window.OFFICIAL_STORAGE_KEYS;
+    ['main', 'overrides', 'hidden', 'migrated'].forEach((k) => {
+        try { localStorage.removeItem(keys[k]); } catch { /* 非浏览器环境忽略 */ }
+    });
+    window.officialHiddenIds = [];
+    return true;
+};
 window.saveStatusData = function() { localStorage.setItem('lc_sim_status_v40', JSON.stringify(window.customStatusDatabase)); if(window.refreshStatusTypes) window.refreshStatusTypes(); }
 
 window.refreshStatusTypes = function() {

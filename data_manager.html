@@ -163,7 +163,8 @@
         
         window.resetToDefault = function() {
             if(!confirm("确定要删除所有自定义数据，恢复默认单位吗？此操作不可撤销。")) return;
-            localStorage.removeItem('lc_sim_units_v40');
+            if (window.resetUnitStorage) window.resetUnitStorage();
+            else localStorage.removeItem('lc_sim_units_v40');
             localStorage.removeItem('lc_sim_status_v40');
             alert("已恢复默认！页面将刷新。");
             location.reload();

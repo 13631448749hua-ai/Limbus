@@ -366,7 +366,7 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P5** | #13 硬币条容器修正 + 生产者接线 | ✅ 完成（`2efddc5`，verify-coin-bar 17→**30**） |
 | **P0** | 官方数据抽取 + manifest + 混乱阈值取证 | ✅ 完成（`5087c14`，verify-official-manifest **11/11**） |
 | **P1** | 名称映射 + link + unresolved 台账 | ✅ 完成（`26b814a`，verify-official-names **22/22**） |
-| **P2** | localStorage 分层 + 官方单位隔离 | ⬜ 下一批 |
+| **P2** | localStorage 分层 + 官方单位隔离 | ✅ 完成（verify-official-storage **40/40**，verifier 35→36） |
 | **P7** | #12 通道泛化 + 自定义状态积木 | ⬜ |
 | **P8** | #12 恐慌适配层 + 积木 UI | ⬜ |
 | **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ |
@@ -375,6 +375,39 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
 
 **门禁现状**：`node --check 11/11` · eslint `0 error` · verifier **35/35** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+
+### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
+
+**键位**（`window.OFFICIAL_STORAGE_KEYS`）
+```
+lc_sim_units_v40               主库 = 只存**非官方**单位（7 预设 + 用户自建）
+lc_sim_official_overrides_v1   覆盖层 = 只存**与基线不同的**官方单位
+lc_sim_official_hidden_v1      墓碑 = 被用户删掉的官方 officialId
+lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
+```
+
+- `saveData()` 已拆分并返回布尔；写盘统一走 `safeSetItem()` —— `QuotaExceededError` 被捕获后
+  **console.error + `__storageQuotaError` + `lc-storage-error` 自定义事件**，不再静默丢档。
+- `migrateOfficialStorage()`：`loadData()` 开头调用，把旧存档主键里混入的官方单位剥离到覆盖层，
+  **无官方单位时直接 return 0 不写盘**（幂等已断言）。
+- `mergeOfficialUnits()`：基线 → 覆盖层 → 剔除墓碑；**已被预设占用的 officialId 不再导入**
+  （靠 `PRESET_OFFICIAL_LINKS` 给 5 个预设打锚点，注意鸿璐预设实际叫「鸿**路** 东部5协会3科 科长」）。
+- `snapshotOfficialBaseline()`：**关键细节** —— `calculateStats()` 会给单位写 `maxHp` 等派生字段，
+  若直接拿原始基线 JSON 比对，**每个官方单位都会"看起来被改过"**、201 个全进覆盖层。
+  改为对基线副本跑同样的 `calculateStats` 后拍指纹，`splitUnitsForStorage()` 优先用指纹比对。
+- 隔离：`applyExtraUnitWikiFixes()` 的 `list` 改为 `filter(u => u._src !== 'official')`；
+  `seedSpBaseRules()` 对官方直接 `return false`（官方 SP 规则将由 `mentalConditionInfo` 生成）。
+  ⚠ 5 个预设虽带 `officialId`，但 `_src` 不是 official ⇒ 现有 Wiki 校正**不受影响**（已断言）。
+- `deleteUnit()`（editor_system）对官方单位写墓碑；`resetUnitStorage()` 清**四个键**，
+  index.html「默认」按钮与 data_manager 的「恢复默认」都已改用它。
+- 门禁：`verify-official-storage` **40/40**；`sweep-all` 全绿（verifier 35→**36**）。
+
+### 下一批入口（P7）
+
+1. `js/skill-blocks.js`：`_target` + `_spUnit` 二元结构 → 通用 `_channel {kind:'skill'|'sp'|'status'|'panic'}`，
+   `getEffArr` / `renderAll` 判定统一；17 处硬编码 `window.saveData()` → `saveChannel()`。
+2. 状态通道：`renderStatusInto()` + `status_editor.html` 加 `#status-blocks-host`；旧表单保留 fallback。
+3. 新增 `verify-status-blocks.mjs`；`verify-block-mode` 现有 26 条必须继续全绿。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 

@@ -388,7 +388,19 @@ window.renderUnitList = function(keyword) {
 }
 
 window.createNewUnit = () => { window.unitDatabase.push({name: "新单位", level:45, baseHp:80, skills:[], passives:[]}); window.saveData(); renderUnitList(); };
-window.deleteUnit = (i) => { if(confirm("删除?")) { window.unitDatabase.splice(i,1); window.saveData(); renderUnitList(); } };
+// ★ P2 (2026-10-18): 删除官方单位必须写**墓碑** —— 否则下次 loadData 会按基线把它重建回来,
+//   用户会看到"删了又回来"。非官方单位仍然直接物理删除。
+window.deleteUnit = (i) => {
+    if (!confirm("删除?")) return;
+    const u = window.unitDatabase[i];
+    if (u && window.isOfficialUnit && window.isOfficialUnit(u)) {
+        const id = window.officialUnitId(u);
+        if (id && window.hideOfficialUnit) window.hideOfficialUnit(id);
+    }
+    window.unitDatabase.splice(i, 1);
+    window.saveData();
+    renderUnitList();
+};
 
 // ★★★ 头像上传: 文件→base64 ★★★
 window.uploadAvatar = function(input) {

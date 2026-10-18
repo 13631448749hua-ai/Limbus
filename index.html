@@ -77,7 +77,7 @@
             <button class="btn-sub" onclick="resetCombat()">重置</button>
             <button class="btn-sub" onclick="clearAllTeams()">清空编队</button>
             <button class="btn-sub" id="music-toggle-btn" onclick="toggleMusicPanel()" title="音乐播放器">♪</button>
-            <button class="btn-sub iu-btn-danger-sub" onclick="if(confirm('恢复默认单位？')){localStorage.removeItem('lc_sim_units_v40');location.reload();}">默认</button>
+            <button class="btn-sub iu-btn-danger-sub" onclick="if(confirm('恢复默认单位？')){(window.resetUnitStorage||function(){localStorage.removeItem('lc_sim_units_v40');})();location.reload();}">默认</button>
         </div>
 
         <!-- 音乐播放器 -->
