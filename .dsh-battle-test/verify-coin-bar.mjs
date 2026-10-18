@@ -11,6 +11,7 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 
 const nodes = new Map();
+let coinBarExists = false;
 const mkEl = (id) => ({
   id, style: {}, dataset: {}, innerHTML: '', textContent: '', value: '', className: '',
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
@@ -18,7 +19,21 @@ const mkEl = (id) => ({
   insertBefore() {}, querySelector: () => null, querySelectorAll: () => [], children: [],
   getContext: () => null, parentNode: null, remove() {},
 });
-const getEl = (id) => { if (!nodes.has(id)) nodes.set(id, mkEl(id)); return nodes.get(id); };
+const getEl = (id) => {
+  // ★ P5: 模拟真实 DOM —— #coin-bar 首次并不存在，触发 ensureContainer 的创建分支
+  if (id === 'coin-bar' && !coinBarExists) return null;
+  if (!nodes.has(id)) nodes.set(id, mkEl(id));
+  return nodes.get(id);
+};
+// #combat-log 的父节点 —— 记录 insertBefore(node, before)，用来验证硬币条的锚点
+const anchorParent = {
+  inserted: [],
+  insertBefore(node, before) {
+    this.inserted.push({ node, before });
+    nodes.set(node.id, node);
+    if (node.id === 'coin-bar') coinBarExists = true;
+  },
+};
 
 globalThis.window = globalThis;
 globalThis.document = {
@@ -29,8 +44,9 @@ globalThis.document = {
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'node' }, configurable: true });
 
-// 先放一个假的日志容器，coin-bar 会插到它前面
-getEl('battle-log');
+// 预建 #combat-log（index.html:71 的真实容器），并把父节点接上
+const combatLog = getEl('combat-log');
+combatLog.parentNode = anchorParent;
 vm.runInThisContext(['js/constants.js', 'js/core_logic.js', 'js/units_honglu.js', 'js/units_yukari.js',
                      'js/battle_system.js', 'js/coin-bar.js']
   .map((f) => fs.readFileSync(f, 'utf8')).join('\n;\n'), { filename: 'coinbar-bundle.js' });
@@ -108,6 +124,83 @@ console.log('\n=== ③ 接线层：真实结算确实写入 coinVisualLog ===');
   check('减算硬币被标为 red (coinType==="minus")', !!last && last.coins.some((c) => c.type === 'red'),
         last ? JSON.stringify(last.coins.map((c) => c.type)) : 'n/a');
   check('渲染层消费该记录（金币条已刷新）', bar().innerHTML.includes('cb-coin'), '');
+}
+
+console.log('\n=== ④ 容器挂载（P5 修复）===');
+{
+  check('#coin-bar 被插到 #combat-log 之前（原先找 #battle-log，实际不存在 → append 到 body 末尾）',
+        anchorParent.inserted.length > 0 && anchorParent.inserted[0].before === combatLog,
+        anchorParent.inserted.length ? 'before=' + (anchorParent.inserted[0].before && anchorParent.inserted[0].before.id) : '未插入');
+}
+
+console.log('\n=== ⑤ 拼点双方 groups 渲染（P5）===');
+{
+  window.coinVisualRecord({
+    mode: 'clash', round: 2,
+    groups: [
+      { unit: '甲', coins: [{ side: 'heads', type: 'normal' }, { side: 'tails', type: 'normal', destroyed: true }] },
+      { unit: '乙', coins: [{ side: 'tails', type: 'red', shatter: true }] },
+    ],
+  });
+  const html = bar().innerHTML;
+  check('双方各渲染一个 .cb-group', (html.match(/class="cb-group"/g) || []).length === 2, '');
+  check('两组单位名都在', html.includes('甲') && html.includes('乙'), '');
+  check('destroyed 的那枚消失（2+1 枚 → 只渲染 2 枚）', (html.match(/class="cb-coin/g) || []).length === 2, '');
+  check('shatter 标记保留', /cb-coin[^"]*\bshatter\b/.test(html), '');
+}
+
+console.log('\n=== ⑥ rollSkill 返回每枚硬币正反（P5）===');
+{
+  const db = window.unitDatabase;
+  const mk = (tpl, name) => {
+    const u = JSON.parse(JSON.stringify(tpl));
+    u.name = name; u.statuses = {}; u.nextTurnStatuses = {}; u.tempModifiers = {}; u.flags = {};
+    window.calculateStats(u); u.currentHp = u.hp; u.currentSp = 0;
+    if (window.initUnitState) window.initUnitState(u);
+    return u;
+  };
+  const u = mk(db[5], '掷点者'), foe = mk(db[5], '掷点靶');
+  const sk = { name: 'x', type: 'attack', dmgType: 'slash', affinity: 'wrath', basePower: 5, coinPower: 3, coinCount: 3,
+               coins: [{ coinType: 'plus', coinPower: 3, effects: [] }, { coinType: 'plus', coinPower: 3, effects: [] }, { coinType: 'plus', coinPower: 3, effects: [] }] };
+  const orig = Math.random;
+  Math.random = () => 0.1;
+  const r = rollSkill(sk, u, foe, 3, false, 0);
+  Math.random = orig;
+  check('rollSkill 返回 sides 数组', Array.isArray(r.sides) && r.sides.length === 3, JSON.stringify(r.sides));
+  check('必定正面时 sides 全为 heads', r.sides.every((x) => x === 'heads'), JSON.stringify(r.sides));
+  check('val 仍是数字（不破坏原调用方）', typeof r.val === 'number', String(r.val));
+}
+
+console.log('\n=== ⑦ 碎币（lostInClash）→ shatter（P5）===');
+{
+  const db = window.unitDatabase;
+  const mk = (tpl, name) => {
+    const u = JSON.parse(JSON.stringify(tpl));
+    u.name = name; u.statuses = {}; u.nextTurnStatuses = {}; u.tempModifiers = {}; u.flags = {};
+    window.calculateStats(u); u.currentHp = u.hp; u.currentSp = 0;
+    if (window.initUnitState) window.initUnitState(u);
+    return u;
+  };
+  const atk = mk(db[5], '碎币攻击者'), def = mk(db[5], '碎币靶');
+  const skill = { name: '碎', type: 'attack', dmgType: 'slash', affinity: 'wrath', basePower: 5, coinPower: 3, coinCount: 1,
+                  coins: [{ coinType: 'plus', coinPower: 3, effects: [], lostInClash: true }] };
+  window.coinVisualLog.length = 0;
+  const orig = Math.random;
+  Math.random = () => 0.1;
+  await resolveOneSided(skill, atk, def, 1, 2);   // clashCount>0 = 拼点追击
+  Math.random = orig;
+  const last = window.coinVisualLog[window.coinVisualLog.length - 1];
+  check('lostInClash 硬币被标 shatter（原先恒 false）', !!last && last.coins[0].shatter === true, last ? JSON.stringify(last.coins[0]) : 'n/a');
+  check('碎币不标 destroyed（仍会打出）', !!last && last.coins[0].destroyed === false, '');
+}
+
+console.log('\n=== ⑧ 清空生命周期（P5）===');
+{
+  window.coinVisualRecord({ unit: 'x', coins: [{ side: 'heads', type: 'normal' }] });
+  check('清空前有记录', window.coinVisualLog.length > 0 && bar().innerHTML.includes('cb-coin'), '');
+  window.clearCombatLog();
+  check('clearCombatLog 清空 coinVisualLog', window.coinVisualLog.length === 0, String(window.coinVisualLog.length));
+  check('clearCombatLog 清空 #coin-bar', bar().innerHTML === '', JSON.stringify(bar().innerHTML.slice(0, 30)));
 }
 
 console.log(`\n${results.every(Boolean) ? 'ALL CHECKS PASSED' : 'SOME CHECKS FAILED'} (${results.filter(Boolean).length}/${results.length})`);

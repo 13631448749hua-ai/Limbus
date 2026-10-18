@@ -3,15 +3,18 @@
  * 原则：只读一个记录数组 window.coinVisualLog，不反向触碰战斗逻辑。
  * 战斗侧只需在硬币结算处调用 window.coinVisualRecord({...})（模块缺席时为空操作）。
  *
- * 记录条目格式：
- *   { unit:'罗佳', coins:[ { side:'heads'|'tails',
- *                           type:'normal'|'red'|'severed'|'indestructible',
- *                           destroyed:false } ] }
- *   · type:'red'   = 赤红/不可摧毁硬币（coin-red.png 基准，✦ 由 indestructible 标注）
+ * 记录条目格式（两种，向后兼容）：
+ *   ① 单方面攻击：{ unit:'罗佳', coins:[ {side,type,destroyed,shatter} ] }
+ *   ② 拼点：      { mode:'clash', round:2, groups:[ {unit,coins:[...]}, {unit,coins:[...]} ] }
+ *   · type:'red'   = 赤红/不可摧毁硬币（coin-red.png 基准）
  *   · type:'severed' = 截除硬币（绿）
- *   · destroyed = 拼点失败被摧毁 → 硬币直接消失（不渲染，符合 Wiki「摧毁即失效」）
- * 渲染：在 #coin-bar（不存在则自动创建于 #battle-log 之前）输出一排真实素材硬币。
- * 反面/碎红等外观全部是 CSS 滤镜派生（见 .cb-coin 变体类），素材只有三张。
+ *   · destroyed = 拼点中被摧毁的**普通**硬币 → 直接消失（Wiki「摧毁即失效」）
+ *   · shatter   = 不可摧毁/截除硬币被拼掉后变**碎币** → 仍然打出，威力固定为 1，故用碎裂外观而非消失
+ * 渲染：在 #coin-bar（不存在则自动创建于 #combat-log 之前）输出一排真实素材硬币。
+ * 反面/碎红等外观全部是 CSS 滤镜派生（见 .cb-coin 变体类），素材只有几张。
+ *
+ * ★ 2026-10-18 (P5): 容器原先找 `#battle-log` —— 该 id 在 index.html 里**不存在**（实际是
+ *   `#combat-log`），导致硬币条被 append 到 document.body 末尾、跑出 620px 的 .mobile-container。
  */
 (function () {
   if (window.coinVisualLog === undefined) window.coinVisualLog = [];
@@ -49,9 +52,10 @@
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'coin-bar';
-      const log = document.getElementById('battle-log');
-      (log && log.parentNode) ? log.parentNode.insertBefore(bar, log)
-                              : document.body.appendChild(bar);
+      // ★ P5: 优先挂到战斗日志之前（#combat-log）；旧 id #battle-log 作兼容回退。
+      const anchor = document.getElementById('combat-log') || document.getElementById('battle-log');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+      else document.body.appendChild(bar);
     }
     return bar;
   }
@@ -63,24 +67,33 @@
     indestructible: 'assets/coins/coin-indestructible.png'
   };
 
+  /** 单枚硬币的 HTML（被摧毁的直接返回空串 = 消失） */
+  function coinHtml(c, i) {
+    if (!c || c.destroyed) return '';
+    const cls = ['cb-coin', c.side === 'tails' ? 'tails' : '', c.type === 'red' ? 'red' : '',
+                 c.type === 'indestructible' ? 'indestructible' : '',
+                 c.shatter ? 'shatter' : ''].filter(Boolean).join(' ');
+    const img = IMG[c.type] || IMG.normal;
+    const idx = (c.side === 'tails' ? '反' : '正') + (i + 1);
+    return `<div class="${cls}"><img src="${img}" alt=""><span class="cb-i">${idx}</span></div>`;
+  }
+
   /** 渲染 window.coinVisualLog 里**最近一条**记录（每次攻击/拼点覆盖上一条） */
   function render() {
     ensureStyle();
     const bar = ensureContainer();
     const entry = window.coinVisualLog[window.coinVisualLog.length - 1];
-    if (!entry || !Array.isArray(entry.coins)) { bar.innerHTML = ''; return; }
-    let html = `<div class="cb-group"><span class="cb-unit">${entry.unit || ''}</span>`;
-    entry.coins.forEach((c, i) => {
-      if (c.destroyed) return;                               // 被摧毁 → 直接消失
-      const cls = ['cb-coin', c.side === 'tails' ? 'tails' : '', c.type === 'red' ? 'red' : '',
-                   c.type === 'indestructible' ? 'indestructible' : '',
-                   c.shatter ? 'shatter' : ''].filter(Boolean).join(' ');
-      const img = IMG[c.type] || IMG.normal;
-      const idx = (c.side === 'tails' ? '反' : '正') + (i + 1);
-      html += `<div class="${cls}"><img src="${img}" alt=""><span class="cb-i">${idx}</span></div>`;
-    });
-    html += '</div>';
-    bar.innerHTML = html;
+    if (!entry) { bar.innerHTML = ''; return; }
+    // ★ P5: 拼点用 entry.groups（双方），单方面攻击沿用 entry.coins
+    const groups = (Array.isArray(entry.groups) && entry.groups.length)
+      ? entry.groups
+      : (Array.isArray(entry.coins) ? [{ unit: entry.unit, coins: entry.coins }] : []);
+    if (!groups.length) { bar.innerHTML = ''; return; }
+    bar.innerHTML = groups.map((g) => {
+      const coins = Array.isArray(g.coins) ? g.coins : [];
+      return `<div class="cb-group"><span class="cb-unit">${g.unit || ''}</span>`
+        + coins.map((c, i) => coinHtml(c, i)).join('') + '</div>';
+    }).join('');
   }
 
   /** 战斗侧调用：记录并立即刷新 */
@@ -90,4 +103,10 @@
     try { render(); } catch (e) { /* 渲染失败不影响战斗 */ }
   };
   window.renderCoinBar = render;
+  /** ★ P5: 一场战斗结束/日志清空时复位，避免上一场的硬币残留在界面上 */
+  window.resetCoinBar = function () {
+    window.coinVisualLog.length = 0;
+    const bar = document.getElementById('coin-bar');
+    if (bar) bar.innerHTML = '';
+  };
 })();

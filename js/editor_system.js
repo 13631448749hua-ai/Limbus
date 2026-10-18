@@ -18,6 +18,8 @@ window.resetCombat = function() {
     renderTeamPanels();
     const d = document.getElementById('combat-log');
     if(d) d.innerHTML = '<div class="log-entry log-turn">战斗已重置 · 全部单位恢复</div>';
+    // ★ P5: 硬币条一并复位，避免上一场的硬币残留在界面上
+    if (window.resetCoinBar) window.resetCoinBar();
 }
 
 window.clearAllTeams = function() {

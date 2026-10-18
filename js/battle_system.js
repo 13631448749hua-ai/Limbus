@@ -408,6 +408,15 @@ async function resolveClash(s1, u1, s2, u2) {
     let safetyCounter = 0; 
     let aborted = false;      // 拼点中途因外伤死亡而取消
     let lastR1 = 0, lastR2 = 0;
+    // ★ P5: 拼点硬币条 —— 记录双方每轮的硬币（正/反、被摧毁、碎币）。
+    //   原先 resolveClash **完全没有**硬币条记录 ⇒ 拼点期间看不到任何硬币。
+    const _barGroups = [{ unit: u1.name, coins: [] }, { unit: u2.name, coins: [] }];
+    const _coinTypeOf = (sk, idx) => {
+        const c = sk && sk.coins && sk.coins[idx];
+        return (c && c.isIndestructible) ? 'indestructible'
+             : (c && c.severed) ? 'severed'
+             : (c && c.coinType === 'minus') ? 'red' : 'normal';
+    };
 
     while (c1 > 0 && c2 > 0 && clashCnt < 99) {
         clashCnt++;
@@ -496,6 +505,29 @@ async function resolveClash(s1, u1, s2, u2) {
         //   伤害阶段仍是"基础威力起步 + 9 枚 1 点碎币", 伤害依旧可观。
         //   注: 拼点与伤害是**两次独立骰点** —— 拼点全正面不代表伤害阶段也全正面;
         //       碎币在伤害阶段若掷出反面, 那 1 点威力同样不计入。
+        // ★ P5: 记录本轮双方硬币（胜负已判定；`lostInClash` 由 markCoinLost 在分支里置位）
+        {
+            const _u1Shatter = !!(s1.coins && s1.coins[idx1] && s1.coins[idx1].lostInClash);
+            const _u2Shatter = !!(s2.coins && s2.coins[idx2] && s2.coins[idx2].lostInClash);
+            _barGroups[0].coins.push({
+                side: (r1.sides && r1.sides[0]) || 'heads',
+                type: _coinTypeOf(s1, idx1),
+                destroyed: (r2.val > r1.val) && !_u1Shatter,
+                shatter: _u1Shatter
+            });
+            _barGroups[1].coins.push({
+                side: (r2.sides && r2.sides[0]) || 'heads',
+                type: _coinTypeOf(s2, idx2),
+                destroyed: (r1.val > r2.val) && !_u2Shatter,
+                shatter: _u2Shatter
+            });
+            if (window.coinVisualRecord) {
+                window.coinVisualRecord({
+                    mode: 'clash', round: clashCnt,
+                    groups: _barGroups.map(g => ({ unit: g.unit, coins: g.coins.slice() }))
+                });
+            }
+        }
         await sleep(50);
         if(window.updateBattleUI) window.updateBattleUI(); // 实时更新护盾等
     }
@@ -946,12 +978,16 @@ async function resolveOneSided(skill, attacker, defender, activeCoins, clashCoun
 
         // 4. Coin 级效果 (弹药不足时跳过命中效果)
         // ★★★ 硬币条可视化记录 (任务#13, 纯渲染钩子; coin-bar.js 缺席时为空操作) ★★★
+        // ★ P5: shatter 接真实状态 —— 原先 destroyed/shatter 硬编码 false，导致 .shatter 在真实战局里**从不出现**。
+        //   拼点中被拼掉的不可摧毁/截除硬币会以"碎币"形态打出（威力固定 1）⇒ 显示裂纹。
+        //   单方面攻击不会摧毁硬币，故 destroyed 恒 false（普通硬币的"消失"由 resolveClash 记录）。
+        const _barShatter = !!(coinData && coinData.lostInClash);
         (attacker._coinBarCoins = attacker._coinBarCoins || []).push({
             side: isHeads ? 'heads' : 'tails',
             type: (coinData && coinData.isIndestructible) ? 'indestructible'
                 : (coinData && coinData.severed) ? 'severed'
                 : (coinData && coinData.coinType === 'minus') ? 'red' : 'normal',
-            destroyed: false, shatter: false
+            destroyed: false, shatter: _barShatter
         });
         if (window.coinVisualRecord) window.coinVisualRecord({ unit: attacker.name, coins: attacker._coinBarCoins });
         if (coinData && !attacker._coinAmmoShort) processCoinEffects(coinData, isHeads, attacker, defender, isCrit, dmgDealt, currentCoinIdx, null, coinCtx);
@@ -1347,6 +1383,20 @@ function resolveAttackVsEvade(atkSkill, attacker, evSkill, evader) {
     //   只是用守备技能应对) —— 但下面的 rollSkill() 会清掉 _oneSidedAction (那是为真拼点设计的)。
     //   此处按路径显式置位, 保证恐慌·暗算的"单方面攻击 +10%"不丢失。★★★
     attacker._oneSidedAction = true;
+    // ★ P5: 闪避路径原先**完全没有**硬币条记录 ⇒「攻击 vs 闪避」时界面看不到硬币。
+    attacker._coinBarCoins = [];
+    const _evType = (sk, idx) => {
+        const c = sk && sk.coins && sk.coins[idx];
+        return (c && c.isIndestructible) ? 'indestructible'
+             : (c && c.severed) ? 'severed'
+             : (c && c.coinType === 'minus') ? 'red' : 'normal';
+    };
+    const _evRecord = (idx, side) => {
+        (attacker._coinBarCoins = attacker._coinBarCoins || []).push({
+            side: side || 'heads', type: _evType(atkSkill, idx), destroyed: false, shatter: false
+        });
+        if (window.coinVisualRecord) window.coinVisualRecord({ unit: attacker.name, coins: attacker._coinBarCoins });
+    };
     let evCoins = evSkill.coinCount;
     for (let i = 0; i < atkSkill.coinCount; i++) {
         if (!isAlive(evader)) break;
@@ -1357,6 +1407,7 @@ function resolveAttackVsEvade(atkSkill, attacker, evSkill, evader) {
         if (evCoins <= 0) {
             applyDamage(atkSkill, attacker, evader, i, false, 0, false, cIdx); 
             if(coinData) processCoinEffects(coinData, false, attacker, evader, false, 0, cIdx); 
+            _evRecord(cIdx, 'heads');
             continue;
         }
 
@@ -1373,6 +1424,7 @@ function resolveAttackVsEvade(atkSkill, attacker, evSkill, evader) {
             applyDamage(atkSkill, attacker, evader, i, false, 0, false, cIdx);
             if(coinData) processCoinEffects(coinData, false, attacker, evader, false, 0, cIdx);
         }
+        _evRecord(cIdx, (atkRes.sides && atkRes.sides[0]) || 'heads');
     }
 }
 
@@ -1467,6 +1519,8 @@ function rollSkill(skill, unit, target, coins, isDef, startCoinIdx = 0) {
     const paralyzeCnt = window.getStatusVal ? window.getStatusVal(unit, 'paralyze') : 0;
     const forceTails = paralyzePot > 0 && paralyzeCnt > 0;
     
+    // ★ P5: 记录每枚硬币的正/反 (供硬币条可视化, 不改变掷点逻辑)
+    const sides = [];
     for(let i=0; i<coins; i++) {
         const currentIdx = startCoinIdx + i;
         const coinData = (skill.coins && skill.coins[currentIdx]) ? skill.coins[currentIdx] : null;
@@ -1488,19 +1542,22 @@ function rollSkill(skill, unit, target, coins, isDef, startCoinIdx = 0) {
             }
             // 反面: 不贡献硬币威力
             unit._panicTails = true;
+            sides.push('tails');
         } else if (Math.random() * 100 < prob) {
             // ★★★ Wiki《技能与拼点》: 最终威力 = 基础威力 + (正面硬币数 × 硬币威力)。
             //     减算硬币的硬币威力是负值, 正面时按负值计入; 反面一律不计入。★★★
             val += isMinusCoin ? -power : power;
+            sides.push('heads');
         } else {
             unit._panicTails = true;   // 该枚硬币为反面
+            sides.push('tails');
         }
     }
     // ★★★ 恐慌·抑郁 (Wiki 原文): 「若拼点时硬币掷出过反面，则本次拼点威力-1」/ 陷入恐慌 -3 ★★★
     const _depPen = (window.panicFxOf && window.panicFxOf(unit) && window.panicFxOf(unit).clashPenaltyOnTails) || 0;
     if (_depPen && unit._panicTails) val -= _depPen;
     unit._panicTails = false;
-    return { val: Math.max(0, val) };
+    return { val: Math.max(0, val), sides };
 }
 
 // 辅助函数
@@ -1970,5 +2027,5 @@ function prettifyLog(m) {
     return s;
 }
 function log(m,t) { const d=document.getElementById('combat-log'); if(d) { const cls = t==='ally'?'log-ally':t==='enemy'?'log-enemy':t==='warn'?'log-warn':t==='turn'?'log-turn':'log-info'; d.insertAdjacentHTML('beforeend', `<div class="log-entry ${cls}"><span class="log-text">${prettifyLog(m)}</span></div>`); d.scrollTop = d.scrollHeight; } }
-window.clearCombatLog = function() { const d = document.getElementById('combat-log'); if (d) d.innerHTML = ''; }
+window.clearCombatLog = function() { const d = document.getElementById('combat-log'); if (d) d.innerHTML = ''; if (window.resetCoinBar) window.resetCoinBar(); }
 function clearLog() { const d=document.getElementById('combat-log'); if(d) d.innerHTML=''; }
