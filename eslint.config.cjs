@@ -33,6 +33,8 @@ module.exports = [
         STAT_OPTIONS: 'readonly', UNIT_FLAG_OPTIONS: 'readonly', MULTIPLY_SOURCE_OPTIONS: 'readonly',
         getTremorVariantOptions: 'readonly',
         editingStatusIndex: 'writable',
+        // ★ P8: panic-blocks.js 需要读 editor_system.js 的当前编辑下标（跨 <script> 共享全局词法作用域）
+        editingPanicIndex: 'writable',
         // 编辑器/战斗页跨文件函数 (editor_system ↔ skill-blocks ↔ battle_system ↔ HTML onclick)
         editSkillDetail: 'writable', editPassiveDetail: 'writable', startEditUnit: 'writable',
         renderUnitList: 'writable', renderTeamPanels: 'writable', renderTeamSide: 'writable',

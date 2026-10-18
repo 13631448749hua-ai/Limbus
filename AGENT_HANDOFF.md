@@ -367,14 +367,14 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P0** | 官方数据抽取 + manifest + 混乱阈值取证 | ✅ 完成（`5087c14`，verify-official-manifest **11/11**） |
 | **P1** | 名称映射 + link + unresolved 台账 | ✅ 完成（`26b814a`，verify-official-names **22/22**） |
 | **P2** | localStorage 分层 + 官方单位隔离 | ✅ 完成（`e95bf1c`，verify-official-storage **40/40**，verifier 35→36） |
-| **P7** | #12 通道泛化 + 自定义状态积木 | ✅ 完成（verify-status-blocks **34/34**，verifier 36→37；verify-block-mode 26/26） |
-| **P8** | #12 恐慌适配层 + 积木 UI | ⬜ 下一批 |
-| **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ |
+| **P7** | #12 通道泛化 + 自定义状态积木 | ✅ 完成（`47506b7`，verify-status-blocks **34/34**，verifier 36→37） |
+| **P8** | #12 恐慌适配层 + 积木 UI | ✅ 完成（verify-panic-blocks **41/41**，28 条内置×两档往返 56/56） |
+| **P3a-d** | 201 人格分批生成（B1 58 / B2 47 / B3 49 / B4 47） | ⬜ 下一批 |
 | **P6** | #13 翻转/碎裂动画 | ⬜ |
 | **P4** | 官方素材入库（core 入库 / full 本机） | ⬜ |
 | **P9** | 长尾：script-map / 被动 / EGO catalog | ⬜ |
 
-**门禁现状**：`node --check 11/11` · eslint `0 error` · verifier **35/35** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P8 后）**：`node --check 12/12` · eslint `0 error` · verifier **38/38** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -431,13 +431,30 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 门禁：`verify-status-blocks` **34/34**；`verify-block-mode` 26/26；`verify-sp-rules` 30/30；
   `audit-editor-coverage` 0 问题；`sweep-all` 全绿（verifier 36→**37**）。
 
-### 下一批入口（P8 · 恐慌适配层）
+### P8 已完成（2026-10-18）：恐慌效果适配层 + 积木 UI
 
-1. 新增 `js/panic-blocks.js`：16 个合成动作（`panic_apply_status{when,status_id,potency,count}` /
-   `panic_hp_loss` / `panic_all_coins_tails` …）↔ `PANIC_FX` 双向转换 + `describePanic()` 中文句式。
-2. `#panic-edit-area` 顶部插积木；**15 个原始字段收进 `<details>`** → `verify-editor-ui` 的字符串断言继续通过。
-3. `skill-blocks.js` 的 `kind:'panic'` 通道接上（`getEffArr` 现在显式返回 null 占位）。
-4. 新增 `verify-panic-blocks.mjs`，含**内置 `PANIC_FX` 双向 28/28 往返**。
+- 新增 **`js/panic-blocks.js`**（适配层，不改引擎）：把 `PANIC_FX` 的三种形状
+  （状态数组 `turnStart/turnEnd`、15 个标量/布尔字段）映射成 **16 个合成动作**，
+  一块一个动作、一块一句中文，**双向无损**：`toBlocks()` / `fromBlocks(blocks, base)`。
+  `fromBlocks` 会**保留未知键**（未来新增字段不会被静默丢掉），这一点由断言钉住。
+- `describePanic(typeId)` → `{low:[句子], panic:[句子]}`；状态名走 `window.statusName`（与状态栏同一口径）。
+- UI：`startEditPanic` 在 `#panic-edit-area` **顶部插入 `#panic-blocks-host`**，
+  **15 个原始字段整体收进 `<details>`** 作 fallback —— `verify-editor-ui` 的 `'allCoinsTails'` 等字符串断言照旧通过。
+- 样式走运行时注入的 `<style id="pb-style">`；`verify-styles` 已把 `js/panic-blocks.js` 纳入
+  **DYNAMIC_BUDGET = 0**（新文件不留行内样式余量，总数仍是 14）。
+- `eslint.config.cjs` 登记 `editingPanicIndex`（跨 `<script>` 的全局词法绑定）。
+- 门禁：`verify-panic-blocks` **41/41**（28 条内置 × 两档往返 **56/56**）；`verify-styles` 94/94；
+  `verify-editor-ui` 55/55；`verify-panic-custom` 22/22；`sweep-all` 全绿（verifier 37→**38**）。
+
+### 下一批入口（P3 · 201 人格分批生成）
+
+1. `tools/official/build-index.mjs`：tables → `index/`（**`gaksungLevel` 1..4 merge：高阶为准，低阶只补缺失键**）。
+2. `tools/official/build-units.mjs`：index + maps → `js/units_official.js`（基线数组 `window.OFFICIAL_UNIT_BASELINE`）。
+   字段映射见计划 §5；`breakSection` 换算用 P0 结论；`sectionList:[0]` → 无阈值。
+3. 分批：B1 李箱/浮士德/堂吉诃德+教程 58 / B2 良秀/默尔索/鸿璐 47 / B3 希斯克利夫/以实玛利/罗佳 49 / B4 辛克莱/奥提斯/格里高尔+10315 47。
+   每批 `--batch=N` 生成后跑 `verify-official-units --batch=N` + `sweep-all`。
+4. **link.json 命中的 5 个 officialId 不导入**（`stampPresetOfficialIds` 已在 P2 打好锚点）。
+5. 效果冷启动只认 `script-inventory` 里 `approved` + 有 `evidence` 的项；其余进 `unresolved.scripts`。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 

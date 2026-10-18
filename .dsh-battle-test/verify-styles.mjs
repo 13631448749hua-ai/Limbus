@@ -161,6 +161,7 @@ console.log('\n=== ⑦ P3-c：JS 侧静态样式必须已外提 ===');
     'js/skill-blocks.js': 5,
     'js/core_logic.js': 0,
     'js/coin-bar.js': 0,
+    'js/panic-blocks.js': 0,   // ★ P8: 恐慌积木零行内样式（全部走运行时注入的 <style>）
     'js/music_player.js': 0,
   };
   const JS_FILES = Object.keys(DYNAMIC_BUDGET);

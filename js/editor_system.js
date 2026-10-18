@@ -1132,6 +1132,12 @@ window.startEditPanic = function(idx) {
                 <div class="input-group"><label>显示名称</label><input value="${p.name}" onchange="updatePanicField('name', this.value)"></div>
                 <div class="input-group"><label>内部ID</label><input value="${p.id}" onchange="updatePanicField('id', this.value)"></div>
             </div>
+            <!-- ★★★ P8: 积木式恐慌效果（js/panic-blocks.js 适配层）★★★
+                 句子即 Wiki 语序（回合开始/结束 → 对自身施加 → 数值 → 状态），一块一个动作；
+                 下方 <details> 里的 15 个原始字段仍然保留（fallback + 无原文不猜时的精确微调）。 -->
+            <div id="panic-blocks-host"></div>
+            <details>
+                <summary>原始字段编辑（备用）</summary>
             <div class="input-group full-width iu2-mb-10px"><label>士气低落 · 效果文字 (Wiki 原文, 仅展示)</label>
                 <input value="${p.lowDesc || ''}" onchange="updatePanicField('lowDesc', this.value)"></div>
             <div class="input-group full-width iu2-mb-10px"><label>陷入恐慌 · 效果文字 (Wiki 原文, 仅展示)</label>
@@ -1142,8 +1148,13 @@ window.startEditPanic = function(idx) {
             ${rowEditor('panic', '陷入恐慌', 'turnStart')}
             ${rowEditor('panic', '陷入恐慌', 'turnEnd')}
             ${flagEditor('panic', '陷入恐慌')}
+            </details>
             <button class="btn btn-danger iu2-w-100--mt-20px" onclick="deleteCustomPanic()">删除该恐慌类型</button>
         </div>`;
+    // ★ P8: 渲染积木（模块缺席时零影响 —— 旧表单照常可用）
+    if (window.PanicBlocks && typeof window.PanicBlocks.render === 'function') {
+        try { window.PanicBlocks.render(); } catch (e) { console.warn('[panic-blocks] 渲染失败:', e && e.message); }
+    }
 };
 window.closePanicEditor = function() {
     document.getElementById('panic-edit-area').style.display = 'none';
