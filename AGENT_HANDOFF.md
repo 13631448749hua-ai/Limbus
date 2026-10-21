@@ -385,7 +385,8 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9d-a** | 长尾 · `needs-authoring` 44 条中的 **24 条**手写（approved +6 / partial +18） | ✅ 完成（台账 45→**69**，verify-passive-effects 135→**161**） |
 | **P9d-b** | 长尾 · 余下 **20 条**：7 条手写 + 13 条转 `engine-gap:*` 精确原因码 → **`needs-authoring` 归零** | ✅ 完成（台账 **76** 条：approved 22 / partial 54，verify-passive-effects **182/182**） |
 
-**门禁现状（P9c-b2e2 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+（单文件断言数：`verify-passive-effects` **182/182**，`verify-official-passives` 31/31。）
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
