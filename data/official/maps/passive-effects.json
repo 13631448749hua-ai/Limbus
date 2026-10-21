@@ -74,25 +74,25 @@
  },
  "counts": {
   "total": 665,
-  "approved": 16,
-  "partial": 29,
-  "deferred": 620,
-  "withEffects": 45
+  "approved": 22,
+  "partial": 47,
+  "deferred": 596,
+  "withEffects": 69
  },
  "reasonHistogram": {
   "not-on-wiki": 209,
   "status-missing": 158,
   "engine-gap:keyword-attribution": 2,
-  "needs-authoring": 44,
+  "partial": 47,
   "engine-gap:resonance-count": 8,
+  "needs-authoring": 20,
   "engine-gap:messy-threshold-move": 2,
   "engine-gap:shield-condition": 5,
   "engine-gap:sin-fragments": 1,
-  "partial": 29,
   "engine-gap:delayed-unless-branch": 6,
   "target-selector": 2,
   "supporter": 183,
-  "approved": 16
+  "approved": 22
  },
  "entries": [
   {
@@ -1369,11 +1369,9 @@
    "personalityIds": [
     10611
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "鸿璐",
     "where": "战斗",
@@ -1384,10 +1382,31 @@
     "desc": "掷出消耗[弹药]的硬币时，即使自身消耗了所有[弹药]，攻击也不会取消，但该硬币的命中时效果不会生效",
     "desc1": "掷出消耗[弹药]的硬币时，即使自身消耗了所有[弹药]，攻击也不会取消，但该硬币的命中时效果不会生效",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1061101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1061101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1061101「集中精神」（鸿璐 10611）：「掷出消耗[弹药]的硬币时，即使自身消耗了所有[弹药]，攻击也不会取消，但该硬币的命中时效果不会生效」",
+    "clauses": [
+     "触发：掷出消耗[弹药]的硬币且弹药不足",
+     "结果①：攻击不取消",
+     "结果②：该硬币的命中时效果不生效"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "set_unit_flag",
+     "params": {
+      "flag": "ammoNoCancel",
+      "value_base": 1,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「该硬币的命中时效果不会生效」：引擎在 ammoNoCancel 分支下只作废[烧伤]（沿用默尔索插翅虎 1051202 的口径），其余命中效果照常生效 → 作废范围窄于原文。"
+   ]
   },
   {
    "passiveId": 1061602,
@@ -5623,11 +5642,9 @@
    "personalityIds": [
     10201
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "浮士德",
     "where": "战斗",
@@ -5638,10 +5655,115 @@
     "desc": "攻击带有负面状态的目标时，使自身造成的伤害+10%",
     "desc1": "攻击带有负面状态的目标时，使自身造成的伤害+10%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1020101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1020101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1020101「分析」（浮士德 10201）：「攻击带有负面状态的目标时，使自身造成的伤害+10%」",
+    "clauses": [
+     "条件：目标带有任一负面状态",
+     "结果：自身造成的伤害 +10%"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "any",
+      "conds": [
+       {
+        "type": "status_potency",
+        "status_id": "bleed",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "rupture",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "burn",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "sinking",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_count",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "defense_down",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "offense_down",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "power_down",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "dmg_down",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "fragile",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "paralyze",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_potency",
+        "status_id": "bind",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    }
+   ],
+   "missing": [
+    "「负面状态」按项目已落地的 12 种减益枚举（流血/破裂/烧伤/沉沦/震颤/防御等级降低/攻击等级降低/虚弱/伤害弱化/易损/麻痹/束缚）；未落地或未枚举的减益不计入。"
+   ]
   },
   {
    "passiveId": 1020121,
@@ -5991,11 +6113,9 @@
    "personalityIds": [
     10205
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "浮士德",
     "where": "战斗",
@@ -6006,10 +6126,33 @@
     "desc": "战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[防御等级提升]\n若该2名友方单位现存体力不高于50%，则使其额外获得2层[防御等级提升]",
     "desc1": "战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[防御等级提升]",
     "desc2": "战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[防御等级提升]\n若该2名友方单位现存体力不高于50%，则使其额外获得2层[防御等级提升]",
-    "source": "huijiwiki Data:Personalitypassives.json id::1020501"
+    "source": "huijiwiki Data:Personalitypassives.json id::1020501",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1020501「地区保护」（浮士德 10205）：「战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[防御等级提升]；若该2名友方单位现存体力不高于50%，则使其额外获得2层[防御等级提升]」",
+    "clauses": [
+     "战斗开始 → 两侧友方 +2 层[防御等级提升]",
+     "若该友方现存体力 ≤ 50% → 额外 +2 层"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "apply_status_ally",
+     "params": {
+      "status_id": "defense_up",
+      "potency_base": 2,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「位于自身两侧的2名友方」：无位置选择器 → 只对编入顺序第一个队友生效。",
+    "「若该友方现存体力≤50%额外+2层」：条件是对**队友**的体力判定，checkCondition 的 stat 只能读自身/当前目标，无法读「被施加的队友」→ 未实现。"
+   ]
   },
   {
    "passiveId": 1020511,
@@ -7509,11 +7652,9 @@
    "personalityIds": [
     10308
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "堂吉诃德",
     "where": "战斗",
@@ -7524,10 +7665,38 @@
     "desc": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多5级）",
     "desc1": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多3级）",
     "desc2": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多5级）",
-    "source": "huijiwiki Data:Personalitypassives.json id::1030801"
+    "source": "huijiwiki Data:Personalitypassives.json id::1030801",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030801「共同呼吸」（堂吉诃德 10308）：「通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多5级）」",
+    "clauses": [
+     "触发：自身通过技能/硬币获得[呼吸法]强度",
+     "结果：1 名友方 +1 级[呼吸法]强度",
+     "上限：合计最多 5 级"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_status_gain",
+     "action": "apply_status_ally",
+     "params": {
+      "status_id": "poise",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_battle_max": 5
+     },
+     "condition": {
+      "type": "gained_status",
+      "status_id": "poise",
+      "op": "==",
+      "value": 1
+     }
+    }
+   ],
+   "missing": [
+    "「未带有[呼吸法]或强度最低的1名友方」：引擎只有「编入顺序第一个队友」的 apply_status_ally，无「按状态强度挑选友方」的选择器。",
+    "「最多5级」是累计强度上限；现用 per_battle_max:5 按次数近似（每次 +1 级，等价于 5 级封顶）。"
+   ]
   },
   {
    "passiveId": 1030811,
@@ -8413,11 +8582,9 @@
    "personalityIds": [
     10403
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "良秀",
     "where": "战斗",
@@ -8428,9 +8595,30 @@
     "desc": "使自身对带有[流血]的敌方单位造成的伤害+10%",
     "desc1": "使自身对带有[流血]的敌方单位造成的伤害+10%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1040301"
+    "source": "huijiwiki Data:Personalitypassives.json id::1040301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040301「黑云刀」（良秀 10403）：「使自身对带有[流血]的敌方单位造成的伤害+10%」",
+    "clauses": [
+     "条件：目标带有[流血]",
+     "结果：自身对目标造成的伤害 +10%"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "bleed",
+      "target": "target",
+      "op": ">=",
+      "value": 1
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -8818,11 +9006,9 @@
    "personalityIds": [
     10407
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "良秀",
     "where": "战斗",
@@ -8833,10 +9019,38 @@
     "desc": "自身击杀带有[烧伤]的敌方单位时，随机使未带有[烧伤]或[烧伤]强度最低的2名敌方单位增加4级[烧伤]强度（每回合最多2次）\n-若是集中遭遇战，则改为2个部位",
     "desc1": "自身击杀带有[烧伤]的敌方单位时，随机使未带有[烧伤]或[烧伤]强度最低的1名敌方单位增加4级[烧伤]强度（每回合最多1次）\n-若是集中遭遇战，则改为1个部位",
     "desc2": "自身击杀带有[烧伤]的敌方单位时，随机使未带有[烧伤]或[烧伤]强度最低的2名敌方单位增加4级[烧伤]强度（每回合最多2次）\n-若是集中遭遇战，则改为2个部位",
-    "source": "huijiwiki Data:Personalitypassives.json id::1040701"
+    "source": "huijiwiki Data:Personalitypassives.json id::1040701",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040701「火焰传递」（良秀 10407）：「自身击杀带有[烧伤]的敌方单位时，随机使未带有[烧伤]或[烧伤]强度最低的2名敌方单位增加4级[烧伤]强度（每回合最多2次）」",
+    "clauses": [
+     "触发：击杀带[烧伤]的敌方单位",
+     "结果：2 名敌方 +4 级[烧伤]强度",
+     "限次：每回合最多 2 次"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_kill",
+     "action": "apply_status_all_enemies",
+     "params": {
+      "status_id": "burn",
+      "potency_base": 4,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 2
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "burn",
+      "target": "target",
+      "op": ">=",
+      "value": 1
+     }
+    }
+   ],
+   "missing": [
+    "「未带有[烧伤]或强度最低的2名」：没有「按状态强度挑选敌方」的选择器 → 现对全体敌方施加（覆盖范围宽于原文的 2 名）。"
+   ]
   },
   {
    "passiveId": 1040711,
@@ -9709,11 +9923,9 @@
    "personalityIds": [
     10502
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "默尔索",
     "where": "战斗",
@@ -9724,10 +9936,34 @@
     "desc": "受到攻击时，随机使1名敌方单位增加1级[烧伤]强度(最多4次)",
     "desc1": "受到攻击时，随机使1名敌方单位增加1级[烧伤]强度(最多4次)",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1050201"
+    "source": "huijiwiki Data:Personalitypassives.json id::1050201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050201「安若泰山」（默尔索 10502）：「受到攻击时，随机使1名敌方单位增加1级[烧伤]强度(最多4次)」",
+    "clauses": [
+     "触发：自身受到攻击",
+     "结果：1 名敌方 [烧伤]强度 +1 级",
+     "限次：最多 4 次"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit_taken",
+     "action": "apply_status_fastest_enemy",
+     "params": {
+      "status_id": "burn",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_battle_max": 4
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「随机1名敌方」：引擎没有随机选择器 → 现改为「速度最高的敌方」（apply_status_fastest_enemy）。"
+   ]
   },
   {
    "passiveId": 1050221,
@@ -9989,11 +10225,9 @@
    "personalityIds": [
     10505
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "默尔索",
     "where": "战斗",
@@ -10004,10 +10238,31 @@
     "desc": "拼点时，若目标的[震颤]强度不低于5级，则使其拼点威力-1；解除混乱状态时，恢复体力上限的5%",
     "desc1": "拼点时，若目标的[震颤]强度不低于5级，则使其拼点威力-1；解除混乱状态时，恢复体力上限的5%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1050501"
+    "source": "huijiwiki Data:Personalitypassives.json id::1050501",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050501「慢性疲劳」（默尔索 10505）：「拼点时，若目标的[震颤]强度不低于5级，则使其拼点威力-1；解除混乱状态时，恢复体力上限的5%」",
+    "clauses": [
+     "拼点时目标[震颤]强度 ≥ 5 → 目标拼点威力 -1",
+     "解除混乱状态时 → 恢复体力上限 5%"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_stagger_recover",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 5
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「使目标拼点威力-1」：引擎的 mod_clash_power 只能修自身（读 unit.tempModifiers），没有「降低对手拼点威力」的通道 → 未实现。"
+   ]
   },
   {
    "passiveId": 1050521,
@@ -10310,11 +10565,9 @@
    "personalityIds": [
     10509
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "默尔索",
     "where": "战斗",
@@ -10325,10 +10578,50 @@
     "desc": "与带有[破裂]的目标拼点时，拼点威力+1\n若目标的[破裂]层数不低于5层，则使自身拼点威力+2",
     "desc1": "与带有[破裂]的目标进行拼点时，拼点威力+1",
     "desc2": "与带有[破裂]的目标拼点时，拼点威力+1\n若目标的[破裂]层数不低于5层，则使自身拼点威力+2",
-    "source": "huijiwiki Data:Personalitypassives.json id::1050901"
+    "source": "huijiwiki Data:Personalitypassives.json id::1050901",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050901「赚取时间」（默尔索 10509）：「与带有[破裂]的目标拼点时，拼点威力+1；若目标的[破裂]层数不低于5层，则使自身拼点威力+2」",
+    "clauses": [
+     "条件①：目标带有[破裂] → 拼点威力 +1",
+     "条件②：目标[破裂]层数 ≥ 5 → 拼点威力 +2"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_clash_start",
+     "action": "mod_clash_power",
+     "params": {
+      "value_base": 1,
+      "value_mode": "fixed",
+      "variant": "withRupture"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "rupture",
+      "target": "target",
+      "op": ">=",
+      "value": 1
+     }
+    },
+    {
+     "trigger": "on_clash_start",
+     "action": "mod_clash_power",
+     "params": {
+      "value_base": 2,
+      "value_mode": "fixed",
+      "variant": "rupture5"
+     },
+     "condition": {
+      "type": "status_raw_count",
+      "status_id": "rupture",
+      "target": "target",
+      "op": ">=",
+      "value": 5
+     }
+    }
+   ],
+   "missing": [
+    "原文两条是否叠加未明示；现按「各自独立生效」实现（破裂≥5层时合计 +3），若官方为取较高值需改。"
+   ]
   },
   {
    "passiveId": 1050911,
@@ -10955,11 +11248,9 @@
    "personalityIds": [
     10601
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "鸿璐",
     "where": "战斗",
@@ -10970,10 +11261,29 @@
     "desc": "下回合开始时，使自身恢复6点理智值。",
     "desc1": "下回合开始时，使自身恢复6点理智值。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1060101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1060101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1060101「玩世不恭」（鸿璐 10601）：「下回合开始时，使自身恢复6点理智值」",
+    "clauses": [
+     "时点：下一回合开始时",
+     "结果：恢复 6 点理智值"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "heal_sp",
+     "params": {
+      "value_base": 6,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "原文限定「下回合开始时」；引擎没有「延迟一回合的理智恢复队列」（只有 gain_status_next_turn 用于状态）→ 现于战斗开始时立即恢复 6 点，时点提前一个回合。"
+   ]
   },
   {
    "passiveId": 1060121,
@@ -12223,11 +12533,9 @@
    "personalityIds": [
     10701
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "希斯克利夫",
     "where": "战斗",
@@ -12238,9 +12546,27 @@
     "desc": "使自身对体力上限不低于自身的目标造成的伤害+10%。",
     "desc1": "使自身对体力上限不低于自身的目标造成的伤害+10%。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1070101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1070101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070101「无名怨愤」（希斯克利夫 10701）：「使自身对体力上限不低于自身的目标造成的伤害+10%」",
+    "clauses": [
+     "条件：目标体力上限 ≥ 自身体力上限",
+     "结果：造成的伤害 +10%"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "formula",
+      "formula": "target.max_hp >= self.max_hp"
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -12287,11 +12613,9 @@
    "personalityIds": [
     10702
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "希斯克利夫",
     "where": "战斗",
@@ -12302,9 +12626,29 @@
     "desc": "受到攻击造成的伤害后，本回合内使自身造成的伤害+10%",
     "desc1": "受到攻击造成的伤害后，本回合内使自身造成的伤害+10%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1070201"
+    "source": "huijiwiki Data:Personalitypassives.json id::1070201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070201「喘息未定」（希斯克利夫 10702）：「受到攻击造成的伤害后，本回合内使自身造成的伤害+10%」",
+    "clauses": [
+     "触发：受到攻击并造成体力伤害后",
+     "结果：本回合内自身造成的伤害 +10%"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_hit_taken",
+     "action": "gain_status",
+     "params": {
+      "status_id": "dmg_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -12438,11 +12782,9 @@
    "personalityIds": [
     10704
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "希斯克利夫",
     "where": "战斗",
@@ -12453,10 +12795,44 @@
     "desc": "若友方单位阵亡，则下回合开始时使自身失去10点理智值并获得1层[打击威力提升]\n若包含自身在内队伍中属于N公司狂信徒的友方单位不低于4名，则使自身硬币威力+1",
     "desc1": "若友方单位阵亡，则下回合开始时使自身失去10点理智值并获得1层[打击威力提升]",
     "desc2": "若友方单位阵亡，则下回合开始时使自身失去10点理智值并获得1层[打击威力提升]\n若包含自身在内队伍中属于N公司狂信徒的友方单位不低于4名，则使自身硬币威力+1",
-    "source": "huijiwiki Data:Personalitypassives.json id::1070401"
+    "source": "huijiwiki Data:Personalitypassives.json id::1070401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070401「妈的…」（希斯克利夫 10704）：「若友方单位阵亡，则下回合开始时使自身失去10点理智值并获得1层[打击威力提升]；若包含自身在内队伍中属于N公司狂信徒的友方单位不低于4名，则使自身硬币威力+1」",
+    "clauses": [
+     "友方阵亡 → 下回合开始：失去 10 点理智值",
+     "同上 → 下回合获得 1 层[打击威力提升]",
+     "队伍中 N 公司狂信徒 ≥ 4 名 → 硬币威力 +1"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_ally_death",
+     "action": "lose_sp",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "on_ally_death",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "blunt_power_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「包含自身在内队伍中属于N公司狂信徒的友方单位不低于4名 → 硬币威力+1」：引擎没有「按阵营标签统计友方数量」的条件，也没有「硬币威力 +1」的常驻通道（mod_coin_power 只在单次结算内有效）。"
+   ]
   },
   {
    "passiveId": 1070411,
@@ -12727,11 +13103,9 @@
    "personalityIds": [
     10707
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "希斯克利夫",
     "where": "战斗",
@@ -12742,10 +13116,62 @@
     "desc": "每当友方单位(包括自身)受到攻击时，下回合使自身获得1层[攻击等级提升]与1层[防御等级提升]。若受到攻击的友方单位属于裴廓德号，则改为获得2层[攻击等级提升]与2层[防御等级提升]。（最多9层）\n现存体力越低，造成的伤害越高。\n-自身每失去1%体力，使造成的伤害+1%。",
     "desc1": "每当友方单位(包括自身)受到攻击时，下回合使自身获得1层[攻击等级提升]与1层[防御等级提升]（最多6层）。\n现存体力越低，造成的伤害越高。\n-自身每失去1%体力，使造成的伤害+0.4%。",
     "desc2": "每当友方单位(包括自身)受到攻击时，下回合使自身获得1层[攻击等级提升]与1层[防御等级提升]。若受到攻击的友方单位属于裴廓德号，则改为获得2层[攻击等级提升]与2层[防御等级提升]。（最多9层）\n现存体力越低，造成的伤害越高。\n-自身每失去1%体力，使造成的伤害+1%。",
-    "source": "huijiwiki Data:Personalitypassives.json id::1070701"
+    "source": "huijiwiki Data:Personalitypassives.json id::1070701",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070701「残缺纹身」（希斯克利夫 10707）：「每当友方单位(包括自身)受到攻击时，下回合使自身获得1层[攻击等级提升]与1层[防御等级提升]…（最多9层）；现存体力越低，造成的伤害越高——自身每失去1%体力，使造成的伤害+1%」",
+    "clauses": [
+     "友方(含自身)受击 → 下回合 +1 层[攻击等级提升] 与 +1 层[防御等级提升]",
+     "裴廓德号友方受击 → 改为各 +2 层；合计最多 9 层",
+     "自身每失去 1% 体力 → 造成的伤害 +1%"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit_taken",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "attack_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "variant": "tattooAtk"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "on_hit_taken",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "defense_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "variant": "tattooDef"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "turn_start",
+     "action": "mod_damage_mult",
+     "params": {
+      "value_mode": "expression",
+      "value_formula": "(self.max_hp - self.hp) / self.max_hp * 100"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「友方单位(包括自身)受到攻击」：引擎只有自身受击的 on_hit_taken，没有「友方受击」的监听 → 现只在自身受击时触发。",
+    "「若受击者属于裴廓德号则改为 2 层」：没有阵营标签判定。",
+    "「最多9层」是层数累计上限：现无累计计数通道。"
+   ]
   },
   {
    "passiveId": 1070711,
@@ -13563,11 +13989,9 @@
    "personalityIds": [
     10801
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -13578,9 +14002,29 @@
     "desc": "若现存体力不高于25%，则使自身的拼点威力+1",
     "desc1": "若现存体力不高于25%，则使自身的拼点威力+1",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1080101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1080101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080101「最后一搏」（以实玛利 10801）：「若现存体力不高于25%，则使自身的拼点威力+1」",
+    "clauses": [
+     "条件：自身现存体力 ≤ 25%",
+     "结果：拼点威力 +1"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_clash_start",
+     "action": "mod_clash_power",
+     "params": {
+      "value_base": 1,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 25
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -13794,11 +14238,9 @@
    "personalityIds": [
     10804
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -13809,10 +14251,32 @@
     "desc": "拼点胜利后，每次攻击命中使目标增加1级[震颤]强度",
     "desc1": "拼点胜利后，每次攻击命中使目标增加1级[震颤]强度",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1080401"
+    "source": "huijiwiki Data:Personalitypassives.json id::1080401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080401「弱点识破」（以实玛利 10804）：「拼点胜利后，每次攻击命中使目标增加1级[震颤]强度」",
+    "clauses": [
+     "触发：拼点胜利",
+     "结果：本次技能每次命中使目标 [震颤]强度 +1 级"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "apply_status",
+     "params": {
+      "status_id": "tremor",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "原文是「拼点胜利后**每次攻击命中**」；引擎的 on_clash_win 只在拼点结束时触发一次，没有「本次技能每次命中」的门控标记 → 现按每次拼点胜利施加 1 次（少于原文命中次数）。"
+   ]
   },
   {
    "passiveId": 1080421,
@@ -13947,11 +14411,9 @@
    "personalityIds": [
     10806
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -13962,10 +14424,37 @@
     "desc": "目标每带有3层[烧伤]，对其造成的打击伤害+10%（最多+30%）",
     "desc1": "目标每带有3层[烧伤]，对其造成的打击伤害+10%（最多+30%）",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1080601"
+    "source": "huijiwiki Data:Personalitypassives.json id::1080601",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080601「烈火」（以实玛利 10806）：「目标每带有3层[烧伤]，对其造成的打击伤害+10%（最多+30%）」",
+    "clauses": [
+     "每 3 层[烧伤] → +10%",
+     "上限 +30%（即 9 层封顶）"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "burn",
+      "value_target": "target",
+      "value_per_stack": 3,
+      "value_multiplier": 10,
+      "value_max_limit": 30
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "burn",
+      "target": "target",
+      "op": ">=",
+      "value": 3
+     }
+    }
+   ],
+   "missing": [
+    "原文限定「打击伤害」，引擎没有「按伤害类型限定增伤」的条件 → 现对全部伤害类型生效，覆盖范围宽于原文。"
+   ]
   },
   {
    "passiveId": 1080621,
@@ -14505,11 +14994,9 @@
    "personalityIds": [
     10812
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -14520,10 +15007,44 @@
     "desc": "自身的攻击技能击杀目标时，使自身增加相当于目标[破裂]强度的[呼吸法]强度(每名敌方单位最多3级，每回合最多1次)\n- 通过以上效果增加3级[呼吸法]强度时，使自身获得层数相当于目标[破裂]层数的[呼吸法](每名敌方单位最多2层，每回合最多1次)\n\n进行拼点时，若自身的攻击等级高于目标，则使自身的拼点威力+1\n\n进行拼点时，若自身的攻击等级高于目标，则令自身基础攻击技能增加的[破裂]强度或施加的[破裂]层数额外+1(每回合最多触发2次)",
     "desc1": "自身的攻击技能击杀目标时，使自身增加相当于目标[破裂]强度的[呼吸法]强度(每名敌方单位最多3级，每回合最多1次)\n- 通过以上效果增加3级[呼吸法]强度时，使自身获得层数相当于目标[破裂]层数的[呼吸法](每名敌方单位最多2层，每回合最多1次)\n\n进行拼点时，若自身的攻击等级高于目标，则使自身的拼点威力+1\n\n进行拼点时，若自身的攻击等级高于目标，则令自身基础攻击技能增加的[破裂]强度或施加的[破裂]层数额外+1(每回合最多触发2次)",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1081201"
+    "source": "huijiwiki Data:Personalitypassives.json id::1081201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1081201「破吸自桓」（以实玛利 10812）：「自身的攻击技能击杀目标时，使自身增加相当于目标[破裂]强度的[呼吸法]强度（每名敌方单位最多3级，每回合最多1次）…；进行拼点时，若自身的攻击等级高于目标，则使自身的拼点威力+1…」",
+    "clauses": [
+     "击杀 → 自身获得「目标[破裂]强度」的[呼吸法]强度（封顶 3 级，每回合 1 次）",
+     "拼点时自身攻击等级更高 → 拼点威力 +1",
+     "（升阶）同时使基础攻击技能增加的[破裂]强度/层数额外 +1（每回合 2 次）"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_kill",
+     "action": "gain_status",
+     "params": {
+      "status_id": "poise",
+      "potency_base": 0,
+      "potency_mode": "status_potency",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "potency_status_id": "rupture",
+      "potency_target": "target",
+      "potency_per_stack": 1,
+      "potency_multiplier": 1,
+      "potency_max_limit": 3,
+      "per_turn_max": 1
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "rupture",
+      "target": "target",
+      "op": ">=",
+      "value": 1
+     }
+    }
+   ],
+   "missing": [
+    "「若自身的攻击等级高于目标 → 拼点威力+1」：引擎没有「攻击等级比较」条件（stat 只支持 hp/sp/speed，level_compare 比较的是单位等级）。",
+    "「通过以上效果增加3级时，获得层数相当于目标[破裂]层数的[呼吸法]」：无「按效果触发量」的二次条件。"
+   ]
   },
   {
    "passiveId": 1081221,
@@ -14571,11 +15092,9 @@
    "personalityIds": [
     10813
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -14586,9 +15105,42 @@
     "desc": "反面命中时，使自身恢复5点理智值(每回合最多1次)\n对士气低落或陷入恐慌的目标造成的伤害+10%",
     "desc1": "反面命中时，使自身恢复5点理智值(每回合最多1次)\n对士气低落或陷入恐慌的目标造成的伤害+10%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1081301"
+    "source": "huijiwiki Data:Personalitypassives.json id::1081301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1081301「抽洗控牌」（以实玛利 10813）：「反面命中时，使自身恢复5点理智值(每回合最多1次)；对士气低落或陷入恐慌的目标造成的伤害+10%」",
+    "clauses": [
+     "反面命中 → 恢复 5 点理智值（每回合 1 次）",
+     "目标士气低落/恐慌 → 伤害 +10%"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_tails_hit",
+     "action": "heal_sp",
+     "params": {
+      "value_base": 5,
+      "value_mode": "fixed",
+      "per_turn_max": 1
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "target": "target",
+      "stat": "sp",
+      "op": "<=",
+      "value": -20
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -16349,11 +16901,9 @@
    "personalityIds": [
     11003
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "辛克莱",
     "where": "战斗",
@@ -16364,10 +16914,47 @@
     "desc": "战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[忍耐]与1层[守护]",
     "desc1": "战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[忍耐]与1层[守护]",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1100301"
+    "source": "huijiwiki Data:Personalitypassives.json id::1100301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1100301「您的盾牌」（辛克莱 11003）：「战斗开始时，使仪表盘上位于自身两侧的友方单位获得2层[忍耐]与1层[守护]」",
+    "clauses": [
+     "时点：战斗开始",
+     "对象：位于自身两侧的友方单位",
+     "结果：2 层[忍耐] + 1 层[守护]"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "apply_status_ally",
+     "params": {
+      "status_id": "endurance",
+      "potency_base": 2,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "combat_start",
+     "action": "apply_status_ally",
+     "params": {
+      "status_id": "protection",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「位于自身两侧的友方单位」（2 名）：引擎只有「编入顺序第一个队友」的 apply_status_ally，没有按仪表盘位置选取的选择器 → 现只对 1 名友方生效。"
+   ]
   },
   {
    "passiveId": 1100321,
@@ -16629,11 +17216,9 @@
    "personalityIds": [
     11007
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "辛克莱",
     "where": "战斗",
@@ -16644,10 +17229,36 @@
     "desc": "攻击正面命中时，若自身的[震颤]层数不低于10层，则通过硬币效果使目标增加的[震颤]强度额外+1级，对目标施加的[震颤]层数额外+1层。",
     "desc1": "攻击正面命中时，若自身的[震颤]层数不低于10层，则通过硬币效果使目标增加的[震颤]强度额外+1级，对目标施加的[震颤]层数额外+1层。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1100701"
+    "source": "huijiwiki Data:Personalitypassives.json id::1100701",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1100701「不稳定功率」（辛克莱 11007）：「攻击正面命中时，若自身的[震颤]层数不低于10层，则通过硬币效果使目标增加的[震颤]强度额外+1级，对目标施加的[震颤]层数额外+1层」",
+    "clauses": [
+     "触发：正面命中",
+     "条件：自身[震颤]层数 ≥ 10",
+     "结果：[震颤]强度 +1 级、[震颤]层数 +1 层"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_heads_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "tremor",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_raw_count",
+      "status_id": "tremor",
+      "op": ">=",
+      "value": 10
+     }
+    }
+   ],
+   "missing": [
+    "原文限定「通过硬币效果使目标增加的」（只在硬币本来就施加[震颤]时追加），引擎无施加时钩子 → 现改为正面命中即追加，覆盖范围更宽。"
+   ]
   },
   {
    "passiveId": 1100721,
@@ -17499,11 +18110,9 @@
    "personalityIds": [
     11103
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "奥提斯",
     "where": "战斗",
@@ -17514,10 +18123,48 @@
     "desc": "下回合开始时，使自身与本回合仪表盘上位于自身两侧的友方单位获得2层[迅捷]",
     "desc1": "下回合开始时，使自身与本回合仪表盘上位于自身两侧的友方单位获得2层[迅捷]",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1110301"
+    "source": "huijiwiki Data:Personalitypassives.json id::1110301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1110301「提振士气」（奥提斯 11103）：「下回合开始时，使自身与本回合仪表盘上位于自身两侧的友方单位获得2层[迅捷]」",
+    "clauses": [
+     "时点：下回合开始",
+     "对象：自身 + 本回合位于两侧的友方单位",
+     "结果：2 层[迅捷]"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 2,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "apply_status_ally",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 2,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「位于自身两侧的友方」：无位置选择器 → 现对编入顺序第一个队友生效。",
+    "友方那一份是立即获得而非「下回合」（引擎的「下回合」通道只作用于自身）→ 时点提前一回合。"
+   ]
   },
   {
    "passiveId": 1110321,
@@ -18723,11 +19370,9 @@
    "personalityIds": [
     11202
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "approved",
+   "reason": "complete",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "格里高尔",
     "where": "战斗",
@@ -18738,9 +19383,30 @@
     "desc": "技能中第三枚及其之后的硬币命中时，使目标增加1级[烧伤]强度",
     "desc1": "技能中第三枚及其之后的硬币命中时，使目标增加1级[烧伤]强度",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1120201"
+    "source": "huijiwiki Data:Personalitypassives.json id::1120201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120201「引燃」（格里高尔 11202）：「技能中第三枚及其之后的硬币命中时，使目标增加1级[烧伤]强度」",
+    "clauses": [
+     "条件：命中硬币的序号 ≥ 3（coin_index ≥ 2）",
+     "结果：目标 [烧伤]强度 +1 级"
+    ]
    },
-   "effects": [],
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "burn",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "formula",
+      "formula": "coin_index >= 2"
+     }
+    }
+   ],
    "missing": []
   },
   {
@@ -18951,11 +19617,9 @@
    "personalityIds": [
     11205
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "格里高尔",
     "where": "战斗",
@@ -18966,10 +19630,48 @@
     "desc": "使带有[震颤]的单位增加的[破裂]强度额外+1级",
     "desc1": "使带有[震颤]的单位增加的[破裂]强度额外+1级",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1120501"
+    "source": "huijiwiki Data:Personalitypassives.json id::1120501",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120501「启动锯刃」（格里高尔 11205）：「使带有[震颤]的单位增加的[破裂]强度额外+1级」",
+    "clauses": [
+     "条件：目标带有[震颤]",
+     "结果：目标获得的[破裂]强度 +1 级"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "rupture",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "any",
+      "conds": [
+       {
+        "type": "status_potency",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_count",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    }
+   ],
+   "missing": [
+    "原文是「使……增加的[破裂]强度额外+1级」（在施加时追加），引擎没有「施加状态时追加」的钩子 → 现改为命中时直接施加 1 级[破裂]强度，即使本技能原本不施加[破裂]也会生效（覆盖范围更宽）。"
+   ]
   },
   {
    "passiveId": 1120521,

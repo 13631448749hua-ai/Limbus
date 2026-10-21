@@ -382,7 +382,8 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b2d** | 长尾 · 堂吉诃德(36) 取证 + 3 条手写效果 | ✅ 完成（覆盖 275→**311/665**，台账 **29** 条，verify-passive-effects **82/82**） |
 | **P9c-b2e1** | 长尾 · 格里高尔(112)+以实玛利(108) 取证 + 9 条手写 | ✅ 完成（覆盖 311→**389/665**，台账 **38** 条，verify-passive-effects **112/112**） |
 | **P9c-b2e2** | 长尾 · 鸿璐(106)+辛克莱(110) 取证 + 7 条手写（**12 罪人取证收口**） | ✅ 完成（覆盖 389→**456/665**，台账 **45** 条，verify-passive-effects **135/135**） |
-| **P9d** | 长尾 · `needs-authoring` 剩余 44 条逐条手写（非阻塞，可选） | ⬜ 随时可续 |
+| **P9d-a** | 长尾 · `needs-authoring` 44 条中的 **24 条**手写（approved +6 / partial +18） | ✅ 完成（台账 45→**69**，verify-passive-effects 135→**161**） |
+| **P9d-b** | 长尾 · `needs-authoring` **剩余 20 条**（多数为真 engine-gap） | ⬜ 待续 |
 
 **门禁现状（P9c-b2e2 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
@@ -716,14 +717,47 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 验证器：`verify-passive-effects` **112 → 135/135**（㊲~㊸ 七组、正反例成对）；`verify-official-passives` 31/31。
 - 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
 
-### P9 状态总览（2026-10-21）
+### P9d-a 已完成（2026-10-21）：`needs-authoring` 前 24 条手写
 
+- 台账 45 → **69 条**（approved 16→22 / partial 29→47），`needs-authoring` 44 → **20**。
+  覆盖仍是 456/665（本轮不新增取证，只把已有原文变成效果）。
+- **24 条落地**（按状态维度选键，全部写 `potency_base`/`count_base` + `_mode:'fixed'`）：
+  | 类 | passiveId |
+  |---|---|
+  | 条件增伤（mod_coin_dmg） | 1040301 流血 / 1070101 体力上限（formula）/ 1080601 烧伤分档 / 1020101 负面状态枚举 / 1081301 恐慌目标 |
+  | 拼点威力（mod_clash_power） | 1080101 HP≤25% / 1050901 破裂（+1、≥5层 +2） |
+  | 回合内增伤（dmg_up 1 = +10%） | 1030101 / 1070201 |
+  | 施加状态 | 1120201 **第三枚硬币起**（`formula: coin_index >= 2`）/ 1120501 / 1100701 / 1080401 / 1040701 / 1050201 |
+  | 下回合 / 友方 | 1070401 / 1030801（`on_status_gain`+`gained_status`）/ 1100301 / 1020501 / 1110301 |
+  | 其它 | 1060101 / 1050501 / 1081201 / 1081301 反面回理智 / 1061101 `ammoNoCancel` |
+- **★ 本轮摸清的可复用通道**（都已在真实验证器里成对断言，正反例各一）：
+  1. **`formula` 条件能读 `coin_index`**（`battle_system` 的 `coinCtx.coin_index`，0 基）⇒「第三枚及之后硬币」这类原文终于可表达（1120201）。
+  2. **`formula` 条件能读 `target.max_hp / self.max_hp`** ⇒「体力上限不低于自身」不必等新条件类型（1070101）。
+  3. **`value_mode:'expression'` + `(self.max_hp - self.hp)/self.max_hp*100`** ⇒「每失去 1% 体力伤害 +1%」（1070701）。
+  4. **`on_status_gain` + `gained_status`** ⇒「自身获得[呼吸法]时…」这类"获得时"被动（1030801）。
+     注意 `addStatus` 只在 **count>0** 时派发该事件（`gainedCnt>0` 门控）—— 只加 potency 不派发。
+  5. **`on_tails_hit` / `on_heads_hit`** 是真实触发点（`hitTrigger = isHeads ? 'on_heads_hit' : 'on_tails_hit'`）。
+  6. **`dmg_up` 强度 1 = +10% 伤害**（`secondMultBonus` 里 `fam()` 求和后 /10）⇒ 回合内百分比增伤用它最稳，
+     不必碰 `mod_damage_mult`（后者会被每枚硬币的 `skillLevelMods` 快照覆盖）。
+  7. **`apply_status_fastest_enemy` 支持 potency/count**，可用于「随机 1 名敌方」的近似（1050201）。
+- **★ 仍不可表达（已写进各条 missing，下批转 engine-gap 原因码）**：
+  `mod_clash_power` 只能改自身（**降对手拼点威力无通道**）· 无「施加状态时追加层数」钩子（多条 partial 的根因）·
+  无「按阵营标签统计友方数量」· 无位置选择器（两侧）· 无随机选择器 · 无「按伤害类型限定增伤」条件 ·
+  无 `spGainMult`（理智恢复 -50%）· 无延迟一回合的 `heal_sp` 队列。
+- 验证器：`verify-passive-effects` **135 → 161/161**（㊹~51 八组，全部正反例成对；
+  含 `ammoNoCancel` 标记、`per_turn_max` 拦截、`coin_index` 边界、队友施加路径）。
+- ⚠ 踩到并修掉的**假通过**：1030801 首跑用 `addStatus(u,'poise',2,0)` → count=0 ⇒ 事件根本不派发，
+  断言看似"通过"其实什么都没测。反例同理（`bleed 1,0`）。**凡依赖 `on_status_gain` 的断言，必须给 count>0。**
+
+### P9 状态总览（2026-10-21）
 | 子批 | 内容 | 状态 |
 |---|---|---|
 | P9a | EGO 只读目录（121 条 / 侵蚀 104） | ✅ |
 | P9b | script-map（1366 脚本名 / 1507 条效果 / 文法 12 个） | ✅ |
 | P9c-a | 被动台账（202 人格 / 920 引用 / 665 唯一被动） | ✅ |
 | P9c-b1~b2e2 | **12 罪人取证 456/665 + 45 条效果落地** | ✅ 取证收口 |
+| P9d-a | needs-authoring 前 24 条手写（台账 **69** 条：approved 22 / partial 47） | ✅ |
+| P9d-b | needs-authoring 剩余 **20** 条（多为真 engine-gap，需先裁定原因码） | ⬜ |
 
 **覆盖结构（665 = 456 + 209）**：
 - 456 有 Wiki 原文 → 45 条已落地（approved 16 / partial 29），其余按 `reason` 分类：

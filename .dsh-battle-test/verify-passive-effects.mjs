@@ -718,6 +718,133 @@ console.log('\n=== ㊸ 1100201 杀手 · 最后一枚硬币伤害 +20% ===');
   check('非最后一枚（反例）→ 0', mk(3) === 0, `mod=${mk(3)}`);
 }
 
+
+console.log('\n=== ㊹ 1040301 黑云刀 · 目标带[流血] → 伤害 +10% ===');
+{
+  const f = findPassive(1040301);
+  check('单位库里确实挂了 1040301', !!f, f ? f.owner.name : 'not found');
+  const mk = (bleed) => {
+    const u = mkUnit('黑云刀', f ? [f.passive] : []);
+    const t = mkUnit('目标');
+    if (bleed) window.addStatus(t, 'bleed', 2, 1);
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('目标带[流血] → +10', mk(true) === 10, `mod=${mk(true)}`);
+  check('目标无[流血]（反例）→ 0', mk(false) === 0, `mod=${mk(false)}`);
+}
+
+console.log('\n=== ㊺ 1080101 最后一搏 · HP≤25% → 拼点威力 +1 ===');
+{
+  const f = findPassive(1080101);
+  check('单位库里确实挂了 1080101', !!f, f ? f.owner.name : 'not found');
+  const mk = (hp) => {
+    const u = mkUnit('最后一搏', f ? [f.passive] : []);
+    u.currentHp = hp;
+    triggerEvents('on_clash_start', u, mkUnit('目标'));
+    return (u.tempModifiers && u.tempModifiers.mod_clash_power) || 0;
+  };
+  check('HP 25% → +1', mk(25) === 1, `mod=${mk(25)}`);
+  check('HP 26%（反例）→ 0', mk(26) === 0, `mod=${mk(26)}`);
+}
+
+console.log('\n=== ㊻ 1070101 无名怨愤 · 目标体力上限 ≥ 自身 → 伤害 +10% ===');
+{
+  const f = findPassive(1070101);
+  check('单位库里确实挂了 1070101', !!f, f ? f.owner.name : 'not found');
+  const mk = (targetMax) => {
+    const u = mkUnit('无名怨愤', f ? [f.passive] : []);
+    const t = mkUnit('目标');
+    t.hp = targetMax;
+    t.currentHp = targetMax;
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('目标上限 120 ≥ 自身 100 → +10', mk(120) === 10, `mod=${mk(120)}`);
+  check('目标上限 80（反例）→ 0', mk(80) === 0, `mod=${mk(80)}`);
+}
+
+console.log('\n=== ㊼ 1120201 引燃 · 第三枚及之后硬币命中 → [烧伤]强度 +1 ===');
+{
+  const f = findPassive(1120201);
+  check('单位库里确实挂了 1120201', !!f, f ? f.owner.name : 'not found');
+  const mk = (idx) => {
+    const u = mkUnit('引燃', f ? [f.passive] : []);
+    const t = mkUnit('目标');
+    triggerEvents('on_hit', u, t, { coin_index: idx });
+    return pot(t, 'burn');
+  };
+  check('coin_index=2（第三枚）→ +1', mk(2) === 1, `pot=${mk(2)}`);
+  check('coin_index=4 → +1', mk(4) === 1, `pot=${mk(4)}`);
+  check('coin_index=1（第二枚，反例）→ 0', mk(1) === 0, `pot=${mk(1)}`);
+}
+
+console.log('\n=== ㊽ 1030801 共同呼吸 · 自身获得[呼吸法] → 队友 +1 级 ===');
+{
+  const f = findPassive(1030801);
+  check('单位库里确实挂了 1030801', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('共同呼吸', f ? [f.passive] : []);
+  const mate = mkUnit('队友');
+  window.allyTeam = [u, mate];
+  window.addStatus(u, 'poise', 2, 1);
+  const got = pot(mate, 'poise');
+  check('自身获得[呼吸法] → 队友 +1', got === 1, `mate poise=${got}`);
+  const u2 = mkUnit('共同呼吸反例', f ? [f.passive] : []);
+  const mate2 = mkUnit('队友2');
+  window.allyTeam = [u2, mate2];
+  window.addStatus(u2, 'bleed', 1, 1);
+  check('获得的是[流血]（反例）→ 队友不给[呼吸法]', pot(mate2, 'poise') === 0, `mate poise=${pot(mate2, 'poise')}`);
+  window.allyTeam = null;
+}
+
+console.log('\n=== ㊾ 1070201 喘息未定 · 受击后本回合伤害 +10% ===');
+{
+  const f = findPassive(1070201);
+  check('单位库里确实挂了 1070201', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('喘息未定', f ? [f.passive] : []);
+  triggerEvents('on_hit_taken', u, mkUnit('攻击者'));
+  check('[伤害强化] 1 级（= +10%）', pot(u, 'dmg_up') === 1, `pot=${pot(u, 'dmg_up')}`);
+}
+
+console.log('\n=== ㊿ 1081301 抽洗控牌 · 反面命中回 5 理智 / 对恐慌目标 +10% ===');
+{
+  const f = findPassive(1081301);
+  check('单位库里确实挂了 1081301', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('抽洗控牌', f ? [f.passive] : []);
+  u.currentSp = 0;
+  triggerEvents('on_tails_hit', u, mkUnit('目标'), { coin_index: 0 });
+  const sp1 = u.currentSp;
+  triggerEvents('on_tails_hit', u, mkUnit('目标'), { coin_index: 1 });
+  const sp2 = u.currentSp;
+  check('反面命中 → 理智 +5', sp1 === 5, `sp=${sp1}`);
+  check('每回合最多 1 次（第二次不再加）', sp2 === 5, `sp=${sp2}`);
+  const u2 = mkUnit('抽洗控牌·正面', f ? [f.passive] : []);
+  u2.currentSp = 0;
+  triggerEvents('on_heads_hit', u2, mkUnit('目标'), { coin_index: 0 });
+  check('正面命中（反例）→ 不加理智', u2.currentSp === 0, `sp=${u2.currentSp}`);
+  const mkDmg = (sp) => {
+    const a = mkUnit('抽洗控牌·增伤', f ? [f.passive] : []);
+    const t = mkUnit('目标');
+    t.currentSp = sp;
+    a._coinDmgMod = 0;
+    triggerEvents('on_before_hit', a, t, { coin_index: 0 });
+    return a._coinDmgMod;
+  };
+  check('目标理智 -20（士气低落）→ +10', mkDmg(-20) === 10, `mod=${mkDmg(-20)}`);
+  check('目标理智 0（反例）→ 0', mkDmg(0) === 0, `mod=${mkDmg(0)}`);
+}
+
+console.log('\n=== 51 1061101 集中精神 · 战斗开始 → 弹药不足不取消攻击 ===');
+{
+  const f = findPassive(1061101);
+  check('单位库里确实挂了 1061101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('集中精神', f ? [f.passive] : []);
+  triggerEvents('combat_start', u, null);
+  check('flags.ammoNoCancel = 1', !!(u.flags && u.flags.ammoNoCancel === 1), `flags=${JSON.stringify(u.flags)}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);
