@@ -4,11 +4,11 @@
  "note": "每个被动都有终态：approved=全条款落地 / partial=部分条款（missing 列明未落地）/ deferred=有 reason 的原因码。没有原文的记 not-on-wiki，不猜。",
  "engine": {
   "actions": 59,
-  "conditions": 26
+  "conditions": 28
  },
  "coverage": {
   "totalPassives": 665,
-  "coveredByEvidence": 195,
+  "coveredByEvidence": 275,
   "evidenceFiles": [
    {
     "file": "101-li-xiang.json",
@@ -34,29 +34,39 @@
     "file": "107-heathcliff.json",
     "sinner": "希斯克利夫",
     "count": 43
+   },
+   {
+    "file": "109-rodya.json",
+    "sinner": "罗佳",
+    "count": 42
+   },
+   {
+    "file": "111-otis.json",
+    "sinner": "奥提斯",
+    "count": 38
    }
   ]
  },
  "counts": {
   "total": 665,
-  "approved": 6,
-  "partial": 11,
-  "deferred": 648,
-  "withEffects": 17
+  "approved": 8,
+  "partial": 18,
+  "deferred": 639,
+  "withEffects": 26
  },
  "reasonHistogram": {
-  "not-on-wiki": 470,
-  "status-missing": 74,
-  "engine-gap:keyword-attribution": 1,
+  "not-on-wiki": 390,
+  "status-missing": 104,
+  "engine-gap:keyword-attribution": 2,
   "engine-gap:resonance-count": 3,
   "engine-gap:sin-fragments": 1,
-  "partial": 11,
-  "engine-gap:delayed-unless-branch": 3,
+  "partial": 18,
+  "engine-gap:delayed-unless-branch": 5,
   "target-selector": 2,
-  "supporter": 77,
-  "needs-authoring": 15,
-  "approved": 6,
-  "engine-gap:shield-condition": 2
+  "supporter": 108,
+  "needs-authoring": 21,
+  "approved": 8,
+  "engine-gap:shield-condition": 3
  },
  "entries": [
   {
@@ -1488,7 +1498,7 @@
   },
   {
    "passiveId": 1091002,
-   "name": null,
+   "name": "放我一马我保证一定会好好完成派送的！",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1497,19 +1507,31 @@
     10910
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "战略性休息福利模式",
+    "派送箱-罗佳"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "<连续遭遇战专属> 通过“[战略性休息福利模式]”撤退后，若自身重返战斗，则使自身的[派送箱-罗佳]层数减半(每场战斗最多1次，向上取整)",
+    "desc1": "<连续遭遇战专属> 通过“[战略性休息福利模式]”撤退后，若自身重返战斗，则使自身的[派送箱-罗佳]层数减半(每场战斗最多1次，向上取整)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091002"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091102,
-   "name": null,
+   "name": "血宴",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1518,19 +1540,30 @@
     10911
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]\n自身在战斗中登场时，更进一步展现洒落在战场上的潜伏之血。",
+    "desc1": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]\n自身在战斗中登场时，更进一步展现洒落在战场上的潜伏之血。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091102"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091302,
-   "name": null,
+   "name": "泪锋之剑- !E.G.O装备同步率过高警告!",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1539,19 +1572,32 @@
     10913
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "加护",
+    "绝望",
+    "深泪"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，若自身的理智值不低于0点，则使自身获得[加护]\n- 使用加算硬币技能作为基础技能\n回合开始时，若自身的理智值低于0点，则使自身获得[绝望]\n- 使用减算硬币技能作为基础技能\n获得[充能]层数时，改为获得[深泪]\n- [深泪]不受[充能]强度影响",
+    "desc1": "回合开始时，若自身的理智值不低于0点，则使自身获得[加护]\n- 使用加算硬币技能作为基础技能\n回合开始时，若自身的理智值低于0点，则使自身获得[绝望]\n- 使用减算硬币技能作为基础技能\n获得[充能]层数时，改为获得[深泪]\n- [深泪]不受[充能]强度影响",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091302"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091303,
-   "name": null,
+   "name": "受叛骑士之私语",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1560,19 +1606,32 @@
     10913
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "泪锋"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身的理智值不会因以下效果而低于-40点\n- 自身使用的基础技能的失去理智值效果\n- 友方单位的支援被动的失去理智值效果\n- [泪锋]的失去理智值效果\n- 自身基础理智值减少条件中友方单位阵亡时失去理智值\n本场战斗中，受到使自身的理智值降至-45点的理智伤害时，该回合期间使自身的理智值维持为-44点(每场战斗最多1次)\n(※ 仅适用于理智伤害，不对改变理智值或使用E.G.O技能等消耗理智值的效果生效)",
+    "desc1": "自身的理智值不会因以下效果而低于-40点\n- 自身使用的基础技能的失去理智值效果\n- 友方单位的支援被动的失去理智值效果\n- [泪锋]的失去理智值效果\n- 自身基础理智值减少条件中友方单位阵亡时失去理智值\n本场战斗中，受到使自身的理智值降至-45点的理智伤害时，该回合期间使自身的理智值维持为-44点(每场战斗最多1次)\n(※ 仅适用于理智伤害，不对改变理智值或使用E.G.O技能等消耗理智值的效果生效)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091303"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091304,
-   "name": null,
+   "name": "摧毁、撕裂、刺穿",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1581,19 +1640,31 @@
     10913
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "穿刺之剑",
+    "泪锋"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身带有[穿刺之剑]，则自身的基础攻击技能命中前，消耗1层[穿刺之剑]并使目标增加1级[沉沦]强度\n- 本回合自身使用的最后一个技能的最后一枚硬币命中前，若自身的[穿刺之剑]层数不低于2层，则消耗所有[穿刺之剑]并使目标增加相当于消耗量的[沉沦]强度\n若自身的[泪锋]层数为3层，则自身的基础攻击技能的最后一枚硬币命中前，消耗所有[泪锋]，使目标增加3级[沉沦]强度并对其施加3层[沉沦]，使该硬币造成的伤害+50%\n- 触发该效果时，若回合结束时自身的理智值低于0点，则使自身的理智值恢复为0点(解除自身的恐慌或E.G.O侵蚀)，随后使自身恢复30点理智值",
+    "desc1": "若自身带有[穿刺之剑]，则自身的基础攻击技能命中前，消耗1层[穿刺之剑]并使目标增加1级[沉沦]强度\n- 本回合自身使用的最后一个技能的最后一枚硬币命中前，若自身的[穿刺之剑]层数不低于2层，则消耗所有[穿刺之剑]并使目标增加相当于消耗量的[沉沦]强度\n若自身的[泪锋]层数为3层，则自身的基础攻击技能的最后一枚硬币命中前，消耗所有[泪锋]，使目标增加3级[沉沦]强度并对其施加3层[沉沦]，使该硬币造成的伤害+50%\n- 触发该效果时，若回合结束时自身的理智值低于0点，则使自身的理智值恢复为0点(解除自身的恐慌或E.G.O侵蚀)，随后使自身恢复30点理智值",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091304"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091603,
-   "name": null,
+   "name": "伯纳特利家族之耻",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1602,19 +1673,32 @@
     10916
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:keyword-attribution"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "加速弹"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身每消耗1发[加速弹]，使自身增加2级[呼吸法]强度并使自身获得2层[呼吸法]\n掷出消耗[加速弹]的硬币时，即使自身消耗了所有[加速弹]，攻击也不会取消\n自身仅视作施加[烧伤]与[震颤]的人格",
+    "desc1": "自身每消耗1发[加速弹]，使自身增加2级[呼吸法]强度并使自身获得2层[呼吸法]\n掷出消耗[加速弹]的硬币时，即使自身消耗了所有[加速弹]，攻击也不会取消\n自身仅视作施加[烧伤]与[震颤]的人格",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091603"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091604,
-   "name": null,
+   "name": "再会-拇指",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1623,13 +1707,26 @@
     10916
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "纠缠"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在关卡开始时阵亡或在战斗中阵亡，则使蜘蛛巢之刃 良秀获得以下效果\n- 获得1层[纠缠]\n- 守备技能的硬币威力+1，使自身基础攻击技能对带有护盾的目标造成的伤害+10%",
+    "desc1": "若自身在关卡开始时阵亡或在战斗中阵亡，则使蜘蛛巢之刃 良秀获得以下效果\n- 获得1层[纠缠]\n- 守备技能的硬币威力+1，使自身基础攻击技能对带有护盾的目标造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091604"
+   },
    "effects": [],
    "missing": []
   },
@@ -1719,7 +1816,7 @@
   },
   {
    "passiveId": 1110902,
-   "name": null,
+   "name": "血点彩派",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1728,19 +1825,30 @@
     11109
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:keyword-attribution",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:keyword-attribution"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "该人格仅视作施加[流血]的人格。对于随机施加[烧伤]、[流血]、[震颤]、[破裂]或[沉沦]的技能，因该效果而不被视作施加上述关键词的技能。",
+    "desc1": "该人格仅视作施加[流血]的人格。对于随机施加[烧伤]、[流血]、[震颤]、[破裂]或[沉沦]的技能，因该效果而不被视作施加上述关键词的技能。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110902"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111102,
-   "name": null,
+   "name": "血宴",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1749,19 +1857,30 @@
     11111
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc1": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111102"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111502,
-   "name": null,
+   "name": "血与火的气息",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1770,19 +1889,33 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:keyword-attribution"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "1阶段 封印解除（我方）",
+    "2阶段 封印解除（我方）"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身视作施加[烧伤]与[流血]的人格\n若自身的剑处于[1阶段 封印解除（我方）]或[2阶段 封印解除（我方）]状态，则自身施加[流血]的技能视作施加[烧伤]与[流血]的技能",
+    "desc1": "自身视作施加[烧伤]与[流血]的人格\n若自身的剑处于[1阶段 封印解除（我方）]或[2阶段 封印解除（我方）]状态，则自身施加[流血]的技能视作施加[烧伤]与[流血]的技能",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111502"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111504,
-   "name": null,
+   "name": "孩子的教育",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1791,19 +1924,30 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "仔细看好，闺女！（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若蜘蛛巢 中指 子辈 以实玛利与自身同时登场，则触发以下效果\n- 拼点胜利时，使自身获得1层[仔细看好，闺女！（我方）](每回合最多1次；若该技能为本回合自身使用的首个技能，则使自身额外获得1层[仔细看好，闺女！（我方）])",
+    "desc1": "若蜘蛛巢 中指 子辈 以实玛利与自身同时登场，则触发以下效果\n- 拼点胜利时，使自身获得1层[仔细看好，闺女！（我方）](每回合最多1次；若该技能为本回合自身使用的首个技能，则使自身额外获得1层[仔细看好，闺女！（我方）])",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111504"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111505,
-   "name": null,
+   "name": "再会-中指",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1812,13 +1956,24 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "纠缠"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在关卡开始时阵亡或在战斗中阵亡，则使蜘蛛巢之刃 良秀获得以下效果\n- 获得1层[纠缠]\n- 受到的伤害-20%\n- 受到攻击时，使自身获得1层[攻击等级提升](每回合最多2次)",
+    "desc1": "若自身在关卡开始时阵亡或在战斗中阵亡，则使蜘蛛巢之刃 良秀获得以下效果\n- 获得1层[纠缠]\n- 受到的伤害-20%\n- 受到攻击时，使自身获得1层[攻击等级提升](每回合最多2次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111505"
+   },
    "effects": [],
    "missing": []
   },
@@ -3224,7 +3379,7 @@
   },
   {
    "passiveId": 1091502,
-   "name": null,
+   "name": "指导与鞭策",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3233,19 +3388,30 @@
     10915
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "敬意"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，使自身获得(场上属于环指 学徒的人格数)层[敬意](每场战斗最多1次)\n回合开始时，随机使2名属于环指 学徒的人格随机获得(场上属于环指 学徒的人格数)层[攻击等级提升]或[防御等级提升](每场战斗最多1次；最多2层；优先使属于野兽派 学徒的人格获得)",
+    "desc1": "回合开始时，使自身获得(场上属于环指 学徒的人格数)层[敬意](每场战斗最多1次)\n回合开始时，随机使2名属于环指 学徒的人格随机获得(场上属于环指 学徒的人格数)层[攻击等级提升]或[防御等级提升](每场战斗最多1次；最多2层；优先使属于野兽派 学徒的人格获得)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091502"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091503,
-   "name": null,
+   "name": "野兽派-野性色彩",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3254,19 +3420,33 @@
     10915
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "被撕裂的色彩【红色】（我方）",
+    "被撕裂的色彩【蓝色】（我方）",
+    "果敢的笔触（我方）",
+    "强烈色彩（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗结束时，对同时带有[被撕裂的色彩【红色】（我方）]、[被撕裂的色彩【蓝色】（我方）]与[果敢的笔触（我方）]的敌方单位在下回合施加1层[强烈色彩（我方）]",
+    "desc1": "战斗结束时，对同时带有[被撕裂的色彩【红色】（我方）]、[被撕裂的色彩【蓝色】（我方）]与[果敢的笔触（我方）]的敌方单位在下回合施加1层[强烈色彩（我方）]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091503"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091601,
-   "name": null,
+   "name": "巴勒莫之剑",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3275,19 +3455,32 @@
     10916
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "加速弹"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身的[加速弹]数不低于1发，则使3技能的硬币威力+1，造成的伤害+25%\n主要目标每带有2级[烧伤]强度，使自身基础技能造成的伤害+1%(最多+15%)\n- 若主要目标带有护盾，则改为基础技能造成的伤害+3%(最多+45%)",
+    "desc1": "若自身的[加速弹]数不低于1发，则使3技能的硬币威力+1，造成的伤害+25%\n主要目标每带有2级[烧伤]强度，使自身基础技能造成的伤害+1%(最多+15%)\n- 若主要目标带有护盾，则改为基础技能造成的伤害+3%(最多+45%)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091601"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091602,
-   "name": null,
+   "name": "预知眼",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3296,13 +3489,27 @@
     10916
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "预知眼（我方）",
+    "预知眼 过热（我方）",
+    "加速的未来（我方）",
+    "不可摧毁的硬币"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "自身在战斗中首次登场时，使自身获得30层[预知眼（我方）]\n若自身的[预知眼（我方）]层数为0层，则使[预知眼（我方）]转化为[预知眼 过热（我方）]\n自身带有[预知眼（我方）]时，触发以下效果\n- 进行拼点时，每次拼点使自身获得1层[加速的未来（我方）](每个技能最多5次)\n- 受到单方面攻击，[不可摧毁的硬币]攻击或与攻击技能拼点失败时，使用技能“预知”(每回合最多1次)",
+    "desc1": "自身在战斗中首次登场时，使自身获得30层[预知眼（我方）]\n若自身的[预知眼（我方）]层数为0层，则使[预知眼（我方）]转化为[预知眼 过热（我方）]\n自身带有[预知眼（我方）]时，触发以下效果\n- 进行拼点时，每次拼点使自身获得1层[加速的未来（我方）](每个技能最多5次)",
+    "desc2": "自身在战斗中首次登场时，使自身获得30层[预知眼（我方）]\n若自身的[预知眼（我方）]层数为0层，则使[预知眼（我方）]转化为[预知眼 过热（我方）]\n自身带有[预知眼（我方）]时，触发以下效果\n- 进行拼点时，每次拼点使自身获得1层[加速的未来（我方）](每个技能最多5次)\n- 受到单方面攻击，[不可摧毁的硬币]攻击或与攻击技能拼点失败时，使用技能“预知”(每回合最多1次)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091602"
+   },
    "effects": [],
    "missing": []
   },
@@ -3392,7 +3599,7 @@
   },
   {
    "passiveId": 1111401,
-   "name": null,
+   "name": "先锋队",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3400,20 +3607,50 @@
    "personalityIds": [
     11114
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身每带有1层[守护]，使自身造成的伤害+5%(最多+15%)\n\n战斗开始时，使自身获得2层[瓦吉特之眼【先锋】]",
+    "desc1": "自身每带有1层[守护]，使自身造成的伤害+5%(最多+15%)\n\n战斗开始时，使自身获得2层[瓦吉特之眼【先锋】]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1111401「先锋队」：自身每带有1层[守护]，使自身造成的伤害+5%(最多+15%)；战斗开始时，使自身获得2层[瓦吉特之眼【先锋】]",
+    "clauses": [
+     "常驻：自身每带有 1 层[守护] → 造成的伤害 +5%，最多 +15%",
+     "战斗开始时：使自身获得 2 层[瓦吉特之眼【先锋】]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_start",
+     "action": "mod_damage_mult",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "protection",
+      "value_target": "self",
+      "value_per_stack": 1,
+      "value_multiplier": 5,
+      "value_max_limit": 15
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第二句「战斗开始时获得2层[瓦吉特之眼【先锋】]」：[瓦吉特之眼【先锋】] 未在项目状态库落地（status-missing），不新建状态"
+   ]
   },
   {
    "passiveId": 1111402,
-   "name": null,
+   "name": "荷鲁斯之杖-仿制",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3422,19 +3659,32 @@
     11114
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "瓦吉特之眼【先锋】",
+    "影之龟裂",
+    "LCA龟裂弹"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "回合开始时，若有敌方单位带有改变恐慌类型的效果，使自身获得1层[瓦吉特之眼【先锋】]\n\n若自身带有[瓦吉特之眼【先锋】]，则令自身基础攻击技能命中时对目标施加1层[影之龟裂](每回合最多15层)\n- 若消耗了[LCA龟裂弹]，则每消耗1发[LCA龟裂弹]，额外施加1层[影之龟裂]\n\n自身每回合通过基础技能与[瓦吉特之眼【先锋】]最多获得5层[守护]",
+    "desc1": "回合开始时，若有敌方单位带有改变恐慌类型的效果，使自身获得1层[瓦吉特之眼【先锋】]\n\n若自身带有[瓦吉特之眼【先锋】]，则令自身基础攻击技能命中时对目标施加1层[影之龟裂](每回合最多15层)\n\n自身每回合通过基础技能与[瓦吉特之眼【先锋】]最多获得5层[守护]",
+    "desc2": "回合开始时，若有敌方单位带有改变恐慌类型的效果，使自身获得1层[瓦吉特之眼【先锋】]\n\n若自身带有[瓦吉特之眼【先锋】]，则令自身基础攻击技能命中时对目标施加1层[影之龟裂](每回合最多15层)\n- 若消耗了[LCA龟裂弹]，则每消耗1发[LCA龟裂弹]，额外施加1层[影之龟裂]\n\n自身每回合通过基础技能与[瓦吉特之眼【先锋】]最多获得5层[守护]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111402"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111501,
-   "name": null,
+   "name": "复仇账簿-蜘蛛巢特别条款",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3443,19 +3693,34 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "报复对象",
+    "复仇账簿【蜘蛛巢】",
+    "中指-仇怨（奥提斯）"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时\n- 对本回合对友方单位造成最高技能伤害的1名敌方单位施加[报复对象]\n- 对本回合对自身造成最高技能伤害的1名敌方单位施加[复仇账簿【蜘蛛巢】]\n战斗开始时，每有1点嫉妒共鸣数，使自身获得1层[中指-仇怨（奥提斯）](最多7层)\n战斗中满足以下条件时，使自身获得2层[中指-仇怨（奥提斯）]\n- 自身受到其他单位的攻击时(每回合最多2次)\n- 蜘蛛巢 中指 子辈 以实玛利受到其他单位的攻击时(每回合最多1次)",
+    "desc1": "回合结束时\n- 对本回合对友方单位造成最高技能伤害的1名敌方单位施加[报复对象]\n- 对本回合对自身造成最高技能伤害的1名敌方单位施加[复仇账簿【蜘蛛巢】]\n战斗开始时，每有1点嫉妒共鸣数，使自身获得1层[中指-仇怨（奥提斯）](最多7层)\n战斗中满足以下条件时，使自身获得2层[中指-仇怨（奥提斯）]\n- 自身受到其他单位的攻击时(每回合最多2次)\n- 蜘蛛巢 中指 子辈 以实玛利受到其他单位的攻击时(每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111503,
-   "name": null,
+   "name": "封印之剑[莱瓦汀]",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3464,13 +3729,27 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "封印之剑（我方）",
+    "愈加炽热的兴致",
+    "1阶段 封印解除（我方）",
+    "2阶段 封印解除（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "战斗中首次登场时，使自身获得[封印之剑（我方）]\n根据获得的剑的阶段，相应使自身获得以下的[愈加炽热的兴致]\n- [封印之剑（我方）]：获得1层[愈加炽热的兴致]\n- [1阶段 封印解除（我方）]：获得2层[愈加炽热的兴致]\n- [2阶段 封印解除（我方）]：获得2层[愈加炽热的兴致]",
+    "desc1": "战斗中首次登场时，使自身获得[封印之剑（我方）]\n若现存体力低于80%，则自身的技能结束后使用“拆开包装吧”进行单方面攻击并使自身的[封印之剑（我方）]转化为[1阶段 封印解除（我方）]",
+    "desc2": "战斗中首次登场时，使自身获得[封印之剑（我方）]\n根据获得的剑的阶段，相应使自身获得以下的[愈加炽热的兴致]\n- [封印之剑（我方）]：获得1层[愈加炽热的兴致]\n- [1阶段 封印解除（我方）]：获得2层[愈加炽热的兴致]\n- [2阶段 封印解除（我方）]：获得2层[愈加炽热的兴致]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111503"
+   },
    "effects": [],
    "missing": []
   },
@@ -12790,7 +13069,7 @@
   },
   {
    "passiveId": 1090101,
-   "name": null,
+   "name": "断恶",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12799,19 +13078,28 @@
     10901
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "攻击命中时，有50%的概率使目标增加1级[流血]强度",
+    "desc1": "攻击命中时，有50%的概率使目标增加1级[流血]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090101"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090121,
-   "name": null,
+   "name": "赌徒",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12820,19 +13108,30 @@
     10901
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最高的1名友方单位硬币正面时造成的伤害+20%",
+    "desc1": "使现存体力最高的1名友方单位硬币正面时造成的伤害+20%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090201,
-   "name": null,
+   "name": "黑云刀",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12841,19 +13140,28 @@
     10902
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身的[呼吸法]强度高于5级时，反击时改为使用{{罪孽颜色|傲慢|3技能}}进行反击",
+    "desc1": "自身的[呼吸法]强度高于5级时，反击时改为使用{{罪孽颜色|傲慢|3技能}}进行反击",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090221,
-   "name": null,
+   "name": "黑云剑法",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12862,19 +13170,32 @@
     10902
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方单位造成的斩击伤害+10%",
+    "desc1": "使速度值最低的1名友方单位造成的斩击伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090301,
-   "name": null,
+   "name": "突破防线",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12883,19 +13204,28 @@
     10903
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "对本回合使用守备技能的目标造成的伤害+10%",
+    "desc1": "对本回合使用守备技能的目标造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090301"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090321,
-   "name": null,
+   "name": "攻坚战术",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12904,19 +13234,30 @@
     10903
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最高的1名友方单位对本回合使用守备技能的目标造成的伤害+20%",
+    "desc1": "使现存体力最高的1名友方单位对本回合使用守备技能的目标造成的伤害+20%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090401,
-   "name": null,
+   "name": "处刑的欢喜",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12924,20 +13265,71 @@
    "personalityIds": [
     10904
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若有敌方单位阵亡，下回合开始时获得1层[迅捷]与1层[伤害强化]。自身击杀敌方单位时，同时获得1层[狂信（我方）]。(每回合最多1次)",
+    "desc1": "若有敌方单位阵亡，下回合开始时获得1层[迅捷]与1层[伤害强化]。自身击杀敌方单位时，同时获得1层[狂信（我方）]。(每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1090401「处刑的欢喜」：若有敌方单位阵亡，下回合开始时获得1层[迅捷]与1层[伤害强化]。自身击杀敌方单位时，同时获得1层[狂信（我方）]。(每回合最多1次)",
+    "clauses": [
+     "触发：有敌方单位阵亡",
+     "结果①：下回合开始时获得 1 层[迅捷] 与 1 层[伤害强化]",
+     "补充：自身击杀敌方单位时，同时获得 1 层[狂信（我方）]",
+     "限次：每回合最多 1 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_kill",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 1,
+      "variant": "exec"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "on_kill",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "dmg_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 1,
+      "variant": "exec"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "「若有**敌方单位**阵亡」是任意来源的阵亡；引擎只有 on_kill（自身击杀）与 on_ally_kill（友方击杀），没有「任意敌方阵亡」触发点 ⇒ 现按自身击杀落地，覆盖面窄于原文",
+    "「同时获得1层[狂信（我方）]」：[狂信（我方）] 未在项目状态库落地（status-missing），不新建状态",
+    "「(每回合最多1次)」在两支效果上各计一次 —— 引擎限次键含 status_id，同一被动的两个不同状态无法共享同一次计数"
+   ]
   },
   {
    "passiveId": 1090421,
-   "name": null,
+   "name": "信仰的满足",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12946,19 +13338,32 @@
     10904
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若有敌方单位阵亡，使理智值最高的1名友方单位在下回合获得1层[迅捷]与1层[伤害强化](每回合最多1次)",
+    "desc1": "若有敌方单位阵亡，使理智值最高的1名友方单位在下回合获得1层[迅捷]与1层[伤害强化](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090501,
-   "name": null,
+   "name": "祝提前下班~",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12967,19 +13372,32 @@
     10905
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:messy-threshold-move"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "震颤引爆"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "[震颤引爆]时消耗3层[充能]，使[震颤引爆]造成的混乱阈值前移量+40%\n[震颤引爆]时，下回合使自身获得1层[迅捷]，1层[打击伤害强化]",
+    "desc1": "[震颤引爆]时消耗3层[充能]，使[震颤引爆]造成的混乱阈值前移量+40%\n[震颤引爆]时，下回合使自身获得1层[迅捷]，1层[打击伤害强化]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090521,
-   "name": null,
+   "name": "共振扳手",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12988,19 +13406,35 @@
     10905
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:messy-threshold-move"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "震颤引爆"
+   ],
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方单位[震颤引爆]造成的混乱阈值前移量+20%",
+    "desc1": "使速度值最低的1名友方单位[震颤引爆]造成的混乱阈值前移量+20%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090601,
-   "name": null,
+   "name": "守势呼吸",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13009,19 +13443,30 @@
     10906
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:shield-condition",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，每带有1层[呼吸法]使自身获得2点护盾（最多获得20点）",
+    "desc1": "战斗开始时，每带有1层[呼吸法]使自身获得2点护盾（最多获得20点）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090601"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090621,
-   "name": null,
+   "name": "目标保护",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13030,19 +13475,33 @@
     10906
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:shield-condition"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp-ratio"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，现存体力比例最低的1名友方单位每带有1层[呼吸法]，下回合使其获得1点护盾（最多获得10点）",
+    "desc1": "战斗开始时，现存体力比例最低的1名友方单位每带有1层[呼吸法]，下回合使其获得1点护盾（最多获得10点）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090621"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090701,
-   "name": null,
+   "name": "开悟之光",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13051,19 +13510,32 @@
     10907
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "所解真知"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "根据本回合自身受到的伤害，下回合使自身获得相应层数的[打击伤害强化]\n（计入护盾受到的伤害。受到自身体力上限25%的伤害时，回合开始时获得最多层数。[打击伤害强化]最多获得层数：5）\n回合结束时，若自身带有3层[所解真知]，则解除自身1种负面状态",
+    "desc1": "根据本回合自身受到的伤害，下回合使自身获得相应层数的[打击伤害强化]\n（计入护盾受到的伤害。受到自身体力上限25%的伤害时，回合开始时获得最多层数。[打击伤害强化]最多获得层数：5）\n回合结束时，若自身带有3层[所解真知]，则解除自身1种负面状态",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090701"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090721,
-   "name": null,
+   "name": "传道使命",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13072,19 +13544,33 @@
     10907
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:shield-condition"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使体力上限最高的1名友方单位根据本回合受到的伤害，下回合获得相应层数的[打击伤害强化]\n（计入护盾受到的伤害。受到自身体力上限15%的伤害时，回合开始时获得最多层数。[打击伤害强化]最多获得层数：3）",
+    "desc1": "使体力上限最高的1名友方单位根据本回合受到的伤害，下回合获得相应层数的[打击伤害强化]\n（计入护盾受到的伤害。受到自身体力上限15%的伤害时，回合开始时获得最多层数。[打击伤害强化]最多获得层数：3）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090721"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090801,
-   "name": null,
+   "name": "炽热激情",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13092,16 +13578,48 @@
    "personalityIds": [
     10908
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
+   "status": "partial",
+   "reason": "partial",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "目标每带有6级[烧伤]强度，使自身造成的伤害+10%（最多+30%）\n战斗开始时，若全体敌方单位的[烧伤]强度均不低于6级，则按编队顺序使（暴怒完全共鸣数）名友方单位获得1层[暴怒伤害强化] \n- 若是集中遭遇战，则改为所有部位\n- 若该友方单位属于六协会收尾人，则使其获得1层[强壮]",
+    "desc1": "目标每带有6级[烧伤]强度，使自身造成的伤害+5%（最多+15%）\n战斗开始时，若全体敌方单位的[烧伤]强度均不低于6级，则按编队顺序使（暴怒完全共鸣数）名友方单位获得1层[暴怒伤害强化] \n- 若是集中遭遇战，则改为所有部位",
+    "desc2": "目标每带有6级[烧伤]强度，使自身造成的伤害+10%（最多+30%）\n战斗开始时，若全体敌方单位的[烧伤]强度均不低于6级，则按编队顺序使（暴怒完全共鸣数）名友方单位获得1层[暴怒伤害强化] \n- 若是集中遭遇战，则改为所有部位\n- 若该友方单位属于六协会收尾人，则使其获得1层[强壮]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090801",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1090801「炽热激情」升阶（level2）描述：目标每带有6级[烧伤]强度，使自身造成的伤害+10%（最多+30%）；战斗开始时，若全体敌方单位的[烧伤]强度均不低于6级，则按编队顺序使（暴怒完全共鸣数）名友方单位获得1层[暴怒伤害强化]……",
+    "clauses": [
+     "常驻：目标每带有 6 级[烧伤]强度 → 自身造成的伤害 +10%，最多 +30%",
+     "战斗开始时：全体敌方[烧伤]强度均 ≥6 级 → 按（暴怒完全共鸣数）名友方获得 1 层[暴怒伤害强化]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "burn",
+      "value_target": "target",
+      "value_per_stack": 6,
+      "value_multiplier": 10,
+      "value_max_limit": 30
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "第二句「按（暴怒完全共鸣数）使友方获得[暴怒伤害强化]（六协会收尾人另加[强壮]）」：需要「完全共鸣数」与编队筛选，引擎无共鸣计数（engine-gap:resonance-count）"
+   ]
   },
   {
    "passiveId": 1090811,
@@ -13126,7 +13644,7 @@
   },
   {
    "passiveId": 1090821,
-   "name": null,
+   "name": "热烈鼓舞",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13135,19 +13653,32 @@
     10908
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "理智值最低的1名友方单位攻击命中时，目标每带有6级[烧伤]强度，使该友方单位造成的突刺伤害+5%（最多+15%）",
+    "desc1": "理智值最低的1名友方单位攻击命中时，目标每带有6级[烧伤]强度，使该友方单位造成的突刺伤害+5%（最多+15%）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090821"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1090901,
-   "name": null,
+   "name": "黄金时间 - 对抗",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13155,20 +13686,91 @@
    "personalityIds": [
     10909
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，若现存体力为16%~20%，则立刻使自身恢复体力上限60%的体力。解除混乱状态。(每场战斗最多1次)\n与带有[时间延付]的目标拼点时，使自身的拼点威力+2\n受到来自带有[时间延付]的敌方单位的伤害-10%",
+    "desc1": "回合结束时，若现存体力为16%~20%，则立刻使自身恢复体力上限60%的体力。解除混乱状态。(每场战斗最多1次)\n与带有[时间延付]的目标拼点时，使自身的拼点威力+2\n受到来自带有[时间延付]的敌方单位的伤害-10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090901",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1090901「黄金时间 - 对抗」：回合结束时，若现存体力为16%~20%，则立刻使自身恢复体力上限60%的体力。解除混乱状态。(每场战斗最多1次)",
+    "clauses": [
+     "★ 顺序：同一次 turn_end 里「解除混乱」排在「回复体力」之前 —— 引擎对每条效果**逐条重判条件**，先回血会把 HP 推出 10~20%（16~20%）区间，第二条就永不成立",
+     "触发：回合结束时",
+     "条件：现存体力 16%~20%",
+     "结果：立刻恢复体力上限 60% 的体力，并解除混乱状态",
+     "限次：每场战斗最多 1 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "clear_stagger",
+     "params": {
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 16
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 60,
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 16
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第二句「与带有[时间延付]的目标拼点时，使自身的拼点威力+2」：[时间延付] 未在项目状态库落地（status-missing）",
+    "第三句「受到来自带有[时间延付]的敌方单位的伤害-10%」：同上，且需按**攻击者**状态实时求值"
+   ]
   },
   {
    "passiveId": 1090921,
-   "name": null,
+   "name": "T公司式格斗",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13177,19 +13779,32 @@
     10909
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位与[震颤]强度不低于5级的敌方单位拼点时，使该友方单位的拼点威力+1",
+    "desc1": "速度值最高的1名友方单位与[震颤]强度不低于5级的敌方单位拼点时，使该友方单位的拼点威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1090921"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091001,
-   "name": null,
+   "name": "高速派送",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13198,13 +13813,26 @@
     10910
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "派送箱-罗佳"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合开始时，若自身的速度值不低于6或自身带有[迅捷]，则使自身获得体力上限(自身的[派送箱-罗佳]层数)%的护盾(最多20%)\n撤退时，下回合使2名友方单位获得1层[拼点威力提升](优先使待机解除的单位获得，然后按编队顺序获得)\n- 自身每带有15层[派送箱-罗佳]，使其额外持续1回合(最多额外持续2回合)",
+    "desc1": "回合开始时，若自身的速度值不低于6或自身带有[迅捷]，则使自身获得体力上限(自身的[派送箱-罗佳]层数/2)%的护盾(最多15%)\n撤退时，下回合使2名友方单位获得1层[拼点威力提升](优先使待机解除的单位获得，然后按编队顺序获得)",
+    "desc2": "回合开始时，若自身的速度值不低于6或自身带有[迅捷]，则使自身获得体力上限(自身的[派送箱-罗佳]层数)%的护盾(最多20%)\n撤退时，下回合使2名友方单位获得1层[拼点威力提升](优先使待机解除的单位获得，然后按编队顺序获得)\n- 自身每带有15层[派送箱-罗佳]，使其额外持续1回合(最多额外持续2回合)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091001"
+   },
    "effects": [],
    "missing": []
   },
@@ -13231,7 +13859,7 @@
   },
   {
    "passiveId": 1091021,
-   "name": null,
+   "name": "优秀派送员",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13240,19 +13868,32 @@
     10910
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位增加[破裂]强度或施加[破裂]层数的技能拼点威力+1",
+    "desc1": "速度值最高的1名友方单位增加[破裂]强度或施加[破裂]层数的技能拼点威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091021"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091101,
-   "name": null,
+   "name": "硬血荆棘",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13261,13 +13902,27 @@
     10911
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴",
+    "绽放荆棘（我方）"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp-ratio"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "除自身以外的友方单位受到[流血]伤害或消耗[血宴] 时，使自身获得1层[绽放荆棘（我方）](每回合最多5次)\n使自身恢复基础技能造成的伤害量20%的体力(每个技能最多10点)\n- 若自身的体力为最大值，则使现存体力比例最低的1名友方单位恢复相当于溢出恢复量的体力",
+    "desc1": "除自身以外的友方单位受到[流血]伤害或消耗[血宴]时，使自身获得1层[绽放荆棘（我方）](每回合最多3次)\n使自身恢复基础技能造成的伤害量20%的体力(每个技能最多10点)",
+    "desc2": "除自身以外的友方单位受到[流血]伤害或消耗[血宴] 时，使自身获得1层[绽放荆棘（我方）](每回合最多5次)\n使自身恢复基础技能造成的伤害量20%的体力(每个技能最多10点)\n- 若自身的体力为最大值，则使现存体力比例最低的1名友方单位恢复相当于溢出恢复量的体力",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091101"
+   },
    "effects": [],
    "missing": []
   },
@@ -13294,7 +13949,7 @@
   },
   {
    "passiveId": 1091121,
-   "name": null,
+   "name": "“令血盛开…”",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13303,19 +13958,32 @@
     10911
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "绽放荆棘（我方）"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，使[流血]强度最高的1名友方单位减少至多6级[流血]强度，并使其获得(减少的[流血]强度/2)层[绽放荆棘（我方）](向下取整)",
+    "desc1": "回合结束时，使[流血]强度最高的1名友方单位减少至多6级[流血]强度，并使其获得(减少的[流血]强度/2)层[绽放荆棘（我方）](向下取整)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091201,
-   "name": null,
+   "name": "黑兽化[巳]",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13324,19 +13992,31 @@
     10912
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "巳臂",
+    "咒杀【剧毒】"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身带有[巳臂]，则使自身造成的伤害+5%\n若目标带有[咒杀【剧毒】]，则使自身造成的伤害+5%",
+    "desc1": "若自身带有[巳臂]，则使自身造成的伤害+5%\n若目标带有[咒杀【剧毒】]，则使自身造成的伤害+5%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091221,
-   "name": null,
+   "name": "血中游毒",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13345,19 +14025,32 @@
     10912
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位对敌方单位造成[破裂]伤害时，下回合对该敌方单位施加1层[攻击等级降低]与1层[防御等级降低](每回合最多1次)",
+    "desc1": "速度值最高的1名友方单位对敌方单位造成[破裂]伤害时，下回合对该敌方单位施加1层[攻击等级降低]与1层[防御等级降低](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091301,
-   "name": null,
+   "name": "正义之魔法少女/绝望骑士",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13366,13 +14059,27 @@
     10913
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "加护",
+    "守护之剑",
+    "绝望",
+    "穿刺之剑"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "处于[加护]状态时\n- 受到来自攻击的体力伤害-(自身的理智值/2)%(最多-20%)\n- 若战斗开始时自身的[守护之剑]层数不低于3层，则使自身获得1层[守护]\n- 若战斗开始时自身的[守护之剑]为5层，则改为使自身获得2层[守护]与1层[拼点威力提升]\n处于[绝望]状态时\n- 基础技能造成的伤害+(-自身的理智值/2)%(最多+20%)\n- 若战斗开始时自身的[穿刺之剑]层数不低于3层，则使自身获得1层[伤害强化]\n- 若战斗开始时自身的[穿刺之剑]层数为5层，则改为使自身获得2层[伤害强化]与1层[威力提升]",
+    "desc1": "处于[加护]状态时\n- 受到来自攻击的体力伤害-(自身的理智值/2)%(最多-20%)\n处于[绝望]状态时\n- 基础技能造成的伤害+(-自身的理智值/2)%(最多+20%)",
+    "desc2": "处于[加护]状态时\n- 受到来自攻击的体力伤害-(自身的理智值/2)%(最多-20%)\n- 若战斗开始时自身的[守护之剑]层数不低于3层，则使自身获得1层[守护]\n- 若战斗开始时自身的[守护之剑]为5层，则改为使自身获得2层[守护]与1层[拼点威力提升]\n处于[绝望]状态时\n- 基础技能造成的伤害+(-自身的理智值/2)%(最多+20%)\n- 若战斗开始时自身的[穿刺之剑]层数不低于3层，则使自身获得1层[伤害强化]\n- 若战斗开始时自身的[穿刺之剑]层数为5层，则改为使自身获得2层[伤害强化]与1层[威力提升]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091301"
+   },
    "effects": [],
    "missing": []
   },
@@ -13399,7 +14106,7 @@
   },
   {
    "passiveId": 1091321,
-   "name": null,
+   "name": "为所有绝望之人…",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13408,13 +14115,24 @@
     10913
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，适用于最先编入的友方单位\n若其理智值不高于-15点，则使其减算硬币技能的最终威力+1\n若其理智值不高于-30点，改为则使其减算硬币技能的最终威力+1，造成的伤害+15%",
+    "desc1": "战斗开始时，适用于最先编入的友方单位\n若其理智值不高于-15点，则使其减算硬币技能的最终威力+1",
+    "desc2": "战斗开始时，适用于最先编入的友方单位\n若其理智值不高于-15点，则使其减算硬币技能的最终威力+1\n若其理智值不高于-30点，改为则使其减算硬币技能的最终威力+1，造成的伤害+15%",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091321"
+   },
    "effects": [],
    "missing": []
   },
@@ -13441,7 +14159,7 @@
   },
   {
    "passiveId": 1091401,
-   "name": null,
+   "name": "圣诞饰角",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13450,13 +14168,24 @@
     10914
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:delayed-unless-branch",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n自身使用使敌方单位增加[沉沦]强度的基础攻击技能时，若主要目标未带有[沉沦]，则使自身增加5级[沉沦]强度并使该技能增加的[沉沦]强度变为2倍(每回合最多1次，若是集中遭遇战，则改为以部位判定)\n若现存体力低于35%，则使自身基础攻击技能的最终威力+1",
+    "desc1": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n自身使用使敌方单位增加[沉沦]强度的基础攻击技能时，若主要目标未带有[沉沦]，则使自身增加5级[沉沦]强度并使该技能增加的[沉沦]强度变为2倍(每回合最多1次，若是集中遭遇战，则改为以部位判定)",
+    "desc2": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n自身使用使敌方单位增加[沉沦]强度的基础攻击技能时，若主要目标未带有[沉沦]，则使自身增加5级[沉沦]强度并使该技能增加的[沉沦]强度变为2倍(每回合最多1次，若是集中遭遇战，则改为以部位判定)\n若现存体力低于35%，则使自身基础攻击技能的最终威力+1",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091401"
+   },
    "effects": [],
    "missing": []
   },
@@ -13483,7 +14212,7 @@
   },
   {
    "passiveId": 1091421,
-   "name": null,
+   "name": "于颂歌声中，死去的同伴们",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13492,19 +14221,32 @@
     10914
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "对于理智值最低的1名友方单位，其消耗[充能]或特殊充能并具有使目标增加[沉沦]强度的效果的技能造成的伤害 +10%",
+    "desc1": "对于理智值最低的1名友方单位，其消耗[充能]或特殊充能并具有使目标增加[沉沦]强度的效果的技能造成的伤害 +10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091501,
-   "name": null,
+   "name": "这里稍微狂野一点…！",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13513,19 +14255,32 @@
     10915
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "被撕裂的色彩【红色】（我方）",
+    "被撕裂的色彩【蓝色】（我方）",
+    "果敢的笔触（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "施加的[被撕裂的色彩【红色】（我方）]、[被撕裂的色彩【蓝色】（我方）]与[果敢的笔触（我方）]层数额外+1层",
+    "desc1": "施加的[被撕裂的色彩【红色】（我方）]、[被撕裂的色彩【蓝色】（我方）]与[果敢的笔触（我方）]层数额外+1层",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1091521,
-   "name": null,
+   "name": "轻轻地，不要把它弄坏…",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13534,13 +14289,25 @@
     10915
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:resonance-count"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "最先编入的人格适用以下效果\n- 若色欲共鸣数为奇数，则使该友方单位增加的[流血]强度额外+1级\n- 若色欲共鸣数为偶数，则使该友方单位增加的[沉沦]强度额外+1级\n- 若该人格属于环指，则战斗开始时使其获得1层[攻击等级提升]或1层[防御等级提升]",
+    "desc1": "最先编入的人格适用以下效果\n- 若色欲共鸣数为奇数，则使该友方单位增加的[流血]强度额外+1级\n- 若色欲共鸣数为偶数，则使该友方单位增加的[沉沦]强度额外+1级\n- 若该人格属于环指，则战斗开始时使其获得1层[攻击等级提升]或1层[防御等级提升]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091521"
+   },
    "effects": [],
    "missing": []
   },
@@ -13567,7 +14334,7 @@
   },
   {
    "passiveId": 1091621,
-   "name": null,
+   "name": "一帮废物",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13576,13 +14343,28 @@
     10916
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "震颤引爆"
+   ],
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "罗佳",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位使敌方单位[震颤引爆]时，下回合使该友方单位获得2层[攻击等级提升](每回合最多1次)\n- 若该友方单位属于拇指，则额外使其获得1层[迅捷](每回合最多1次)",
+    "desc1": "速度值最高的1名友方单位使敌方单位[震颤引爆]时，下回合使该友方单位获得2层[攻击等级提升](每回合最多1次)\n- 若该友方单位属于拇指，则额外使其获得1层[迅捷](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1091621"
+   },
    "effects": [],
    "missing": []
   },
@@ -14407,7 +15189,7 @@
   },
   {
    "passiveId": 1110101,
-   "name": null,
+   "name": "处决",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14415,20 +15197,48 @@
    "personalityIds": [
     11101
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "目标的理智值低于0点时，使自身对其造成的伤害+10%",
+    "desc1": "目标的理智值低于0点时，使自身对其造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1110101「处决」：目标的理智值低于0点时，使自身对其造成的伤害+10%",
+    "clauses": [
+     "条件：目标的理智值 < 0（判定对象是**受击方**）",
+     "结果：自身对目标造成的伤害 +10%"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "target": "target",
+      "stat": "sp",
+      "op": "<",
+      "value": 0
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110121,
-   "name": null,
+   "name": "军人精神",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14437,19 +15247,30 @@
     11101
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最高的1名友方单位对理智值低于0点的目标造成的伤害+30%",
+    "desc1": "使现存体力最高的1名友方单位对理智值低于0点的目标造成的伤害+30%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110201,
-   "name": null,
+   "name": "冷静",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14457,20 +15278,48 @@
    "personalityIds": [
     11102
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使自身对现存体力不高于25%的目标造成的伤害+20%",
+    "desc1": "使自身对现存体力不高于25%的目标造成的伤害+20%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1110201「冷静」：使自身对现存体力不高于25%的目标造成的伤害+20%",
+    "clauses": [
+     "条件：目标的现存体力比例 ≤ 25%",
+     "结果：自身对目标造成的伤害 +20%"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 20,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "target": "target",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 25
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110221,
-   "name": null,
+   "name": "补刀",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14479,19 +15328,32 @@
     11102
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使理智值最高的1名友方单位对现存体力不高于25%的目标造成的伤害+30%",
+    "desc1": "使理智值最高的1名友方单位对现存体力不高于25%的目标造成的伤害+30%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110301,
-   "name": null,
+   "name": "提振士气",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14500,19 +15362,28 @@
     11103
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "下回合开始时，使自身与本回合仪表盘上位于自身两侧的友方单位获得2层[迅捷]",
+    "desc1": "下回合开始时，使自身与本回合仪表盘上位于自身两侧的友方单位获得2层[迅捷]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110301"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110321,
-   "name": null,
+   "name": "觉悟",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14521,19 +15392,30 @@
     11103
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，随机使现存体力最高的1名友方单位获得1层[强壮]，1层[忍耐]或1层[守护]",
+    "desc1": "战斗开始时，随机使现存体力最高的1名友方单位获得1层[强壮]，1层[忍耐]或1层[守护]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110401,
-   "name": null,
+   "name": "弱点洞悉",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14542,19 +15424,28 @@
     11104
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使用目标抗性为“[脆弱]”或“[致命]”的技能攻击目标时，使自身造成的伤害+10%",
+    "desc1": "使用目标抗性为“[脆弱]”或“[致命]”的技能攻击目标时，使自身造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110401"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110421,
-   "name": null,
+   "name": "情报共享",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14563,19 +15454,32 @@
     11104
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位使用目标抗性为“[脆弱]”或“[致命]”的技能攻击目标时，使其造成的伤害+10%",
+    "desc1": "速度值最高的1名友方单位使用目标抗性为“[脆弱]”或“[致命]”的技能攻击目标时，使其造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110501,
-   "name": null,
+   "name": "英勇事迹",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14584,19 +15488,32 @@
     11105
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:messy-threshold-move"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "震颤引爆"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使敌方单位[震颤引爆]时，对其造成混乱阈值前移量30%的{{罪孽颜色|怠惰|怠惰伤害}}（最多20。向下取整）",
+    "desc1": "使敌方单位[震颤引爆]时，对其造成混乱阈值前移量30%的{{罪孽颜色|怠惰|怠惰伤害}}（最多20。向下取整）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110521,
-   "name": null,
+   "name": "恩威并用",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14605,19 +15522,30 @@
     11105
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "令[震颤]层数最高的1名友方单位通过技能效果对自身施加的[震颤]层数额外+1层",
+    "desc1": "令[震颤]层数最高的1名友方单位通过技能效果对自身施加的[震颤]层数额外+1层",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110601,
-   "name": null,
+   "name": "卸力",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14625,16 +15553,61 @@
    "personalityIds": [
     11106
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
+   "status": "partial",
+   "reason": "partial",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:messy-threshold-move"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "闪避成功时，下回合使自身获得1层[迅捷]；使自身的混乱阈值后移5（最多3次）",
+    "desc1": "闪避成功时，下回合使自身获得1层[迅捷]（最多3层）",
+    "desc2": "闪避成功时，下回合使自身获得1层[迅捷]；使自身的混乱阈值后移5（最多3次）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110601",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1110601「卸力」升阶（level2）描述：闪避成功时，下回合使自身获得1层[迅捷]；使自身的混乱阈值后移5（最多3次）",
+    "clauses": [
+     "触发：闪避成功时",
+     "结果①：下回合使自身获得 1 层[迅捷]（1 级描述另注「最多3层」）",
+     "结果②：使自身的混乱阈值后移 5，最多 3 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_evade_success",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_battle_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "on_evade_success",
+     "action": "raise_stagger_threshold",
+     "params": {
+      "value_base": 5,
+      "value_mode": "fixed",
+      "per_battle_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「最多3层[迅捷]」原文是**层数上限**；引擎没有「某状态累计层数封顶」通道，此处用 per_battle_max:3（每场最多 3 次）近似 ⇒ 3 次以内等价，此后原文可能仍在 3 层而这里停止"
+   ]
   },
   {
    "passiveId": 1110611,
@@ -14659,7 +15632,7 @@
   },
   {
    "passiveId": 1110621,
-   "name": null,
+   "name": "导师的指导",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14668,13 +15641,26 @@
     11106
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "若速度值最高的1名友方单位的速度值高于全体敌方单位，则使该友方单位的拼点威力+1\n若该友方单位属于Cinq协会收尾人，则使其造成的突刺伤害+10%",
+    "desc1": "若速度值最高的1名友方单位的速度值高于全体敌方单位，则使该友方单位的拼点威力+1",
+    "desc2": "若速度值最高的1名友方单位的速度值高于全体敌方单位，则使该友方单位的拼点威力+1\n若该友方单位属于Cinq协会收尾人，则使其造成的突刺伤害+10%",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110621"
+   },
    "effects": [],
    "missing": []
   },
@@ -14701,7 +15687,7 @@
   },
   {
    "passiveId": 1110701,
-   "name": null,
+   "name": "神射手的烟斗",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14709,16 +15695,52 @@
    "personalityIds": [
     11107
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "若主要目标的防御等级被减少至少4级，则在攻击前使自身增加（主要目标的[烧伤]强度）级[呼吸法]强度（每回合最多20级）",
+    "desc1": "若主要目标的防御等级被减少至少4级，则在攻击前使自身增加（主要目标的[烧伤]强度/2）级[呼吸法]强度（每回合最多20级）",
+    "desc2": "若主要目标的防御等级被减少至少4级，则在攻击前使自身增加（主要目标的[烧伤]强度）级[呼吸法]强度（每回合最多20级）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110701",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1110701「神射手的烟斗」升阶（level2）描述：若主要目标的防御等级被减少至少4级，则在攻击前使自身增加（主要目标的[烧伤]强度）级[呼吸法]强度（每回合最多20级）",
+    "clauses": [
+     "条件：主要目标的防御等级被减少 ≥4 级",
+     "结果：攻击前使自身增加（主要目标的[烧伤]强度）级[呼吸法]强度",
+     "限次：每回合最多 20 级"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "gain_status",
+     "params": {
+      "status_id": "poise",
+      "potency_mode": "status_potency",
+      "potency_status_id": "burn",
+      "potency_target": "target",
+      "potency_max_limit": 20,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "defense_down",
+      "target": "target",
+      "op": ">=",
+      "value": 4
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "「每回合最多20级」是**整回合累计**上限；引擎只有单次上限（potency_max_limit）与次数上限，per_turn_max 不能限总量"
+   ]
   },
   {
    "passiveId": 1110711,
@@ -14743,7 +15765,7 @@
   },
   {
    "passiveId": 1110721,
-   "name": null,
+   "name": "委托工作",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14752,13 +15774,27 @@
     11107
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:sin-fragments"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "使理智值最高的1名友方单位E.G.O技能造成的伤害+10%\n若该E.G.O技能消耗的罪孽碎片不低于7，则使该技能造成的伤害额外+5%",
+    "desc1": "使理智值最高的1名友方单位E.G.O技能造成的伤害+10%",
+    "desc2": "使理智值最高的1名友方单位E.G.O技能造成的伤害+10%\n若该E.G.O技能消耗的罪孽碎片不低于7，则使该技能造成的伤害额外+5%",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110721"
+   },
    "effects": [],
    "missing": []
   },
@@ -14785,7 +15821,7 @@
   },
   {
    "passiveId": 1110801,
-   "name": null,
+   "name": "夫人在叫我…！",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14794,13 +15830,24 @@
     11108
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "山庄的回响"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "-与理智值低于0点的目标拼点时，使自身的拼点威力+1，造成的伤害+20%\n-对带有[山庄的回响]的目标造成的伤害+30%\n-拼点胜利时，若自身没有硬币被摧毁，则使自身恢复10点理智值。若已达到最大理智值，则下回合使自身获得3层[攻击等级提升]（每回合最多2次）",
+    "desc1": "- 与理智值低于-25点的目标拼点时，使自身的拼点威力+1，造成的伤害+10%\n- 对带有[山庄的回响]的目标造成的伤害+15%\n- 拼点胜利时，若自身没有硬币被摧毁，则使自身恢复10点理智值。若已达到最大理智值，则下回合使自身获得2层[攻击等级提升]（每回合最多2次）",
+    "desc2": "-与理智值低于0点的目标拼点时，使自身的拼点威力+1，造成的伤害+20%\n-对带有[山庄的回响]的目标造成的伤害+30%\n-拼点胜利时，若自身没有硬币被摧毁，则使自身恢复10点理智值。若已达到最大理智值，则下回合使自身获得3层[攻击等级提升]（每回合最多2次）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110801"
+   },
    "effects": [],
    "missing": []
   },
@@ -14827,7 +15874,7 @@
   },
   {
    "passiveId": 1110821,
-   "name": null,
+   "name": "管家教育",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14836,19 +15883,32 @@
     11108
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "理智值最高的1名友方单位与理智值低于-25点的目标拼点时，使该友方单位的拼点威力+1",
+    "desc1": "理智值最高的1名友方单位与理智值低于-25点的目标拼点时，使该友方单位的拼点威力+1",
+    "desc2": "理智值最高的1名友方单位与理智值低于-25点的目标拼点时，使该友方单位的拼点威力+1",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110821"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1110901,
-   "name": null,
+   "name": "点点",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14857,13 +15917,22 @@
     11109
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，使负面状态最少的2名敌方单位增加2级某1种随机效果的强度，该效果可能为[烧伤]、[流血]、[震颤]、[破裂]或[沉沦]\n(若是集中遭遇战，则改为2个部位)",
+    "desc1": "战斗开始时，使负面状态最少的1名敌方单位增加2级某1种随机效果的强度，该效果可能为[烧伤]、[流血]、[震颤]、[破裂]或[沉沦]\n(若是集中遭遇战，则改为1个部位)",
+    "desc2": "战斗开始时，使负面状态最少的2名敌方单位增加2级某1种随机效果的强度，该效果可能为[烧伤]、[流血]、[震颤]、[破裂]或[沉沦]\n(若是集中遭遇战，则改为2个部位)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110901"
+   },
    "effects": [],
    "missing": []
   },
@@ -14890,7 +15959,7 @@
   },
   {
    "passiveId": 1110921,
-   "name": null,
+   "name": "草图",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14899,13 +15968,26 @@
     11109
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "理智值最低的1名友方单位击杀带有[流血]的敌方单位时，使该友方单位恢复4点理智值。\n目标每带有1种负面状态，使该友方单位额外恢复1点理智值。(最多4点，每回合最多3次)",
+    "desc1": "理智值最低的1名友方单位击杀带有[流血]的敌方单位时，使该友方单位恢复4点理智值。\n目标每带有1种负面状态，使该友方单位额外恢复1点理智值。(最多4点，每回合最多1次)",
+    "desc2": "理智值最低的1名友方单位击杀带有[流血]的敌方单位时，使该友方单位恢复4点理智值。\n目标每带有1种负面状态，使该友方单位额外恢复1点理智值。(最多4点，每回合最多3次)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1110921"
+   },
    "effects": [],
    "missing": []
   },
@@ -14932,7 +16014,7 @@
   },
   {
    "passiveId": 1111001,
-   "name": null,
+   "name": "过度充能/清扫指示",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14941,19 +16023,30 @@
     11110
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:delayed-unless-branch",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n回合结束时，下回合按编队倒序使包括自身在内(自身的[充能]强度)名属于W公司职员的友方单位获得1层[拼点威力提升](最多5名)",
+    "desc1": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n回合结束时，下回合按编队倒序使包括自身在内(自身的[充能]强度)名属于W公司职员的友方单位获得1层[拼点威力提升](最多5名)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111001"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111021,
-   "name": null,
+   "name": "折射",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -14962,19 +16055,30 @@
     11110
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使回合开始时[充能]层数最高的1名友方单位消耗不低于7层[充能]的技能造成的伤害+10%(每回合最多1次)",
+    "desc1": "使回合开始时[充能]层数最高的1名友方单位消耗不低于7层[充能]的技能造成的伤害+10%(每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111021"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111101,
-   "name": null,
+   "name": "不是那件！！！",
    "refs": 1,
    "kinds": [
     "battle"
@@ -14983,13 +16087,25 @@
     11111
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "缝纫对象（我方）",
+    "消耗血宴总数"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "与带有[缝纫对象（我方）]的目标拼点时，使自身的拼点威力+1。\n攻击命中时，自身每带有10层[消耗血宴总数]，使自身造成的伤害+1%(最多+30%)\n攻击命中时，目标每带有1级[流血]强度，使自身造成的伤害+0.5%(最多+10%)",
+    "desc1": "攻击命中时，自身每带有10层[消耗血宴总数]，使自身造成的伤害+1%(最多+20%)",
+    "desc2": "与带有[缝纫对象（我方）]的目标拼点时，使自身的拼点威力+1。\n攻击命中时，自身每带有10层[消耗血宴总数]，使自身造成的伤害+1%(最多+30%)\n攻击命中时，目标每带有1级[流血]强度，使自身造成的伤害+0.5%(最多+10%)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111101"
+   },
    "effects": [],
    "missing": []
   },
@@ -15016,7 +16132,7 @@
   },
   {
    "passiveId": 1111121,
-   "name": null,
+   "name": "堂吉诃德派硬血8式剪刀",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -15025,19 +16141,32 @@
     11111
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若速度值最高的1名友方单位攻击后击杀了敌方单位，则使该友方单位恢复10点体力(每回合最多2次)\n若速度值最高的1名友方单位攻击后击杀了敌方单位，则下回合令该友方单位通过其技能或硬币效果增加[流血]强度时额外施加1层[流血](每回合最多3次)",
+    "desc1": "若速度值最高的1名友方单位攻击后击杀了敌方单位，则使该友方单位恢复10点体力(每回合最多2次)\n若速度值最高的1名友方单位攻击后击杀了敌方单位，则下回合令该友方单位通过其技能或硬币效果增加[流血]强度时额外施加1层[流血](每回合最多3次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111201,
-   "name": null,
+   "name": "黑兽化[卯]",
    "refs": 1,
    "kinds": [
     "battle"
@@ -15046,19 +16175,31 @@
     11112
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "脚力【卯】",
+    "咒杀【迅捷】"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身带有[脚力【卯】]且目标带有[咒杀【迅捷】]，则自身每带有1层[脚力【卯】]，使自身造成的伤害+5%(最多+15%)",
+    "desc1": "若自身带有[脚力【卯】]且目标带有[咒杀【迅捷】]，则自身每带有1层[脚力【卯】]，使自身造成的伤害+5%(最多+15%)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111221,
-   "name": null,
+   "name": "成群之兔",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -15067,19 +16208,32 @@
     11112
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位攻击带有[破裂]的目标时，造成的伤害+10%\n下回合使该友方单位获得1层[迅捷](每回合最多1次)",
+    "desc1": "速度值最高的1名友方单位攻击带有[破裂]的目标时，造成的伤害+10%\n下回合使该友方单位获得1层[迅捷](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111301,
-   "name": null,
+   "name": "黄金时间-共振",
    "refs": 1,
    "kinds": [
     "battle"
@@ -15087,20 +16241,90 @@
    "personalityIds": [
     11113
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，若现存体力为10%~20%，则立即使自身恢复体力上限80%的体力。解除自身的混乱(每场战斗最多1次)\n若自身带有[时间租赁]，则使自身的技能最终威力+1",
+    "desc1": "回合结束时，若现存体力为10%~20%，则立即使自身恢复体力上限80%的体力。解除自身的混乱(每场战斗最多1次)\n若自身带有[时间租赁]，则使自身的技能最终威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1111301「黄金时间-共振」：回合结束时，若现存体力为10%~20%，则立即使自身恢复体力上限80%的体力。解除自身的混乱(每场战斗最多1次)",
+    "clauses": [
+     "★ 顺序：同一次 turn_end 里「解除混乱」排在「回复体力」之前 —— 引擎对每条效果**逐条重判条件**，先回血会把 HP 推出 10~20%（16~20%）区间，第二条就永不成立",
+     "触发：回合结束时",
+     "条件：现存体力 10%~20%",
+     "结果：立刻恢复体力上限 80% 的体力，并解除混乱",
+     "限次：每场战斗最多 1 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "clear_stagger",
+     "params": {
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 80,
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第二句「若自身带有[时间租赁]，则使自身的技能最终威力+1」：[时间租赁] 未在项目状态库落地（status-missing）"
+   ]
   },
   {
    "passiveId": 1111321,
-   "name": null,
+   "name": "迅速执行公务",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -15109,13 +16333,26 @@
     11113
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位攻击陷入混乱的目标时，使该友方单位造成的伤害+10%",
+    "desc1": "速度值最高的1名友方单位攻击陷入混乱的目标时，使该友方单位造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111321"
+   },
    "effects": [],
    "missing": []
   },
@@ -15142,7 +16379,7 @@
   },
   {
    "passiveId": 1111421,
-   "name": null,
+   "name": "苍鹰之眼",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -15151,19 +16388,32 @@
     11114
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp-ratio"
+   ],
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使现存体力比例最低的1名友方单位在下回合获得1层[守护]",
+    "desc1": "战斗开始时，使现存体力比例最低的1名友方单位在下回合获得1层[守护]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1111506,
-   "name": null,
+   "name": "闺女……谢了。",
    "refs": 1,
    "kinds": [
     "battle"
@@ -15172,13 +16422,24 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "莱瓦汀（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身的剑处于[莱瓦汀（我方）]状态，则现存体力低于20%的友方单位与敌方单位拼点失败时，指定该敌方单位为主要目标，该友方单位为次要目标，使用“永不遗忘闺女为家人牺牲的心意，我会如数奉还”(每场战斗最多1次)",
+    "desc1": "若自身的剑处于[莱瓦汀（我方）]状态，则现存体力低于20%的友方单位与敌方单位拼点失败时，指定该敌方单位为主要目标，该友方单位为次要目标，使用“永不遗忘闺女为家人牺牲的心意，我会如数奉还”(每场战斗最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111506"
+   },
    "effects": [],
    "missing": []
   },
@@ -15205,7 +16466,7 @@
   },
   {
    "passiveId": 1111521,
-   "name": null,
+   "name": "谁对我的家人动手了",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -15214,13 +16475,24 @@
     11115
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "奥提斯",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使装备了反击技能的友方单位获得1层[伤害强化]与1层[守护](每场战斗最多2次，不包括可拼点反击)\n- 若适用该效果的友方单位属于中指，则改为获得2层[嫉妒伤害强化]与2层[守护]",
+    "desc1": "战斗开始时，使装备了反击技能的友方单位获得1层[伤害强化]与1层[守护](每场战斗最多2次，不包括可拼点反击)\n- 若适用该效果的友方单位属于中指，则改为获得2层[嫉妒伤害强化]与2层[守护]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1111521"
+   },
    "effects": [],
    "missing": []
   },

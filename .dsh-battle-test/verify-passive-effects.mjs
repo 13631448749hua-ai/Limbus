@@ -354,6 +354,98 @@ console.log('\n=== ⑲ 1051101 决斗直播 · floor([呼吸法]强度/3) 层[�
   check('呼吸法强度2 → 不给[迅捷]', !(u3.nextTurnStatuses && u3.nextTurnStatuses.haste), `next=${JSON.stringify(u3.nextTurnStatuses || {})}`);
 }
 
+console.log('\n=== ⑳ 1110101 处决 · 目标理智<0 才 +10% 伤害 ===');
+{
+  const f = findPassive(1110101);
+  check('单位库里确实挂了 1110101', !!f, f ? f.owner.name : 'not found');
+  const t = mkUnit('目标');
+  t.currentSp = -1;
+  const u = mkUnit('处决', f ? [f.passive] : []);
+  u._coinDmgMod = 0;
+  triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+  check('目标 SP=-1 → 本硬币伤害 +10', u._coinDmgMod === 10, `mod=${u._coinDmgMod}`);
+  const t2 = mkUnit('目标2');
+  t2.currentSp = 0;
+  const u2 = mkUnit('处决反例', f ? [f.passive] : []);
+  u2._coinDmgMod = 0;
+  triggerEvents('on_before_hit', u2, t2, { coin_index: 0 });
+  check('目标 SP=0 → 不加伤（条件真的在判）', u2._coinDmgMod === 0, `mod=${u2._coinDmgMod}`);
+}
+
+console.log('\n=== ㉑ 1110201 冷静 · 目标 HP≤25% 才 +20% 伤害 ===');
+{
+  const f = findPassive(1110201);
+  check('单位库里确实挂了 1110201', !!f, f ? f.owner.name : 'not found');
+  const t = mkUnit('残血目标');
+  t.currentHp = 25;                                  // 25/100 = 25% → 达标
+  const u = mkUnit('冷静', f ? [f.passive] : []);
+  u._coinDmgMod = 0;
+  triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+  check('HP=25% → 本硬币伤害 +20', u._coinDmgMod === 20, `mod=${u._coinDmgMod}`);
+  const t2 = mkUnit('健康目标');
+  t2.currentHp = 26;
+  const u2 = mkUnit('冷静反例', f ? [f.passive] : []);
+  u2._coinDmgMod = 0;
+  triggerEvents('on_before_hit', u2, t2, { coin_index: 0 });
+  check('HP=26% → 不加伤', u2._coinDmgMod === 0, `mod=${u2._coinDmgMod}`);
+}
+
+console.log('\n=== ㉒ 1090901 黄金时间-对抗 · 16%~20% 回 60% 上限体力并解除混乱 ===');
+{
+  const f = findPassive(1090901);
+  check('单位库里确实挂了 1090901', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('黄金时间', f ? [f.passive] : []);
+  u.currentHp = 18;
+  u.isStaggered = true;
+  triggerEvents('turn_end', u, null);
+  check('18% → 体力 +60（上限 60%×100）', Math.round(u.currentHp) === 78, `hp=${u.currentHp}`);
+  check('同时解除混乱', u.isStaggered === false, `staggered=${u.isStaggered}`);
+  const u2 = mkUnit('黄金时间反例', f ? [f.passive] : []);
+  u2.currentHp = 21;                                  // 21% 超出 16~20 区间
+  triggerEvents('turn_end', u2, null);
+  check('21% → 不触发', Math.round(u2.currentHp) === 21, `hp=${u2.currentHp}`);
+  const u3 = mkUnit('黄金时间下限', f ? [f.passive] : []);
+  u3.currentHp = 15;                                  // 15% 低于下限
+  triggerEvents('turn_end', u3, null);
+  check('15% → 不触发（下限也在判）', Math.round(u3.currentHp) === 15, `hp=${u3.currentHp}`);
+}
+
+console.log('\n=== ㉓ 1111401 先锋队 · 每层[守护] +5% 伤害，封顶 +15% ===');
+{
+  const f = findPassive(1111401);
+  check('单位库里确实挂了 1111401', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('先锋队', f ? [f.passive] : []);
+  window.addStatus(u, 'protection', 1, 0);
+  triggerEvents('turn_start', u, null);
+  check('[守护]1 层 → +5%', u.tempModifiers.mod_damage_mult === 5, `mod=${u.tempModifiers.mod_damage_mult}`);
+  const u2 = mkUnit('先锋队封顶', f ? [f.passive] : []);
+  window.addStatus(u2, 'protection', 3, 0);
+  triggerEvents('turn_start', u2, null);
+  check('[守护]3 层 → +15%', u2.tempModifiers.mod_damage_mult === 15, `mod=${u2.tempModifiers.mod_damage_mult}`);
+  const u3 = mkUnit('先锋队超限', f ? [f.passive] : []);
+  window.addStatus(u3, 'protection', 9, 0);
+  triggerEvents('turn_start', u3, null);
+  check('[守护]9 层 → 封顶 +15%', u3.tempModifiers.mod_damage_mult === 15, `mod=${u3.tempModifiers.mod_damage_mult}`);
+}
+
+console.log('\n=== ㉔ 1090801 炽热激情 · 目标每 6 级[烧伤] +10%，封顶 +30% ===');
+{
+  const f = findPassive(1090801);
+  check('单位库里确实挂了 1090801', !!f, f ? f.owner.name : 'not found');
+  const mk = (burnPot) => {
+    const t = mkUnit('烧伤目标');
+    if (burnPot > 0) window.addStatus(t, 'burn', burnPot, 0);
+    const u = mkUnit('炽热激情', f ? [f.passive] : []);
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('[烧伤]5 级 → 不足 6 级，不加伤', mk(5) === 0, `mod=${mk(5)}`);
+  check('[烧伤]6 级 → +10%', mk(6) === 10, `mod=${mk(6)}`);
+  check('[烧伤]18 级 → +30%', mk(18) === 30, `mod=${mk(18)}`);
+  check('[烧伤]36 级 → 封顶 +30%', mk(36) === 30, `mod=${mk(36)}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);

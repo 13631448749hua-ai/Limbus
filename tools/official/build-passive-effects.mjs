@@ -55,6 +55,11 @@ function extractCaseNames(src, anchor) {
 const coreSrc = fs.readFileSync(P('js/core_logic.js'), 'utf8');
 const ACTIONS = extractCaseNames(coreSrc, 'switch (evt.action)');
 const CONDS = extractCaseNames(coreSrc, 'switch (condObj.type)');
+// ★ 条件组合 any/all 是**在 switch 之前**提前 return 的（checkCondition 头部），
+//   所以 case 提取拿不到它们。它们确实是引擎能力，与 verify-official-passives ⑧ 同口径放行。
+for (const t of ['any', 'all']) {
+  if (coreSrc.includes(`condObj.type === '${t}'`)) CONDS.add(t);
+}
 if (!ACTIONS.size || !CONDS.size) {
   console.error(`❌ 引擎能力提取失败：actions=${ACTIONS.size} conditions=${CONDS.size}`);
   process.exit(1);

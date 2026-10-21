@@ -378,9 +378,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b1** | 长尾 · 被动取证通道 + 李箱/浮士德 78 条 + 4 条效果 | ✅ 完成（verify-passive-effects **11/11**，verify-official-passives **31/31**，verifier 43→**44**） |
 | **P9c-b2a** | 长尾 · 良秀(38)+希斯克利夫(43) 取证 + 9 条手写效果 | ✅ 完成（覆盖 78→**159/665**，verify-passive-effects **36/36**） |
 | **P9c-b2b** | 长尾 · 默尔索(36) 取证 + 4 条手写效果 | ✅ 完成（覆盖 159→**195/665**，verify-passive-effects **49/49**，台账 17 条） |
-| **P9c-b2** | 长尾 · 被动逐条取证（剩余 8 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b2b |
+| **P9c-b2c** | 长尾 · 罗佳(42)+奥提斯(38) 取证 + 9 条手写效果 | ✅ 完成（覆盖 195→**275/665**，台账 **26** 条，verify-passive-effects **69/69**） |
+| **P9c-b2d** | 长尾 · 剩余 6 个罪人（103/106/108/110/112/400） | ⬜ 依赖 P9c-b2c |
 
-**门禁现状（P9c-b2b 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2c 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -640,12 +641,41 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 验证器：`verify-passive-effects` **36 → 49**（⑯~⑲：HP 50% 边界、`per_battle_max` 拦截、封顶 2）。
 - 门禁：`sweep-all` 全绿（verifier **44/44**）。
 
-### 下一批入口（P9c-b2c · 剩余 8 个罪人）
+### P9c-b2c 已完成（2026-10-21）：罗佳 + 奥提斯取证 + 9 条手写
 
-1. 顺序建议：**109 罗佳(52) → 111 奥提斯(48)**（都有预设锚点，好交叉核对），再 106/112/103/108/110/400。
-2. 取数、落盘、生成、门禁的步骤与「手写前四查」见上一节（P9c-b2a 入口第 2–4 条），流程不变。
-3. **受控扩容顺序**：若某条效果卡在「状态在 STATUS_TYPES 但未进 LANDED」，先补 `buff-keywords.json`
-   （必须带 Wiki 行证据），再回来写效果 —— 不要为了落地效果新造状态。
+- 取证：罗佳 109（台账 52 → Wiki 返回 **42**）+ 奥提斯 111（48 → **38**）= 覆盖 **195 → 275/665**。
+  缺号集中在 `x11/x31`（觉醒/二阶被动位），Wiki 无行 → `not-on-wiki`，不猜。
+- 新落 **9 条**（台账共 **26 条**：approved **8** / partial **18**）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1110101 处决 | on_before_hit + `stat sp(target)<0` → `mod_coin_dmg` 10 | approved |
+  | 1110201 冷静 | on_before_hit + `stat hp_percent(target)<=25` → `mod_coin_dmg` 20 | approved |
+  | 1090401 处刑的欢喜 | on_kill → 下回合 `haste` 1 + `dmg_up` 1，per_turn_max 1 | partial（任意敌方阵亡/狂信/跨状态计数） |
+  | 1090801 炽热激情 | on_before_hit → `mod_coin_dmg = floor(烧伤强度/6)×10` 封顶 30 | partial（共鸣数分支） |
+  | 1090901 黄金时间-对抗 | turn_end + HP 16~20% → `clear_stagger` + `heal_hp` 60% 上限，per_battle 1 | partial（时间延付两句） |
+  | 1110601 卸力 | on_evade_success → 下回合 `haste` 1 + `raise_stagger_threshold` 5，per_battle 3 | partial（「最多3层」是层数封顶） |
+  | 1110701 神射手的烟斗 | on_before_hit + `defense_down>=4` → `gain_status poise` = 目标烧伤强度（封顶20） | partial（整回合 20 级累计上限） |
+  | 1111301 黄金时间-共振 | turn_end + HP 10~20% → `clear_stagger` + `heal_hp` 80% 上限，per_battle 1 | partial（时间租赁） |
+  | 1111401 先锋队 | turn_start → `mod_damage_mult = 守护层数×5` 封顶 15 | partial（瓦吉特之眼未落地） |
+- **★★ 新坑（务必记住）**：**同一触发点的多条效果会逐条重判条件**。
+  1090901 若先写 `heal_hp` 再写 `clear_stagger`，回血会把 HP 推出 16~20% 区间 ⇒ 第二条**永不成立**
+  （首跑时 `verify-passive-effects ㉒` 就是这样红的）。⇒ **先「解状态/清标记」、后「改数值」**，
+  或把两条拆成互不依赖的条件。
+- **★ 引擎空壳登记**：`use_skill_as_counter` 只写 `u._forcedCounterSkill`，**全库零读取点**
+  ⇒ 罗佳 1090201「黑云刀」写不了。这不是数据缺失，是 engine-gap；要落地必须先补消费点（反击时读该标记）。
+- `build-passive-effects.mjs` 的条件白名单补 **`any` / `all`**：它们在 `checkCondition` 头部**提前 return**，
+  `case` 提取拿不到；与 `verify-official-passives ⑧`（原本就已放行）同口径。
+- 验证器：`verify-passive-effects` **49 → 69**（⑳~㉔：处决/冷静/HP 区间**上下限**/守护动态封顶/烧伤分档封顶）。
+- 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
+
+### 下一批入口（P9c-b2d · 剩余 6 个罪人）
+
+1. 规模：103 堂吉诃德(52) / 106 鸿璐(47) / 108 以实玛利(49) / 110 辛克莱(44) / 112 格里高尔(52) / 400 教程(27)。
+   **400 是教学人格**（`byPersonality` 里 400 段为空，只有孤儿 400005）⇒ 实际只剩 5 个可做。
+2. 建议顺序 **103 → 112**（两者都有预设锚点，面板可交叉核对），每轮 2 个罪人 + 8~10 条手写。
+3. 取数 → 落盘 → 生成 → 门禁的流程不变（见 P9c-b1/b2a 各节）；手写前必跑
+   `node tools/official/probe-status-dims.mjs <状态名…>` 查 dims。
+4. **写效果前先判断"条件会不会被前一条效果改掉"**（见 b2c 新坑）。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
@@ -675,7 +705,7 @@ node tools/official/build-passive-effects.mjs [--check]      # P9c-b: 证据 + �
 node tools/official/probe-status-dims.mjs [关键词…]           # 查状态 dims（手写效果前必跑）
 node tools/official/build-units.mjs --through=1..4           # 生成 units_official.js（含已挂被动）
 node .dsh-battle-test/verify-official-passives.mjs           # 31/31
-node .dsh-battle-test/verify-passive-effects.mjs             # 36/36（真实行为）
+node .dsh-battle-test/verify-passive-effects.mjs             # 69/69（真实行为）
 node .dsh-battle-test/verify-official-manifest.mjs           # 11/11
 node .dsh-battle-test/verify-official-names.mjs              # 22/22
 ```
