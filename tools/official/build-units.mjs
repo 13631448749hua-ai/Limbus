@@ -166,6 +166,32 @@ function buildSkill(skillId) {
   return sk;
 }
 
+/* ---------- P9c-b：手写被动效果 → 单位 passives ---------- */
+// 只有 passive-effects.json 里 approved / partial 的条目才会有非空 effects；
+// deferred 一律 effects:[]（verify-official-passives ⑧ 盯着"别偷偷预填"）。
+const PE_REL = 'data/official/maps/passive-effects.json';
+const passiveByPersonality = new Map();
+let passiveAttached = 0;
+if (fs.existsSync(PE_REL)) {
+  const pe = JSON.parse(fs.readFileSync(PE_REL, 'utf8'));
+  for (const e of pe.entries || []) {
+    if (!Array.isArray(e.effects) || !e.effects.length) continue;
+    const support = (e.kinds || []).includes('supporter') && !(e.kinds || []).includes('battle');
+    const entry = {
+      name: e.name || ('被动 #' + e.passiveId),
+      passiveId: e.passiveId,
+      support: support,
+      effects: e.effects,
+    };
+    for (const pid of e.personalityIds || []) {
+      if (!passiveByPersonality.has(pid)) passiveByPersonality.set(pid, []);
+      passiveByPersonality.get(pid).push(entry);
+      passiveAttached++;
+    }
+  }
+}
+const passivesOf = (officialId) => (passiveByPersonality.get(officialId) || []).map((p) => JSON.parse(JSON.stringify(p)));
+
 function buildUnit(pers) {
   const nm = nameById.get(String(pers.officialId)) || {};
   const display = nm.displayName || ('官方人格 #' + pers.officialId);
@@ -198,7 +224,7 @@ function buildUnit(pers) {
     staggerThresholds: staggerOf(pers),
     resistances: pers.resistances || { slash: 1, pierce: 1, blunt: 1 },
     skills: skills,
-    passives: [],
+    passives: passivesOf(pers.officialId),
   };
   // 官方原始恐慌类型数值（9999/9994 语义未取证 → 不写 panicType，只留痕迹供 P9 对照）
   if (pers.panicTypeRaw !== null) unit.officialPanicTypeRaw = pers.panicTypeRaw;
@@ -223,6 +249,7 @@ console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' �
 console.log('  硬币 operatorType: ' + JSON.stringify(stats.coinsOp));
 console.log('  无 coinList 的技能: ' + stats.coinListMissing + ' / 技能表缺失: ' + stats.skillMissing);
 console.log('  脚本引用总数: ' + stats.effectsSkipped + ' 次 / 脚本名 ' + unresolvedScripts.size + ' 个');
+console.log('  P9c-b 已挂被动: ' + passiveAttached + ' 处 / ' + passiveByPersonality.size + ' 个人格');
 console.log('  P9b 已生成效果: ' + genStats.ok + ' 条（approved 文法 ' + approvedScripts.size + ' 个）');
 const skipTop = Object.entries(genStats.skip).sort((a, b) => b[1] - a[1]).slice(0, 6);
 if (skipTop.length) console.log('  未生成原因 Top: ' + skipTop.map(([k, v]) => k + '×' + v).join(' | '));

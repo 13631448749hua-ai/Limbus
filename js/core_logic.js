@@ -2957,6 +2957,16 @@ window.checkCondition = function(condObj, count, potency, self, target, context)
             else if (condObj.stat === 'res_potency') lhs = potency;
             break;
         case 'status_count': lhs = window.getStatusVal(subject, condObj.status_id); break;
+        case 'status_raw_count':
+            // ★★★ Wiki 的「[X] **层数**」必须能读到 count 原始值 ★★★
+            //   status_count / formula 里的 status.X.count 都走 getStatusVal，而 getStatusVal 返回的是
+            //   **该状态的 primary 维度** —— 对 primary='potency' 的状态（呼吸法/充能/烧伤…）会读到
+            //   **强度**。于是一句「自身的[呼吸法]层数不低于4层」用 status_count 判定就变成了
+            //   「强度≥4」，语义错。这里直接读原始 count，两者不再混用。
+            //   用法: {type:'status_raw_count', status_id:'poise', op:'>=', value:4}
+            lhs = (subject && subject.statuses && subject.statuses[condObj.status_id])
+                ? (subject.statuses[condObj.status_id].count || 0) : 0;
+            break;
         // ★★★ N14-用户裁决: 罪孽资源条件 (Wiki 《罪孽资源》: E.G.O 发动需消耗罪孽资源)
         //   用法: {type:/x27sin_resource/x27, resource_id:/x27envy/x27, op:/x27>=/x27, value:2}
         //   读取 battleGlobals.sinResources (E.G.O 已有跟踪机制)

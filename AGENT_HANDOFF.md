@@ -375,9 +375,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9a** | 长尾 · EGO catalog（只读目录） | ✅ 完成（verify-official-ego **24/24**，121 条 / 侵蚀 104） |
 | **P9b** | 长尾 · script-map 扩容（1366 个脚本名） | ✅ 完成（`9b529be`，verify-official-scriptmap **34/34**，生成 **1507** 条效果） |
 | **P9c-a** | 长尾 · 被动台账（202 条 passiveRefs 结构化） | ✅ 完成（`94946c5`，verify-official-passives **24/24**） |
-| **P9c-b** | 长尾 · 被动逐条取证（Wiki 逐个 passiveID → 生成 effects） | ⬜ 依赖 P9c-a |
+| **P9c-b1** | 长尾 · 被动取证通道 + 李箱/浮士德 78 条 + 4 条效果 | ✅ 完成（verify-passive-effects **11/11**，verify-official-passives **31/31**，verifier 43→**44**） |
+| **P9c-b2** | 长尾 · 被动逐条取证（剩余 11 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b1 |
 
-**门禁现状（P9c-a 后）**：`node --check 14/14` · eslint `0 error` · verifier **43/43** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b1 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -557,17 +558,51 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
   **passive.txt 重复 id 3 个**（113502 / 9006102 / 9100904）。
 - 门禁：`verify-official-passives` **24/24**；`sweep-all` 全绿（verifier 42→**43**）。
 
-### 下一批入口（P9c-b · 被动逐条取证）
+### P9c-b1 已完成（2026-10-21）：被动取证通道 + 首批 4 条
 
-1. `personality-passive.json`（202 条）只有 `passiveID`；`passive.json`（2666 条）只有
-   `attributeStockCondition`（罪孽资源门槛）+ `requireIDList`（如 `CheckAwakenLevel2`）—— **没有效果体**。
-2. 直接读 `data/official/maps/passive-index.json` 的 `passives[].wikiQuery`（已拼好 URL），
-   按 `refs` 降序逐条取 Wiki `Data:Personalitypassives.json`（`id::` 精确匹配，见 §4.2）。
-3. 取到的原文落 `wiki-cache/passive-<id>.md`；取不到的登记 `wiki-queue.json`（**不要猜**）。
-4. 生成 `data/official/maps/passive-effects.json`：`{passiveId, status:'approved', evidence, effects[]}`。
-   **只有 approved + evidence 的条目**才准进 units；生成后重跑 `build-units.mjs` + `sweep-all`。
-5. ⚠ 665 条被动逐个都要**手写引擎效果**（不是套模板），建议每轮 15–25 条、按 `refs` 降序推，
-   每批都过门禁；`verify-official-passives` ⑧ 会盯着"别偷偷预填"。
+- **取数通道的硬事实**：`curl`（带完整浏览器头）与 `node fetch` 一律 **403 + Cloudflare 挑战页**，
+  **只有 `WebFetch` 能取到 `api.php`**，且它对 `format=xml` 的响应是**原样透传**（不会按 prompt 转 JSON）。
+  ⇒ 不能脚本批量取数，必须"人工搬运 + 机器校验"。
+- **落盘链路**：`wiki-cache/passives/raw/<file>.psv`（`¦` U+00A6 分隔，因为 desc 里有 `{{状态2|X}}` 的竖线）
+  → `tools/official/import-passive-evidence.mjs`（8 列断言 / id 唯一 / where·trigger·level 取值校验）
+  → `wiki-cache/passives/<file>.json`。**desc 原样保存**，归一化只在 `build-passive-effects.mjs` 的
+  `normalizeDesc()` 里做（`{{状态2|X}}`→`[X]`、`<br>`→`\n`、`[[a|b]]`→`b`）。
+- **本批取证**：李箱 39（原有）+ **浮士德 41** = **78/665**，`102-faust.psv` 转录时 `1021601` 的 desc2
+  在 Wiki 返回里被截断（止于「或」），已在元信息 `truncated=1021601` 如实记录。
+- **★ 三个必须记住的坑**：
+  1. **引擎能力提取的锚点**：`'window.executeAction = function'` 会命中参数默认值 `context = {}` 的 `{}`，
+     大括号配对当场结束 → **actions=0**。锚点必须是 `'switch (evt.action)'` / `'switch (condObj.type)'`。
+  2. **`status_count` 读的是"主值"不是层数**：`getStatusVal()` 返回 **primary 维度**；呼吸法 primary=potency
+     ⇒ 判的是强度。Wiki 写「[呼吸法]**层数**不低于4层」时必须用**新增的 `status_raw_count`**（直读 `statuses[id].count`）。
+     条件类型 25 → **26**（改引擎，矩阵已重跑）。
+  3. **写进"关闭维度"的值会被静默丢弃**：**迅捷(haste) `dims.count.on === false`**，只有 potency。
+     按「2层[迅捷]」写 `count_base:2` → 台账有值、实战零效果。`verify-passive-effects ⑥` 按真实 dims 逐条对账。
+- **落地 4 条**（`data/official/maps/passive-authored.json`，唯一允许写 effects 的地方）：
+  | passiveId | 内容 | 状态 |
+  |---|---|---|
+  | 1020301 觉悟 | turn_start + `status_raw_count(poise)>=4` → haste **potency 2** | approved |
+  | 1010701（李箱） | on_crit_hit → bleed potency +2，`per_turn_max:6` | approved |
+  | 1010301（李箱） | on_clash_win → poise count +1 | partial（每5层币威力+1 无动态通道） |
+  | 1020201 自行充能 | after_attack → charge count +1 | partial（"随机1名友方"无选择器） |
+- **验证器**：
+  - `verify-official-passives` ⑧ 从"passives 必须全空"升级为 **"单位库 = 台账 approved/partial 逐字一致 + deferred 零泄漏 + action/condition 必须在引擎 switch 里"** → **24 → 31 条**。
+  - **新增 `verify-passive-effects.mjs` 11/11**：直接 load core_logic，拿单位库**真实挂载**的 passives 跑
+    `triggerEvents` —— 正例/反例成对（poise=4 触发、=3 不触发；暴击 7 次只生效 6 次；support:true 不生效；维度对账）。
+- `build-units.mjs` 已接线：读 `passive-effects.json`，只有 effects 非空的条目会挂到 `unit.passives`（`support` 位保留，
+  引擎按用户裁决跳过支援被动）。
+- 门禁：`sweep-all` 全绿（verifier 43→**44**，矩阵 7/7）。
+
+### 下一批入口（P9c-b2 · 剩余 11 个罪人）
+
+1. 按 `passive-index.json` 的前缀取下一个罪人（103 堂吉诃德 / 104 良秀 …），WebFetch URL 形如
+   `sinner::<名字>` + `?id=id|?name=n|?where=w|?trigger=t|?level1=l1|?desc1=d1|?level2=l2|?desc2=d2|limit=500`。
+2. 把返回的 `<table>` 逐行抄成 `wiki-cache/passives/raw/<prefix>-<pinyin>.psv`（列序 `name¦id¦desc1¦desc2¦trigger¦level1¦where¦level2`）。
+3. `node tools/official/import-passive-evidence.mjs` → `build-passive-effects.mjs` → 手写 authored → `build-units.mjs`
+   → `verify-official-passives` → `verify-passive-effects` → `sweep-all`。
+4. **手写每条前的三项检查**：①状态维度 `getStatusRuntime(id).dims`；②触发点是否真的被 `triggerAllEvents` 派发
+   （turn_start/combat_start/turn_end/on_stagger/on_hit/on_crit_hit/on_clash_win/on_clash_lose/after_attack/on_kill/on_evade_success）；
+   ③目标选择器是否存在（引擎只有 first_ally/fastest_ally/all_allies/all_enemies）。
+5. 400/940 前缀（教程人格 400005，47 条）大概率 not-on-wiki，不必优先。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
@@ -592,6 +627,11 @@ thresholds = sectionList.map(p => Math.round(maxHp * p / 100)).sort((a,b)=>b-a).
 ```bash
 node tools/official/extract.mjs --dry-run|--verify|--force   # 数据抽取（幂等 sourceHash）
 node tools/official/build-names.mjs [--check]                # 名称映射 + unresolved
+node tools/official/import-passive-evidence.mjs [--check]    # P9c-b: raw/*.psv → 证据 json
+node tools/official/build-passive-effects.mjs [--check]      # P9c-b: 证据 + 手写 → 台账
+node tools/official/build-units.mjs --through=1..4           # 生成 units_official.js（含已挂被动）
+node .dsh-battle-test/verify-official-passives.mjs           # 31/31
+node .dsh-battle-test/verify-passive-effects.mjs             # 11/11（真实行为）
 node .dsh-battle-test/verify-official-manifest.mjs           # 11/11
 node .dsh-battle-test/verify-official-names.mjs              # 22/22
 ```
@@ -655,6 +695,7 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 | `WebFetch` → `index.php?title=…&action=raw`（大 JSON） | ⚠ **会被头尾截断**（326KB 只看到首尾）→ **不可用于"确认某 id 不存在"** |
 | `workbuddy_sites_deploy` | ❌ 只能部署**自己工作区**的项目，不能访问任意网页 |
 | `browser_page` / `browser_inspect` 等 | ❌ 本轮会话**未注入**（来自 browser-skill 插件） |
+| `curl` / `node fetch` → `api.php`（带完整浏览器头也一样） | ❌ **403 + "请稍候…" Cloudflare 挑战页**（2026-10-21 实测）→ **只能走 WebFetch** |
 
 > **更正旧结论**：旧文档写的"灰机对 `web_fetch` 一律 403"只对**页面路由**成立；
 > **`api.php` 这条 API 通道在 WorkBuddy 环境下是可用的**。取到就用，取不到再登记。

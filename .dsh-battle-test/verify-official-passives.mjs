@@ -109,15 +109,72 @@ console.log('\n=== ⑦ 人格 id 不凭空造 ===');
   check('人格条目无重复', new Set(idx.byPersonality.map((p) => p.personalityId)).size === idx.byPersonality.length);
 }
 
-console.log('\n=== ⑧ 单位库被动仍为空 ===');
+console.log('\n=== ⑧ 单位库被动 = 台账 approved/partial（不多不少） ===');
 {
   const src = fs.readFileSync(path.join(ROOT, 'js/units_official.js'), 'utf8');
   const m = src.match(/window\.OFFICIAL_UNIT_BASELINE = (\[[\s\S]*?\]);\n\}\)\(\);/);
   check('能解析基线', !!m);
   const BASE = JSON.parse(m[1]);
-  const pCount = BASE.reduce((s, u) => s + (u.passives || []).length, 0)
-    + BASE.reduce((s, u) => s + u.skills.reduce((t, k) => t + (k.passives || []).length, 0), 0);
-  check('官方单位 passive 数组全空（被动效果还没取证）', pCount === 0, String(pCount));
+
+  const pe = J('data/official/maps/passive-effects.json');
+  // 引擎动作白名单（从源码 switch 提取，避免手抄漂移）
+  const core = fs.readFileSync(path.join(ROOT, 'js/core_logic.js'), 'utf8');
+  const caseSet = (anchor) => {
+    const i = core.indexOf(anchor);
+    const st = core.indexOf('{', i);
+    let d = 0; let end = st;
+    for (let k = st; k < core.length; k++) {
+      const c = core[k];
+      if (c === '{') d++;
+      else if (c === '}') { d--; if (!d) { end = k; break; } }
+    }
+    return new Set([...core.slice(st, end).matchAll(/case '([a-z_0-9]+)':/g)].map((x) => x[1]));
+  };
+  const ACTIONS = caseSet('switch (evt.action)');
+  const CONDS = caseSet('switch (condObj.type)');
+
+  const allowed = new Map();   // `${officialId}|${passiveId}` → effects
+  let badStatus = 0; let badEvidence = 0; let badAction = 0; let badCond = 0; let noEffectsField = 0;
+  for (const e of pe.entries) {
+    if (!Array.isArray(e.effects)) { noEffectsField++; continue; }
+    if (!e.effects.length) continue;
+    if (!['approved', 'partial'].includes(e.status)) badStatus++;
+    if (!e.evidence || !e.evidence.desc || !e.evidence.rule) badEvidence++;
+    for (const ef of e.effects) {
+      if (!ACTIONS.has(ef.action)) badAction++;
+      const ct = ef.condition && ef.condition.type;
+      if (ct && ct !== 'none' && ct !== 'any' && ct !== 'all' && !CONDS.has(ct)) badCond++;
+    }
+    for (const pid of e.personalityIds || []) allowed.set(pid + '|' + e.passiveId, e.effects);
+  }
+
+  const actual = new Map();
+  for (const u of BASE) {
+    for (const p of u.passives || []) actual.set(u.officialId + '|' + p.passiveId, p.effects);
+    for (const sk of u.skills || []) for (const p of sk.passives || []) actual.set(u.officialId + '|sk|' + p.passiveId, p.effects);
+  }
+
+  check('有 effects 的条目状态只可能是 approved/partial', badStatus === 0, String(badStatus));
+  check('有 effects 的条目都带 evidence.desc + evidence.rule', badEvidence === 0, String(badEvidence));
+  check('每条效果的 action 都在引擎 switch 里', badAction === 0, `actions=${ACTIONS.size} bad=${badAction}`);
+  check('每条效果的条件类型都在引擎 switch 里', badCond === 0, `conds=${CONDS.size} bad=${badCond}`);
+  check('每个台账条目都有 effects 字段（不允许 undefined）', noEffectsField === 0, String(noEffectsField));
+
+  let mismatch = 0; let missing = 0;
+  for (const [k, v] of actual) {
+    const a = allowed.get(k);
+    if (!a || JSON.stringify(a) !== JSON.stringify(v)) mismatch++;
+  }
+  for (const k of allowed.keys()) if (!actual.has(k)) missing++;
+  check('单位库被动与台账逐字一致（无改写、无缺漏）', mismatch === 0 && missing === 0, `mismatch=${mismatch} missing=${missing}`);
+
+  // 反例：deferred 的 passiveId 一个都不许出现在单位库（防"偷偷预填"）
+  const deferredIds = new Set(pe.entries.filter((e) => e.status === 'deferred').map((e) => e.passiveId));
+  const leaked = [...actual.keys()].filter((k) => deferredIds.has(Number(k.split('|').pop())));
+  check('deferred 的被动没有泄漏进单位库', leaked.length === 0, leaked.slice(0, 3).join(',') || '0');
+
+  // 计数自洽：台账声称挂了 N 处，单位库就必须是 N 处
+  check('挂载处数与台账一致', actual.size === allowed.size, `${actual.size}/${allowed.size}（已取证 ${pe.counts.approved + pe.counts.partial} 条）`);
 }
 
 console.log('\n=== ⑨ 重复 id 如实记录 ===');
