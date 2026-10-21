@@ -845,6 +845,107 @@ console.log('\n=== 51 1061101 集中精神 · 战斗开始 → 弹药不足不�
   check('flags.ammoNoCancel = 1', !!(u.flags && u.flags.ammoNoCancel === 1), `flags=${JSON.stringify(u.flags)}`);
 }
 
+
+console.log('\n=== 52 1030101 正义惩戒 · 拼点胜利 → [伤害强化] 1 级（= +10%） ===');
+{
+  const f = findPassive(1030101);
+  check('单位库里确实挂了 1030101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('正义惩戒', f ? [f.passive] : []);
+  triggerEvents('on_clash_win', u, mkUnit('目标'));
+  check('[伤害强化] 1 级', pot(u, 'dmg_up') === 1, `pot=${pot(u, 'dmg_up')}`);
+}
+
+console.log('\n=== 53 1060401 真火热呢~ · 理智≥30 时命中 → [烧伤]层数 +1 ===');
+{
+  const f = findPassive(1060401);
+  check('单位库里确实挂了 1060401', !!f, f ? f.owner.name : 'not found');
+  const mk = (sp) => {
+    const u = mkUnit('真火热', f ? [f.passive] : []);
+    u.currentSp = sp;
+    const t = mkUnit('目标');
+    triggerEvents('on_hit', u, t, { coin_index: 0 });
+    return cnt(t, 'burn');
+  };
+  check('理智 30 → 层数 +1', mk(30) === 1, `cnt=${mk(30)}`);
+  check('理智 29（反例）→ 0', mk(29) === 0, `cnt=${mk(29)}`);
+}
+
+console.log('\n=== 54 1080301 垂死挣扎 · HP<50% 命中 → [呼吸法]强度 +1 ===');
+{
+  const f = findPassive(1080301);
+  check('单位库里确实挂了 1080301', !!f, f ? f.owner.name : 'not found');
+  const mk = (hp) => {
+    const u = mkUnit('垂死挣扎', f ? [f.passive] : []);
+    u.currentHp = hp;
+    const t = mkUnit('目标');
+    triggerEvents('on_hit', u, t, { coin_index: 0 });
+    return pot(u, 'poise');
+  };
+  check('HP 40% → 强度 +1', mk(40) === 1, `pot=${mk(40)}`);
+  check('HP 50%（反例，原文为"低于"）→ 0', mk(50) === 0, `pot=${mk(50)}`);
+}
+
+console.log('\n=== 55 1100901 烙印工造 · 命中追加[烧伤] 强度+1/层数+1，每回合 6 次 ===');
+{
+  const f = findPassive(1100901);
+  check('单位库里确实挂了 1100901', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('烙印工造', f ? [f.passive] : []);
+  const t = mkUnit('目标');
+  for (let i = 0; i < 7; i++) triggerEvents('on_hit', u, t, { coin_index: i });
+  check('[烧伤]强度 = 6（第 7 次被 per_turn_max 拦下）', pot(t, 'burn') === 6, `pot=${pot(t, 'burn')}`);
+  check('[烧伤]层数 = 6', cnt(t, 'burn') === 6, `cnt=${cnt(t, 'burn')}`);
+}
+
+console.log('\n=== 56 1080802 狩猎时间 · 目标带<大湖生物>标签 → +10% ===');
+{
+  const f = findPassive(1080802);
+  check('单位库里确实挂了 1080802', !!f, f ? f.owner.name : 'not found');
+  const mk = (tag) => {
+    const u = mkUnit('狩猎时间', f ? [f.passive] : []);
+    const t = mkUnit('目标');
+    if (tag) t.traits = ['大湖生物'];
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('目标带 <大湖生物> → +10', mk(true) === 10, `mod=${mk(true)}`);
+  check('目标无标签（反例）→ 0', mk(false) === 0, `mod=${mk(false)}`);
+}
+
+console.log('\n=== 57 1121403 E.G.O装备精通手册 · 友方阵亡 → 下回合 2 层[突刺伤害强化] ===');
+{
+  const f = findPassive(1121403);
+  check('单位库里确实挂了 1121403', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('E.G.O手册', f ? [f.passive] : []);
+  triggerEvents('on_ally_death', u, mkUnit('阵亡友方'));
+  const got = u.nextTurnStatuses && u.nextTurnStatuses.pierce_dmg_up ? u.nextTurnStatuses.pierce_dmg_up.potency : 0;
+  check('友方阵亡 → 下回合 2 层', got === 2, `pot=${got}`);
+  triggerEvents('on_ally_death', u, mkUnit('阵亡友方2'));
+  const got2 = u.nextTurnStatuses && u.nextTurnStatuses.pierce_dmg_up ? u.nextTurnStatuses.pierce_dmg_up.potency : 0;
+  check('每回合最多 1 次（第二次不再加）', got2 === 2, `pot=${got2}`);
+}
+
+console.log('\n=== 58 1061401 大师的批评 · 命中回 4 理智（每回合3次）+ 满理智给下回合[斩击伤害强化] ===');
+{
+  const f = findPassive(1061401);
+  check('单位库里确实挂了 1061401', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('大师的批评', f ? [f.passive] : []);
+  u.currentSp = 0;
+  const t = mkUnit('目标');
+  for (let i = 0; i < 5; i++) triggerEvents('on_hit', u, t, { coin_index: i });
+  check('5 次命中只回 3 次 = +12 理智', u.currentSp === 12, `sp=${u.currentSp}`);
+  const u2 = mkUnit('大师的批评·满理智', f ? [f.passive] : []);
+  u2.currentSp = 45;
+  triggerEvents('on_hit', u2, mkUnit('目标'), { coin_index: 0 });
+  const got = u2.nextTurnStatuses && u2.nextTurnStatuses.slash_dmg_up ? u2.nextTurnStatuses.slash_dmg_up.potency : 0;
+  check('理智=上限 → 下回合 1 层[斩击伤害强化]', got === 1, `pot=${got}`);
+  const u3 = mkUnit('大师的批评·未满', f ? [f.passive] : []);
+  u3.currentSp = 44;
+  triggerEvents('on_hit', u3, mkUnit('目标'), { coin_index: 0 });
+  const got3 = u3.nextTurnStatuses && u3.nextTurnStatuses.slash_dmg_up ? u3.nextTurnStatuses.slash_dmg_up.potency : 0;
+  check('理智未满（反例）→ 不给', got3 === 0, `pot=${got3}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);

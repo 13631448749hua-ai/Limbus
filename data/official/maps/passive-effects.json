@@ -75,24 +75,34 @@
  "counts": {
   "total": 665,
   "approved": 22,
-  "partial": 47,
-  "deferred": 596,
-  "withEffects": 69
+  "partial": 54,
+  "deferred": 589,
+  "withEffects": 76
  },
  "reasonHistogram": {
   "not-on-wiki": 209,
   "status-missing": 158,
   "engine-gap:keyword-attribution": 2,
-  "partial": 47,
+  "partial": 54,
   "engine-gap:resonance-count": 8,
-  "needs-authoring": 20,
   "engine-gap:messy-threshold-move": 2,
   "engine-gap:shield-condition": 5,
   "engine-gap:sin-fragments": 1,
   "engine-gap:delayed-unless-branch": 6,
+  "engine-gap:skill-use-limit": 1,
   "target-selector": 2,
   "supporter": 183,
-  "approved": 22
+  "engine-gap:target-clash-power": 1,
+  "engine-gap:multi-target-count": 1,
+  "approved": 22,
+  "engine-gap:resistance-tier": 3,
+  "engine-gap:apply-time-bonus": 1,
+  "engine-gap:random-chance": 1,
+  "engine-gap:counter-skill-override": 1,
+  "engine-gap:target-defense-skill": 1,
+  "engine-gap:sp-gain-modifier": 1,
+  "engine-gap:status-not-landed": 1,
+  "engine-gap:random-debuff-pick": 1
  },
  "entries": [
   {
@@ -876,7 +886,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [
     "遵命",
     "黑兽丸染",
@@ -1463,7 +1475,8 @@
    "status": "deferred",
    "reason": "status-missing",
    "flags": [
-    "engine-gap:keyword-attribution"
+    "engine-gap:keyword-attribution",
+    "engine-gap:faction-member-count"
    ],
    "missingStatus": [
     "黑云刀"
@@ -1526,11 +1539,9 @@
    "personalityIds": [
     10808
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -1541,10 +1552,33 @@
     "desc": "若目标为<大湖生物>，则使自身对其造成的伤害+10%。",
     "desc1": "若目标为<大湖生物>，则使自身对其造成的伤害+10%。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1080802"
+    "source": "huijiwiki Data:Personalitypassives.json id::1080802",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080802「狩猎时间」（以实玛利 10808）：「若目标为<大湖生物>，则使自身对其造成的伤害+10%」",
+    "clauses": [
+     "条件：目标带 <大湖生物> 标签",
+     "结果：对其造成的伤害 +10%"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_base": 10,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "has_tag",
+      "tag": "大湖生物",
+      "target": "target",
+      "op": "==",
+      "value": 1
+     }
+    }
+   ],
+   "missing": [
+    "生成物里的官方单位**不带 traits**（`units_official.js` 零 `traits` 字段），因此该条件默认恒不成立；需在编辑器给敌方补 <大湖生物> 标签后才生效。"
+   ]
   },
   {
    "passiveId": 1081102,
@@ -2190,11 +2224,9 @@
    "personalityIds": [
     11214
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "格里高尔",
     "where": "战斗",
@@ -2205,10 +2237,33 @@
     "desc": "回合开始时，每有1名身着E.G.O装备的友方单位，使自身获得1层[防御等级提升](最多3层)\n友方单位阵亡时，下回合使自身获得2层[突刺伤害强化](每回合最多1次)",
     "desc1": "回合开始时，每有1名身着E.G.O装备的友方单位，使自身获得1层[防御等级提升](最多3层)\n友方单位阵亡时，下回合使自身获得2层[突刺伤害强化](每回合最多1次)",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1121403"
+    "source": "huijiwiki Data:Personalitypassives.json id::1121403",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1121403「E.G.O装备精通手册」（格里高尔 11214）：「回合开始时，每有1名身着E.G.O装备的友方单位，使自身获得1层[防御等级提升](最多3层)；友方单位阵亡时，下回合使自身获得2层[突刺伤害强化](每回合最多1次)」",
+    "clauses": [
+     "回合开始：每 1 名身着 E.G.O 装备的友方 → 1 层[防御等级提升]，最多 3 层",
+     "友方阵亡 → 下回合 2 层[突刺伤害强化]（每回合 1 次）"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_ally_death",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "pierce_dmg_up",
+      "potency_base": 2,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 1
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「身着E.G.O装备的友方单位数」：项目没有 E.G.O 装备槽/标记，无法统计友方人数 → 第一句未实现。"
+   ]
   },
   {
    "passiveId": 1121502,
@@ -2223,7 +2278,8 @@
    "status": "deferred",
    "reason": "status-missing",
    "flags": [
-    "engine-gap:delayed-unless-branch"
+    "engine-gap:delayed-unless-branch",
+    "engine-gap:status-not-landed"
    ],
    "missingStatus": [
     "充能力场",
@@ -3130,11 +3186,9 @@
    "personalityIds": [
     10614
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "鸿璐",
     "where": "战斗",
@@ -3145,10 +3199,51 @@
     "desc": "蜘蛛巢 环指 子辈 浮士德使用其3技能(不包括E.G.O技能)前，蜘蛛巢 环指 父辈 鸿璐对蜘蛛巢 环指 子辈 浮士德使用“我们深爱着血与肉”(每回合最多1次)\n攻击命中时，若该攻击技能施加了负面状态，则在攻击后使自身恢复4点理智值(每回合最多3次)\n- 若自身的理智值为最大值，则通过该效果恢复理智值时，下回合使自身获得1层[斩击伤害强化](每回合最多1次)",
     "desc1": "蜘蛛巢 环指 子辈 浮士德使用其3技能(不包括E.G.O技能)前，蜘蛛巢 环指 父辈 鸿璐对蜘蛛巢 环指 子辈 浮士德使用“我们深爱着血与肉”(每回合最多1次)\n攻击命中时，若该攻击技能施加了负面状态，则在攻击后使自身恢复4点理智值(每回合最多3次)",
     "desc2": "蜘蛛巢 环指 子辈 浮士德使用其3技能(不包括E.G.O技能)前，蜘蛛巢 环指 父辈 鸿璐对蜘蛛巢 环指 子辈 浮士德使用“我们深爱着血与肉”(每回合最多1次)\n攻击命中时，若该攻击技能施加了负面状态，则在攻击后使自身恢复4点理智值(每回合最多3次)\n- 若自身的理智值为最大值，则通过该效果恢复理智值时，下回合使自身获得1层[斩击伤害强化](每回合最多1次)",
-    "source": "huijiwiki Data:Personalitypassives.json id::1061401"
+    "source": "huijiwiki Data:Personalitypassives.json id::1061401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1061401「大师的批评」（鸿璐 10614）：第二句「攻击命中时，若该攻击技能施加了负面状态，则在攻击后使自身恢复4点理智值(每回合最多3次)」；第三句「若自身的理智值为最大值，则通过该效果恢复理智值时，下回合使自身获得1层[斩击伤害强化](每回合最多1次)」",
+    "clauses": [
+     "命中时该技能施加过负面状态 → 攻击后恢复 4 点理智值（每回合 3 次）",
+     "若理智为上限 → 通过该效果回理智时，下回合 1 层[斩击伤害强化]（每回合 1 次）",
+     "（第一句）浮士德使用3技能前，鸿璐对其使用「我们深爱着血与肉」——跨单位技能触发"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "slash_dmg_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 1
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "sp",
+      "op": ">=",
+      "value": 45
+     }
+    },
+    {
+     "trigger": "on_hit",
+     "action": "heal_sp",
+     "params": {
+      "value_base": 4,
+      "value_mode": "fixed",
+      "per_turn_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "同一触发点的多条效果**逐条重判条件**：本条必须先判「理智是否已满」再回理智（回血会把 SP 顶到上限，反过来会让\"已满\"分支永远成立）。",
+    "「若该攻击技能施加了负面状态」：引擎没有「本次技能是否施加过减益」的标记 → 现无条件回理智，覆盖范围更宽。",
+    "第一句「特定友方使用3技能前，由自身对其使用指定技能」：跨单位技能触发 + 指定技能选择，引擎完全没有这条通道。"
+   ]
   },
   {
    "passiveId": 1061502,
@@ -4230,8 +4325,10 @@
     11213
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:skill-use-limit",
+   "flags": [
+    "engine-gap:skill-use-limit"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -4326,8 +4423,10 @@
     10102
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:target-clash-power",
+   "flags": [
+    "engine-gap:target-clash-power"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -4464,7 +4563,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -4496,8 +4596,10 @@
     10104
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:multi-target-count",
+   "flags": [
+    "engine-gap:multi-target-count"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -4528,7 +4630,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:multi-target-count"
    ],
    "missingStatus": [],
    "selectors": [
@@ -4802,7 +4905,8 @@
    "status": "deferred",
    "reason": "engine-gap:shield-condition",
    "flags": [
-    "engine-gap:shield-condition"
+    "engine-gap:shield-condition",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -5778,7 +5882,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:random-chance"
    ],
    "missingStatus": [],
    "selectors": [
@@ -5884,7 +5989,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -6220,8 +6326,10 @@
     10206
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:resistance-tier",
+   "flags": [
+    "engine-gap:resistance-tier"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -6252,7 +6360,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:resistance-tier"
    ],
    "missingStatus": [],
    "selectors": [
@@ -6306,7 +6415,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:target-clash-power"
+   ],
    "missingStatus": [
     "震颤引爆"
    ],
@@ -6360,7 +6471,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:target-clash-power"
    ],
    "missingStatus": [],
    "selectors": [
@@ -7102,11 +7214,9 @@
    "personalityIds": [
     10301
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "堂吉诃德",
     "where": "战斗",
@@ -7117,10 +7227,32 @@
     "desc": "技能拼点胜利时，使自身对应技能造成的伤害+10%",
     "desc1": "技能拼点胜利时，使自身对应技能造成的伤害+10%",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1030101"
+    "source": "huijiwiki Data:Personalitypassives.json id::1030101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030101「正义惩戒」（堂吉诃德 10301）：「技能拼点胜利时，使自身对应技能造成的伤害+10%」",
+    "clauses": [
+     "触发：技能拼点胜利",
+     "结果：该技能造成的伤害 +10%"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "gain_status",
+     "params": {
+      "status_id": "dmg_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "原文限定「对应技能」；[伤害强化]是本回合内所有伤害（含后续技能），覆盖范围宽于原文。"
+   ]
   },
   {
    "passiveId": 1030121,
@@ -7300,7 +7432,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [
     "尖钉（我方）",
     "狂信（我方）"
@@ -8551,7 +8685,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -8634,7 +8769,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -9281,7 +9417,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -9978,7 +10115,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -10085,7 +10223,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -10227,7 +10366,9 @@
    ],
    "status": "partial",
    "reason": "partial",
-   "flags": [],
+   "flags": [
+    "engine-gap:target-clash-power"
+   ],
    "evidence": {
     "sinner": "默尔索",
     "where": "战斗",
@@ -10310,7 +10451,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:status-not-landed"
+   ],
    "missingStatus": [
     "挑衅值"
    ],
@@ -10364,7 +10507,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:status-not-landed"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -11183,7 +11327,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [
     "野兽派-犬面",
     "被撕裂的色彩【红色】（我方）"
@@ -11384,7 +11530,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -11481,11 +11628,11 @@
    "personalityIds": [
     10604
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
-   "missingStatus": [],
-   "selectors": [],
+   "status": "partial",
+   "reason": "partial",
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "evidence": {
     "sinner": "鸿璐",
     "where": "战斗",
@@ -11496,10 +11643,35 @@
     "desc": "若自身的理智值不低于30点，则令自身通过技能或硬币效果施加的[烧伤]层数额外+1层。",
     "desc1": "若自身的理智值不低于30点，则令自身通过技能或硬币效果施加的[烧伤]层数额外+1层。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1060401"
+    "source": "huijiwiki Data:Personalitypassives.json id::1060401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1060401「真火热呢~」（鸿璐 10604）：「若自身的理智值不低于30点，则令自身通过技能或硬币效果施加的[烧伤]层数额外+1层」",
+    "clauses": [
+     "条件：自身理智值 ≥ 30",
+     "结果：自身施加的[烧伤]层数 +1 层"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "burn",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "sp",
+      "op": ">=",
+      "value": 30
+     }
+    }
+   ],
+   "missing": [
+    "原文是「使施加的层数额外 +1」（施加时追加），引擎无施加时钩子 → 现改为命中时直接施加 1 层[烧伤]，本技能原本不施加[烧伤]时也会生效。"
+   ]
   },
   {
    "passiveId": 1060421,
@@ -11514,7 +11686,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -12177,7 +12350,8 @@
    "status": "deferred",
    "reason": "engine-gap:delayed-unless-branch",
    "flags": [
-    "engine-gap:delayed-unless-branch"
+    "engine-gap:delayed-unless-branch",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -12784,7 +12958,9 @@
    ],
    "status": "partial",
    "reason": "partial",
-   "flags": [],
+   "flags": [
+    "engine-gap:faction-member-count"
+   ],
    "evidence": {
     "sinner": "希斯克利夫",
     "where": "战斗",
@@ -12868,7 +13044,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [
     "尖钉（我方）"
@@ -12998,8 +13175,12 @@
     10706
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:resistance-tier",
+   "flags": [
+    "engine-gap:resistance-tier",
+    "engine-gap:faction-member-count",
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -13051,7 +13232,9 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:resistance-tier",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -14174,11 +14357,11 @@
    "personalityIds": [
     10803
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
-   "missingStatus": [],
-   "selectors": [],
+   "status": "partial",
+   "reason": "partial",
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "evidence": {
     "sinner": "以实玛利",
     "where": "战斗",
@@ -14189,10 +14372,35 @@
     "desc": "若现存体力低于50%，则令自身通过技能增加的[呼吸法]强度额外+1级。",
     "desc1": "若现存体力低于50%，则令自身通过技能增加的[呼吸法]强度额外+1级。",
     "desc2": "",
-    "source": "huijiwiki Data:Personalitypassives.json id::1080301"
+    "source": "huijiwiki Data:Personalitypassives.json id::1080301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080301「垂死挣扎」（以实玛利 10803）：「若现存体力低于50%，则令自身通过技能增加的[呼吸法]强度额外+1级」",
+    "clauses": [
+     "条件：现存体力 < 50%",
+     "结果：通过技能增加的[呼吸法]强度 +1 级"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "gain_status",
+     "params": {
+      "status_id": "poise",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<",
+      "value": 50
+     }
+    }
+   ],
+   "missing": [
+    "原文是「使增加的量额外 +1 级」（施加时追加），引擎无施加时钩子 → 现改为命中时直接使自身获得 1 级[呼吸法]强度，覆盖范围更宽。"
+   ]
   },
   {
    "passiveId": 1080321,
@@ -14711,8 +14919,10 @@
     10809
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:apply-time-bonus",
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -14907,7 +15117,8 @@
    "status": "deferred",
    "reason": "status-missing",
    "flags": [
-    "engine-gap:resonance-count"
+    "engine-gap:resonance-count",
+    "engine-gap:faction-member-count"
    ],
    "missingStatus": [
     "黑云刀",
@@ -15371,8 +15582,10 @@
     10901
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:random-chance",
+   "flags": [
+    "engine-gap:random-chance"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -15433,8 +15646,10 @@
     10902
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:counter-skill-override",
+   "flags": [
+    "engine-gap:counter-skill-override"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -15497,8 +15712,10 @@
     10903
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:target-defense-skill",
+   "flags": [
+    "engine-gap:target-defense-skill"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -15529,7 +15746,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:target-defense-skill"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -16549,7 +16767,9 @@
    ],
    "status": "deferred",
    "reason": "status-missing",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "missingStatus": [
     "被撕裂的色彩【红色】（我方）",
     "被撕裂的色彩【蓝色】（我方）",
@@ -16585,7 +16805,8 @@
    "reason": "supporter",
    "flags": [
     "supporter",
-    "engine-gap:resonance-count"
+    "engine-gap:resonance-count",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -16797,7 +17018,9 @@
    ],
    "status": "partial",
    "reason": "partial",
-   "flags": [],
+   "flags": [
+    "engine-gap:random-chance"
+   ],
    "evidence": {
     "sinner": "辛克莱",
     "where": "战斗",
@@ -17068,8 +17291,11 @@
     11005
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:sp-gain-modifier",
+   "flags": [
+    "engine-gap:sp-gain-modifier",
+    "engine-gap:faction-member-count"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -17187,7 +17413,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -17218,7 +17445,9 @@
    ],
    "status": "partial",
    "reason": "partial",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "evidence": {
     "sinner": "辛克莱",
     "where": "战斗",
@@ -17273,7 +17502,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [
@@ -17305,8 +17535,10 @@
     11008
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:status-not-landed",
+   "flags": [
+    "engine-gap:status-not-landed"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -17389,11 +17621,9 @@
    "personalityIds": [
     11009
    ],
-   "status": "deferred",
-   "reason": "needs-authoring",
+   "status": "partial",
+   "reason": "partial",
    "flags": [],
-   "missingStatus": [],
-   "selectors": [],
    "evidence": {
     "sinner": "辛克莱",
     "where": "战斗",
@@ -17404,10 +17634,34 @@
     "desc": "令自身通过技能使目标增加的[烧伤]强度与对目标施加的[烧伤]层数额外+1（每回合最多6次）\n若自身处于不稳定E.G.O状态，且理智值高于0点，则使自身的硬币威力+（自身的理智值/20）。若自身的理智值为45点，则改为使自身的硬币威力+3",
     "desc1": "令自身通过技能使目标增加的[烧伤]强度额外+1级（每回合最多6次）\n若自身处于不稳定E.G.O状态，且理智值高于0点，则使自身的硬币威力+（自身的理智值/20）。若自身的理智值为45点，则改为使自身的硬币威力+3",
     "desc2": "令自身通过技能使目标增加的[烧伤]强度与对目标施加的[烧伤]层数额外+1（每回合最多6次）\n若自身处于不稳定E.G.O状态，且理智值高于0点，则使自身的硬币威力+（自身的理智值/20）。若自身的理智值为45点，则改为使自身的硬币威力+3",
-    "source": "huijiwiki Data:Personalitypassives.json id::1100901"
+    "source": "huijiwiki Data:Personalitypassives.json id::1100901",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1100901「烙印工造/神采奕奕」（辛克莱 11009）：「令自身通过技能使目标增加的[烧伤]强度与对目标施加的[烧伤]层数额外+1（每回合最多6次）；若自身处于不稳定E.G.O状态，且理智值高于0点，则使自身的硬币威力+（自身的理智值/20）…」",
+    "clauses": [
+     "施加的[烧伤]强度 +1、层数 +1（每回合最多 6 次）",
+     "不稳定 E.G.O 且理智 > 0 → 硬币威力 += 理智/20（45 点时为 +3）"
+    ]
    },
-   "effects": [],
-   "missing": []
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "burn",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed",
+      "per_turn_max": 6
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「令自身通过技能使目标增加的」（施加时追加）：无施加时钩子 → 现改为命中时直接施加，覆盖范围更宽。",
+    "「处于不稳定E.G.O状态」：项目没有该状态/标记，无法判定 → 硬币威力条款未实现。"
+   ]
   },
   {
    "passiveId": 1100911,
@@ -18209,8 +18463,10 @@
     11104
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:resistance-tier",
+   "flags": [
+    "engine-gap:resistance-tier"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -18241,7 +18497,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:resistance-tier"
    ],
    "missingStatus": [],
    "selectors": [
@@ -18309,7 +18566,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [],
@@ -18702,8 +18960,10 @@
     11109
    ],
    "status": "deferred",
-   "reason": "needs-authoring",
-   "flags": [],
+   "reason": "engine-gap:random-debuff-pick",
+   "flags": [
+    "engine-gap:random-debuff-pick"
+   ],
    "missingStatus": [],
    "selectors": [],
    "evidence": {
@@ -19619,7 +19879,9 @@
    ],
    "status": "partial",
    "reason": "partial",
-   "flags": [],
+   "flags": [
+    "engine-gap:apply-time-bonus"
+   ],
    "evidence": {
     "sinner": "格里高尔",
     "where": "战斗",
@@ -19686,7 +19948,8 @@
    "status": "deferred",
    "reason": "supporter",
    "flags": [
-    "supporter"
+    "supporter",
+    "engine-gap:apply-time-bonus"
    ],
    "missingStatus": [],
    "selectors": [

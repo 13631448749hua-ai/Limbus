@@ -118,6 +118,7 @@ const NON_STATUS = new Set(['脆弱', '致命', '普通', '抵抗', '耐性', '�
 const isNonStatusToken = (t) => NON_STATUS.has(t) || /^[×xX]/.test(t) || /^[\d.]+$/.test(t);
 
 // 引擎没有的能力（描述里出现即判 gap；tag → 正则）
+// ★ 顺序即优先级（reason 取 flags 里第一个 engine-gap:*）：已有标签在前，P9d 新增的在后。
 const GAPS = [
   ['messy-threshold-move', /混乱阈值/],
   ['sin-fragments', /罪孽碎片/],
@@ -128,6 +129,31 @@ const GAPS = [
   ['shield-condition', /护盾/],
   ['random-weapon', /武器均会随机决定/],
   ['delayed-unless-branch', /本场战斗中|每场关卡/],
+  /* ── P9d-b 新增：每条都对应一处引擎缺失通道，不是"写不动就换个名字" ── */
+  // 拼点阶段降对手拼点威力：mod_clash_power 只写 unit.tempModifiers（自身）
+  ['target-clash-power', /(使|令)[^。\n]{0,15}拼点威力-\d/],
+  // 「目标抗性为[脆弱]/[致命]」：引擎没有抗性档次条件（抵抗表存在，但没有 condObj）
+  ['resistance-tier', /抗性为|\[脆弱\]|\[致命\]/],
+  // 「攻击N名及以上的目标」：没有"本次技能目标数"条件
+  ['multi-target-count', /攻击\d+名及以上的目标/],
+  // 「有N%的概率」：p.chance 只被 trigger_reuse_coin 消费，apply_status 等无概率口
+  ['random-chance', /\d+%的概率/],
+  // 「技能X每回合最多使用N次」：引擎没有技能使用次数限制
+  ['skill-use-limit', /每回合最多使用\d+次/],
+  // 「自身恢复的理智值减少N%」：没有 spGainMult 标记（adjustSP 不读任何增益倍率）
+  ['sp-gain-modifier', /恢复的?理智值减少\d+%/],
+  // 「队伍中属于X的友方单位不低于N名」：没有按阵营标签统计友方
+  ['faction-member-count', /属于[^，。\n]{0,12}的友方单位不低于\d+名/],
+  // 「对本回合使用守备技能的目标」：_turnDefenseSkill 只存在于 battle_system 内部，无 condition
+  ['target-defense-skill', /使用守备技能的目标/],
+  // 罗佳 1090201：use_skill_as_counter 只写 _forcedCounterSkill，全库无读取点（空壳）
+  ['counter-skill-override', /改为使用[^。\n]{0,24}进行反击/],
+  // 「随机1种效果的强度」：没有随机挑状态的通道
+  ['random-debuff-pick', /随机效果的强度/],
+  // 最大速度值提升：STATUS_TYPES 有 max_speed_up 且 core 会读，但不在 buff-keywords 的 LANDED 白名单
+  ['status-not-landed', /最大速度值\+\d/],
+  // 「使施加的X额外+1」：施加状态时没有钩子（只能改成"命中时直接施加"，范围更宽 → 由手写条目承担）
+  ['apply-time-bonus', /额外增加1(级|层)|额外\+1(级|层)/],
 ];
 // 需要"按某属性挑队友/挑敌人"的目标选择器（引擎只有 first_ally / fastest_ally / all_allies / all_enemies）
 const SELECTORS = [

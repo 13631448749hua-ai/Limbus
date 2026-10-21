@@ -383,7 +383,7 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b2e1** | 长尾 · 格里高尔(112)+以实玛利(108) 取证 + 9 条手写 | ✅ 完成（覆盖 311→**389/665**，台账 **38** 条，verify-passive-effects **112/112**） |
 | **P9c-b2e2** | 长尾 · 鸿璐(106)+辛克莱(110) 取证 + 7 条手写（**12 罪人取证收口**） | ✅ 完成（覆盖 389→**456/665**，台账 **45** 条，verify-passive-effects **135/135**） |
 | **P9d-a** | 长尾 · `needs-authoring` 44 条中的 **24 条**手写（approved +6 / partial +18） | ✅ 完成（台账 45→**69**，verify-passive-effects 135→**161**） |
-| **P9d-b** | 长尾 · `needs-authoring` **剩余 20 条**（多数为真 engine-gap） | ⬜ 待续 |
+| **P9d-b** | 长尾 · 余下 **20 条**：7 条手写 + 13 条转 `engine-gap:*` 精确原因码 → **`needs-authoring` 归零** | ✅ 完成（台账 **76** 条：approved 22 / partial 54，verify-passive-effects **182/182**） |
 
 **门禁现状（P9c-b2e2 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
@@ -757,23 +757,46 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 | P9c-a | 被动台账（202 人格 / 920 引用 / 665 唯一被动） | ✅ |
 | P9c-b1~b2e2 | **12 罪人取证 456/665 + 45 条效果落地** | ✅ 取证收口 |
 | P9d-a | needs-authoring 前 24 条手写（台账 **69** 条：approved 22 / partial 47） | ✅ |
-| P9d-b | needs-authoring 剩余 **20** 条（多为真 engine-gap，需先裁定原因码） | ⬜ |
+| P9d-b | 余 20 条：7 条手写 + 13 条转 `engine-gap` → **台账 76 条 / needs-authoring 归零** | ✅ |
+| **P9 全组** | 665 条被动**全部有终态**（无一条悬着"待手写"） | ✅ |
 
 **覆盖结构（665 = 456 + 209）**：
-- 456 有 Wiki 原文 → 45 条已落地（approved 16 / partial 29），其余按 `reason` 分类：
-  `status-missing` 158 / `supporter` 183（用户裁决不生效）/ `needs-authoring` 44 / engine-gap 若干
+- 456 有 Wiki 原文 → **76 条已落地**（approved 22 / partial 54），其余按 `reason` 分类：
+  `status-missing` 158 / `supporter` 183（用户裁决不生效）/ engine-gap 各档（P9d 已把最后一档 `needs-authoring` 清零）
 - 209 `not-on-wiki` → **不可推进**（Wiki 无行，不猜）
 
-### 下一批入口（P9d · 可选长尾）
+### P9d-b 已完成（2026-10-21）：needs-authoring 归零 → **P9 收口**
 
-1. `needs-authoring` **44 条**是唯一还能靠手写推进的部分（引擎有能力、只是没写）。
-   跑 `node -e "..."` 从 `passive-effects.json` 里按 `refs` 降序筛 `reason==='needs-authoring'` 即可拿清单。
-2. 每轮 6~8 条，流程：`passive-authored.json` 追加 → `build-passive-effects` → `build-units --through=1..4`
-   → `verify-passive-effects` 加断言 → `sweep-all`。手写前必跑 `probe-status-dims`。
-3. 写之前先确认触发点真的存在（引擎派发点见 `battle_system.js` 的 `triggerEvents(...)` 调用，
-   常见：`on_hit / on_before_hit / on_crit_hit / on_clash_win / on_clash_lose / on_kill / on_ally_kill /
-   on_ally_death / on_evade_success / turn_start / turn_end / combat_start / after_attack / on_stagger`）。
-4. **106 鸿璐面板 `mismatch:true` 仍待用户裁决**（`link.json`），P9 全程未动它。
+- **7 条手写**（台账 69 → **76**：approved 22 / partial 54）：
+  1030101 正义惩戒（拼点胜利 → [伤害强化]1）· 1060401 真火热呢（理智≥30 命中 → [烧伤]层数+1）·
+  1080301 垂死挣扎（HP<50% → 自身[呼吸法]强度+1）· 1100901 烙印工造（命中 → [烧伤]强度+1/层数+1，每回合6次）·
+  1080802 狩猎时间（目标带 `<大湖生物>` 标签 → +10%）· 1121403 E.G.O手册（友方阵亡 → 下回合 2 层[突刺伤害强化]）·
+  1061401 大师的批评（命中回 4 理智×3 + 满理智 → 下回合[斩击伤害强化]）
+- **13 条转精确 `engine-gap:*`**（`build-passive-effects.mjs` 的 GAPS 表新增 12 个 tag，
+  每条都在注释里写清"引擎缺的是哪个通道"，不是改个名糊过去）：
+  `target-clash-power`（mod_clash_power 只写自身）×1 · `resistance-tier`（无抗性档次条件）×3 ·
+  `multi-target-count`（无"本次技能目标数"条件）×1 · `random-chance`（p.chance 只服务 trigger_reuse_coin）×1 ·
+  `skill-use-limit`（无技能使用次数）×1 · `sp-gain-modifier`（无 spGainMult）×1 ·
+  `faction-member-count`（无阵营标签计数，被 sp-gain 抢先命中 1100501）×1 形态 · `target-defense-skill`（`_turnDefenseSkill` 仅供内部）×1 ·
+  `counter-skill-override`（`use_skill_as_counter` 空壳）×1 · `random-debuff-pick`（无随机挑状态）×1 ·
+  `status-not-landed`（max_speed_up 在 STATUS_TYPES 但不在 LANDED）×1 · `apply-time-bonus`（无施加时钩子）×1
+- **★ 又两个必须记住的坑**：
+  1. **`apply_status` 作用于目标，`gain_status` 才作用于自身**。1080301 首跑写成 apply_status →
+     状态挂到敌方身上，断言读到自身 potency=0。
+  2. **同触发点效果必须按原文语序排**：1061401「若理智为最大值 → 给下回合[斩击伤害强化]」必须排在「回 4 理智」之前，
+     否则回血把 SP 顶满，反例（SP=44）也会成立（与 §3.13 b2c 的 1090901 同一个坑）。
+- 验证器：`verify-passive-effects` **161 → 182/182**（52~58 七组，均含反例）。
+- **P9 终态**：665 条 = `approved 22` + `partial 54`（76 条有真实效果）+ `deferred 589`
+  （not-on-wiki 209 / supporter 183 / status-missing 158 / engine-gap 各档 / target-selector 2）。
+  **`needs-authoring` = 0**，即没有任何一条停在"等手写"。
+
+### P9 之后仍开口的（非本自动化批次，需用户裁决或单独取证）
+
+1. **106 鸿璐面板 `mismatch:true`**（`link.json`）：项目 `74/2.5/0/4-7` vs 官方 `82/2.82/2/3-7`，
+   阈值 `"179, 90"` vs 官方 `176/100/50`。P9 全程未动 —— **是否需要按官方数据修正面板，等用户拍板**。
+2. `status-missing` 158 条：卡在项目没有对应状态（需先落状态本体）。
+3. `supporter` 183 条：用户已裁决支援被动不生效。
+4. `not-on-wiki` 209 条：Wiki 确实无行，不可推进。
 
 ### P9c-b2d 已完成（2026-10-21）：堂吉诃德取证 + 3 条手写
 
