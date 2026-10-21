@@ -10,7 +10,8 @@
  *   ⑤ 觉醒门槛只有 CheckAwakenLevel{2,3,4} 三种，且全部以 CheckAwakenLevel 开头
  *   ⑥ 资源条件的类型全部是七种罪孽之一
  *   ⑦ 人格 id 全部存在于 personalities.normalized（台账不凭空造人）
- *   ⑧ 单位库里 passives 仍然全空（被动效果确实没被偷偷生成）
+ *   ⑧ 单位库里挂的被动 = 台账 approved/partial **逐字一致**（不多不少；deferred 零泄漏；
+ *      每条 action/condition 都必须在引擎 switch 里）
  *   ⑨ 重复 id 已如实记录（3 个）
  *
  * 运行：node .dsh-battle-test/verify-official-passives.mjs
