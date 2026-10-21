@@ -80,3 +80,22 @@
   ③ `build-passive-effects` 的条件白名单要放行 `any`/`all`（checkCondition 头部提前 return）。
 - 停止原因：上下文余量不足，主动停在完整批次边界（未开 112 格里高尔）。
 - 下一轮入口：§3.13「下一批入口（P9c-b2e · 剩余 4 个罪人）」= 106/108/110/112（400 无被动），建议 112 → 108。
+
+## 2026-10-21 第七轮（自动化续跑）
+
+- 开场基线：sweep-all 全绿（verifier 44/44）；工作区干净。
+- 推进 2 批（各过门禁后提交）：
+  - **P9c-b2e1** 格里高尔(41)+以实玛利(37) 取证 + 9 条手写 → `566eda2`
+    · 覆盖 311→**389/665**；台账 38 条（approved 12 / partial 26）；verify-passive-effects **112**
+  - **P9c-b2e2** 鸿璐(35)+辛克莱(35) 取证 + 7 条手写 → `a99b4e4`
+    · 覆盖 389→**456/665**；台账 **45** 条（approved 16 / partial 29）；verify-passive-effects **135**
+    · **12 个罪人被动取证全部完成**，余 209 条 `not-on-wiki`（Wiki 确实没行）⇒ 取证收口
+- 收尾门禁：check 14/14 · eslint 0 · verifier 44/44 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 关键教训（已写进 §3.13）：
+  ① `coin_is_last` 必须显式 `op:'==', value:1`，否则判定失效（1060201 在"剩2枚"也触发）；
+  ② `mod_coin_dmg` 只在 `context.coin_index !== undefined` 时写 `_coinDmgMod`，裸探针会读到 0；
+  ③ `STATUS_TYPES` primary：tremor/charge=count，sinking/bleed/burn/poise/defense_up=potency。
+- 停止原因：P9 取证已收口；剩余 `needs-authoring` 44 条经抽样绝大多数仍缺选择器/触发点/标签
+  （拼点阶段触发点、"任意负面状态"条件、位置选择器、阵营标签），属引擎能力扩展而非数据填充，
+  不适合在余量有限时开批。主动停在完整批次边界。
+- 下一轮入口：§3.13「下一批入口（P9d · 可选长尾）」。若用户认为 P9 已达标 → 建议暂停本自动化。
