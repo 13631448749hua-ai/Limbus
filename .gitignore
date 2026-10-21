@@ -23,3 +23,6 @@ assets/official/manifest.full.json
 data/official/.tmp/
 data/official/.tmp-*/
 data/official/diff/
+
+# 临时门禁日志（不提交）
+.dsh-battle-test/.*.txt

@@ -376,9 +376,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9b** | 长尾 · script-map 扩容（1366 个脚本名） | ✅ 完成（`9b529be`，verify-official-scriptmap **34/34**，生成 **1507** 条效果） |
 | **P9c-a** | 长尾 · 被动台账（202 条 passiveRefs 结构化） | ✅ 完成（`94946c5`，verify-official-passives **24/24**） |
 | **P9c-b1** | 长尾 · 被动取证通道 + 李箱/浮士德 78 条 + 4 条效果 | ✅ 完成（verify-passive-effects **11/11**，verify-official-passives **31/31**，verifier 43→**44**） |
-| **P9c-b2** | 长尾 · 被动逐条取证（剩余 11 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b1 |
+| **P9c-b2a** | 长尾 · 良秀(38)+希斯克利夫(43) 取证 + 9 条手写效果 | ✅ 完成（覆盖 78→**159/665**，verify-passive-effects **36/36**） |
+| **P9c-b2** | 长尾 · 被动逐条取证（剩余 9 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b2a |
 
-**门禁现状（P9c-b1 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2a 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -592,17 +593,48 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
   引擎按用户裁决跳过支援被动）。
 - 门禁：`sweep-all` 全绿（verifier 43→**44**，矩阵 7/7）。
 
-### 下一批入口（P9c-b2 · 剩余 11 个罪人）
+### P9c-b2a 已完成（2026-10-21）：良秀 + 希斯克利夫取证 + 9 条手写
 
-1. 按 `passive-index.json` 的前缀取下一个罪人（103 堂吉诃德 / 104 良秀 …），WebFetch URL 形如
-   `sinner::<名字>` + `?id=id|?name=n|?where=w|?trigger=t|?level1=l1|?desc1=d1|?level2=l2|?desc2=d2|limit=500`。
-2. 把返回的 `<table>` 逐行抄成 `wiki-cache/passives/raw/<prefix>-<pinyin>.psv`（列序 `name¦id¦desc1¦desc2¦trigger¦level1¦where¦level2`）。
-3. `node tools/official/import-passive-evidence.mjs` → `build-passive-effects.mjs` → 手写 authored → `build-units.mjs`
+- **取证量**：良秀 104（台账 56 → Wiki 返回 **38**）+ 希斯克利夫 107（57 → **43**）= 覆盖 **78 → 159/665**。
+  缺的 18/14 个 id 尾号多为 `x11/x31`（觉醒/二阶被动位），Wiki 侧无行 → 终态 `not-on-wiki`，**不猜**。
+- **截断**：`1041201` / `1041502` / `1041421` / `1071602` / `1071101` 的 desc 在 WebFetch 返回里被字节截断，
+  已写 psv 首行 `truncated=`，原样保留、未补写。
+- **新落 9 条**（approved 5 / partial 4；台账共 13 条）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1040101 万般皆艺 | turn_start `mod_damage_mult 25` + combat_start `set_unit_flag dmgTakenMult=1.25` | approved |
+  | 1040201 刀·断 | turn_start → `slash_dmg_up` potency 10 | approved |
+  | 1040501 次元魔刃 | on_kill → `charge` count 3，`per_turn_max:3` | approved |
+  | 1010901 课题评估 | on_hit + `status_potency(bleed,target)>=4` → `heal_sp 2`，`per_turn_max:4` | partial |
+  | 1040601 烟·休 | turn_end + `status_potency(poise)>=7` → `heal_sp 8` | partial |
+  | 1070501 泪雨 | combat_start `lose_sp`(动态 sinking 强度) + `consume_status sinking 1` | partial |
+  | 1070901 型号L37充能 | turn_end 双档（充能≥2 / ≥3）→ 下回合 `haste` / `clash_power_up` | partial |
+  | 1071102 精确瞄准 | turn_end → 下回合 `haste` = `floor(poise/10)` 封顶 2 | partial |
+  | 1071301 防御目的充能 | turn_start → `defense_up` = `charge` 强度封顶 6 | partial |
+- **★★ 新坑（务必记住）**：`consume_status` 把 count 扣到 0 时**会把该状态的 potency 一起清零**
+  （`{potency:5,count:1}` → `{potency:0,count:0}`）。⇒ 「消耗 N 层，并按 [X] **强度** …」必须
+  **先读强度、再消耗**；反过来会静默取到 0（台账有值、实战零效果）。
+- **动态数值已可用**（本轮才用上）：`value_mode/potency_mode = status_potency|status_count|stat_diff`，
+  配 `*_per_stack`（折算除数）/ `*_multiplier` / `*_max_limit`，可实现 `floor(充能/10)`、封顶 6 这类换算。
+  ⇒ b1 记的「硬币威力按层数换算无通道」可以改写成 `mod_coin_power` + `status_count` 动态值。
+- **新工具** `tools/official/probe-status-dims.mjs`：手写前查 dims。`STATUS_TYPES` 是 `constants.js` 的顶层 `let`，
+  要 `vm.runInThisContext('Object.keys(STATUS_TYPES)')` 取（`window.STATUS_DEFS` 不存在）。
+- **验证器**：`verify-passive-effects` **11 → 36**（⑦~⑭ 正反例成对：`per_turn_max` 拦截、动态折算、封顶、
+  反例不触发；⑮ 把「动态数值写进关闭维度」纳入对账）。
+- 门禁：`sweep-all` 全绿（verifier **44/44**，`node --check 14/14`）。
+
+### 下一批入口（P9c-b2b · 剩余 9 个罪人）
+
+1. 建议顺序：**105 默尔索(49) → 109 罗佳(52)**（都有预设锚点，便于交叉核对），再 106/103/111/112/108/110/400。
+2. 取数 URL 形如 `sinner::<名字>`（已实测 3 连可串一次调用）；每次返回的 `<table>` 逐行抄 psv，
+   **列序固定 `name¦id¦desc1¦desc2¦trigger¦level1¦where¦level2`**，desc 原样（含 `{{状态2|…}}` 与 `<br>`）；
+   被截断的行在首行写 `truncated=id1,id2`。
+3. `import-passive-evidence.mjs` → `build-passive-effects.mjs` → 手写 authored → `build-units.mjs --through=4`
    → `verify-official-passives` → `verify-passive-effects` → `sweep-all`。
-4. **手写每条前的三项检查**：①状态维度 `getStatusRuntime(id).dims`；②触发点是否真的被 `triggerAllEvents` 派发
-   （turn_start/combat_start/turn_end/on_stagger/on_hit/on_crit_hit/on_clash_win/on_clash_lose/after_attack/on_kill/on_evade_success）；
-   ③目标选择器是否存在（引擎只有 first_ally/fastest_ally/all_allies/all_enemies）。
-5. 400/940 前缀（教程人格 400005，47 条）大概率 not-on-wiki，不必优先。
+4. **手写前四查**：① `probe-status-dims.mjs` 看 dims；② 触发点是否真被派发
+   （turn_start/combat_start/turn_end/on_hit/on_crit_hit/on_clash_win/on_clash_lose/after_attack/on_kill/on_stagger/on_evade_success/on_status_gain/on_sp_gain/on_sp_loss/on_sp_decrease/on_panic）；
+   ③ 目标选择器（只有 first_ally / fastest_ally / all_allies / all_enemies）；④ **"消耗 + 按强度"先读后消耗**。
+5. `needs-authoring` 里剩下的 12 条多为「受到伤害前 / 受到攻击时 / 友方阵亡」触发点缺失 → 属引擎缺口，别硬挂。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
@@ -629,9 +661,10 @@ node tools/official/extract.mjs --dry-run|--verify|--force   # 数据抽取（�
 node tools/official/build-names.mjs [--check]                # 名称映射 + unresolved
 node tools/official/import-passive-evidence.mjs [--check]    # P9c-b: raw/*.psv → 证据 json
 node tools/official/build-passive-effects.mjs [--check]      # P9c-b: 证据 + 手写 → 台账
+node tools/official/probe-status-dims.mjs [关键词…]           # 查状态 dims（手写效果前必跑）
 node tools/official/build-units.mjs --through=1..4           # 生成 units_official.js（含已挂被动）
 node .dsh-battle-test/verify-official-passives.mjs           # 31/31
-node .dsh-battle-test/verify-passive-effects.mjs             # 11/11（真实行为）
+node .dsh-battle-test/verify-passive-effects.mjs             # 36/36（真实行为）
 node .dsh-battle-test/verify-official-manifest.mjs           # 11/11
 node .dsh-battle-test/verify-official-names.mjs              # 22/22
 ```

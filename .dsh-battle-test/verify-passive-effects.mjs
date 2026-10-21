@@ -159,6 +159,145 @@ console.log('\n=== ⑥ 维度一致性：写进「关闭维度」的数值会被
   check('反例可复现：迅捷的 count 维度确实是关闭的（只能走 potency）', !!rtH && rtH.dims.count.on === false, 'dims.count.on=' + (rtH && rtH.dims.count.on));
 }
 
+console.log('\n=== ⑦ 1010901 课题评估 · 目标[流血]强度≥4 才回理智（且每回合封顶4次） ===');
+{
+  const f = findPassive(1010901);
+  check('单位库里确实挂了 1010901', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('课题评估', f ? [f.passive] : []);
+  u.currentSp = 0;
+  const t = mkUnit('目标');
+  window.addStatus(t, 'bleed', 4, 0);            // potency 4 → 达标
+  triggerEvents('on_hit', u, t, {});
+  check('SP 0 → 2', u.currentSp === 2, `sp=${u.currentSp}`);
+  for (let i = 0; i < 5; i++) triggerEvents('on_hit', u, t, {});   // 共 6 次，只该生效 4 次
+  check('6 次命中只回 4×2=8 点（per_turn_max=4）', u.currentSp === 8, `sp=${u.currentSp}`);
+  const u2 = mkUnit('课题评估反例', f ? [f.passive] : []);
+  u2.currentSp = 0;
+  const t2 = mkUnit('目标2');
+  window.addStatus(t2, 'bleed', 3, 0);           // potency 3 → 不达标
+  triggerEvents('on_hit', u2, t2, {});
+  check('目标[流血]强度=3 → 不回理智', u2.currentSp === 0, `sp=${u2.currentSp}`);
+}
+
+console.log('\n=== ⑧ 1040101 万般皆艺 · 造成伤害 +25% / 受到伤害 ×1.25 ===');
+{
+  const f = findPassive(1040101);
+  check('单位库里确实挂了 1040101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('万般皆艺', f ? [f.passive] : []);
+  triggerEvents('turn_start', u, null);
+  check('mod_damage_mult = +25', (u.tempModifiers && u.tempModifiers.mod_damage_mult) === 25, `mod=${u.tempModifiers && u.tempModifiers.mod_damage_mult}`);
+  triggerEvents('combat_start', u, null);
+  check('dmgTakenMult = 1.25', !!(u.flags && u.flags.dmgTakenMult === 1.25), `flags=${JSON.stringify(u.flags && u.flags.dmgTakenMult)}`);
+}
+
+console.log('\n=== ⑨ 1040201 刀·断 · 每回合 [斩击伤害强化]+10 ===');
+{
+  const f = findPassive(1040201);
+  check('单位库里确实挂了 1040201', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('刀断', f ? [f.passive] : []);
+  triggerEvents('turn_start', u, null);
+  check('[斩击伤害强化]强度 0 → 10', pot(u, 'slash_dmg_up') === 10, `pot=${pot(u, 'slash_dmg_up')}`);
+}
+
+console.log('\n=== ⑩ 1040501 次元魔刃 · 击杀 +3 层[充能]，每回合最多 3 次 ===');
+{
+  const f = findPassive(1040501);
+  check('单位库里确实挂了 1040501', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('次元魔刃', f ? [f.passive] : []);
+  for (let i = 0; i < 5; i++) triggerEvents('on_kill', u, mkUnit('尸体'), {});
+  check('5 次击杀只加 3×3=9 层（per_turn_max=3）', cnt(u, 'charge') === 9, `count=${cnt(u, 'charge')}`);
+}
+
+console.log('\n=== ⑪ 1071301 防御目的充能 · [防御等级提升]=[充能]强度（封顶6） ===');
+{
+  const f = findPassive(1071301);
+  check('单位库里确实挂了 1071301', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('防御充能', f ? [f.passive] : []);
+  window.addStatus(u, 'charge', 4, 0);
+  triggerEvents('turn_start', u, null);
+  check('[防御等级提升]强度 = 4', pot(u, 'defense_up') === 4, `pot=${pot(u, 'defense_up')}`);
+  const u2 = mkUnit('防御充能封顶', f ? [f.passive] : []);
+  window.addStatus(u2, 'charge', 9, 0);
+  triggerEvents('turn_start', u2, null);
+  check('充能强度 9 → 封顶 6', pot(u2, 'defense_up') === 6, `pot=${pot(u2, 'defense_up')}`);
+  const u3 = mkUnit('防御充能反例', f ? [f.passive] : []);
+  window.addStatus(u3, 'charge', 0, 0);
+  triggerEvents('turn_start', u3, null);
+  check('充能强度 0 → 不给[防御等级提升]', pot(u3, 'defense_up') === 0, `pot=${pot(u3, 'defense_up')}`);
+}
+
+console.log('\n=== ⑫ 1071102 精确瞄准 · floor([呼吸法]强度/10) 层[迅捷]，封顶 2 ===');
+{
+  const f = findPassive(1071102);
+  check('单位库里确实挂了 1071102', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('精确瞄准', f ? [f.passive] : []);
+  window.addStatus(u, 'poise', 25, 0);
+  triggerEvents('turn_end', u, null);
+  check('呼吸法强度25 → 下回合[迅捷] 2 级（floor 2 且封顶2）', !!(u.nextTurnStatuses && u.nextTurnStatuses.haste && u.nextTurnStatuses.haste.potency === 2), `next=${JSON.stringify(u.nextTurnStatuses && u.nextTurnStatuses.haste)}`);
+  const u2 = mkUnit('精确瞄准反例', f ? [f.passive] : []);
+  window.addStatus(u2, 'poise', 9, 0);
+  triggerEvents('turn_end', u2, null);
+  check('呼吸法强度9 → 不给[迅捷]', !(u2.nextTurnStatuses && u2.nextTurnStatuses.haste), `next=${JSON.stringify(u2.nextTurnStatuses || {})}`);
+}
+
+console.log('\n=== ⑬ 1070901 型号L37充能 · 充能强度分档给下回合[迅捷]/[拼点威力提升] ===');
+{
+  const f = findPassive(1070901);
+  check('单位库里确实挂了 1070901', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('L37', f ? [f.passive] : []);
+  window.addStatus(u, 'charge', 2, 0);
+  triggerEvents('turn_end', u, null);
+  check('充能强度2 → 只给 1 层[迅捷]，不给[拼点威力提升]',
+    !!(u.nextTurnStatuses && u.nextTurnStatuses.haste && u.nextTurnStatuses.haste.potency === 1) && !(u.nextTurnStatuses && u.nextTurnStatuses.clash_power_up),
+    `next=${JSON.stringify(u.nextTurnStatuses || {})}`);
+  const u2 = mkUnit('L37高', f ? [f.passive] : []);
+  window.addStatus(u2, 'charge', 3, 0);
+  triggerEvents('turn_end', u2, null);
+  check('充能强度3 → [迅捷] 2 层 + [拼点威力提升] 1 层',
+    !!(u2.nextTurnStatuses && u2.nextTurnStatuses.haste && u2.nextTurnStatuses.haste.potency === 2 &&
+       u2.nextTurnStatuses.clash_power_up && u2.nextTurnStatuses.clash_power_up.potency === 1),
+    `next=${JSON.stringify(u2.nextTurnStatuses || {})}`);
+}
+
+console.log('\n=== ⑭ 1070501 泪雨 · 战斗开始消耗1层[沉沦]并按强度掉理智 ===');
+{
+  const f = findPassive(1070501);
+  check('单位库里确实挂了 1070501', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('泪雨', f ? [f.passive] : []);
+  u.currentSp = 0;
+  window.addStatus(u, 'sinking', 5, 1);          // potency 5 / count 1
+  triggerEvents('combat_start', u, null);
+  check('[沉沦]层数 1 → 0（消耗 1 层）', cnt(u, 'sinking') === 0, `count=${cnt(u, 'sinking')}`);
+  check('按强度掉 5 点理智（0 → -5）', u.currentSp === -5, `sp=${u.currentSp}`);
+}
+
+console.log('\n=== ⑮ 动态数值写进「关闭维度」也要被抓到（⑥ 的扩展） ===');
+{
+  // ⑥ 只查了 *_base 定值；本轮新增的 1071301 / 1071102 用的是 potency_mode='status_potency' 动态值，
+  // 若目标状态维度关闭同样会被静默丢弃 → 一并纳入对账。
+  const pe = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/official/maps/passive-effects.json'), 'utf8'));
+  const bad = [];
+  let dyn = 0;
+  for (const e of pe.entries) {
+    for (const ef of e.effects || []) {
+      const p = ef.params || {};
+      const sid = p.status_id;
+      if (!sid) continue;
+      const rt = window.getStatusRuntime(sid);
+      if (!rt) continue;
+      if (p.potency_mode && p.potency_mode !== 'fixed') {
+        dyn++;
+        if (rt.dims.potency.on === false) bad.push(`${e.passiveId}: ${sid} 强度维度关闭却写动态 potency (${p.potency_mode})`);
+      }
+      if (p.count_mode && p.count_mode !== 'fixed') {
+        dyn++;
+        if (rt.dims.count.on === false) bad.push(`${e.passiveId}: ${sid} 层数维度关闭却写动态 count (${p.count_mode})`);
+      }
+    }
+  }
+  check('动态维度写入全部合法', bad.length === 0, bad.slice(0, 3).join(' | ') || `${dyn} 处动态参数通过`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);

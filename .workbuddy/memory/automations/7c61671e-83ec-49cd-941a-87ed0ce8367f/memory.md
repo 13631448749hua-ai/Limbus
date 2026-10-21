@@ -37,3 +37,15 @@
 - 收尾门禁：check 14/14 · eslint 0 · verifier 43/43 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
 - 停止原因：上下文余量不足；P9c-b（665 条被动逐条取证+手写效果）不适合在余量不足时开批。
 - 下一轮入口：`AGENT_HANDOFF §3.13`「下一批入口（P9c-b · 被动逐条取证）」，按 refs 降序每轮 15–25 条。
+
+## 2026-10-21 第四轮（自动化续跑）
+
+- 开场基线：sweep-all 全绿（verifier 43/43）；发现工作区留有上一轮未提交的 P9c-b 半成品（0 条效果），本轮把它做完。
+- 推进 1 批（P9c-b1，已按实际工作量拆批），过门禁后提交 `2e666b6`：
+  - **取证通道**：`raw/*.psv` → `import-passive-evidence.mjs`（8 列断言）→ 证据 json。浮士德 41 条入库，覆盖 39→**78/665**。
+  - **落地 4 条**：approved 2（1020301 觉悟 / 1010701 流血）+ partial 2（1010301 / 1020201）。
+  - **两个验证器**：verify-official-passives 24→31（⑧ 升级为逐字一致+零泄漏）；新增 verify-passive-effects **11/11**（真实战斗行为，正反例成对）。
+- 收尾门禁：check 14/14 · eslint 0 · verifier **44/44** · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 关键教训（已写进 §3.13）：① 只有 WebFetch 能过 Cloudflare，curl/fetch 一律 403；② 引擎能力提取锚点必须是 `switch (evt.action)`；③ `status_count` 读 primary 维度 ⇒ 新增 `status_raw_count`；④ 写进关闭维度（如 haste 的 count）会被静默丢弃。
+- 停止原因：剩余 11 个罪人取证 + 665 条手写工作量远超单轮上下文；主动停在完整批次边界（未开 P9c-b2）。
+- 下一轮入口：`AGENT_HANDOFF §3.13`「下一批入口（P9c-b2 · 剩余 11 个罪人）」，每轮 2–3 个罪人 + 10–20 条手写。

@@ -121,6 +121,342 @@
    "missing": [
     "结果②「随机使1名友方单位获得1层[充能]」：引擎的 apply_status_ally 只对固定目标（首位友方）生效，没有「随机友方」目标选择器"
    ]
+  },
+  {
+   "passiveId": 1010901,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1010901「课题评估」：攻击命中时，若目标的[流血]强度不低于4级，则使自身恢复2点理智值。(该被动每回合最多触发4次)",
+    "clauses": [
+     "触发：攻击命中时",
+     "条件：目标[流血]强度 ≥ 4（Wiki 写「强度」，对应 status potency，判定对象是**目标**）",
+     "结果：使自身恢复 2 点理智值",
+     "限次：每回合最多 4 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "heal_sp",
+     "params": {
+      "value_base": 2,
+      "value_mode": "fixed",
+      "per_turn_max": 4
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "bleed",
+      "target": "target",
+      "op": ">=",
+      "value": 4
+     }
+    }
+   ],
+   "missing": [
+    "第二句「目标每带有1种负面状态，使自身额外恢复1点理智值(最多3点)」：引擎没有「按目标身上负面状态**种类数**取值」的条件/动态值通道",
+    "第三句「通过上述效果恢复理智值时，若自身的理智值为最大值，则下回合使自身获得2层[攻击等级提升]」：需要「本条效果是否真的触发」+「恢复后 SP 是否已满」的后置复合判定，heal_sp 不回读结果"
+   ]
+  },
+  {
+   "passiveId": 1040101,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040101「万般皆艺」：使自身造成与受到的伤害都+25%",
+    "clauses": [
+     "常驻：自身造成的伤害 +25%（回合级临时修正，每回合开始重新登记）",
+     "常驻：自身受到的伤害 +25%（单位级受伤倍率 dmgTakenMult）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_start",
+     "action": "mod_damage_mult",
+     "params": {
+      "value_base": 25,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "combat_start",
+     "action": "set_unit_flag",
+     "params": {
+      "flag": "dmgTakenMult",
+      "value_base": 1.25,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1040201,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040201「刀·断」：本回合内使自身造成的斩击伤害+10%",
+    "clauses": [
+     "常驻：每回合使自身[斩击伤害强化] +10%（本回合内生效 → 回合开始登记，回合结束自然失效）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "slash_dmg_up",
+      "potency_base": 10,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1040501,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040501「次元魔刃」升阶（level2）描述：击杀敌方单位时，使自身获得3层[充能]（每回合最多3次）",
+    "clauses": [
+     "触发：击杀敌方单位时",
+     "结果：使自身获得 3 层[充能]（层数 = count）",
+     "限次：每回合最多 3 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_kill",
+     "action": "gain_status",
+     "params": {
+      "status_id": "charge",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 3,
+      "count_mode": "fixed",
+      "per_turn_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1040601,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1040601「烟·休」升阶（level2）：回合结束时，若自身的[呼吸法]强度不低于7级，则使自身恢复8点理智值",
+    "clauses": [
+     "触发：回合结束时",
+     "条件：自身[呼吸法]强度 ≥ 7（强度 = potency）",
+     "结果：恢复 8 点理智值"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "heal_sp",
+     "params": {
+      "value_base": 8,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "poise",
+      "op": ">=",
+      "value": 7
+     }
+    }
+   ],
+   "missing": [
+    "常驻效果「关卡开始时，带有7发[弹药]」：弹药在本引擎是技能级 ammoCost + 单位弹药计数，被动侧没有「关卡开始设为 N 发」的通道",
+    "「若已达到最大理智值，则下回合使自身增加1级[呼吸法]强度」：需要恢复后 SP 是否已满的后置判定，heal_sp 不回读结果"
+   ]
+  },
+  {
+   "passiveId": 1070501,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070501「泪雨」第一句：战斗开始时，消耗1层[沉沦]，并根据[沉沦]强度失去相应的理智值",
+    "clauses": [
+     "触发：战斗开始时",
+     "结果①：消耗自身 1 层[沉沦]（层数 = count）",
+     "结果②：按自身[沉沦]强度（potency）失去等量理智值"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "lose_sp",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "sinking",
+      "value_target": "self"
+     },
+     "condition": {
+      "type": "none"
+     }
+    },
+    {
+     "trigger": "combat_start",
+     "action": "consume_status",
+     "params": {
+      "status_id": "sinking",
+      "count_base": 1,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "第二句「受到伤害前，根据自身带有的[沉沦]强度，获得相应层数的[守护]（每回合最多获得5层）」：引擎没有「受到伤害前」触发点（只有 on_hit/on_stagger 等）",
+    "第三句「受到攻击时，下回合获得1层[打击伤害强化]（每回合最多3层）」：同样缺「自身受到攻击」触发点"
+   ]
+  },
+  {
+   "passiveId": 1070901,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1070901「型号L37充能」升阶（level2）：回合结束时，若自身的[充能]强度不低于2级，则下回合使自身获得1层[迅捷]；回合结束时，若自身的充能强度不低于3级，则下回合额外使自身获得1层[迅捷]与1层[拼点威力提升]",
+    "clauses": [
+     "触发：回合结束时",
+     "条件①：自身[充能]强度 ≥ 2 → 下回合 [迅捷] +1",
+     "条件②：自身[充能]强度 ≥ 3 → 下回合额外 [迅捷] +1 与 [拼点威力提升] +1"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "charge",
+      "op": ">=",
+      "value": 2
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "charge",
+      "op": ">=",
+      "value": 3
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "clash_power_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "charge",
+      "op": ">=",
+      "value": 3
+     }
+    }
+   ],
+   "missing": [
+    "第一句「本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度」：需要「本场累计消耗量」计数器（引擎有 _ammoConsumedTotal，但没有充能消耗累计），不是单次触发能表达的"
+   ]
+  },
+  {
+   "passiveId": 1071102,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1071102「精确瞄准」第一句：回合结束时，自身每带有10级[呼吸法]强度，在下回合使自身获得1层[迅捷](最多2层)",
+    "clauses": [
+     "触发：回合结束时",
+     "条件/换算：floor(自身[呼吸法]强度 / 10) 层，封顶 2 层",
+     "结果：下回合获得对应层数[迅捷]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_mode": "status_potency",
+      "potency_status_id": "poise",
+      "potency_target": "self",
+      "potency_per_stack": 10,
+      "potency_multiplier": 1,
+      "potency_max_limit": 2,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "poise",
+      "op": ">=",
+      "value": 10
+     }
+    }
+   ],
+   "missing": [
+    "「战斗开始时，若自身未准备使用攻击技能，则使[呼吸法]强度最低的1名友方单位增加3级[呼吸法]强度」：引擎没有「呼吸法强度最低的友方」目标选择器",
+    "「回合结束时，若本回合自身未使用攻击技能，则下回合使自身增加10级[呼吸法]强度并获得1层[突刺威力提升]」：引擎没有「本回合是否使用过攻击技能」的单位标记"
+   ]
+  },
+  {
+   "passiveId": 1071301,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1071301「防御目的充能」第二句：回合开始时，使自身获得层数等同于自身[充能]强度的[防御等级提升](最多6层)",
+    "clauses": [
+     "触发：回合开始时",
+     "换算：层数 = 自身[充能]强度（potency），封顶 6",
+     "结果：获得对应层数[防御等级提升]（该状态 count 维度关闭 → 落到 potency）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "defense_up",
+      "potency_mode": "status_potency",
+      "potency_status_id": "charge",
+      "potency_target": "self",
+      "potency_per_stack": 1,
+      "potency_multiplier": 1,
+      "potency_max_limit": 6,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "第一句「本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度」：需要本场累计消耗计数器，引擎缺该累计通道"
+   ]
   }
  ]
 }
