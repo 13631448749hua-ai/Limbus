@@ -381,9 +381,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b2c** | 长尾 · 罗佳(42)+奥提斯(38) 取证 + 9 条手写效果 | ✅ 完成（覆盖 195→**275/665**，台账 **26** 条，verify-passive-effects **69/69**） |
 | **P9c-b2d** | 长尾 · 堂吉诃德(36) 取证 + 3 条手写效果 | ✅ 完成（覆盖 275→**311/665**，台账 **29** 条，verify-passive-effects **82/82**） |
 | **P9c-b2e1** | 长尾 · 格里高尔(112)+以实玛利(108) 取证 + 9 条手写 | ✅ 完成（覆盖 311→**389/665**，台账 **38** 条，verify-passive-effects **112/112**） |
-| **P9c-b2e2** | 长尾 · 鸿璐(106)+辛克莱(110) 取证 + 手写（剩最后 2 罪人） | ⬜ 依赖 b2e1 |
+| **P9c-b2e2** | 长尾 · 鸿璐(106)+辛克莱(110) 取证 + 7 条手写（**12 罪人取证收口**） | ✅ 完成（覆盖 389→**456/665**，台账 **45** 条，verify-passive-effects **135/135**） |
+| **P9d** | 长尾 · `needs-authoring` 剩余 44 条逐条手写（非阻塞，可选） | ⬜ 随时可续 |
 
-**门禁现状（P9c-b2e1 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2e2 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -692,21 +693,53 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 验证器：`verify-passive-effects` **82 → 112/112**（㉘~㊱ 九组、正反例成对）；`verify-official-passives` 31/31。
 - 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
 
-### 下一批入口（P9c-b2e2 · 最后 2 个罪人）
+### P9c-b2e2 已完成（2026-10-21）：鸿璐 + 辛克莱取证 + 7 条手写 → **取证收口**
 
-1. 规模：**106 鸿璐(47)** / **110 辛克莱(44)**。取数 URL 模板见 §4.2，`sinner::鸿璐` / `sinner::辛克莱`。
-   **400 段没有 passiveRefs**（只剩孤儿 400005）⇒ 这两个做完，665 条被动取证就**收口**。
-2. 流程不变（psv 落盘 → `import-passive-evidence` → `build-passive-effects` → `build-units` → 门禁）；
-   手写前必跑 `probe-status-dims`，每轮 6~8 条。
-3. **106 鸿璐要额外注意**：`link.json` 里 `10616` 面板 `mismatch:true`，被动照取照写，
-   但**不要**顺手改面板 —— 需要用户裁决。
-4. 高价值候选（已核对原文，落地难度低）：
-   - `1060601` 清扫业务娴熟：combat_start + 充能层数≥5 → 下回合 `haste` 2（升阶 ≥10 再 +1）
-   - `1060701` 锈蚀吊钩：on_kill → 下回合 `power_up` 1，per_turn_max 1
-   - `1061001` 愉快的狩猎：on_before_hit + 目标带破裂强度≥10 → `mod_coin_dmg` 10（升阶口径）
-   - `1101001` 开始保护任务：combat_start → `defense_up` = 自身震颤层数封顶5（与 1081001 同形）
-   - `1100401` 随兴游乐 / `1100901` 烙印工造 — 需共鸣数（engine-gap），只能 partial
-   - `1101501` 整剑：combat_start + (傲慢共鸣数/2)+1 级呼吸法 → 共鸣数缺，只能 partial
+- 取证：鸿璐 106（台账 47 → Wiki **35**）+ 辛克莱 110（44 → **35**）= 覆盖 **389 → 456/665**。
+  **12 个罪人全部取完**；余 **209 条 `not-on-wiki`**（Wiki 侧确实无行，多为 `x11/x31` 觉醒/二阶位）
+  ⇒ **被动取证阶段到此收口**，再往下不是"没取"而是"Wiki 没有"。
+- 新落 **7 条**（台账 38 → **45 条**：approved 16 / partial 29）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1060601 清扫业务娴熟 | combat_start + 充能层数≥5 → 下回合 haste 2；≥10 → 额外 +1 | approved |
+  | 1060701 锈蚀吊钩 | on_kill → 下回合 `power_up` 1，per_turn_max 1 | approved |
+  | 1101001 开始保护任务 | combat_start → `defense_up` = 自身震颤层数，封顶 5 | approved |
+  | 1100101 觉悟（辛克莱） | **on_ally_death** → 下回合 `power_up` 1 | approved |
+  | 1061001 愉快的狩猎 | on_hit + 自身带[流血] → 目标[破裂]强度+3，per_turn_max 2 | partial（血魔/血袋标签缺） |
+  | 1060201 黑云刀 | on_hit + `coin_is_last` → 流血强度+3 | partial（「连锁末尾」无通道） |
+  | 1100201 杀手 | on_before_hit + `coin_is_last` → `mod_coin_dmg` 20 | partial（同上 + 50% 概率回呼吸法） |
+- **★★ 两个新坑**：
+  1. **`coin_is_last` 必须显式写 `op:'==', value:1`**。只写 `{type:'coin_is_last'}` 时比较口拿不到 op/value，
+     判定形同失效 —— 实测 1060201 在「剩 2 枚」时也会触发（残留 3 级流血）。
+  2. **`mod_coin_dmg` 只在 `context.coin_index !== undefined` 时写 `u._coinDmgMod`**，否则落到 `tempModifiers`。
+     裸探针不传 `coin_index` 会读到 0，不是"效果没挂"。
+- 验证器：`verify-passive-effects` **112 → 135/135**（㊲~㊸ 七组、正反例成对）；`verify-official-passives` 31/31。
+- 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
+
+### P9 状态总览（2026-10-21）
+
+| 子批 | 内容 | 状态 |
+|---|---|---|
+| P9a | EGO 只读目录（121 条 / 侵蚀 104） | ✅ |
+| P9b | script-map（1366 脚本名 / 1507 条效果 / 文法 12 个） | ✅ |
+| P9c-a | 被动台账（202 人格 / 920 引用 / 665 唯一被动） | ✅ |
+| P9c-b1~b2e2 | **12 罪人取证 456/665 + 45 条效果落地** | ✅ 取证收口 |
+
+**覆盖结构（665 = 456 + 209）**：
+- 456 有 Wiki 原文 → 45 条已落地（approved 16 / partial 29），其余按 `reason` 分类：
+  `status-missing` 158 / `supporter` 183（用户裁决不生效）/ `needs-authoring` 44 / engine-gap 若干
+- 209 `not-on-wiki` → **不可推进**（Wiki 无行，不猜）
+
+### 下一批入口（P9d · 可选长尾）
+
+1. `needs-authoring` **44 条**是唯一还能靠手写推进的部分（引擎有能力、只是没写）。
+   跑 `node -e "..."` 从 `passive-effects.json` 里按 `refs` 降序筛 `reason==='needs-authoring'` 即可拿清单。
+2. 每轮 6~8 条，流程：`passive-authored.json` 追加 → `build-passive-effects` → `build-units --through=1..4`
+   → `verify-passive-effects` 加断言 → `sweep-all`。手写前必跑 `probe-status-dims`。
+3. 写之前先确认触发点真的存在（引擎派发点见 `battle_system.js` 的 `triggerEvents(...)` 调用，
+   常见：`on_hit / on_before_hit / on_crit_hit / on_clash_win / on_clash_lose / on_kill / on_ally_kill /
+   on_ally_death / on_evade_success / turn_start / turn_end / combat_start / after_attack / on_stagger`）。
+4. **106 鸿璐面板 `mismatch:true` 仍待用户裁决**（`link.json`），P9 全程未动它。
 
 ### P9c-b2d 已完成（2026-10-21）：堂吉诃德取证 + 3 条手写
 

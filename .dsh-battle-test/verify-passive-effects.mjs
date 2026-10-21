@@ -620,6 +620,104 @@ console.log('\n=== ㊱ 1081001 冲击抵消巨剑 · [防御等级提升] = 自�
   check('震颤 7 层 → 封顶 5', mk(7) === 5, `pot=${mk(7)}`);
 }
 
+console.log('\n=== ㊲ 1060601 清扫业务娴熟 · [充能]层数 ≥5/≥10 → 下回合[迅捷] 2/3 层 ===');
+{
+  const f = findPassive(1060601);
+  check('单位库里确实挂了 1060601', !!f, f ? f.owner.name : 'not found');
+  const mk = (n) => {
+    const u = mkUnit('清扫业务娴熟', f ? [f.passive] : []);
+    window.addStatus(u, 'charge', 0, n);
+    triggerEvents('combat_start', u, null);
+    return u.nextTurnStatuses && u.nextTurnStatuses.haste ? u.nextTurnStatuses.haste.potency : 0;
+  };
+  check('充能 4 层（反例）→ 0', mk(4) === 0, `pot=${mk(4)}`);
+  check('充能 5 层 → 2', mk(5) === 2, `pot=${mk(5)}`);
+  check('充能 10 层 → 额外 +1（合计 3）', mk(10) === 3, `pot=${mk(10)}`);
+}
+
+console.log('\n=== ㊳ 1060701 锈蚀吊钩 · 击杀 → 下回合 1 层[强壮]（每回合最多 1 次） ===');
+{
+  const f = findPassive(1060701);
+  check('单位库里确实挂了 1060701', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('锈蚀吊钩', f ? [f.passive] : []);
+  triggerEvents('on_kill', u, null);
+  triggerEvents('on_kill', u, null);
+  const got = u.nextTurnStatuses && u.nextTurnStatuses.power_up ? u.nextTurnStatuses.power_up.potency : 0;
+  check('击杀 2 次 → 仍只有 1 层（per_turn_max 生效）', got === 1, `pot=${got}`);
+}
+
+console.log('\n=== ㊴ 1061001 愉快的狩猎 · 自身带[流血] 命中 → 目标[破裂]强度 +3（每回合最多 2 次） ===');
+{
+  const f = findPassive(1061001);
+  check('单位库里确实挂了 1061001', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('愉快的狩猎', f ? [f.passive] : []);
+  window.addStatus(u, 'bleed', 0, 1);
+  const t = mkUnit('目标');
+  for (let i = 0; i < 3; i++) triggerEvents('on_hit', u, t, { coin_index: i });
+  check('命中 3 次 → [破裂]强度 +6（只生效 2 次）', pot(t, 'rupture') === 6, `pot=${pot(t, 'rupture')}`);
+  check('[破裂]层数不被误写（只加强度）', cnt(t, 'rupture') === 0, `cnt=${cnt(t, 'rupture')}`);
+  const u2 = mkUnit('愉快的狩猎反例', f ? [f.passive] : []);
+  const t2 = mkUnit('目标2');
+  triggerEvents('on_hit', u2, t2, { coin_index: 0 });
+  check('自身无[流血]（反例）→ 不施加', pot(t2, 'rupture') === 0, `pot=${pot(t2, 'rupture')}`);
+}
+
+console.log('\n=== ㊵ 1060201 黑云刀 · 最后一枚硬币命中 → 目标[流血]强度 +3 ===');
+{
+  const f = findPassive(1060201);
+  check('单位库里确实挂了 1060201', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('黑云刀', f ? [f.passive] : []);
+  const t = mkUnit('目标');
+  triggerEvents('on_hit', u, t, { coin_index: 2, remaining_coins: 1 });
+  check('最后一枚 → +3', pot(t, 'bleed') === 3, `pot=${pot(t, 'bleed')}`);
+  const t2 = mkUnit('目标2');
+  triggerEvents('on_hit', u, t2, { coin_index: 0, remaining_coins: 2 });
+  check('非最后一枚（反例）→ 0', pot(t2, 'bleed') === 0, `pot=${pot(t2, 'bleed')}`);
+}
+
+console.log('\n=== ㊶ 1101001 开始保护任务 · [防御等级提升] = 自身[震颤]层数，封顶 5 ===');
+{
+  const f = findPassive(1101001);
+  check('单位库里确实挂了 1101001', !!f, f ? f.owner.name : 'not found');
+  const mk = (n) => {
+    const u = mkUnit('开始保护任务', f ? [f.passive] : []);
+    if (n) window.addStatus(u, 'tremor', 0, n);
+    triggerEvents('combat_start', u, null);
+    return pot(u, 'defense_up');
+  };
+  check('震颤 0 层 → 0', mk(0) === 0, `pot=${mk(0)}`);
+  check('震颤 3 层 → 3', mk(3) === 3, `pot=${mk(3)}`);
+  check('震颤 7 层 → 封顶 5', mk(7) === 5, `pot=${mk(7)}`);
+}
+
+console.log('\n=== ㊷ 1100101 觉悟（辛克莱）· 友方阵亡 → 下回合 1 层[强壮] ===');
+{
+  const f = findPassive(1100101);
+  check('单位库里确实挂了 1100101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('觉悟辛克莱', f ? [f.passive] : []);
+  triggerEvents('on_ally_death', u, mkUnit('阵亡友方'));
+  const got = u.nextTurnStatuses && u.nextTurnStatuses.power_up ? u.nextTurnStatuses.power_up.potency : 0;
+  check('友方阵亡 → 下回合 1 层', got === 1, `pot=${got}`);
+  const u2 = mkUnit('觉悟反例', f ? [f.passive] : []);
+  triggerEvents('combat_start', u2, null);
+  const got2 = u2.nextTurnStatuses && u2.nextTurnStatuses.power_up ? u2.nextTurnStatuses.power_up.potency : 0;
+  check('战斗开始（反例）→ 不给', got2 === 0, `pot=${got2}`);
+}
+
+console.log('\n=== ㊸ 1100201 杀手 · 最后一枚硬币伤害 +20% ===');
+{
+  const f = findPassive(1100201);
+  check('单位库里确实挂了 1100201', !!f, f ? f.owner.name : 'not found');
+  const mk = (remaining) => {
+    const u = mkUnit('杀手', f ? [f.passive] : []);
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, mkUnit('目标'), { coin_index: 0, remaining_coins: remaining });
+    return u._coinDmgMod;
+  };
+  check('最后一枚 → +20%', mk(1) === 20, `mod=${mk(1)}`);
+  check('非最后一枚（反例）→ 0', mk(3) === 0, `mod=${mk(3)}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);
