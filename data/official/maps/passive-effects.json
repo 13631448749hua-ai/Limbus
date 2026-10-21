@@ -8,7 +8,7 @@
  },
  "coverage": {
   "totalPassives": 665,
-  "coveredByEvidence": 159,
+  "coveredByEvidence": 195,
   "evidenceFiles": [
    {
     "file": "101-li-xiang.json",
@@ -26,6 +26,11 @@
     "count": 38
    },
    {
+    "file": "105-meursault.json",
+    "sinner": "默尔索",
+    "count": 36
+   },
+   {
     "file": "107-heathcliff.json",
     "sinner": "希斯克利夫",
     "count": 43
@@ -34,23 +39,23 @@
  },
  "counts": {
   "total": 665,
-  "approved": 5,
-  "partial": 8,
-  "deferred": 652,
-  "withEffects": 13
+  "approved": 6,
+  "partial": 11,
+  "deferred": 648,
+  "withEffects": 17
  },
  "reasonHistogram": {
-  "not-on-wiki": 506,
-  "status-missing": 61,
+  "not-on-wiki": 470,
+  "status-missing": 74,
   "engine-gap:keyword-attribution": 1,
   "engine-gap:resonance-count": 3,
   "engine-gap:sin-fragments": 1,
-  "partial": 8,
-  "engine-gap:delayed-unless-branch": 2,
+  "partial": 11,
+  "engine-gap:delayed-unless-branch": 3,
   "target-selector": 2,
-  "supporter": 62,
-  "needs-authoring": 12,
-  "approved": 5,
+  "supporter": 77,
+  "needs-authoring": 15,
+  "approved": 6,
   "engine-gap:shield-condition": 2
  },
  "entries": [
@@ -1080,7 +1085,7 @@
   },
   {
    "passiveId": 1050802,
-   "name": null,
+   "name": "追悼",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1089,13 +1094,24 @@
     10508
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "本国剑术"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若不低于3名属于剑契组成员的友方单位阵亡\n- 通过自身的技能或硬币效果使自身增加[呼吸法]强度或获得[呼吸法]层数时，额外使自身增加1级[呼吸法]强度并使自身获得1层[呼吸法]\n- 若不低于5名属于剑契组成员的友方单位阵亡，则改为额外增加2级[呼吸法]强度并获得2层[呼吸法]\n- 战斗开始时，使自身获得[本国剑术]<ref>[本国剑术]的获取在不低于3名属于剑契组成员的友方单位阵亡时便可触发</ref>",
+    "desc1": "若不低于3名属于剑契组成员的友方单位阵亡\n- 通过自身的技能或硬币效果使自身增加[呼吸法]强度或获得[呼吸法]层数时，额外使自身增加1级[呼吸法]强度并使自身获得1层[呼吸法]\n- 若不低于5名属于剑契组成员的友方单位阵亡，则改为额外增加2级[呼吸法]强度并获得2层[呼吸法]\n- 战斗开始时，使自身获得[本国剑术]<ref>[本国剑术]的获取在不低于3名属于剑契组成员的友方单位阵亡时便可触发</ref>",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050802"
+   },
    "effects": [],
    "missing": []
   },
@@ -1143,7 +1159,7 @@
   },
   {
    "passiveId": 1051202,
-   "name": null,
+   "name": "插翅虎",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1152,19 +1168,34 @@
     10512
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "虎标弹（我方）",
+    "猛虎标弹（我方）",
+    "天退星（我方）",
+    "心-天退星（我方）",
+    "过热（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 2,
+    "level2": null,
+    "formChosen": 2,
+    "desc": "- 若自身带有剩余的[虎标弹（我方）]，则解除所有[虎标弹（我方）]\n- 若自身消耗的[虎标弹（我方）]与[猛虎标弹（我方）]之和不低于8发，则使自身的[天退星（我方）]转化为[心-天退星（我方）]\n自身使用基础攻击技能消耗了最后的[猛虎标弹（我方）]时\n- 攻击前，使该技能的攻击容量+2\n- 下回合使自身获得[过热（我方）]",
+    "desc1": "常驻效果：关卡开始时，带有12发[虎标弹（我方）]\n掷出消耗[虎标弹（我方）]或[猛虎标弹（我方）]的硬币时，即使自身未带有该特殊[弹药]，攻击也不会取消，但该硬币的命中时增加[烧伤]强度与施加[烧伤]层数效果不会生效\n若本场战斗中自身首次装备了守备技能，或消耗了自身所有[虎标弹（我方）]，或自身陷入混乱，则在回合结束时，使自身再次装填8发[猛虎标弹（我方）]并获得1层[天退星（我方）](每场战斗最多1次)",
+    "desc2": "- 若自身带有剩余的[虎标弹（我方）]，则解除所有[虎标弹（我方）]\n- 若自身消耗的[虎标弹（我方）]与[猛虎标弹（我方）]之和不低于8发，则使自身的[天退星（我方）]转化为[心-天退星（我方）]\n自身使用基础攻击技能消耗了最后的[猛虎标弹（我方）]时\n- 攻击前，使该技能的攻击容量+2\n- 下回合使自身获得[过热（我方）]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051202"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051302,
-   "name": null,
+   "name": "血宴",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1173,19 +1204,30 @@
     10513
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc1": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051302"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051303,
-   "name": null,
+   "name": "曾为王子的责任",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1194,19 +1236,31 @@
     10513
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "硬血甲胄",
+    "专注表演"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，使属于拉·曼却领且[硬血甲胄]层数为最大值的友方单位获得以下效果\n- 使其获得1层[专注表演]\n- 因受到伤害而陷入混乱时，解除其混乱，并消耗其所有[硬血甲胄](每个关卡最多1次，不包括强制混乱)\n若参战人员包括拉·曼却领 公主 罗佳，则使拉·曼却领 公主 罗佳与拉·曼却领 王子 默尔索的3技能造成的伤害+15%(包括强化技能)",
+    "desc1": "回合开始时，使属于拉·曼却领且[硬血甲胄]层数为最大值的友方单位获得以下效果\n- 使其获得1层[专注表演]\n- 因受到伤害而陷入混乱时，解除其混乱，并消耗其所有[硬血甲胄](每个关卡最多1次，不包括强制混乱)\n若参战人员包括拉·曼却领 公主 罗佳，则使拉·曼却领 公主 罗佳与拉·曼却领 王子 默尔索的3技能造成的伤害+15%(包括强化技能)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051303"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051402,
-   "name": null,
+   "name": "E.G.O变调/孢子弹",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1215,13 +1269,28 @@
     10514
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:keyword-attribution"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "孢子弹【基础】",
+    "孢子弹【霰弹】",
+    "孢子"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "常驻效果：关卡开始时带有10发[孢子弹【基础】]与6发[孢子弹【霰弹】]\n消耗孢子弹的硬币命中时\n- 若消耗了[孢子弹【基础】]，则对目标施加2层[孢子]\n- 若消耗了[孢子弹【霰弹】]，则对目标施加3层[孢子]\n- 该效果视作通过技能施加负面状态\n消耗[孢子弹【霰弹】]的硬币使用前，若自身未带有[孢子弹【霰弹】]，",
+    "desc1": "常驻效果：关卡开始时带有10发[孢子弹【基础】]与6发[孢子弹【霰弹】]\n消耗孢子弹的硬币命中时\n- 若消耗了[孢子弹【基础】]，则对目标施加2层[孢子]\n- 若消耗了[孢子弹【霰弹】]，则对目标施加3层[孢子]\n- 该效果视作通过技能施加负面状态\n消耗[孢子弹【霰弹】]的硬币使用前，若自身未带有[孢子弹【霰弹】]，",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051402"
+   },
    "effects": [],
    "missing": []
   },
@@ -2526,7 +2595,7 @@
   },
   {
    "passiveId": 1051502,
-   "name": null,
+   "name": "环指 野兽派学徒",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2535,13 +2604,28 @@
     10515
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:keyword-attribution"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "被撕裂的色彩【红色】（我方）",
+    "野兽派-犬面",
+    "缺陷补全"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身基础技能命中时，对目标施加1层[被撕裂的色彩【红色】（我方）]\n· 该效果视作通过技能施加负面状态\n回合结束时，若自身在本场战斗期间施加了不低于10层[被撕裂的色彩【红色】（我方）]，则使自身获得[野兽派-犬面]\n环指 野兽派 讲解员 罗佳的技能“批评”硬币开始时，使环指 野兽派 学徒 默尔索获得[缺陷补全]",
+    "desc1": "自身基础技能命中时，对目标施加1层[被撕裂的色彩【红色】（我方）]\n· 该效果视作通过技能施加负面状态\n回合结束时，若自身在本场战斗期间施加了不低于10层[被撕裂的色彩【红色】（我方）]，则使自身获得[野兽派-犬面]\n环指 野兽派 讲解员 罗佳的技能“批评”硬币开始时，使环指 野兽派 学徒 默尔索获得[缺陷补全]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051502"
+   },
    "effects": [],
    "missing": []
   },
@@ -8375,7 +8459,7 @@
   },
   {
    "passiveId": 1050101,
-   "name": null,
+   "name": "觉悟",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8383,20 +8467,51 @@
    "personalityIds": [
     10501
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，若现存体力不高于50%，则使自身获得1层[守护]",
+    "desc1": "战斗开始时，若现存体力不高于50%，则使自身获得1层[守护]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050101「觉悟」：战斗开始时，若现存体力不高于50%，则使自身获得1层[守护]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果：获得 1 层[守护]（该状态 count 维度关闭 → 落 potency）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "protection",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050121,
-   "name": null,
+   "name": "掩护",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8405,19 +8520,32 @@
     10501
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使体力上限最高的1名友方单位受到的由攻击受到的伤害-10%",
+    "desc1": "使体力上限最高的1名友方单位受到的由攻击受到的伤害-10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050201,
-   "name": null,
+   "name": "安若泰山",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8426,19 +8554,28 @@
     10502
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "受到攻击时，随机使1名敌方单位增加1级[烧伤]强度(最多4次)",
+    "desc1": "受到攻击时，随机使1名敌方单位增加1级[烧伤]强度(最多4次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050221,
-   "name": null,
+   "name": "砺火燃薪",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8447,19 +8584,32 @@
     10502
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "令速度值最低的1名友方单位使目标增加的[烧伤]强度额外+1级",
+    "desc1": "令速度值最低的1名友方单位使目标增加的[烧伤]强度额外+1级",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050301,
-   "name": null,
+   "name": "坚韧不拔",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8467,16 +8617,47 @@
    "personalityIds": [
     10503
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "受到攻击时，使自身获得1层[充能](最多6次)；拼点失败时，使自身获得1层[充能]。（最多6次，与受到攻击的情况分开计数）",
+    "desc1": "受到攻击时，使自身获得1层[充能](最多6次)",
+    "desc2": "受到攻击时，使自身获得1层[充能](最多6次)；拼点失败时，使自身获得1层[充能]。（最多6次，与受到攻击的情况分开计数）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050301「坚韧不拔」升阶（level2）第二句：拼点失败时，使自身获得1层[充能]（最多6次，与受到攻击的情况分开计数）",
+    "clauses": [
+     "触发：拼点失败时",
+     "结果：使自身获得 1 层[充能]（层数 = count）",
+     "限次：最多 6 次（与「受到攻击」分开计数）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_lose",
+     "action": "gain_status",
+     "params": {
+      "status_id": "charge",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed",
+      "per_battle_max": 6
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第一句「受到攻击时，使自身获得1层[充能](最多6次)」：引擎没有「自身受到攻击」触发点（on_hit 只派发给出手方）"
+   ]
   },
   {
    "passiveId": 1050311,
@@ -8501,7 +8682,7 @@
   },
   {
    "passiveId": 1050321,
-   "name": null,
+   "name": "默默行事",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8510,19 +8691,32 @@
     10503
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方单位对目标增加的[破裂]强度额外+1级。",
+    "desc1": "使速度值最低的1名友方单位对目标增加的[破裂]强度额外+1级。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050401,
-   "name": null,
+   "name": "执念之锤",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8530,20 +8724,74 @@
    "personalityIds": [
     10504
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，若现存体力不高于50%，则解除1种负面状态并获得1层[狂信（我方）]，1层[强壮]与3层[守护]",
+    "desc1": "战斗开始时，若现存体力不高于50%，则解除1种负面状态并获得1层[狂信（我方）]，1层[强壮]与3层[守护]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050401「执念之锤」：战斗开始时，若现存体力不高于50%，则解除1种负面状态并获得1层[狂信]、1层[强壮]与3层[守护]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果①：解除 1 种负面状态",
+     "结果②：获得 1 层[狂信]",
+     "结果③：获得 1 层[强壮]",
+     "结果④：获得 3 层[守护]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "power_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    },
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "protection",
+      "potency_base": 3,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "结果①「解除1种负面状态」：引擎没有「解除指定种类负面状态」的动作（remove_status 需指定 status_id）",
+    "结果②「1层[狂信]」：项目未落地该状态（buff-keywords 无对应 statusId），不新建"
+   ]
   },
   {
    "passiveId": 1050421,
-   "name": null,
+   "name": "无上荣光",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8552,19 +8800,32 @@
     10504
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "狂信（我方）"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最低且不高于50%的1名友方单位获得1层[强壮]与1层[守护]。若该友方单位属于N公司狂信徒，同时使其获得1层[狂信（我方）]",
+    "desc1": "使现存体力最低且不高于50%的1名友方单位获得1层[强壮]与1层[守护]。若该友方单位属于N公司狂信徒，同时使其获得1层[狂信（我方）]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050501,
-   "name": null,
+   "name": "慢性疲劳",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8573,19 +8834,28 @@
     10505
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "拼点时，若目标的[震颤]强度不低于5级，则使其拼点威力-1；解除混乱状态时，恢复体力上限的5%",
+    "desc1": "拼点时，若目标的[震颤]强度不低于5级，则使其拼点威力-1；解除混乱状态时，恢复体力上限的5%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050521,
-   "name": null,
+   "name": "劝告休假",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8594,19 +8864,32 @@
     10505
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位与带有[震颤]的目标拼点时，目标拼点威力-1",
+    "desc1": "速度值最高的1名友方单位与带有[震颤]的目标拼点时，目标拼点威力-1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050601,
-   "name": null,
+   "name": "rrR-#4装甲增压运作",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8615,13 +8898,24 @@
     10506
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "挑衅值"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，每带有5层[充能]，下回合使自身的最大速度值+2（最多+6）\n回合开始时，若带有不低于5层[充能]，则自身最右侧的行动槽的[挑衅值]+3。",
+    "desc1": "回合结束时，每带有5层[充能]，下回合使自身的最大速度值+2（最多+6）",
+    "desc2": "回合结束时，每带有5层[充能]，下回合使自身的最大速度值+2（最多+6）\n回合开始时，若带有不低于5层[充能]，则自身最右侧的行动槽的[挑衅值]+3。",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050601"
+   },
    "effects": [],
    "missing": []
   },
@@ -8648,7 +8942,7 @@
   },
   {
    "passiveId": 1050621,
-   "name": null,
+   "name": "机动训练",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8657,19 +8951,30 @@
     10506
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，[充能]层数最高的友方单位每带有5层[充能]，下回合使其最大速度值+1（最多+3）",
+    "desc1": "回合结束时，[充能]层数最高的友方单位每带有5层[充能]，下回合使其最大速度值+1（最多+3）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050621"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050701,
-   "name": null,
+   "name": "忠义",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8678,13 +8983,24 @@
     10507
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "报复对象"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "- 回合结束时，为本回合内对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n- 攻击时，若主要目标带有[报复对象]，则使自身最终威力+1\n- 若有除自身以外属于中指的友方单位存活，每回合结束时使该单位与自身恢复6点理智值",
+    "desc1": "- 回合结束时，为本回合内对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n- 攻击时，若主要目标带有[报复对象]，则使自身最终威力+1\n- 若有除自身以外属于中指的友方单位存活，每回合结束时使自身恢复6点理智值",
+    "desc2": "- 回合结束时，为本回合内对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n- 攻击时，若主要目标带有[报复对象]，则使自身最终威力+1\n- 若有除自身以外属于中指的友方单位存活，每回合结束时使该单位与自身恢复6点理智值",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050701"
+   },
    "effects": [],
    "missing": []
   },
@@ -8711,7 +9027,7 @@
   },
   {
    "passiveId": 1050721,
-   "name": null,
+   "name": "一家人",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8720,19 +9036,32 @@
     10507
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，若有与理智值最低的1名友方单位属于同一阵营的其他友方单位存活，则使理智值最低的1名友方单位恢复10点理智值",
+    "desc1": "回合结束时，若有与理智值最低的1名友方单位属于同一阵营的其他友方单位存活，则使理智值最低的1名友方单位恢复10点理智值",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050721"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050801,
-   "name": null,
+   "name": "本国剑术",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8741,13 +9070,24 @@
     10508
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:delayed-unless-branch",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点（每场战斗最多1次）\n通过自身的技能或硬币效果使自身增加[呼吸法]强度或获得[呼吸法]层数时，使除自身以外未带有[呼吸法]或[呼吸法]强度最低的属于剑契组成员的2名友方单位增加1级[呼吸法]强度并使其获得1层[呼吸法]",
+    "desc1": "本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点（每场战斗最多1次）\n通过自身的技能或硬币效果使自身增加[呼吸法]强度或获得[呼吸法]层数时，使除自身以外未带有[呼吸法]或[呼吸法]强度最低的属于剑契组成员的2名友方单位增加1级[呼吸法]强度并使其获得1层[呼吸法]",
+    "desc2": "本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点（每场战斗最多1次）\n通过自身的技能或硬币效果使自身增加[呼吸法]强度或获得[呼吸法]层数时，使除自身以外未带有[呼吸法]或[呼吸法]强度最低的属于剑契组成员的2名友方单位增加1级[呼吸法]强度并使其获得1层[呼吸法]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050801"
+   },
    "effects": [],
    "missing": []
   },
@@ -8774,7 +9114,7 @@
   },
   {
    "passiveId": 1050821,
-   "name": null,
+   "name": "本国剑术",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8783,19 +9123,30 @@
     10508
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使战斗开始时[呼吸法]强度最高的1名友方单位斩击技能暴击时造成的伤害+15%",
+    "desc1": "使战斗开始时[呼吸法]强度最高的1名友方单位斩击技能暴击时造成的伤害+15%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050821"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1050901,
-   "name": null,
+   "name": "赚取时间",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8804,13 +9155,22 @@
     10509
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "与带有[破裂]的目标拼点时，拼点威力+1\n若目标的[破裂]层数不低于5层，则使自身拼点威力+2",
+    "desc1": "与带有[破裂]的目标进行拼点时，拼点威力+1",
+    "desc2": "与带有[破裂]的目标拼点时，拼点威力+1\n若目标的[破裂]层数不低于5层，则使自身拼点威力+2",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050901"
+   },
    "effects": [],
    "missing": []
   },
@@ -8837,7 +9197,7 @@
   },
   {
    "passiveId": 1050921,
-   "name": null,
+   "name": "我来负责",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8846,13 +9206,26 @@
     10509
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "速度值最高的1名友方单位攻击[破裂]强度不低于3级的目标时，对该目标施加1层[攻击等级降低]（每回合每名敌方单位最多3层）",
+    "desc1": "速度值最高的1名友方单位攻击[破裂]强度不低于6级的目标时，对该目标施加1层[攻击等级降低]（每回合每名敌方单位最多3层）",
+    "desc2": "速度值最高的1名友方单位攻击[破裂]强度不低于3级的目标时，对该目标施加1层[攻击等级降低]（每回合每名敌方单位最多3层）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1050921"
+   },
    "effects": [],
    "missing": []
   },
@@ -8879,7 +9252,7 @@
   },
   {
    "passiveId": 1051001,
-   "name": null,
+   "name": "自习指示",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8888,19 +9261,33 @@
     10510
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:discard-skill"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "丢弃",
+    "磨砺学识"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "除自身以外的友方单位[丢弃]技能时，使自身与该友方单位获得1层[磨砺学识](每个技能最多1次，每回合最多3次)\n回合结束时，根据本回合除自身以外丢弃了技能的友方单位数，下回合使自身获得相应层数的[突刺伤害强化]与[打击伤害强化](最多3层)",
+    "desc1": "除自身以外的友方单位[丢弃]技能时，使自身与该友方单位获得1层[磨砺学识](每个技能最多1次，每回合最多3次)\n回合结束时，根据本回合除自身以外丢弃了技能的友方单位数，下回合使自身获得相应层数的[突刺伤害强化]与[打击伤害强化](最多3层)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051001"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051021,
-   "name": null,
+   "name": "勤勉学习",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8909,19 +9296,37 @@
     10510
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:discard-skill",
+    "engine-gap:shield-condition"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "丢弃",
+    "所解真知"
+   ],
+   "selectors": [
+    "highest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "体力上限最高的1名友方单位[丢弃]技能时，使其获得体力上限(5×被丢弃技能的级别)%的护盾(每回合最多1次) \n若其带有[所解真知]，则使其获得的护盾变为1.5倍",
+    "desc1": "体力上限最高的1名友方单位[丢弃]技能时，使其获得体力上限(5×被丢弃技能的级别)%的护盾(每回合最多1次) \n若其带有[所解真知]，则使其获得的护盾变为1.5倍",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051021"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051101,
-   "name": null,
+   "name": "决斗直播",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8929,16 +9334,54 @@
    "personalityIds": [
     10511
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，自身每带有3级[呼吸法]强度，在下回合使自身获得1层[迅捷]（最多2层）\n基础攻击技能命中时，下回合对目标施加[集中攻击-默尔索]（一个技能仅触发1次）\n若自身攻击带有[集中攻击-默尔索]的行动槽并击杀其拥有者或破坏部位，则使自身恢复7点理智值",
+    "desc1": "回合结束时，自身每带有3级[呼吸法]强度，在下回合使自身获得1层[迅捷]（最多2层）\n基础攻击技能命中时，下回合对目标施加[集中攻击-默尔索]（一个技能仅触发1次）",
+    "desc2": "回合结束时，自身每带有3级[呼吸法]强度，在下回合使自身获得1层[迅捷]（最多2层）\n基础攻击技能命中时，下回合对目标施加[集中攻击-默尔索]（一个技能仅触发1次）\n若自身攻击带有[集中攻击-默尔索]的行动槽并击杀其拥有者或破坏部位，则使自身恢复7点理智值",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1051101「决斗直播」第一句：回合结束时，自身每带有3级[呼吸法]强度，在下回合使自身获得1层[迅捷]（最多2层）",
+    "clauses": [
+     "触发：回合结束时",
+     "换算：floor(自身[呼吸法]强度 / 3) 层，封顶 2",
+     "结果：下回合获得对应层数[迅捷]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_mode": "status_potency",
+      "potency_status_id": "poise",
+      "potency_target": "self",
+      "potency_per_stack": 3,
+      "potency_multiplier": 1,
+      "potency_max_limit": 2,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "poise",
+      "op": ">=",
+      "value": 3
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第二句「基础攻击技能命中时，下回合对目标施加[集中攻击-默尔索]」：项目未落地该状态",
+    "第三句「攻击带有[集中攻击-默尔索]的行动槽并击杀/破坏部位 → 恢复7点理智值」：同上，且缺「行动槽」概念"
+   ]
   },
   {
    "passiveId": 1051111,
@@ -8963,7 +9406,7 @@
   },
   {
    "passiveId": 1051121,
-   "name": null,
+   "name": "快人一步",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -8972,19 +9415,32 @@
     10511
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位拼点胜利时，使其下回合获得1层[迅捷]（1回合至多触发2次）",
+    "desc1": "速度值最高的1名友方单位拼点胜利时，使其下回合获得1层[迅捷]（1回合至多触发2次）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051201,
-   "name": null,
+   "name": "天退星刀",
    "refs": 1,
    "kinds": [
     "battle"
@@ -8993,13 +9449,26 @@
     10512
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "虎标弹（我方）",
+    "不可摧毁的硬币",
+    "猛虎标弹（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "自身带有[虎标弹（我方）]时：\n- 若自身的[虎标弹（我方）]数不低于1，则使“快刀乱麻”中的所有硬币转化为[不可摧毁的硬币]\n- 使技能中消耗[虎标弹（我方）]的硬币的威力+1， 造成的伤害+10% (仅在该硬币有剩余的弹药可消耗时生效)\n自身带有[猛虎标弹（我方）]时：",
+    "desc1": "自身带有[虎标弹（我方）]时：\n- 若自身的[虎标弹（我方）]数不低于1，则使“快刀乱麻”中的所有硬币转化为[不可摧毁的硬币]\n- 使技能中消耗[虎标弹（我方）]的硬币的威力+1(仅在该硬币有剩余的弹药可消耗时生效)\n自身带有[猛虎标弹（我方）]时：\n- 若自身的[猛虎标弹（我方）]数不低于1，则使自身基础攻击技能中的所有硬币转化为[不可摧毁的硬币]",
+    "desc2": "自身带有[虎标弹（我方）]时：\n- 若自身的[虎标弹（我方）]数不低于1，则使“快刀乱麻”中的所有硬币转化为[不可摧毁的硬币]\n- 使技能中消耗[虎标弹（我方）]的硬币的威力+1， 造成的伤害+10% (仅在该硬币有剩余的弹药可消耗时生效)\n自身带有[猛虎标弹（我方）]时：",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051201"
+   },
    "effects": [],
    "missing": []
   },
@@ -9026,7 +9495,7 @@
   },
   {
    "passiveId": 1051221,
-   "name": null,
+   "name": "猛虎暴跃",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -9035,13 +9504,26 @@
     10512
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "速度值最高的1名友方单位使用消耗[弹药]的技能时，若其速度值高于目标至少3点，则使该友方单位造成的伤害+(与目标的速度差×3)%(最多+15%)\n(该效果不会对完全不带有[弹药]效果的单位生效，但会对带有[弹药]效果但[弹药]数为0的单位生效)",
+    "desc1": "速度值最高的1名友方单位使用消耗[弹药]的技能时，若其速度值高于目标至少3点，则使该友方单位造成的伤害+(与目标的速度差×2)%(最多+10%)\n(该效果不会对完全不带有[弹药]效果的单位生效，但会对带有[弹药]效果但[弹药]数为0的单位生效)",
+    "desc2": "速度值最高的1名友方单位使用消耗[弹药]的技能时，若其速度值高于目标至少3点，则使该友方单位造成的伤害+(与目标的速度差×3)%(最多+15%)\n(该效果不会对完全不带有[弹药]效果的单位生效，但会对带有[弹药]效果但[弹药]数为0的单位生效)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051221"
+   },
    "effects": [],
    "missing": []
   },
@@ -9068,7 +9550,7 @@
   },
   {
    "passiveId": 1051301,
-   "name": null,
+   "name": "“披上鲜血、戴上面具，听从血液的驱使吧”",
    "refs": 1,
    "kinds": [
     "battle"
@@ -9077,13 +9559,26 @@
     10513
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "硬血甲胄",
+    "专注表演",
+    "拉·曼却游行"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，若自身带有[硬血甲胄]，则根据其层数使自身获得以下效果\n- 若不低于3层，则使自身获得2层[攻击等级提升]与2层[防御等级提升]\n- 若不低于4层，则下回合使自身获得2层[迅捷]\n战斗开始时，若自身带有[专注表演]，则令自身命中敌方单位时对该敌方单位施加1层[拉·曼却游行](每回合最多2次，向下取整)\n攻击命中带有[流血]的敌方单位时，若现存体力低于体力上限的30%，则使自身恢复体力上限30%的体力(每场战斗最多1次，向下取整)",
+    "desc1": "战斗开始时，若自身带有[硬血甲胄]，则根据其层数使自身获得以下效果\n- 若不低于3层，则使自身获得1层[攻击等级提升]与1层[防御等级提升]\n- 若不低于4层，则下回合使自身获得1层[迅捷]\n攻击命中带有[流血]的敌方单位时，若现存体力低于体力上限的30%，则使自身恢复体力上限30%的体力(每场战斗最多1次，向下取整)",
+    "desc2": "战斗开始时，若自身带有[硬血甲胄]，则根据其层数使自身获得以下效果\n- 若不低于3层，则使自身获得2层[攻击等级提升]与2层[防御等级提升]\n- 若不低于4层，则下回合使自身获得2层[迅捷]\n战斗开始时，若自身带有[专注表演]，则令自身命中敌方单位时对该敌方单位施加1层[拉·曼却游行](每回合最多2次，向下取整)\n攻击命中带有[流血]的敌方单位时，若现存体力低于体力上限的30%，则使自身恢复体力上限30%的体力(每场战斗最多1次，向下取整)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051301"
+   },
    "effects": [],
    "missing": []
   },
@@ -9110,7 +9605,7 @@
   },
   {
    "passiveId": 1051321,
-   "name": null,
+   "name": "杯中满溢",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -9119,19 +9614,32 @@
     10513
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "血宴"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使本回合生成的[血宴]变为1.5倍(每场战斗最多2次，向下取整)",
+    "desc1": "使本回合生成的[血宴]变为1.5倍(每场战斗最多2次，向下取整)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051401,
-   "name": null,
+   "name": "孢子扩散",
    "refs": 1,
    "kinds": [
     "battle"
@@ -9140,13 +9648,24 @@
     10514
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "孢子"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "击杀带有[孢子]的敌方单位时，触发以下效果\n-下回合内令自身施加的[孢子]层数变为2倍\n-基础攻击技能击杀时，使自身获得(该技能消耗的孢子弹数/2)发孢子弹(向上取整，每个技能最多1次)",
+    "desc1": "击杀带有[孢子]的敌方单位时，下回合内令自身施加的[孢子]层数变为2倍",
+    "desc2": "击杀带有[孢子]的敌方单位时，触发以下效果\n-下回合内令自身施加的[孢子]层数变为2倍\n-基础攻击技能击杀时，使自身获得(该技能消耗的孢子弹数/2)发孢子弹(向上取整，每个技能最多1次)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051401"
+   },
    "effects": [],
    "missing": []
   },
@@ -9173,7 +9692,7 @@
   },
   {
    "passiveId": 1051421,
-   "name": null,
+   "name": "工蜂",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -9182,19 +9701,30 @@
     10514
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本回合触发以下效果(每场战斗最多2次)\n友方单位的突刺基础攻击技能攻击后，使其恢复造成体力伤害量10%的体力\n- 若该回合行动槽中装备的基础攻击技能均为突刺技能，则回合结束时使全体友方单位恢复10点理智值",
+    "desc1": "本回合触发以下效果(每场战斗最多2次)\n友方单位的突刺基础攻击技能攻击后，使其恢复造成体力伤害量10%的体力\n- 若该回合行动槽中装备的基础攻击技能均为突刺技能，则回合结束时使全体友方单位恢复10点理智值",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051501,
-   "name": null,
+   "name": "充盈的灵感",
    "refs": 1,
    "kinds": [
     "battle"
@@ -9203,19 +9733,31 @@
     10515
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "野兽派-犬面",
+    "被撕裂的色彩【红色】（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身带有[野兽派-犬面]，则令自身施加的[被撕裂的色彩【红色】（我方）]层数额外+1层\n每当自身施加4层[被撕裂的色彩【红色】（我方）]时，使自身恢复5点理智值(每回合最多2次)\n- 通过该效果恢复理智值时，若自身的理智值为最大值，则下回合使自身获得1层[打击伤害强化](每回合最多1次)",
+    "desc1": "若自身带有[野兽派-犬面]，则令自身施加的[被撕裂的色彩【红色】（我方）]层数额外+1层\n每当自身施加4层[被撕裂的色彩【红色】（我方）]时，使自身恢复5点理智值(每回合最多2次)\n- 通过该效果恢复理智值时，若自身的理智值为最大值，则下回合使自身获得1层[打击伤害强化](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1051521,
-   "name": null,
+   "name": "反复叠涂的疤痕",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -9224,13 +9766,26 @@
     10515
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "默尔索",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位命中时，目标每带有2种负面状态，对目标施加1层[防御等级降低](每回合最多1次，最多3层)",
+    "desc1": "速度值最高的1名友方单位命中时，目标每带有2种负面状态，对目标施加1层[防御等级降低](每回合最多1次，最多3层)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1051521"
+   },
    "effects": [],
    "missing": []
   },

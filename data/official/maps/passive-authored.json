@@ -457,6 +457,160 @@
    "missing": [
     "第一句「本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度」：需要本场累计消耗计数器，引擎缺该累计通道"
    ]
+  },
+  {
+   "passiveId": 1050101,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050101「觉悟」：战斗开始时，若现存体力不高于50%，则使自身获得1层[守护]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果：获得 1 层[守护]（该状态 count 维度关闭 → 落 potency）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "protection",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1050301,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050301「坚韧不拔」升阶（level2）第二句：拼点失败时，使自身获得1层[充能]（最多6次，与受到攻击的情况分开计数）",
+    "clauses": [
+     "触发：拼点失败时",
+     "结果：使自身获得 1 层[充能]（层数 = count）",
+     "限次：最多 6 次（与「受到攻击」分开计数）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_lose",
+     "action": "gain_status",
+     "params": {
+      "status_id": "charge",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed",
+      "per_battle_max": 6
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "第一句「受到攻击时，使自身获得1层[充能](最多6次)」：引擎没有「自身受到攻击」触发点（on_hit 只派发给出手方）"
+   ]
+  },
+  {
+   "passiveId": 1050401,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1050401「执念之锤」：战斗开始时，若现存体力不高于50%，则解除1种负面状态并获得1层[狂信]、1层[强壮]与3层[守护]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果①：解除 1 种负面状态",
+     "结果②：获得 1 层[狂信]",
+     "结果③：获得 1 层[强壮]",
+     "结果④：获得 3 层[守护]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "power_up",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    },
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "protection",
+      "potency_base": 3,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
+   ],
+   "missing": [
+    "结果①「解除1种负面状态」：引擎没有「解除指定种类负面状态」的动作（remove_status 需指定 status_id）",
+    "结果②「1层[狂信]」：项目未落地该状态（buff-keywords 无对应 statusId），不新建"
+   ]
+  },
+  {
+   "passiveId": 1051101,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1051101「决斗直播」第一句：回合结束时，自身每带有3级[呼吸法]强度，在下回合使自身获得1层[迅捷]（最多2层）",
+    "clauses": [
+     "触发：回合结束时",
+     "换算：floor(自身[呼吸法]强度 / 3) 层，封顶 2",
+     "结果：下回合获得对应层数[迅捷]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "potency_mode": "status_potency",
+      "potency_status_id": "poise",
+      "potency_target": "self",
+      "potency_per_stack": 3,
+      "potency_multiplier": 1,
+      "potency_max_limit": 2,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "status_potency",
+      "status_id": "poise",
+      "op": ">=",
+      "value": 3
+     }
+    }
+   ],
+   "missing": [
+    "第二句「基础攻击技能命中时，下回合对目标施加[集中攻击-默尔索]」：项目未落地该状态",
+    "第三句「攻击带有[集中攻击-默尔索]的行动槽并击杀/破坏部位 → 恢复7点理智值」：同上，且缺「行动槽」概念"
+   ]
   }
  ]
 }

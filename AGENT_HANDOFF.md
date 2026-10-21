@@ -377,9 +377,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-a** | 长尾 · 被动台账（202 条 passiveRefs 结构化） | ✅ 完成（`94946c5`，verify-official-passives **24/24**） |
 | **P9c-b1** | 长尾 · 被动取证通道 + 李箱/浮士德 78 条 + 4 条效果 | ✅ 完成（verify-passive-effects **11/11**，verify-official-passives **31/31**，verifier 43→**44**） |
 | **P9c-b2a** | 长尾 · 良秀(38)+希斯克利夫(43) 取证 + 9 条手写效果 | ✅ 完成（覆盖 78→**159/665**，verify-passive-effects **36/36**） |
-| **P9c-b2** | 长尾 · 被动逐条取证（剩余 9 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b2a |
+| **P9c-b2b** | 长尾 · 默尔索(36) 取证 + 4 条手写效果 | ✅ 完成（覆盖 159→**195/665**，verify-passive-effects **49/49**，台账 17 条） |
+| **P9c-b2** | 长尾 · 被动逐条取证（剩余 8 个罪人 + 手写 effects） | ⬜ 依赖 P9c-b2b |
 
-**门禁现状（P9c-b2a 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2b 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -623,18 +624,28 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
   反例不触发；⑮ 把「动态数值写进关闭维度」纳入对账）。
 - 门禁：`sweep-all` 全绿（verifier **44/44**，`node --check 14/14`）。
 
-### 下一批入口（P9c-b2b · 剩余 9 个罪人）
+### P9c-b2b 已完成（2026-10-21）：默尔索取证 + 4 条手写
 
-1. 建议顺序：**105 默尔索(49) → 109 罗佳(52)**（都有预设锚点，便于交叉核对），再 106/103/111/112/108/110/400。
-2. 取数 URL 形如 `sinner::<名字>`（已实测 3 连可串一次调用）；每次返回的 `<table>` 逐行抄 psv，
-   **列序固定 `name¦id¦desc1¦desc2¦trigger¦level1¦where¦level2`**，desc 原样（含 `{{状态2|…}}` 与 `<br>`）；
-   被截断的行在首行写 `truncated=id1,id2`。
-3. `import-passive-evidence.mjs` → `build-passive-effects.mjs` → 手写 authored → `build-units.mjs --through=4`
-   → `verify-official-passives` → `verify-passive-effects` → `sweep-all`。
-4. **手写前四查**：① `probe-status-dims.mjs` 看 dims；② 触发点是否真被派发
-   （turn_start/combat_start/turn_end/on_hit/on_crit_hit/on_clash_win/on_clash_lose/after_attack/on_kill/on_stagger/on_evade_success/on_status_gain/on_sp_gain/on_sp_loss/on_sp_decrease/on_panic）；
-   ③ 目标选择器（只有 first_ally / fastest_ally / all_allies / all_enemies）；④ **"消耗 + 按强度"先读后消耗**。
-5. `needs-authoring` 里剩下的 12 条多为「受到伤害前 / 受到攻击时 / 友方阵亡」触发点缺失 → 属引擎缺口，别硬挂。
+- 取证：默尔索 105（台账 49 → Wiki 返回 **36**；`1051201` / `1051402` 被截断，已写 `truncated=`）。覆盖 **159 → 195/665**。
+- 新落 4 条（台账共 **17 条**：approved 6 / partial 11）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1050101 觉悟 | combat_start + `stat hp_percent<=50` → `protection` potency 1 | approved |
+  | 1050301 坚韧不拔 | on_clash_lose → `charge` count 1，`per_battle_max:6` | partial（「受到攻击时」无触发点） |
+  | 1050401 执念之锤 | combat_start + HP≤50% → `power_up` 1 + `protection` 3 | partial（解除负面 / 狂信缺能力） |
+  | 1051101 决斗直播 | turn_end → 下回合 `haste` = `floor(poise/3)` 封顶 2 | partial（集中攻击未落地） |
+- **新发现的边界**：`max_speed_up`（速度上限提升）在 `STATUS_TYPES` 里、**但不在 LANDED 白名单** ⇒
+  `1050601 rrR-#4`（最大速度+2）写不了。这属「引擎有状态、词表未落地」，
+  要写这类效果得先把 keyword 补进 `buff-keywords.json` 的 approved 集（`build-script-map.mjs`）。
+- 验证器：`verify-passive-effects` **36 → 49**（⑯~⑲：HP 50% 边界、`per_battle_max` 拦截、封顶 2）。
+- 门禁：`sweep-all` 全绿（verifier **44/44**）。
+
+### 下一批入口（P9c-b2c · 剩余 8 个罪人）
+
+1. 顺序建议：**109 罗佳(52) → 111 奥提斯(48)**（都有预设锚点，好交叉核对），再 106/112/103/108/110/400。
+2. 取数、落盘、生成、门禁的步骤与「手写前四查」见上一节（P9c-b2a 入口第 2–4 条），流程不变。
+3. **受控扩容顺序**：若某条效果卡在「状态在 STATUS_TYPES 但未进 LANDED」，先补 `buff-keywords.json`
+   （必须带 Wiki 行证据），再回来写效果 —— 不要为了落地效果新造状态。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 

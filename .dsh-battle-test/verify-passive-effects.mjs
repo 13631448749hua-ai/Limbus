@@ -298,6 +298,62 @@ console.log('\n=== ⑮ 动态数值写进「关闭维度」也要被抓到（⑥
   check('动态维度写入全部合法', bad.length === 0, bad.slice(0, 3).join(' | ') || `${dyn} 处动态参数通过`);
 }
 
+console.log('\n=== ⑯ 1050101 觉悟 · 战斗开始 HP≤50% 才给[守护] ===');
+{
+  const f = findPassive(1050101);
+  check('单位库里确实挂了 1050101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('觉悟默尔索', f ? [f.passive] : []);
+  u.currentHp = 50;                                  // 恰好 50%
+  triggerEvents('combat_start', u, null);
+  check('HP=50% → [守护]强度 1', pot(u, 'protection') === 1, `pot=${pot(u, 'protection')}`);
+  const u2 = mkUnit('觉悟反例', f ? [f.passive] : []);
+  u2.currentHp = 60;                                 // 60% → 不达标
+  triggerEvents('combat_start', u2, null);
+  check('HP=60% → 不给[守护]', pot(u2, 'protection') === 0, `pot=${pot(u2, 'protection')}`);
+}
+
+console.log('\n=== ⑰ 1050301 坚韧不拔 · 拼点失败 +1 层[充能]，每场封顶 6 次 ===');
+{
+  const f = findPassive(1050301);
+  check('单位库里确实挂了 1050301', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('坚韧不拔', f ? [f.passive] : []);
+  for (let i = 0; i < 9; i++) triggerEvents('on_clash_lose', u, mkUnit('对手'), {});
+  check('9 次拼点失败只加 6 层（per_battle_max=6）', cnt(u, 'charge') === 6, `count=${cnt(u, 'charge')}`);
+}
+
+console.log('\n=== ⑱ 1050401 执念之锤 · HP≤50% → [强壮]1 + [守护]3 ===');
+{
+  const f = findPassive(1050401);
+  check('单位库里确实挂了 1050401', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('执念之锤', f ? [f.passive] : []);
+  u.currentHp = 30;
+  triggerEvents('combat_start', u, null);
+  check('[强壮]强度 = 1', pot(u, 'power_up') === 1, `pot=${pot(u, 'power_up')}`);
+  check('[守护]强度 = 3', pot(u, 'protection') === 3, `pot=${pot(u, 'protection')}`);
+  const u2 = mkUnit('执念之锤反例', f ? [f.passive] : []);
+  u2.currentHp = 80;
+  triggerEvents('combat_start', u2, null);
+  check('HP=80% → 两者都不给', pot(u2, 'power_up') === 0 && pot(u2, 'protection') === 0, `power=${pot(u2, 'power_up')} prot=${pot(u2, 'protection')}`);
+}
+
+console.log('\n=== ⑲ 1051101 决斗直播 · floor([呼吸法]强度/3) 层[迅捷]，封顶 2 ===');
+{
+  const f = findPassive(1051101);
+  check('单位库里确实挂了 1051101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('决斗直播', f ? [f.passive] : []);
+  window.addStatus(u, 'poise', 6, 0);               // 6/3 = 2
+  triggerEvents('turn_end', u, null);
+  check('呼吸法强度6 → 下回合[迅捷] 2 级', !!(u.nextTurnStatuses && u.nextTurnStatuses.haste && u.nextTurnStatuses.haste.potency === 2), `next=${JSON.stringify(u.nextTurnStatuses && u.nextTurnStatuses.haste)}`);
+  const u2 = mkUnit('决斗直播封顶', f ? [f.passive] : []);
+  window.addStatus(u2, 'poise', 30, 0);             // 30/3 = 10 → 封顶 2
+  triggerEvents('turn_end', u2, null);
+  check('呼吸法强度30 → 封顶 2 级', !!(u2.nextTurnStatuses && u2.nextTurnStatuses.haste && u2.nextTurnStatuses.haste.potency === 2), `next=${JSON.stringify(u2.nextTurnStatuses && u2.nextTurnStatuses.haste)}`);
+  const u3 = mkUnit('决斗直播反例', f ? [f.passive] : []);
+  window.addStatus(u3, 'poise', 2, 0);
+  triggerEvents('turn_end', u3, null);
+  check('呼吸法强度2 → 不给[迅捷]', !(u3.nextTurnStatuses && u3.nextTurnStatuses.haste), `next=${JSON.stringify(u3.nextTurnStatuses || {})}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);
