@@ -380,9 +380,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b2b** | 长尾 · 默尔索(36) 取证 + 4 条手写效果 | ✅ 完成（覆盖 159→**195/665**，verify-passive-effects **49/49**，台账 17 条） |
 | **P9c-b2c** | 长尾 · 罗佳(42)+奥提斯(38) 取证 + 9 条手写效果 | ✅ 完成（覆盖 195→**275/665**，台账 **26** 条，verify-passive-effects **69/69**） |
 | **P9c-b2d** | 长尾 · 堂吉诃德(36) 取证 + 3 条手写效果 | ✅ 完成（覆盖 275→**311/665**，台账 **29** 条，verify-passive-effects **82/82**） |
-| **P9c-b2e** | 长尾 · 剩余 4 个罪人（106/108/110/112；400 无被动） | ⬜ 依赖 P9c-b2d |
+| **P9c-b2e1** | 长尾 · 格里高尔(112)+以实玛利(108) 取证 + 9 条手写 | ✅ 完成（覆盖 311→**389/665**，台账 **38** 条，verify-passive-effects **112/112**） |
+| **P9c-b2e2** | 长尾 · 鸿璐(106)+辛克莱(110) 取证 + 手写（剩最后 2 罪人） | ⬜ 依赖 b2e1 |
 
-**门禁现状（P9c-b2d 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2e1 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -669,15 +670,43 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 验证器：`verify-passive-effects` **49 → 69**（⑳~㉔：处决/冷静/HP 区间**上下限**/守护动态封顶/烧伤分档封顶）。
 - 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
 
-### 下一批入口（P9c-b2e · 剩余 4 个罪人）
+### P9c-b2e1 已完成（2026-10-21）：格里高尔 + 以实玛利取证 + 9 条手写
 
-1. 规模：106 鸿璐(47) / 108 以实玛利(49) / 110 辛克莱(44) / 112 格里高尔(52)。
-   **400 段没有 passiveRefs**（`byPersonality` 里 400 开头只有孤儿 400005）⇒ 只剩这 4 个。
-2. 建议顺序 **112 → 108**（格里高尔与以实玛利都有预设锚点，面板可交叉核对），每轮 2 个罪人 + 6~8 条手写。
-3. 流程不变（取数 → psv 落盘 → `import-passive-evidence` → `build-passive-effects` → `build-units` → 门禁）；
-   手写前必跑 `probe-status-dims`。
-4. **106 鸿璐要额外注意**：`link.json` 里 `10616` 面板与官方不符（`mismatch:true`），
-   被动可以照取照写，但**不要**顺手改面板 —— 那是需要用户裁决的独立事项。
+- 取证：格里高尔 112（台账 52 → Wiki **41**）+ 以实玛利 108（49 → **37**）= 覆盖 **311 → 389/665**。
+  两份 psv（`112-gregorgor.psv` / `108-ishmael.psv`）逐行照抄，**无截断**。
+- 新落 **9 条**（台账 29 → **38 条**：approved 12 / partial 26）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1120101 求死不得 | combat_start → `heal_hp` 5 | approved |
+  | 1120401 打包肉派 | combat_start → `heal_hp` 8 | approved |
+  | 1120301 应急食粮 | on_clash_win + HP≤25% → `heal_hp` 5% 上限 | approved |
+  | 1080701 粉碎螃蟹 | on_hit + 目标带[震颤] → `apply_status` sinking **count** 1 | approved |
+  | 1080201 脑波集束 | combat_start → `lose_sp` 15 | partial（升阶共鸣数/未造成伤害标记） |
+  | 1120901 无尽噩梦 | on_before_hit → `mod_coin_dmg` = 目标沉沦强度×2%，封顶40 | partial（SP 差分档缺） |
+  | 1120801 黑云刀 | on_clash_win → bleed potency+1，per_turn_max 3 | partial（「最多3级」是累计上限） |
+  | 1120601 战斗盾牌 | combat_start + HP≤50% → `defense_up` 3 | partial（「被2个技能指定」无计数） |
+  | 1081001 冲击抵消巨剑 | combat_start → `defense_up` = 自身震颤层数，封顶5 | partial（[防御姿态]×2 未落地） |
+- **★ 维度速查（本轮实测）**：`tremor` / `charge` 的 primary = **count**；`sinking` / `bleed` / `burn` / `poise` /
+  `defense_up` = **potency**。⇒ 「按[震颤]层数取值」可直接 `*_mode:'status_count'`。
+- `heal_hp` 的 `res_percent` 读**最大体力**（`t.hp`）而非损失量。`lose_sp` 在 combat_start 可把 SP 压到负值（0→-15）。
+- 验证器：`verify-passive-effects` **82 → 112/112**（㉘~㊱ 九组、正反例成对）；`verify-official-passives` 31/31。
+- 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
+
+### 下一批入口（P9c-b2e2 · 最后 2 个罪人）
+
+1. 规模：**106 鸿璐(47)** / **110 辛克莱(44)**。取数 URL 模板见 §4.2，`sinner::鸿璐` / `sinner::辛克莱`。
+   **400 段没有 passiveRefs**（只剩孤儿 400005）⇒ 这两个做完，665 条被动取证就**收口**。
+2. 流程不变（psv 落盘 → `import-passive-evidence` → `build-passive-effects` → `build-units` → 门禁）；
+   手写前必跑 `probe-status-dims`，每轮 6~8 条。
+3. **106 鸿璐要额外注意**：`link.json` 里 `10616` 面板 `mismatch:true`，被动照取照写，
+   但**不要**顺手改面板 —— 需要用户裁决。
+4. 高价值候选（已核对原文，落地难度低）：
+   - `1060601` 清扫业务娴熟：combat_start + 充能层数≥5 → 下回合 `haste` 2（升阶 ≥10 再 +1）
+   - `1060701` 锈蚀吊钩：on_kill → 下回合 `power_up` 1，per_turn_max 1
+   - `1061001` 愉快的狩猎：on_before_hit + 目标带破裂强度≥10 → `mod_coin_dmg` 10（升阶口径）
+   - `1101001` 开始保护任务：combat_start → `defense_up` = 自身震颤层数封顶5（与 1081001 同形）
+   - `1100401` 随兴游乐 / `1100901` 烙印工造 — 需共鸣数（engine-gap），只能 partial
+   - `1101501` 整剑：combat_start + (傲慢共鸣数/2)+1 级呼吸法 → 共鸣数缺，只能 partial
 
 ### P9c-b2d 已完成（2026-10-21）：堂吉诃德取证 + 3 条手写
 

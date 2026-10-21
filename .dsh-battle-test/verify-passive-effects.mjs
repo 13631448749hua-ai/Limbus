@@ -496,6 +496,130 @@ console.log('\n=== ㉗ 1031101 翠炎玉器 · 每 3 级[呼吸法]强度 → �
   check('呼吸法强度 9 → 封顶 2 层', mk(9) === 2, `pot=${mk(9)}`);
 }
 
+console.log('\n=== ㉘ 1120101 求死不得 · 战斗开始恢复 5 点体力（固定值） ===');
+{
+  const f = findPassive(1120101);
+  check('单位库里确实挂了 1120101', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('求死不得', f ? [f.passive] : []);
+  u.currentHp = 50;
+  triggerEvents('combat_start', u, null);
+  check('50 → 55（固定 5 点，不是百分比）', u.currentHp === 55, `hp=${u.currentHp}`);
+  const u2 = mkUnit('求死不得满血', f ? [f.passive] : []);
+  triggerEvents('combat_start', u2, null);
+  check('满血 100 → 不溢出（仍是 100）', u2.currentHp === 100, `hp=${u2.currentHp}`);
+}
+
+console.log('\n=== ㉙ 1120401 打包肉派 · 战斗开始恢复 8 点体力 ===');
+{
+  const f = findPassive(1120401);
+  check('单位库里确实挂了 1120401', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('打包肉派', f ? [f.passive] : []);
+  u.currentHp = 80;
+  triggerEvents('combat_start', u, null);
+  check('80 → 88', u.currentHp === 88, `hp=${u.currentHp}`);
+}
+
+console.log('\n=== ㉚ 1120301 应急食粮 · HP≤25% 拼点胜利回体力上限 5% ===');
+{
+  const f = findPassive(1120301);
+  check('单位库里确实挂了 1120301', !!f, f ? f.owner.name : 'not found');
+  const mk = (hp) => {
+    const u = mkUnit('应急食粮', f ? [f.passive] : []);
+    u.currentHp = hp;
+    triggerEvents('on_clash_win', u, null);
+    return u.currentHp;
+  };
+  check('20% (≤25%) → 回 5%（20→25）', mk(20) === 25, `hp=${mk(20)}`);
+  check('30% (反例) → 不触发', mk(30) === 30, `hp=${mk(30)}`);
+}
+
+console.log('\n=== ㉛ 1080701 粉碎螃蟹 · 命中带[震颤]的目标 → 施加 1 层[沉沦] ===');
+{
+  const f = findPassive(1080701);
+  check('单位库里确实挂了 1080701', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('粉碎螃蟹', f ? [f.passive] : []);
+  const t = mkUnit('带震颤');
+  window.addStatus(t, 'tremor', 0, 2);
+  triggerEvents('on_hit', u, t, {});
+  check('目标有[震颤] → [沉沦]层数 +1（layer = count，不是强度）', cnt(t, 'sinking') === 1 && pot(t, 'sinking') === 0,
+    `pot=${pot(t, 'sinking')} cnt=${cnt(t, 'sinking')}`);
+  const t2 = mkUnit('无震颤');
+  triggerEvents('on_hit', u, t2, {});
+  check('目标无[震颤]（反例）→ 不施加', cnt(t2, 'sinking') === 0, `cnt=${cnt(t2, 'sinking')}`);
+}
+
+console.log('\n=== ㉜ 1080201 脑波集束 · 战斗开始失去 15 点理智值 ===');
+{
+  const f = findPassive(1080201);
+  check('单位库里确实挂了 1080201', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('脑波集束', f ? [f.passive] : []);
+  triggerEvents('combat_start', u, null);
+  check('SP 0 → -15', u.currentSp === -15, `sp=${u.currentSp}`);
+  const u2 = mkUnit('脑波集束二次', f ? [f.passive] : []);
+  u2.currentSp = 10;
+  triggerEvents('combat_start', u2, null);
+  check('SP 10 → -5（固定 15 点，不是按比例）', u2.currentSp === -5, `sp=${u2.currentSp}`);
+}
+
+console.log('\n=== ㉝ 1120901 无尽噩梦 · 目标每 1 级[沉沦]强度 → 伤害 +2%，封顶 +40% ===');
+{
+  const f = findPassive(1120901);
+  check('单位库里确实挂了 1120901', !!f, f ? f.owner.name : 'not found');
+  const mk = (p) => {
+    const t = mkUnit('目标');
+    if (p) window.addStatus(t, 'sinking', p, 0);
+    const u = mkUnit('无尽噩梦', f ? [f.passive] : []);
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('沉沦 0 → +0%', mk(0) === 0, `mod=${mk(0)}`);
+  check('沉沦 5 级 → +10%', mk(5) === 10, `mod=${mk(5)}`);
+  check('沉沦 10 级 → +20%', mk(10) === 20, `mod=${mk(10)}`);
+  check('沉沦 20 级 → +40%（恰达上限）', mk(20) === 40, `mod=${mk(20)}`);
+  check('沉沦 30 级 → 封顶 +40%', mk(30) === 40, `mod=${mk(30)}`);
+}
+
+console.log('\n=== ㉞ 1120801 黑云刀 · 拼点胜利使目标[流血]强度 +1（每回合最多 3 次） ===');
+{
+  const f = findPassive(1120801);
+  check('单位库里确实挂了 1120801', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('黑云刀', f ? [f.passive] : []);
+  const t = mkUnit('目标');
+  for (let i = 0; i < 5; i++) triggerEvents('on_clash_win', u, t, {});
+  check('5 次拼点胜利 → [流血]强度 +3（per_turn_max 真的在拦）', pot(t, 'bleed') === 3, `pot=${pot(t, 'bleed')}`);
+  check('[流血]层数不被误写（只加强度）', cnt(t, 'bleed') === 0, `cnt=${cnt(t, 'bleed')}`);
+}
+
+console.log('\n=== ㉟ 1120601 战斗盾牌 · HP≤50% 战斗开始获得 3 层[防御等级提升] ===');
+{
+  const f = findPassive(1120601);
+  check('单位库里确实挂了 1120601', !!f, f ? f.owner.name : 'not found');
+  const mk = (hp) => {
+    const u = mkUnit('战斗盾牌', f ? [f.passive] : []);
+    u.currentHp = hp;
+    triggerEvents('combat_start', u, null);
+    return pot(u, 'defense_up');
+  };
+  check('50%（边界，≤50）→ 3', mk(50) === 3, `pot=${mk(50)}`);
+  check('60%（反例）→ 0', mk(60) === 0, `pot=${mk(60)}`);
+}
+
+console.log('\n=== ㊱ 1081001 冲击抵消巨剑 · [防御等级提升] = 自身[震颤]层数，封顶 5 ===');
+{
+  const f = findPassive(1081001);
+  check('单位库里确实挂了 1081001', !!f, f ? f.owner.name : 'not found');
+  const mk = (n) => {
+    const u = mkUnit('冲击抵消巨剑', f ? [f.passive] : []);
+    if (n) window.addStatus(u, 'tremor', 0, n);
+    triggerEvents('combat_start', u, null);
+    return pot(u, 'defense_up');
+  };
+  check('震颤 0 层 → 0', mk(0) === 0, `pot=${mk(0)}`);
+  check('震颤 3 层 → 3', mk(3) === 3, `pot=${mk(3)}`);
+  check('震颤 7 层 → 封顶 5', mk(7) === 5, `pot=${mk(7)}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);

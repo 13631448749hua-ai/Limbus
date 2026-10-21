@@ -1137,6 +1137,285 @@
    "missing": [
     "第二句「战斗开始时获得2层[瓦吉特之眼【先锋】]」：[瓦吉特之眼【先锋】] 未在项目状态库落地（status-missing），不新建状态"
    ]
+  },
+  {
+   "passiveId": 1120101,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120101「求死不得」（格里高尔）：战斗开始时，使自身恢复5点体力",
+    "clauses": [
+     "触发：战斗开始时",
+     "结果：使自身恢复 5 点体力（固定值，非百分比）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "heal_hp",
+     "params": {
+      "value_base": 5,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1120401,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120401「打包肉派」（格里高尔）：战斗开始时，使自身恢复8点体力",
+    "clauses": [
+     "触发：战斗开始时",
+     "结果：使自身恢复 8 点体力（固定值）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "heal_hp",
+     "params": {
+      "value_base": 8,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1120301,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120301「应急食粮」（格里高尔）：现存体力不高于25%时，拼点胜利后恢复体力上限5%的体力",
+    "clauses": [
+     "触发：拼点胜利后",
+     "条件：自身现存体力 ≤ 体力上限的 25%",
+     "结果：恢复体力上限 5% 的体力（按最大值算，不是按当前损失量）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 5
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 25
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1080701,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080701「粉碎螃蟹」（以实玛利）：攻击命中带有[震颤]的单位时，对其施加1层[沉沦]",
+    "clauses": [
+     "触发：攻击命中时",
+     "条件：目标带有[震颤]（强度或层数任一 > 0）",
+     "结果：对目标施加 1 层[沉沦]（层数 = count，不是强度）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "sinking",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "any",
+      "conds": [
+       {
+        "type": "status_potency",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_count",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    }
+   ],
+   "missing": []
+  },
+  {
+   "passiveId": 1080201,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080201「脑波集束」（以实玛利）1 级描述第一句：战斗开始时，使自身失去15点理智值；升阶（level2）改为「战斗开始时，使自身获得(忧郁共鸣数/3)层[强壮]；回合结束时，若本回合自身未造成伤害则失去15点理智值」",
+    "clauses": [
+     "1 级：战斗开始时使自身失去 15 点理智值（固定值）",
+     "升阶：获得(忧郁共鸣数/3)层[强壮]；回合结束时若本回合未造成伤害则失去15点理智值"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "lose_sp",
+     "params": {
+      "value_base": 15,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "升阶替换文本「战斗开始时获得(忧郁共鸣数/3)层[强壮]」：需要「忧郁共鸣数」，引擎无共鸣计数（engine-gap:resonance-count）",
+    "升阶替换文本「回合结束时，若本回合自身未造成伤害则失去15点理智值」：引擎没有「本回合是否造成过伤害」的单位标记"
+   ]
+  },
+  {
+   "passiveId": 1120901,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120901「无尽噩梦」（格里高尔）升阶（level2）第二句：目标每带有1级[沉沦]强度，对其造成的伤害+2%（最多+40%）",
+    "clauses": [
+     "常驻：目标每 1 级[沉沦]**强度** → 自身对其造成的伤害 +2%，最多 +40%",
+     "第一句：战斗开始时按与上回合 SP 差每 5 点获得[伤害强化]/[易损]（每回合最多5次）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "sinking",
+      "value_target": "target",
+      "value_per_stack": 1,
+      "value_multiplier": 2,
+      "value_max_limit": 40
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "第一句「战斗开始时，自身的理智值与上回合开始时每相差5点，获得1层[伤害强化]并对自身施加1层[易损]（每回合最多5次）」：引擎没有「上回合开始时的 SP」记忆，也没有按差值分档施加两种状态的动作"
+   ]
+  },
+  {
+   "passiveId": 1120801,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120801「黑云刀」（格里高尔）：拼点胜利时，使目标增加1级[流血]强度（最多3级）",
+    "clauses": [
+     "触发：拼点胜利时",
+     "结果：使目标[流血]强度 +1（强度 = potency）",
+     "上限：最多 3 级"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "apply_status",
+     "params": {
+      "status_id": "bleed",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「最多3级」原文是**该被动累计最多 +3 级烧伤/流血强度**（跨回合累计上限）；引擎只有次数上限（per_turn_max），此处用「每回合最多3次」近似 ⇒ 3 次以内等价，跨回合反复拼点胜利时本实现可能超过 3 级"
+   ]
+  },
+  {
+   "passiveId": 1120601,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120601「战斗盾牌」（格里高尔）第二句：战斗开始时，若现存体力不高于50%，则使自身获得3层[防御等级提升]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果：获得 3 层[防御等级提升]（该状态 count 维度关闭 → 落 potency）",
+     "第一句：若自身被 2 个及以上技能指定为目标 → 获得2层[防御等级提升]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "defense_up",
+      "potency_base": 3,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
+   ],
+   "missing": [
+    "第一句「若自身被2个及以上技能指定为目标 → 获得2层[防御等级提升]」：引擎没有「本回合被多少个技能指定为目标」的计数（行动阶段不向单位写该标记）"
+   ]
+  },
+  {
+   "passiveId": 1081001,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1081001「冲击抵消巨剑」（以实玛利）第一句：战斗开始时，根据自身带有的[震颤]层数，使自身获得相应层数的[防御等级提升](最多5层)",
+    "clauses": [
+     "触发：战斗开始时",
+     "换算：层数 = 自身[震颤]**层数**（tremor 的 primary 维度就是 count）",
+     "结果：获得对应层数[防御等级提升]（该状态 count 关闭 → 落 potency），封顶 5",
+     "升阶：若自身带有[防御姿态]，上述层数变 2 倍"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "defense_up",
+      "potency_mode": "status_count",
+      "potency_status_id": "tremor",
+      "potency_target": "self",
+      "potency_per_stack": 1,
+      "potency_multiplier": 1,
+      "potency_max_limit": 5,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "升阶「若自身带有[防御姿态]，则上述获得的[防御等级提升]层数变为2倍」：[防御姿态] 未在项目状态库落地（status-missing），不新建状态"
+   ]
   }
  ]
 }

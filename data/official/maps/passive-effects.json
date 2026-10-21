@@ -8,7 +8,7 @@
  },
  "coverage": {
   "totalPassives": 665,
-  "coveredByEvidence": 311,
+  "coveredByEvidence": 389,
   "evidenceFiles": [
    {
     "file": "101-li-xiang.json",
@@ -41,6 +41,11 @@
     "count": 43
    },
    {
+    "file": "108-ishmael.json",
+    "sinner": "以实玛利",
+    "count": 37
+   },
+   {
     "file": "109-rodya.json",
     "sinner": "罗佳",
     "count": 42
@@ -49,29 +54,34 @@
     "file": "111-otis.json",
     "sinner": "奥提斯",
     "count": 38
+   },
+   {
+    "file": "112-gregorgor.json",
+    "sinner": "格里高尔",
+    "count": 41
    }
   ]
  },
  "counts": {
   "total": 665,
-  "approved": 8,
-  "partial": 21,
-  "deferred": 636,
-  "withEffects": 29
+  "approved": 12,
+  "partial": 26,
+  "deferred": 627,
+  "withEffects": 38
  },
  "reasonHistogram": {
-  "not-on-wiki": 354,
-  "status-missing": 119,
+  "not-on-wiki": 276,
+  "status-missing": 142,
   "engine-gap:keyword-attribution": 2,
-  "engine-gap:resonance-count": 5,
+  "engine-gap:resonance-count": 6,
+  "needs-authoring": 35,
+  "engine-gap:shield-condition": 5,
   "engine-gap:sin-fragments": 1,
-  "partial": 21,
+  "partial": 26,
   "engine-gap:delayed-unless-branch": 5,
   "target-selector": 2,
-  "supporter": 122,
-  "needs-authoring": 23,
-  "approved": 8,
-  "engine-gap:shield-condition": 3
+  "supporter": 153,
+  "approved": 12
  },
  "entries": [
   {
@@ -1469,7 +1479,7 @@
   },
   {
    "passiveId": 1080802,
-   "name": null,
+   "name": "狩猎时间",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1478,19 +1488,28 @@
     10808
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若目标为<大湖生物>，则使自身对其造成的伤害+10%。",
+    "desc1": "若目标为<大湖生物>，则使自身对其造成的伤害+10%。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080802"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081102,
-   "name": null,
+   "name": "未雨绸缪",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1499,19 +1518,30 @@
     10811
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "未雨绸缪"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "属于黑云会的友方单位阵亡时，使自身在本场战斗期间获得1层[斩击威力提升]\n不低于3名属于黑云会的友方单位阵亡时，使自身在本场战斗期间获得[未雨绸缪]",
+    "desc1": "属于黑云会的友方单位阵亡时，使自身在本场战斗期间获得1层[斩击威力提升]\n不低于3名属于黑云会的友方单位阵亡时，使自身在本场战斗期间获得[未雨绸缪]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081102"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081502,
-   "name": null,
+   "name": "归处",
    "refs": 3,
    "kinds": [
     "battle"
@@ -1520,13 +1550,26 @@
     10815
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "杀手本位"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗中首次登场时，除自身以外场上每有1名属于剑契组的友方人格，使自身获得[杀手本位](最多3层)\n本场战斗中，若不低于3名除自身以外属于剑契组成员的友方单位阵亡",
+    "desc1": "战斗中首次登场时，除自身以外场上每有1名属于剑契组的友方人格，使自身获得[杀手本位](最多3层)\n本场战斗中，若不低于3名除自身以外属于剑契组成员的友方单位阵亡",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081502"
+   },
    "effects": [],
    "missing": []
   },
@@ -2013,7 +2056,7 @@
   },
   {
    "passiveId": 1121002,
-   "name": null,
+   "name": "血宴",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2022,19 +2065,30 @@
     11210
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc1": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，进一步展现洒落在战场上的潜伏之血。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121002"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121402,
-   "name": null,
+   "name": "眩惑的目灯",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2043,19 +2097,30 @@
     11214
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "目灯（友方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，使自身获得1层[目灯（友方）]\n外部效果不会改变自身的最大与最小速度值\n连接技能时，自身可无视速度值使攻击技能的目标改为自身(集中遭遇战专属)\n自身获得[迅捷]时，改为使自身获得1层[拼点威力提升](每回合最多1次)\n- 触发以上效果时，该回合内自身不会再获得[迅捷]",
+    "desc1": "回合开始时，使自身获得1层[目灯（友方）]\n外部效果不会改变自身的最大与最小速度值\n连接技能时，自身可无视速度值使攻击技能的目标改为自身(集中遭遇战专属)\n自身获得[迅捷]时，改为使自身获得1层[拼点威力提升](每回合最多1次)\n- 触发以上效果时，该回合内自身不会再获得[迅捷]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121402"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121403,
-   "name": null,
+   "name": "E.G.O装备精通手册",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2064,19 +2129,28 @@
     11214
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，每有1名身着E.G.O装备的友方单位，使自身获得1层[防御等级提升](最多3层)\n友方单位阵亡时，下回合使自身获得2层[突刺伤害强化](每回合最多1次)",
+    "desc1": "回合开始时，每有1名身着E.G.O装备的友方单位，使自身获得1层[防御等级提升](最多3层)\n友方单位阵亡时，下回合使自身获得2层[突刺伤害强化](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121403"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121502,
-   "name": null,
+   "name": "顽强的生命力",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2085,19 +2159,34 @@
     11215
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "充能力场",
+    "高压外壳",
+    "自体发电（我方）"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n使自身获得的[充能力场]转化为[高压外壳]\n若自身的[充能]强度不低于3级，则使自身的最小与最大速度值+1\n本场战斗中，自身受到将自身体力降至0点的伤害时，\n使自身获得(5+自身的[充能]强度×3)层[自体发电（我方）](最多20层，每场战斗最多1次)",
+    "desc1": "本场战斗中，每当自身累计消耗10层[充能]时，使自身增加1级[充能]强度\n使自身获得的[充能力场]转化为[高压外壳]\n若自身的[充能]强度不低于3级，则使自身的最小与最大速度值+1\n本场战斗中，自身受到将自身体力降至0点的伤害时，\n使自身获得(5+自身的[充能]强度×3)层[自体发电（我方）](最多20层，每场战斗最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121502"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121503,
-   "name": null,
+   "name": "交流放电支援",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2106,19 +2195,30 @@
     11215
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:shield-condition",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，若包括自身在内身着E.G.O装备的友方单位数不低于3名，\n则使身着E.G.O装备的全体友方单位获得1层[攻击等级提升]\n自身通过AEDD 格里高尔的E.G.O被动效果消耗[充能]层数时，若自身的[充能]层数不高于12层，则正面命中时改为消耗自身4点护盾或体力触发效果，而非消耗2层[充能]\n- 该效果仅在现存体力不低于25%时生效",
+    "desc1": "回合开始时，若包括自身在内身着E.G.O装备的友方单位数不低于3名，\n则使身着E.G.O装备的全体友方单位获得1层[攻击等级提升]\n自身通过AEDD 格里高尔的E.G.O被动效果消耗[充能]层数时，若自身的[充能]层数不高于12层，则正面命中时改为消耗自身4点护盾或体力触发效果，而非消耗2层[充能]\n- 该效果仅在现存体力不低于25%时生效",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121503"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121602,
-   "name": null,
+   "name": "黎明时分的收尾人",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2127,19 +2227,30 @@
     11216
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "黎明之火（一阶段）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗中首次登场时，使自身获得0层[黎明之火（一阶段）]\n\n自身不会因[烧伤]伤害陷入混乱或使体力降至1点以下\n自身受到的[烧伤]伤害-50%(向下取整)\n- 若自身的体力低于50%，则改为受到的[烧伤]伤害-75%(向下取整)",
+    "desc1": "战斗中首次登场时，使自身获得0层[黎明之火（一阶段）]\n\n自身不会因[烧伤]伤害陷入混乱或使体力降至1点以下\n自身受到的[烧伤]伤害-50%(向下取整)\n- 若自身的体力低于50%，则改为受到的[烧伤]伤害-75%(向下取整)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121602"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121603,
-   "name": null,
+   "name": "黎明事务所",
    "refs": 3,
    "kinds": [
     "battle"
@@ -2148,13 +2259,27 @@
     11216
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "黎明事务所",
+    "自黎明至黄昏",
+    "燃烧的黄昏",
+    "逃脱装置"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗中首次登场时，若场上包括自身在内属于黎明事务所的友方人格不低于2名，则使全体属于黎明事务所的人格获得层数相当于场上属于黎明事务所的人格数的[黎明事务所]\n\n若黎明事务所 收尾人 辛克莱在场，则触发以下效果\n- 使黎明事务所 收尾人 辛克莱获得[自黎明至黄昏]\n- 回合开始时，若黎明事务所 代表 格里高尔阵亡，则使黎明事务所 收尾人 辛克莱的[自黎明至黄昏]转化为[燃烧的黄昏]\n- 回合开始时，若黎明事务所 收尾人 辛克莱的体力低于50%，则使其获得[逃脱装置](每场战斗最多1次)",
+    "desc1": "战斗中首次登场时，若场上包括自身在内属于黎明事务所的友方人格不低于2名，则使全体属于黎明事务所的人格获得层数相当于场上属于黎明事务所的人格数的[黎明事务所]\n\n若黎明事务所 收尾人 辛克莱在场，则触发以下效果\n- 使黎明事务所 收尾人 辛克莱获得[自黎明至黄昏]\n- 回合开始时，若黎明事务所 代表 格里高尔阵亡，则使黎明事务所 收尾人 辛克莱的[自黎明至黄昏]转化为[燃烧的黄昏]\n- 回合开始时，若黎明事务所 收尾人 辛克莱的体力低于50%，则使其获得[逃脱装置](每场战斗最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121603"
+   },
    "effects": [],
    "missing": []
   },
@@ -3366,7 +3491,7 @@
   },
   {
    "passiveId": 1081202,
-   "name": null,
+   "name": "始动",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3375,19 +3500,31 @@
     10812
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "始",
+    "待"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "撤退时，按编队顺序在下回合使友方单位获得1层[攻击等级提升]\n- 影响的友方单位数：自身的[始]层数\n- 若该友方单位属于贾家，则改为下回合获得2层[攻击等级提升]\n- 不对下回合重返战斗或解除待命的友方单位生效\n\n自身解除待命或重返战斗的回合，使自身获得[待]；本回合的战斗开始时，作为技能顺序中最优先的技能，随机对目标使用“赤击-始”",
+    "desc1": "撤退时，按编队顺序在下回合使友方单位获得1层[攻击等级提升]\n- 影响的友方单位数：自身的[始]层数\n- 若该友方单位属于贾家，则改为下回合获得2层[攻击等级提升]\n- 不对下回合重返战斗或解除待命的友方单位生效\n\n自身解除待命或重返战斗的回合，使自身获得[待]；本回合的战斗开始时，作为技能顺序中最优先的技能，随机对目标使用“赤击-始”",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081202"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081302,
-   "name": null,
+   "name": "来来",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3396,19 +3533,33 @@
     10813
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "光札",
+    "组札-松上鹤",
+    "组札-芒上月",
+    "组札-青染樱"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，若自身未带有[光札]，则使自身增加0级[光札]强度并使自身获得3层[光札]\n\n回合开始时，若自身未带有组札，则根据自身最左侧行动槽中的基础攻击技能使自身随机获得对应的组札([组札-松上鹤]、[组札-芒上月]、[组札-青染樱])\n\n战斗开始时，使用自身最左侧行动槽中的基础攻击技能或E.G.O技能时，触发以下效果(每回合最多1次)：\n- 下回合根据该技能的罪孽属性使自身的组札转化为对应的组札\n- 若该技能为“樱闪”或E.G.O技能，则使自身增加1级[光札]强度\n- 若该技能的罪孽属性与当前组札一致，则触发以下效果：\n&nbsp;&nbsp;· 使自身增加1级[光札]强度",
+    "desc1": "回合开始时，若自身未带有[光札]，则使自身增加0级[光札]强度并使自身获得3层[光札]\n\n回合开始时，若自身未带有组札，则根据自身最左侧行动槽中的基础攻击技能使自身随机获得对应的组札([组札-松上鹤]、[组札-芒上月]、[组札-青染樱])\n\n战斗开始时，使用自身最左侧行动槽中的基础攻击技能或E.G.O技能时，触发以下效果(每回合最多1次)：\n- 下回合根据该技能的罪孽属性使自身的组札转化为对应的组札\n- 若该技能为“樱闪”或E.G.O技能，则使自身增加1级[光札]强度\n- 若该技能的罪孽属性与当前组札一致，则触发以下效果：\n&nbsp;&nbsp;· 使自身增加1级[光札]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081302"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081402,
-   "name": null,
+   "name": "热丝武器",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3417,19 +3568,30 @@
     10814
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "热丝"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身视为施加[烧伤]与[流血]的人格\n若自身带有[热丝]，则自身施加[流血]的技能视为施加[烧伤]与[流血]的技能",
+    "desc1": "自身视为施加[烧伤]与[流血]的人格\n若自身带有[热丝]，则自身施加[流血]的技能视为施加[烧伤]与[流血]的技能",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081402"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081501,
-   "name": null,
+   "name": "边狱公司特制义体试作品mk5-鬼怪之臂",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3438,19 +3600,33 @@
     10815
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "鬼怪之臂（我方）",
+    "援护防御"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使自身获得[鬼怪之臂（我方）]并使除自身以外属于剑契组的友方人格恢复(傲慢共鸣数)点理智值\n战斗开始时，若有除自身以外现存体力低于体力上限50%的友方人格，则使自身获得1层[援护防御](每回合最多1次)",
+    "desc1": "战斗开始时，使自身获得[鬼怪之臂（我方）]并使除自身以外属于剑契组的友方人格恢复(傲慢共鸣数)点理智值\n战斗开始时，若有除自身以外现存体力低于体力上限50%的友方人格，则使自身获得1层[援护防御](每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081503,
-   "name": null,
+   "name": "鬼火腰击",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3459,13 +3635,24 @@
     10815
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "墨工坊-锐二式拔刀/动力：鬼怪之火（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "基础攻击技能结束时，若自身的[墨工坊-锐二式拔刀/动力：鬼怪之火（我方）]层数不低于15层，则使用“相战清潾火”(每回合最多1次)\n守备技能拼点失败且自身的[迅捷]层数不低于3层时，直到守备技能结束后，自身不会陷入混乱，并在受到攻击后使用“骨断”(每回合最多2次，不包括强制混乱)",
+    "desc1": "守备技能拼点失败且自身的[迅捷]层数不低于3层时，直到守备技能结束后，自身不会陷入混乱，并在受到攻击后使用“骨断”(每回合最多2次，不包括强制混乱)",
+    "desc2": "基础攻击技能结束时，若自身的[墨工坊-锐二式拔刀/动力：鬼怪之火（我方）]层数不低于15层，则使用“相战清潾火”(每回合最多1次)\n守备技能拼点失败且自身的[迅捷]层数不低于3层时，直到守备技能结束后，自身不会陷入混乱，并在受到攻击后使用“骨断”(每回合最多2次，不包括强制混乱)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081503"
+   },
    "effects": [],
    "missing": []
   },
@@ -3868,7 +4055,7 @@
   },
   {
    "passiveId": 1121102,
-   "name": null,
+   "name": "12区特制工坊燃料",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3877,19 +4064,31 @@
     11211
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "12区燃料",
+    "过热燃料"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "关卡开始时带有100层[12区燃料]\n-若层数高于50层，则转化为[12区燃料]\n-若层数不高于50层，则使[12区燃料]转化为[过热燃料]",
+    "desc1": "关卡开始时带有100层[12区燃料]\n-若层数高于50层，则转化为[12区燃料]\n-若层数不高于50层，则使[12区燃料]转化为[过热燃料]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121102"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121302,
-   "name": null,
+   "name": "无痛的慈悲",
    "refs": 2,
    "kinds": [
     "battle"
@@ -3898,13 +4097,22 @@
     11213
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "夜锥组队长格里高尔的技能“慈悲”每回合最多使用2次，除非因外部效果再次使用",
+    "desc1": "夜锥组队长格里高尔的技能“慈悲”每回合最多使用2次，除非因外部效果再次使用",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121302"
+   },
    "effects": [],
    "missing": []
   },
@@ -12784,7 +12992,7 @@
   },
   {
    "passiveId": 1080101,
-   "name": null,
+   "name": "最后一搏",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12793,19 +13001,28 @@
     10801
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若现存体力不高于25%，则使自身的拼点威力+1",
+    "desc1": "若现存体力不高于25%，则使自身的拼点威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080101"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080121,
-   "name": null,
+   "name": "生存决意",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12814,19 +13031,30 @@
     10801
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最低且不高于50%的1名友方单位的拼点威力+1",
+    "desc1": "使现存体力最低且不高于50%的1名友方单位的拼点威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080201,
-   "name": null,
+   "name": "脑波集束",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12834,16 +13062,45 @@
    "personalityIds": [
     10802
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
+   "status": "partial",
+   "reason": "partial",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，使自身获得(忧郁共鸣数/3)层[强壮]\n回合结束时，若本回合自身未造成伤害则失去15点理智值",
+    "desc1": "战斗开始时，使自身失去15点理智值\n下回合开始时，使自身获得(忧郁共鸣数/3)层[强壮]",
+    "desc2": "战斗开始时，使自身获得(忧郁共鸣数/3)层[强壮]\n回合结束时，若本回合自身未造成伤害则失去15点理智值",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080201",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080201「脑波集束」（以实玛利）1 级描述第一句：战斗开始时，使自身失去15点理智值；升阶（level2）改为「战斗开始时，使自身获得(忧郁共鸣数/3)层[强壮]；回合结束时，若本回合自身未造成伤害则失去15点理智值」",
+    "clauses": [
+     "1 级：战斗开始时使自身失去 15 点理智值（固定值）",
+     "升阶：获得(忧郁共鸣数/3)层[强壮]；回合结束时若本回合未造成伤害则失去15点理智值"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "lose_sp",
+     "params": {
+      "value_base": 15,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "升阶替换文本「战斗开始时获得(忧郁共鸣数/3)层[强壮]」：需要「忧郁共鸣数」，引擎无共鸣计数（engine-gap:resonance-count）",
+    "升阶替换文本「回合结束时，若本回合自身未造成伤害则失去15点理智值」：引擎没有「本回合是否造成过伤害」的单位标记"
+   ]
   },
   {
    "passiveId": 1080211,
@@ -12868,7 +13125,7 @@
   },
   {
    "passiveId": 1080221,
-   "name": null,
+   "name": "执念",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12877,19 +13134,32 @@
     10802
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使理智值最低的1名友方造成的打击伤害+10%",
+    "desc1": "使理智值最低的1名友方造成的打击伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080301,
-   "name": null,
+   "name": "垂死挣扎",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12898,19 +13168,28 @@
     10803
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若现存体力低于50%，则令自身通过技能增加的[呼吸法]强度额外+1级。",
+    "desc1": "若现存体力低于50%，则令自身通过技能增加的[呼吸法]强度额外+1级。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080301"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080321,
-   "name": null,
+   "name": "斗争",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12919,19 +13198,32 @@
     10803
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最低的1名友方单位的反击技能最终威力+2",
+    "desc1": "使现存体力最低的1名友方单位的反击技能最终威力+2",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080401,
-   "name": null,
+   "name": "弱点识破",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12940,19 +13232,28 @@
     10804
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "拼点胜利后，每次攻击命中使目标增加1级[震颤]强度",
+    "desc1": "拼点胜利后，每次攻击命中使目标增加1级[震颤]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080401"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080421,
-   "name": null,
+   "name": "照章办事",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -12961,19 +13262,32 @@
     10804
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方单位的防御技能最终威力+2。",
+    "desc1": "使速度值最低的1名友方单位的防御技能最终威力+2。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080501,
-   "name": null,
+   "name": "充盈的液体",
    "refs": 1,
    "kinds": [
     "battle"
@@ -12982,13 +13296,24 @@
     10805
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:shield-condition",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:shield-condition"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "攻击技能未能对目标体力造成伤害时，下回合获得数值为自身体力上限10%的护盾(最多获得30点）",
+    "desc1": "攻击技能未能对目标体力造成伤害时，下回合获得数值为自身体力上限5%的护盾(最多获得30点）",
+    "desc2": "攻击技能未能对目标体力造成伤害时，下回合获得数值为自身体力上限10%的护盾(最多获得30点）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080501"
+   },
    "effects": [],
    "missing": []
   },
@@ -13015,7 +13340,7 @@
   },
   {
    "passiveId": 1080521,
-   "name": null,
+   "name": "黏液腐蚀",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13024,19 +13349,34 @@
     10805
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "震颤引爆"
+   ],
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位使目标[震颤引爆]时，使目标增加2级[破裂]强度",
+    "desc1": "速度值最高的1名友方单位使目标[震颤引爆]时，使目标增加2级[破裂]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080601,
-   "name": null,
+   "name": "烈火",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13045,19 +13385,28 @@
     10806
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "目标每带有3层[烧伤]，对其造成的打击伤害+10%（最多+30%）",
+    "desc1": "目标每带有3层[烧伤]，对其造成的打击伤害+10%（最多+30%）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080601"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080621,
-   "name": null,
+   "name": "烈火",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13066,19 +13415,32 @@
     10806
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最低的1名友方单位攻击命中时，目标每带有3层[烧伤]，对其造成的打击伤害+5%（最多+15%）",
+    "desc1": "速度值最低的1名友方单位攻击命中时，目标每带有3层[烧伤]，对其造成的打击伤害+5%（最多+15%）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080621"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080701,
-   "name": null,
+   "name": "粉碎螃蟹",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13086,20 +13448,64 @@
    "personalityIds": [
     10807
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "攻击命中带有[震颤]的单位时，对其施加1层[沉沦]",
+    "desc1": "攻击命中带有[震颤]的单位时，对其施加1层[沉沦]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080701",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1080701「粉碎螃蟹」（以实玛利）：攻击命中带有[震颤]的单位时，对其施加1层[沉沦]",
+    "clauses": [
+     "触发：攻击命中时",
+     "条件：目标带有[震颤]（强度或层数任一 > 0）",
+     "结果：对目标施加 1 层[沉沦]（层数 = count，不是强度）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_hit",
+     "action": "apply_status",
+     "params": {
+      "status_id": "sinking",
+      "potency_base": 0,
+      "potency_mode": "fixed",
+      "count_base": 1,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "any",
+      "conds": [
+       {
+        "type": "status_potency",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "type": "status_count",
+        "status_id": "tremor",
+        "target": "target",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080721,
-   "name": null,
+   "name": "凿蟹机",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13108,19 +13514,32 @@
     10807
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "体力上限最低的1名友方单位攻击正面命中时，令其通过硬币效果对目标施加[震颤] 层数时额外施加1层[沉沦]",
+    "desc1": "体力上限最低的1名友方单位攻击正面命中时，令其通过硬币效果对目标施加[震颤] 层数时额外施加1层[沉沦]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080721"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080801,
-   "name": null,
+   "name": "裴廓德号的船长",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13129,13 +13548,27 @@
     10808
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "过热的燃气捕鲸叉",
+    "突刺威力提升"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "- 自身攻击结束后，若目标阵亡，\n- 使自身增加4级[呼吸法]强度并使自身获得2层[呼吸法]，下回合使自身获得[过热的燃气捕鲸叉]。\n- 使除自身以外理智值最低的2名友方单位恢复7点理智值并使其增加4级[呼吸法]强度。\n- 若该友方单位属于裴廓德号，则使其额外恢复5点理智值，下回合使其获得1层[突刺威力提升] （每回合最多1次）。",
+    "desc1": "- 自身攻击结束后，若目标阵亡，\n- 下回合使自身获得[加热的燃气捕鲸叉]。\n- 使除自身以外理智值最低的1名友方单位恢复7点理智值。\n- 若该友方单位属于裴廓德号，则使其额外恢复5点理智值。",
+    "desc2": "- 自身攻击结束后，若目标阵亡，\n- 使自身增加4级[呼吸法]强度并使自身获得2层[呼吸法]，下回合使自身获得[过热的燃气捕鲸叉]。\n- 使除自身以外理智值最低的2名友方单位恢复7点理智值并使其增加4级[呼吸法]强度。\n- 若该友方单位属于裴廓德号，则使其额外恢复5点理智值，下回合使其获得1层[突刺威力提升] （每回合最多1次）。",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080801"
+   },
    "effects": [],
    "missing": []
   },
@@ -13162,7 +13595,7 @@
   },
   {
    "passiveId": 1080821,
-   "name": null,
+   "name": "船长的命令",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13171,13 +13604,26 @@
     10808
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "理智值最高的1名友方单位攻击结束时，若目标阵亡则使该友方单位增加2级[呼吸法]强度并使其获得2层[呼吸法]（每回合最多2次）",
+    "desc1": "理智值最高的1名友方单位攻击结束时，若目标阵亡则使该友方单位增加2级[呼吸法]强度（每回合最多2次）",
+    "desc2": "理智值最高的1名友方单位攻击结束时，若目标阵亡则使该友方单位增加2级[呼吸法]强度并使其获得2层[呼吸法]（每回合最多2次）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080821"
+   },
    "effects": [],
    "missing": []
   },
@@ -13204,7 +13650,7 @@
   },
   {
    "passiveId": 1080901,
-   "name": null,
+   "name": "掸去积尘",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13213,19 +13659,28 @@
     10809
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "暴击命中速度值低于自身的目标时，令通过技能使目标增加的负面状态额外增加1级(每回合最多3次)",
+    "desc1": "暴击命中速度值低于自身的目标时，令通过技能使目标增加的负面状态额外增加1级(每回合最多3次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080901"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1080921,
-   "name": null,
+   "name": "忠诚的辅助",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13234,13 +13689,26 @@
     10809
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "速度值最高的1名友方单位攻击带有[沉沦]的目标时，目标每带有1级[沉沦]强度，使该友方单位造成的伤害+1%（最多+20%）",
+    "desc1": "速度值最高的1名友方单位攻击带有[沉沦]的目标时，目标每带有1级[沉沦]强度，使该友方单位造成的伤害+0.5%（最多+10%）",
+    "desc2": "速度值最高的1名友方单位攻击带有[沉沦]的目标时，目标每带有1级[沉沦]强度，使该友方单位造成的伤害+1%（最多+20%）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1080921"
+   },
    "effects": [],
    "missing": []
   },
@@ -13267,7 +13735,7 @@
   },
   {
    "passiveId": 1081001,
-   "name": null,
+   "name": "冲击抵消巨剑",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13275,16 +13743,51 @@
    "personalityIds": [
     10810
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，根据自身带有的[震颤]层数，使自身获得相应层数的[防御等级提升](最多5层)\n-若自身带有[防御姿态]，则使上述效果获得的[防御等级提升]层数变为2倍。",
+    "desc1": "战斗开始时，根据自身带有的[震颤]层数，使自身获得相应层数的[防御等级提升](最多5层)",
+    "desc2": "战斗开始时，根据自身带有的[震颤]层数，使自身获得相应层数的[防御等级提升](最多5层)\n-若自身带有[防御姿态]，则使上述效果获得的[防御等级提升]层数变为2倍。",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081001",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1081001「冲击抵消巨剑」（以实玛利）第一句：战斗开始时，根据自身带有的[震颤]层数，使自身获得相应层数的[防御等级提升](最多5层)",
+    "clauses": [
+     "触发：战斗开始时",
+     "换算：层数 = 自身[震颤]**层数**（tremor 的 primary 维度就是 count）",
+     "结果：获得对应层数[防御等级提升]（该状态 count 关闭 → 落 potency），封顶 5",
+     "升阶：若自身带有[防御姿态]，上述层数变 2 倍"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "defense_up",
+      "potency_mode": "status_count",
+      "potency_status_id": "tremor",
+      "potency_target": "self",
+      "potency_per_stack": 1,
+      "potency_multiplier": 1,
+      "potency_max_limit": 5,
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "升阶「若自身带有[防御姿态]，则上述获得的[防御等级提升]层数变为2倍」：[防御姿态] 未在项目状态库落地（status-missing），不新建状态"
+   ]
   },
   {
    "passiveId": 1081011,
@@ -13309,7 +13812,7 @@
   },
   {
    "passiveId": 1081021,
-   "name": null,
+   "name": "紧急保护",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13318,19 +13821,30 @@
     10810
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使现存体力与上回合开始时体力相比减少比例最高的友方单位获得2层[防御等级提升]。",
+    "desc1": "战斗开始时，使现存体力与上回合开始时体力相比减少比例最高的友方单位获得2层[防御等级提升]。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081021"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081101,
-   "name": null,
+   "name": "黑云迫近",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13339,13 +13853,27 @@
     10811
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "黑云刀",
+    "黑云"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，若包括自身在内参战且属于黑云会的友方单位不低于2名，则使自身获得1层[黑云刀]\n战斗开始时，使仪表盘上位于自身两侧且属于黑云会的友方单位获得1层[黑云]\n-若色欲共鸣数不低于4，则使除自身以外属于黑云会的全体友方单位获得1层[黑云]",
+    "desc1": "战斗开始时，若包括自身在内参战且属于黑云会的友方单位不低于2名，则使自身获得1层[黑云刀]\n战斗开始时，使仪表盘上位于自身两侧且属于黑云会的友方单位获得1层[黑云]",
+    "desc2": "战斗开始时，若包括自身在内参战且属于黑云会的友方单位不低于2名，则使自身获得1层[黑云刀]\n战斗开始时，使仪表盘上位于自身两侧且属于黑云会的友方单位获得1层[黑云]\n-若色欲共鸣数不低于4，则使除自身以外属于黑云会的全体友方单位获得1层[黑云]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081101"
+   },
    "effects": [],
    "missing": []
   },
@@ -13372,7 +13900,7 @@
   },
   {
    "passiveId": 1081121,
-   "name": null,
+   "name": "云工坊之刃",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13381,19 +13909,32 @@
     10811
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "令速度值最高的1名友方单位使敌方单位增加的[流血]强度与对敌方单位施加的[流血]层数额外+1",
+    "desc1": "令速度值最高的1名友方单位使敌方单位增加的[流血]强度与对敌方单位施加的[流血]层数额外+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081201,
-   "name": null,
+   "name": "破吸自桓",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13402,19 +13943,28 @@
     10812
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身的攻击技能击杀目标时，使自身增加相当于目标[破裂]强度的[呼吸法]强度(每名敌方单位最多3级，每回合最多1次)\n- 通过以上效果增加3级[呼吸法]强度时，使自身获得层数相当于目标[破裂]层数的[呼吸法](每名敌方单位最多2层，每回合最多1次)\n\n进行拼点时，若自身的攻击等级高于目标，则使自身的拼点威力+1\n\n进行拼点时，若自身的攻击等级高于目标，则令自身基础攻击技能增加的[破裂]强度或施加的[破裂]层数额外+1(每回合最多触发2次)",
+    "desc1": "自身的攻击技能击杀目标时，使自身增加相当于目标[破裂]强度的[呼吸法]强度(每名敌方单位最多3级，每回合最多1次)\n- 通过以上效果增加3级[呼吸法]强度时，使自身获得层数相当于目标[破裂]层数的[呼吸法](每名敌方单位最多2层，每回合最多1次)\n\n进行拼点时，若自身的攻击等级高于目标，则使自身的拼点威力+1\n\n进行拼点时，若自身的攻击等级高于目标，则令自身基础攻击技能增加的[破裂]强度或施加的[破裂]层数额外+1(每回合最多触发2次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081221,
-   "name": null,
+   "name": "余桓",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13423,19 +13973,34 @@
     10812
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "援",
+    "战场撤退"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗中若自身阵亡，则下回合的战斗开始时使解除待命的友方单位(待命人员编队顺序最靠前的单位)获得[援]\n\n连续遭遇战中，若自身处于待命或撤退状态，则触发以下效果\n战斗开始时，使现存体力不高于体力上限的50%且使用了守备技能的友方单位中最先编入的友方单位在回合结束时解除因受到伤害而陷入的混乱，并使其进行[战场撤退](每场战斗最多2次)",
+    "desc1": "本场战斗中若自身阵亡，则下回合的战斗开始时使解除待命的友方单位(待命人员编队顺序最靠前的单位)获得[援]\n\n连续遭遇战中，若自身处于待命或撤退状态，则触发以下效果\n战斗开始时，使现存体力不高于体力上限的50%且使用了守备技能的友方单位中最先编入的友方单位在回合结束时解除因受到伤害而陷入的混乱，并使其进行[战场撤退](每场战斗最多2次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081301,
-   "name": null,
+   "name": "抽洗控牌",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13444,19 +14009,28 @@
     10813
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "反面命中时，使自身恢复5点理智值(每回合最多1次)\n对士气低落或陷入恐慌的目标造成的伤害+10%",
+    "desc1": "反面命中时，使自身恢复5点理智值(每回合最多1次)\n对士气低落或陷入恐慌的目标造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081301"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081321,
-   "name": null,
+   "name": "中介",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13465,19 +14039,32 @@
     10813
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使1名理智值最低的友方单位在使用基础攻击技能正面命中时恢复5点理智值(每回合最多2次，不包含理智值不高于-40点的友方单位)",
+    "desc1": "战斗开始时，使1名理智值最低的友方单位在使用基础攻击技能正面命中时恢复5点理智值(每回合最多2次，不包含理智值不高于-40点的友方单位)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1081401,
-   "name": null,
+   "name": "中指可是永不遗忘的",
    "refs": 1,
    "kinds": [
     "battle"
@@ -13486,13 +14073,25 @@
     10814
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "报复对象",
+    "中指-仇怨"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，对本回合对友方单位造成最多技能伤害的敌方单位施加[报复对象]\n每当自身受到敌方单位攻击时，使自身获得2层[中指-仇怨](每回合最多2次)\n其他属于中指的友方单位受到敌方单位攻击时，使自身获得1层[中指-仇怨](每回合每名友方单位最多1次)\n- 若攻击自身或友方单位的目标带有[报复对象]，则使自身额外获得1层[中指-仇怨]",
+    "desc1": "回合结束时，对本回合对友方单位造成最多技能伤害的敌方单位施加[报复对象]\n每当自身受到敌方单位攻击时，使自身获得2层[中指-仇怨](每回合最多2次)\n其他属于中指的友方单位受到敌方单位攻击时，使自身获得1层[中指-仇怨](每回合每名友方单位最多1次)\n每当自身累计消耗5层[中指-仇怨]时，使自身获得1层[中指式强化纹身（我方）](每回合最多2次)\n战斗开始时，若自身未带有[热丝]且嫉妒共鸣数不低于3，则下回合使自身获得2层[热丝]",
+    "desc2": "回合结束时，对本回合对友方单位造成最多技能伤害的敌方单位施加[报复对象]\n每当自身受到敌方单位攻击时，使自身获得2层[中指-仇怨](每回合最多2次)\n其他属于中指的友方单位受到敌方单位攻击时，使自身获得1层[中指-仇怨](每回合每名友方单位最多1次)\n- 若攻击自身或友方单位的目标带有[报复对象]，则使自身额外获得1层[中指-仇怨]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081401"
+   },
    "effects": [],
    "missing": []
   },
@@ -13519,7 +14118,7 @@
   },
   {
    "passiveId": 1081421,
-   "name": null,
+   "name": "你…也喜欢收尾人吗？",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13528,13 +14127,24 @@
     10814
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使第1顺位友方单位基础攻击技能的拼点威力+1(每回合最多1次)\n若仪表盘上包含嫉妒完全共鸣，则使第1顺位友方单位基础技能造成的伤害+10%",
+    "desc1": "使第1顺位友方单位基础攻击技能的拼点威力+1(每回合最多1次)\n若仪表盘上包含嫉妒完全共鸣，则使第1顺位友方单位基础技能造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081421"
+   },
    "effects": [],
    "missing": []
   },
@@ -13561,7 +14171,7 @@
   },
   {
    "passiveId": 1081521,
-   "name": null,
+   "name": "斩而杀之，仅此而已",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -13570,13 +14180,26 @@
     10815
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "以实玛利",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最高的1名友方单位斩击技能造成的伤害+10%\n- 若该友方单位带有[迅捷]，则改为斩击技能造成的伤害+15%",
+    "desc1": "使速度值最高的1名友方单位斩击技能造成的伤害+10%\n- 若该友方单位带有[迅捷]，则改为斩击技能造成的伤害+15%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1081521"
+   },
    "effects": [],
    "missing": []
   },
@@ -17053,7 +17676,7 @@
   },
   {
    "passiveId": 1120101,
-   "name": null,
+   "name": "求死不得",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17061,20 +17684,44 @@
    "personalityIds": [
     11201
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使自身恢复5点体力",
+    "desc1": "战斗开始时，使自身恢复5点体力",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120101「求死不得」（格里高尔）：战斗开始时，使自身恢复5点体力",
+    "clauses": [
+     "触发：战斗开始时",
+     "结果：使自身恢复 5 点体力（固定值，非百分比）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "heal_hp",
+     "params": {
+      "value_base": 5,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120121,
-   "name": null,
+   "name": "基因编码G-0",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17083,19 +17730,32 @@
     11201
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使现存体力最低的1名友方单位恢复5点体力",
+    "desc1": "战斗开始时，使现存体力最低的1名友方单位恢复5点体力",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120201,
-   "name": null,
+   "name": "引燃",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17104,19 +17764,28 @@
     11202
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "技能中第三枚及其之后的硬币命中时，使目标增加1级[烧伤]强度",
+    "desc1": "技能中第三枚及其之后的硬币命中时，使目标增加1级[烧伤]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120221,
-   "name": null,
+   "name": "疾驰之心",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17125,19 +17794,32 @@
     11202
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方的技能中第四枚及其之后的硬币造成的伤害+30%",
+    "desc1": "使速度值最低的1名友方的技能中第四枚及其之后的硬币造成的伤害+30%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120301,
-   "name": null,
+   "name": "应急食粮",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17145,20 +17827,50 @@
    "personalityIds": [
     11203
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "现存体力不高于25%时，拼点胜利后恢复体力上限5%的体力",
+    "desc1": "现存体力不高于25%时，拼点胜利后恢复体力上限5%的体力",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120301",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120301「应急食粮」（格里高尔）：现存体力不高于25%时，拼点胜利后恢复体力上限5%的体力",
+    "clauses": [
+     "触发：拼点胜利后",
+     "条件：自身现存体力 ≤ 体力上限的 25%",
+     "结果：恢复体力上限 5% 的体力（按最大值算，不是按当前损失量）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 5
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 25
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120321,
-   "name": null,
+   "name": "基因编码G-3",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17167,19 +17879,32 @@
     11203
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使现存体力最低的1名友方单位拼点胜利后恢复5点体力",
+    "desc1": "使现存体力最低的1名友方单位拼点胜利后恢复5点体力",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120401,
-   "name": null,
+   "name": "打包肉派",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17187,20 +17912,44 @@
    "personalityIds": [
     11204
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "approved",
+   "reason": "complete",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使自身恢复8点体力",
+    "desc1": "战斗开始时，使自身恢复8点体力",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120401",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120401「打包肉派」（格里高尔）：战斗开始时，使自身恢复8点体力",
+    "clauses": [
+     "触发：战斗开始时",
+     "结果：使自身恢复 8 点体力（固定值）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "heal_hp",
+     "params": {
+      "value_base": 8,
+      "value_mode": "fixed"
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120421,
-   "name": null,
+   "name": "协助烹饪",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17209,19 +17958,32 @@
     11204
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使现存体力最低的友方单位恢复5点体力\n使良秀良·派厨师长的被动技能“即兴烹饪”造成的体力恢复量+5",
+    "desc1": "战斗开始时，使现存体力最低的友方单位恢复5点体力\n使良秀良·派厨师长的被动技能“即兴烹饪”造成的体力恢复量+5",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120501,
-   "name": null,
+   "name": "启动锯刃",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17230,19 +17992,28 @@
     11205
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使带有[震颤]的单位增加的[破裂]强度额外+1级",
+    "desc1": "使带有[震颤]的单位增加的[破裂]强度额外+1级",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120501"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120521,
-   "name": null,
+   "name": "保养锯刃",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17251,19 +18022,32 @@
     11205
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "令速度值最低的1名友方单位使带有[震颤]的单位增加的[破裂]强度额外+1级",
+    "desc1": "令速度值最低的1名友方单位使带有[震颤]的单位增加的[破裂]强度额外+1级",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120601,
-   "name": null,
+   "name": "战斗盾牌",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17271,20 +18055,54 @@
    "personalityIds": [
     11206
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，若自身被2个及以上技能指定为目标，则使自身获得2层[防御等级提升]\n战斗开始时，若现存体力不高于50%，则使自身获得3层[防御等级提升]",
+    "desc1": "战斗开始时，若自身被2个及以上技能指定为目标，则使自身获得2层[防御等级提升]\n战斗开始时，若现存体力不高于50%，则使自身获得3层[防御等级提升]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120601",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120601「战斗盾牌」（格里高尔）第二句：战斗开始时，若现存体力不高于50%，则使自身获得3层[防御等级提升]",
+    "clauses": [
+     "触发：战斗开始时",
+     "条件：自身现存体力 ≤ 体力上限的 50%",
+     "结果：获得 3 层[防御等级提升]（该状态 count 维度关闭 → 落 potency）",
+     "第一句：若自身被 2 个及以上技能指定为目标 → 获得2层[防御等级提升]"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "combat_start",
+     "action": "gain_status",
+     "params": {
+      "status_id": "defense_up",
+      "potency_base": 3,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed"
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "hp_percent",
+      "op": "<=",
+      "value": 50
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第一句「若自身被2个及以上技能指定为目标 → 获得2层[防御等级提升]」：引擎没有「本回合被多少个技能指定为目标」的计数（行动阶段不向单位写该标记）"
+   ]
   },
   {
    "passiveId": 1120621,
-   "name": null,
+   "name": "您的盾牌",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17293,19 +18111,32 @@
     11206
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，若体力上限最高的1名友方单位被2个及以上技能指定为目标，则使其获得3层[防御等级提升]",
+    "desc1": "战斗开始时，若体力上限最高的1名友方单位被2个及以上技能指定为目标，则使其获得3层[防御等级提升]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120621"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120701,
-   "name": null,
+   "name": "子弹很贵",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17314,13 +18145,24 @@
     11207
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "不义之财"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "-常驻效果：关卡开始时，带有7发[弹药]\n- 正面命中带有[流血]的目标时，使自身获得1层[不义之财]。（最多4层）\n- 若硬币命中目标时消耗了[弹药]，则消耗所有[不义之财]并追加本硬币伤害量（25×[不义之财]层数）%的伤害。\n- 若消耗了所有[弹药]，命中时暴击则消耗所有[不义之财]并追加本硬币伤害量（5×[不义之财]层数）%的伤害。",
+    "desc1": "- 正面命中带有[流血]的目标时，使自身获得1层[不义之财]。（最多4层）\n- 若消耗了所有[弹药]，命中时暴击则消耗所有[不义之财]并追加本硬币伤害量（5×[不义之财]层数）%的伤害。",
+    "desc2": "-常驻效果：关卡开始时，带有7发[弹药]\n- 正面命中带有[流血]的目标时，使自身获得1层[不义之财]。（最多4层）\n- 若硬币命中目标时消耗了[弹药]，则消耗所有[不义之财]并追加本硬币伤害量（25×[不义之财]层数）%的伤害。\n- 若消耗了所有[弹药]，命中时暴击则消耗所有[不义之财]并追加本硬币伤害量（5×[不义之财]层数）%的伤害。",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120701"
+   },
    "effects": [],
    "missing": []
   },
@@ -17347,7 +18189,7 @@
   },
   {
    "passiveId": 1120721,
-   "name": null,
+   "name": "开个气孔",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17356,19 +18198,30 @@
     11207
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "[呼吸法]强度最高的1名友方单位击杀敌方单位时，下回合使该友方单位获得1层[突刺伤害强化]。（每回合最多1次）",
+    "desc1": "[呼吸法]强度最高的1名友方单位击杀敌方单位时，下回合使该友方单位获得1层[突刺伤害强化]。（每回合最多1次）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120721"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1120801,
-   "name": null,
+   "name": "黑云刀",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17376,20 +18229,51 @@
    "personalityIds": [
     11208
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "拼点胜利时，使目标增加1级[流血]强度（最多3级）",
+    "desc1": "拼点胜利时，使目标增加1级[流血]强度（最多3级）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120801",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120801「黑云刀」（格里高尔）：拼点胜利时，使目标增加1级[流血]强度（最多3级）",
+    "clauses": [
+     "触发：拼点胜利时",
+     "结果：使目标[流血]强度 +1（强度 = potency）",
+     "上限：最多 3 级"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_clash_win",
+     "action": "apply_status",
+     "params": {
+      "status_id": "bleed",
+      "potency_base": 1,
+      "potency_mode": "fixed",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "per_turn_max": 3
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "「最多3级」原文是**该被动累计最多 +3 级烧伤/流血强度**（跨回合累计上限）；引擎只有次数上限（per_turn_max），此处用「每回合最多3次」近似 ⇒ 3 次以内等价，跨回合反复拼点胜利时本实现可能超过 3 级"
+   ]
   },
   {
    "passiveId": 1120821,
-   "name": null,
+   "name": "黑云剑法",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17398,13 +18282,26 @@
     11208
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "速度值最低的1名友方单位命中[流血]强度不低于7级的敌方单位时，下回合对该敌方单位施加1层[攻击等级降低]（每回合最多3级）",
+    "desc1": "速度值最低的1名友方单位命中[流血]强度不低于10级的敌方单位时，下回合对该敌方单位施加1层[攻击等级降低]（每回合最多3级）",
+    "desc2": "速度值最低的1名友方单位命中[流血]强度不低于7级的敌方单位时，下回合对该敌方单位施加1层[攻击等级降低]（每回合最多3级）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120821"
+   },
    "effects": [],
    "missing": []
   },
@@ -17431,7 +18328,7 @@
   },
   {
    "passiveId": 1120901,
-   "name": null,
+   "name": "无尽噩梦",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17439,16 +18336,46 @@
    "personalityIds": [
     11209
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "- 战斗开始时，自身的理智值与上回合开始时每相差5点，使自身获得1层[伤害强化]并对自身施加1层[易损]（每回合最多5次）\n- 目标每带有1级[沉沦]强度，对其造成的伤害+2%（最多+40%）",
+    "desc1": "- 战斗开始时，自身的理智值与上回合开始时每相差5点，使自身获得1层[伤害强化]并对自身施加1层[易损]（每回合最多3次）\n- 目标每带有1级[沉沦]强度，对其造成的伤害+1%（最多+20%）",
+    "desc2": "- 战斗开始时，自身的理智值与上回合开始时每相差5点，使自身获得1层[伤害强化]并对自身施加1层[易损]（每回合最多5次）\n- 目标每带有1级[沉沦]强度，对其造成的伤害+2%（最多+40%）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120901",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1120901「无尽噩梦」（格里高尔）升阶（level2）第二句：目标每带有1级[沉沦]强度，对其造成的伤害+2%（最多+40%）",
+    "clauses": [
+     "常驻：目标每 1 级[沉沦]**强度** → 自身对其造成的伤害 +2%，最多 +40%",
+     "第一句：战斗开始时按与上回合 SP 差每 5 点获得[伤害强化]/[易损]（每回合最多5次）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "status_potency",
+      "value_status_id": "sinking",
+      "value_target": "target",
+      "value_per_stack": 1,
+      "value_multiplier": 2,
+      "value_max_limit": 40
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第一句「战斗开始时，自身的理智值与上回合开始时每相差5点，获得1层[伤害强化]并对自身施加1层[易损]（每回合最多5次）」：引擎没有「上回合开始时的 SP」记忆，也没有按差值分档施加两种状态的动作"
+   ]
   },
   {
    "passiveId": 1120911,
@@ -17473,7 +18400,7 @@
   },
   {
    "passiveId": 1120921,
-   "name": null,
+   "name": "饱受折磨",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17482,13 +18409,28 @@
     11209
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "忧郁伤害强化"
+   ],
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，使理智值最低的1名友方单位失去5点理智值并获得1层[忧郁伤害强化]",
+    "desc1": "战斗开始时，使理智值最低的1名友方单位失去7点理智值并获得1层[忧郁伤害强化]",
+    "desc2": "战斗开始时，使理智值最低的1名友方单位失去5点理智值并获得1层[忧郁伤害强化]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1120921"
+   },
    "effects": [],
    "missing": []
   },
@@ -17515,7 +18457,7 @@
   },
   {
    "passiveId": 1121001,
-   "name": null,
+   "name": "自我毁灭的献身",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17524,13 +18466,28 @@
     11210
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "磨灭的心（我方）"
+   ],
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，使理智值最低的1名友方单位恢复(10-自身的[磨灭的心（我方）]层数)点理智值(不包括自身与陷入恐慌或E.G.O侵蚀的友方单位)\n本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点(每场战斗最多1次)。",
+    "desc1": "回合结束时，使理智值最低的1名友方单位恢复(10-自身的[磨灭的心（我方）]层数)/2点理智值(不包括自身与陷入恐慌或E.G.O侵蚀的友方单位。向下取整)\n本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点(每场战斗最多1次)。",
+    "desc2": "回合结束时，使理智值最低的1名友方单位恢复(10-自身的[磨灭的心（我方）]层数)点理智值(不包括自身与陷入恐慌或E.G.O侵蚀的友方单位)\n本场战斗中，受到使自身体力降至0点的伤害时，无视该伤害，本回合自身的体力不会低于1点(每场战斗最多1次)。",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121001"
+   },
    "effects": [],
    "missing": []
   },
@@ -17557,7 +18514,7 @@
   },
   {
    "passiveId": 1121021,
-   "name": null,
+   "name": "堂吉诃德派硬血6式-鞭",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17566,13 +18523,26 @@
     11210
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp-ratio"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "现存体力比例最低的1名友方单位攻击命中时，使其恢复3点体力(每回合最多3次)\n- 若受到攻击的目标带有[流血]，则额外使该友方单位恢复3点体力",
+    "desc1": "现存体力比例最低的1名友方单位攻击命中时，使其恢复3点体力(每回合最多3次)",
+    "desc2": "现存体力比例最低的1名友方单位攻击命中时，使其恢复3点体力(每回合最多3次)\n- 若受到攻击的目标带有[流血]，则额外使该友方单位恢复3点体力",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121021"
+   },
    "effects": [],
    "missing": []
   },
@@ -17599,7 +18569,7 @@
   },
   {
    "passiveId": 1121101,
-   "name": null,
+   "name": "只有我活下来了…",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17608,19 +18578,31 @@
     11211
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "12区燃料",
+    "过热燃料"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗自身每消耗1层[12区燃料]或[过热燃料]，使自身造成的伤害+0.2%(最多+40%)\n-若主要目标属于<血魔>或<血袋>，或目标的[烧伤]强度与层数之和不低于30点，则改为造成的伤害+0.3%(最多+60%）\n若自身的[12区燃料]或[过热燃料]层数不低于1层，则自身使带有[烧伤]的敌方单位陷入混乱或击杀带有[烧伤]的敌方单位时，随机对未带有[烧伤]或[烧伤]层数最低的2名敌方单位施加2层[烧伤]\n-若是集中遭遇战，则改为对部位施加",
+    "desc1": "本场战斗自身每消耗1层[12区燃料]或[过热燃料]，使自身造成的伤害+0.2%(最多+40%)\n-若主要目标属于<血魔>或<血袋>，或目标的[烧伤]强度与层数之和不低于30点，则改为造成的伤害+0.3%(最多+60%）\n若自身的[12区燃料]或[过热燃料]层数不低于1层，则自身使带有[烧伤]的敌方单位陷入混乱或击杀带有[烧伤]的敌方单位时，随机对未带有[烧伤]或[烧伤]层数最低的2名敌方单位施加2层[烧伤]\n-若是集中遭遇战，则改为对部位施加",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121101"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121121,
-   "name": null,
+   "name": "希望那是我们事务所的制服……",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17629,19 +18611,32 @@
     11211
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位攻击命中时，目标每带有6级[烧伤]强度，使该友方单位造成的暴怒伤害+5%(最多+20%)",
+    "desc1": "速度值最高的1名友方单位攻击命中时，目标每带有6级[烧伤]强度，使该友方单位造成的暴怒伤害+5%(最多+20%)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121201,
-   "name": null,
+   "name": "黑兽化[巳]",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17650,19 +18645,31 @@
     11212
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "咒杀【剧毒】",
+    "巳臂"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若目标带有[咒杀【剧毒】]，则自身每带有1层[巳臂]，使自身造成的伤害+5%(最多+15%)\n若自身使目标的[咒杀【剧毒】]降至0层，则下回合使自身获得1层[突刺伤害强化](最多2层)",
+    "desc1": "若目标带有[咒杀【剧毒】]，则自身每带有1层[巳臂]，使自身造成的伤害+5%(最多+15%)\n若自身使目标的[咒杀【剧毒】]降至0层，则下回合使自身获得1层[突刺伤害强化](最多2层)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121221,
-   "name": null,
+   "name": "蛇行突袭",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17671,19 +18678,31 @@
     11212
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter",
+    "engine-gap:delayed-unless-branch"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗中若自身阵亡，则每回合在战斗开始时，使最先编入的解除待命的1名友方单位增加2级[呼吸法]强度",
+    "desc1": "本场战斗中若自身阵亡，则每回合在战斗开始时，使最先编入的解除待命的1名友方单位增加2级[呼吸法]强度",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121301,
-   "name": null,
+   "name": "家族肃清者",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17692,13 +18711,24 @@
     11213
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "突刺威力提升"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "若自身击杀目标或破坏部位，下回合使自身获得2层[突刺威力提升](每回合最多1次)\n\n使用基础技能时，若自身的速度值高于目标，则速度值每相差2点，对目标施加1层[破绽](每回合最多2次)\n\n友方单位使用基础攻击技能攻击后，若敌方单位(本体)的现存体力不高于20%，则对其使用“慈悲”(每回合最多1次)\n- 若攻击结束后仅有1名敌方单位存活，则当目标陷入混乱时也会触发此被动",
+    "desc1": "若自身击杀目标或破坏部位，下回合使自身获得1层[突刺威力提升](每回合最多1次)\n\n使用基础技能时，若自身的速度值高于目标，则速度值每相差2点，对目标施加1层[破绽](每回合最多1次)\n\n友方单位使用基础攻击技能攻击后，若敌方单位(本体)的现存体力不高于20%，则对其使用“慈悲”(每回合最多1次)",
+    "desc2": "若自身击杀目标或破坏部位，下回合使自身获得2层[突刺威力提升](每回合最多1次)\n\n使用基础技能时，若自身的速度值高于目标，则速度值每相差2点，对目标施加1层[破绽](每回合最多2次)\n\n友方单位使用基础攻击技能攻击后，若敌方单位(本体)的现存体力不高于20%，则对其使用“慈悲”(每回合最多1次)\n- 若攻击结束后仅有1名敌方单位存活，则当目标陷入混乱时也会触发此被动",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121301"
+   },
    "effects": [],
    "missing": []
   },
@@ -17725,7 +18755,7 @@
   },
   {
    "passiveId": 1121321,
-   "name": null,
+   "name": "乘隙瞄准",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17734,19 +18764,32 @@
     11213
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最高的1名友方单位使用基础攻击技能时，若速度值高于目标，则速度值每相差3点，对目标施加1层[破绽](每回合最多2次)",
+    "desc1": "使速度值最高的1名友方单位使用基础攻击技能时，若速度值高于目标，则速度值每相差3点，对目标施加1层[破绽](每回合最多2次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121401,
-   "name": null,
+   "name": "如灯之目",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17755,13 +18798,28 @@
     11214
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "目灯（友方）",
+    "眩惑",
+    "森林的守望者"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，每有2点忧郁共鸣数，使自身获得1层[目灯（友方）](最多3层)\n战斗开始时，若有敌方单位带有[眩惑]，则使自身恢复5点理智值\n回合结束时，使不满足以下条件的友方单位中最先编入的友方单位在下回合获得[森林的守望者]\n- 自身\n- 带有[森林的守望者]的友方单位\n- 陷入恐慌、侵蚀等无法恢复理智值的友方单位",
+    "desc1": "战斗开始时，使自身获得1层[目灯（友方）]\n战斗开始时，若有敌方单位带有[眩惑]，则使自身恢复3点理智值\n回合结束时，使不满足以下条件的友方单位中最先编入的友方单位在下回合获得[森林的守望者]\n- 自身\n- 带有[森林的守望者]的友方单位\n- 陷入恐慌、侵蚀等无法恢复理智值的友方单位",
+    "desc2": "战斗开始时，每有2点忧郁共鸣数，使自身获得1层[目灯（友方）](最多3层)\n战斗开始时，若有敌方单位带有[眩惑]，则使自身恢复5点理智值\n回合结束时，使不满足以下条件的友方单位中最先编入的友方单位在下回合获得[森林的守望者]\n- 自身\n- 带有[森林的守望者]的友方单位\n- 陷入恐慌、侵蚀等无法恢复理智值的友方单位",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121401"
+   },
    "effects": [],
    "missing": []
   },
@@ -17788,7 +18846,7 @@
   },
   {
    "passiveId": 1121421,
-   "name": null,
+   "name": "还有需要拯救的生命吗",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17797,19 +18855,32 @@
     11214
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "挑衅值"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，使带有负面状态的友方单位中最先编入的友方单位获得以下效果\n- 下回合使其最左侧行动槽的[挑衅值]+4\n- 下回合使其获得1层[打击伤害强化]",
+    "desc1": "回合结束时，使带有负面状态的友方单位中最先编入的友方单位获得以下效果\n- 下回合使其最左侧行动槽的[挑衅值]+4\n- 下回合使其获得1层[打击伤害强化]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1121501,
-   "name": null,
+   "name": "带路吧。我会支援你的。",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17818,13 +18889,24 @@
     11215
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:resonance-count",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "战斗开始时，使自身获得10层[充能](每场战斗最多1次)\n战斗结束时，若自身的[充能]层数高于12层，\n则消耗至多8层溢出[充能]并使1名友方单位获得(该效果消耗的[充能]层数的一半)层[充能](向上取整)\n- 该效果优先适用于比自身编队顺序靠前的友方单位中[充能]层数最低的友方单位\n- 若场上没有比自身编队顺序靠前的的友方单位或自身[充能]强度不低于3级，则禁用该效果\n若忧郁或嫉妒共鸣数不低于2，\n则下回合使比自身编队顺序靠前的的友方单位获得2层[充能]",
+    "desc1": "战斗开始时，使自身获得5层[充能](每场战斗最多1次)\n战斗结束时，若自身的[充能]层数高于12层，\n则消耗至多8层溢出[充能]并使1名友方单位获得(该效果消耗的[充能]层数的一半)层[充能](最少1层，向下取整)\n- 该效果优先适用于比自身编队顺序靠前的友方单位中[充能]层数最低的友方单位\n- 若场上没有比自身编队顺序靠前的的友方单位或自身[充能]强度不低于3级，则禁用该效果\n若忧郁或嫉妒共鸣数不低于3，\n则下回合使比自身编队顺序靠前的的友方单位获得2层[充能]",
+    "desc2": "战斗开始时，使自身获得10层[充能](每场战斗最多1次)\n战斗结束时，若自身的[充能]层数高于12层，\n则消耗至多8层溢出[充能]并使1名友方单位获得(该效果消耗的[充能]层数的一半)层[充能](向上取整)\n- 该效果优先适用于比自身编队顺序靠前的友方单位中[充能]层数最低的友方单位\n- 若场上没有比自身编队顺序靠前的的友方单位或自身[充能]强度不低于3级，则禁用该效果\n若忧郁或嫉妒共鸣数不低于2，\n则下回合使比自身编队顺序靠前的的友方单位获得2层[充能]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121501"
+   },
    "effects": [],
    "missing": []
   },
@@ -17851,7 +18933,7 @@
   },
   {
    "passiveId": 1121521,
-   "name": null,
+   "name": "除颤",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17860,13 +18942,24 @@
     11215
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，按编队顺序使3名友方单位恢复(本回合其攻击技能消耗的[充能]层数与特殊充能之和)点体力(最多10点)",
+    "desc1": "回合结束时，按编队顺序使2名友方单位恢复(本回合其攻击技能消耗的[充能]层数与特殊充能之和)点体力(最多10点)",
+    "desc2": "回合结束时，按编队顺序使3名友方单位恢复(本回合其攻击技能消耗的[充能]层数与特殊充能之和)点体力(最多10点)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121521"
+   },
    "effects": [],
    "missing": []
   },
@@ -17893,7 +18986,7 @@
   },
   {
    "passiveId": 1121601,
-   "name": null,
+   "name": "晨炎[烙印工坊]",
    "refs": 1,
    "kinds": [
     "battle"
@@ -17902,13 +18995,25 @@
     11216
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "迎接黎明",
+    "黎明之火（一阶段）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "若自身带有[迎接黎明]，则自身基础攻击技能命中时，使自身获得2层[黎明之火（一阶段）]\n\n除自身以外属于黎明事务所的人格满足以下条件时，黎明事务所 代表 格里高尔使用“黎明闪光”(每回合每名人格最多1次)\n- 基础技能攻击后，若命中的敌方单位陷入混乱，则对其使用“黎明闪光”\n(若该技能攻击前敌方单位已陷入混乱，则不会触发)\n- 黎明事务所 收尾人 浮士德的“迸射”，“迸射-正午”，“正午的解体”，黎明事务所 收尾人 辛克莱的“烙印”或“爆炎一击”攻击后，对命中的敌方单位使用“黎明闪光”(优先对陷入混乱的目标使用)",
+    "desc1": "除自身以外属于黎明事务所的人格满足以下条件时，黎明事务所 代表 格里高尔使用“黎明闪光”(每回合每名人格最多1次)\n- 基础技能攻击后，若命中的敌方单位陷入混乱，则对其使用“黎明闪光”\n(若该技能攻击前敌方单位已陷入混乱，则不会触发)\n- 黎明事务所 收尾人 浮士德的“迸射”，“迸射-正午”，“正午的解体”或黎明事务所 收尾人 辛克莱的“烙印”，“爆炎一击”攻击后，对命中的敌方单位使用“黎明闪光”(优先对陷入混乱的目标使用)",
+    "desc2": "若自身带有[迎接黎明]，则自身基础攻击技能命中时，使自身获得2层[黎明之火（一阶段）]\n\n除自身以外属于黎明事务所的人格满足以下条件时，黎明事务所 代表 格里高尔使用“黎明闪光”(每回合每名人格最多1次)\n- 基础技能攻击后，若命中的敌方单位陷入混乱，则对其使用“黎明闪光”\n(若该技能攻击前敌方单位已陷入混乱，则不会触发)\n- 黎明事务所 收尾人 浮士德的“迸射”，“迸射-正午”，“正午的解体”，黎明事务所 收尾人 辛克莱的“烙印”或“爆炎一击”攻击后，对命中的敌方单位使用“黎明闪光”(优先对陷入混乱的目标使用)",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121601"
+   },
    "effects": [],
    "missing": []
   },
@@ -17935,7 +19040,7 @@
   },
   {
    "passiveId": 1121621,
-   "name": null,
+   "name": "烙印工坊的义体",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -17944,13 +19049,26 @@
     11216
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "震颤引爆"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "格里高尔",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "现存体力最高的1名友方单位命中带有[烧伤]的敌方单位时，使该敌方单位增加2级[震颤]强度(每回合最多1次)\n- 若该敌方单位的[烧伤]强度不低于10级，则最后一枚硬币命中时使目标[震颤引爆]，并使目标的[震颤]层数减少1层(每回合最多1次)",
+    "desc1": "现存体力最高的1名友方单位命中带有[烧伤]的敌方单位时，使该敌方单位增加2级[震颤]强度(每回合最多1次)\n- 若该敌方单位的[烧伤]强度不低于10级，则最后一枚硬币命中时使目标[震颤引爆]，并使目标的[震颤]层数减少1层(每回合最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1121621"
+   },
    "effects": [],
    "missing": []
   },
