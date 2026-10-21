@@ -446,6 +446,56 @@ console.log('\n=== ㉔ 1090801 炽热激情 · 目标每 6 级[烧伤] +10%，�
   check('[烧伤]36 级 → 封顶 +30%', mk(36) === 30, `mod=${mk(36)}`);
 }
 
+console.log('\n=== ㉕ 1030501 崇高决斗 · 速度差 ×6%，封顶 +30% ===');
+{
+  const f = findPassive(1030501);
+  check('单位库里确实挂了 1030501', !!f, f ? f.owner.name : 'not found');
+  const mk = (mySpd, tgtSpd) => {
+    const t = mkUnit('敌人');
+    t.currentSpeed = tgtSpd;
+    const u = mkUnit('崇高决斗', f ? [f.passive] : []);
+    u.currentSpeed = mySpd;
+    u._coinDmgMod = 0;
+    triggerEvents('on_before_hit', u, t, { coin_index: 0 });
+    return u._coinDmgMod;
+  };
+  check('速度差 1 → +6%', mk(4, 3) === 6, `mod=${mk(4, 3)}`);
+  check('速度差 5 → +30%', mk(8, 3) === 30, `mod=${mk(8, 3)}`);
+  check('速度差 12 → 封顶 +30%', mk(15, 3) === 30, `mod=${mk(15, 3)}`);
+  check('比目标慢 → 不触发', mk(2, 3) === 0, `mod=${mk(2, 3)}`);
+}
+
+console.log('\n=== ㉖ 1030901 黄金时间-收取 · 10%~20% 回 80% 上限体力并解除混乱 ===');
+{
+  const f = findPassive(1030901);
+  check('单位库里确实挂了 1030901', !!f, f ? f.owner.name : 'not found');
+  const u = mkUnit('黄金时间收取', f ? [f.passive] : []);
+  u.currentHp = 15;
+  u.isStaggered = true;
+  triggerEvents('turn_end', u, null);
+  check('15% → 体力 +80', Math.round(u.currentHp) === 95, `hp=${u.currentHp}`);
+  check('同时解除混乱', u.isStaggered === false, `staggered=${u.isStaggered}`);
+  const u2 = mkUnit('收取反例', f ? [f.passive] : []);
+  u2.currentHp = 21;
+  triggerEvents('turn_end', u2, null);
+  check('21% → 不触发', Math.round(u2.currentHp) === 21, `hp=${u2.currentHp}`);
+}
+
+console.log('\n=== ㉗ 1031101 翠炎玉器 · 每 3 级[呼吸法]强度 → 下回合 1 层[迅捷]，封顶 2 ===');
+{
+  const f = findPassive(1031101);
+  check('单位库里确实挂了 1031101', !!f, f ? f.owner.name : 'not found');
+  const mk = (potency) => {
+    const u = mkUnit('翠炎玉器', f ? [f.passive] : []);
+    if (potency > 0) window.addStatus(u, 'poise', potency, 0);
+    triggerEvents('turn_end', u, null);
+    return u.nextTurnStatuses && u.nextTurnStatuses.haste ? u.nextTurnStatuses.haste.potency : 0;
+  };
+  check('呼吸法强度 2 → 不足 3 级，不给[迅捷]', mk(2) === 0, `pot=${mk(2)}`);
+  check('呼吸法强度 5 → 1 层', mk(5) === 1, `pot=${mk(5)}`);
+  check('呼吸法强度 9 → 封顶 2 层', mk(9) === 2, `pot=${mk(9)}`);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED ${pass === results.length ? ' ✅' : ' ❌'}`);
 process.exit(pass === results.length ? 0 : 1);

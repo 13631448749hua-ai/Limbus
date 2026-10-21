@@ -379,9 +379,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9c-b2a** | 长尾 · 良秀(38)+希斯克利夫(43) 取证 + 9 条手写效果 | ✅ 完成（覆盖 78→**159/665**，verify-passive-effects **36/36**） |
 | **P9c-b2b** | 长尾 · 默尔索(36) 取证 + 4 条手写效果 | ✅ 完成（覆盖 159→**195/665**，verify-passive-effects **49/49**，台账 17 条） |
 | **P9c-b2c** | 长尾 · 罗佳(42)+奥提斯(38) 取证 + 9 条手写效果 | ✅ 完成（覆盖 195→**275/665**，台账 **26** 条，verify-passive-effects **69/69**） |
-| **P9c-b2d** | 长尾 · 剩余 6 个罪人（103/106/108/110/112/400） | ⬜ 依赖 P9c-b2c |
+| **P9c-b2d** | 长尾 · 堂吉诃德(36) 取证 + 3 条手写效果 | ✅ 完成（覆盖 275→**311/665**，台账 **29** 条，verify-passive-effects **82/82**） |
+| **P9c-b2e** | 长尾 · 剩余 4 个罪人（106/108/110/112；400 无被动） | ⬜ 依赖 P9c-b2d |
 
-**门禁现状（P9c-b2c 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+**门禁现状（P9c-b2d 后）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -668,14 +669,29 @@ lc_sim_official_migrated_v1    迁移时间戳（仅记录，不参与判定）
 - 验证器：`verify-passive-effects` **49 → 69**（⑳~㉔：处决/冷静/HP 区间**上下限**/守护动态封顶/烧伤分档封顶）。
 - 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
 
-### 下一批入口（P9c-b2d · 剩余 6 个罪人）
+### 下一批入口（P9c-b2e · 剩余 4 个罪人）
 
-1. 规模：103 堂吉诃德(52) / 106 鸿璐(47) / 108 以实玛利(49) / 110 辛克莱(44) / 112 格里高尔(52) / 400 教程(27)。
-   **400 是教学人格**（`byPersonality` 里 400 段为空，只有孤儿 400005）⇒ 实际只剩 5 个可做。
-2. 建议顺序 **103 → 112**（两者都有预设锚点，面板可交叉核对），每轮 2 个罪人 + 8~10 条手写。
-3. 取数 → 落盘 → 生成 → 门禁的流程不变（见 P9c-b1/b2a 各节）；手写前必跑
-   `node tools/official/probe-status-dims.mjs <状态名…>` 查 dims。
-4. **写效果前先判断"条件会不会被前一条效果改掉"**（见 b2c 新坑）。
+1. 规模：106 鸿璐(47) / 108 以实玛利(49) / 110 辛克莱(44) / 112 格里高尔(52)。
+   **400 段没有 passiveRefs**（`byPersonality` 里 400 开头只有孤儿 400005）⇒ 只剩这 4 个。
+2. 建议顺序 **112 → 108**（格里高尔与以实玛利都有预设锚点，面板可交叉核对），每轮 2 个罪人 + 6~8 条手写。
+3. 流程不变（取数 → psv 落盘 → `import-passive-evidence` → `build-passive-effects` → `build-units` → 门禁）；
+   手写前必跑 `probe-status-dims`。
+4. **106 鸿璐要额外注意**：`link.json` 里 `10616` 面板与官方不符（`mismatch:true`），
+   被动可以照取照写，但**不要**顺手改面板 —— 那是需要用户裁决的独立事项。
+
+### P9c-b2d 已完成（2026-10-21）：堂吉诃德取证 + 3 条手写
+
+- 取证：堂吉诃德 103（台账 52 → Wiki 返回 **36**）= 覆盖 **275 → 311/665**。
+  `1031403` / `1031404` 的 desc 在 WebFetch 返回里被**字节截断**（分别止于「若本回合自身未执行…，」
+  与「…理智值不低于25点，」），已写 psv 首行 `truncated=1031403,1031404`，原样保留、未补写。
+- 新落 **3 条**（台账 **29 条**：approved 8 / partial 21）：
+  | passiveId | 内容 | 终态 |
+  |---|---|---|
+  | 1030501 崇高决斗 | on_before_hit → `mod_coin_dmg = 速度差×6%` 封顶 30 | partial（团队级条件 + 最低速敌方选择器） |
+  | 1030901 黄金时间-收取 | turn_end + HP 10~20% → `clear_stagger` + `heal_hp` 80% 上限，per_battle 1 | partial（时间租赁/挑衅值/行动槽） |
+  | 1031101 翠炎玉器 | turn_end → 下回合 `haste = floor(呼吸法强度/3)` 封顶 2 | partial（点穴状态 + 暴击按目标烧伤动态） |
+- 验证器：`verify-passive-effects` **69 → 82**（㉕~㉗：速度差阶梯/封顶、10~20% 区间、呼吸法分档）。
+- 门禁：`sweep-all` 全绿（verifier **44/44**，矩阵 7/7）。
 
 ### P0 关键结论（★ 已取证，不要再重新怀疑）
 
@@ -705,7 +721,7 @@ node tools/official/build-passive-effects.mjs [--check]      # P9c-b: 证据 + �
 node tools/official/probe-status-dims.mjs [关键词…]           # 查状态 dims（手写效果前必跑）
 node tools/official/build-units.mjs --through=1..4           # 生成 units_official.js（含已挂被动）
 node .dsh-battle-test/verify-official-passives.mjs           # 31/31
-node .dsh-battle-test/verify-passive-effects.mjs             # 69/69（真实行为）
+node .dsh-battle-test/verify-passive-effects.mjs             # 82/82（真实行为）
 node .dsh-battle-test/verify-official-manifest.mjs           # 11/11
 node .dsh-battle-test/verify-official-names.mjs              # 22/22
 ```

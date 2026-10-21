@@ -8,7 +8,7 @@
  },
  "coverage": {
   "totalPassives": 665,
-  "coveredByEvidence": 275,
+  "coveredByEvidence": 311,
   "evidenceFiles": [
    {
     "file": "101-li-xiang.json",
@@ -19,6 +19,11 @@
     "file": "102-faust.json",
     "sinner": "浮士德",
     "count": 41
+   },
+   {
+    "file": "103-donquixote.json",
+    "sinner": "堂吉诃德",
+    "count": 36
    },
    {
     "file": "104-ryoshu.json",
@@ -50,21 +55,21 @@
  "counts": {
   "total": 665,
   "approved": 8,
-  "partial": 18,
-  "deferred": 639,
-  "withEffects": 26
+  "partial": 21,
+  "deferred": 636,
+  "withEffects": 29
  },
  "reasonHistogram": {
-  "not-on-wiki": 390,
-  "status-missing": 104,
+  "not-on-wiki": 354,
+  "status-missing": 119,
   "engine-gap:keyword-attribution": 2,
-  "engine-gap:resonance-count": 3,
+  "engine-gap:resonance-count": 5,
   "engine-gap:sin-fragments": 1,
-  "partial": 18,
+  "partial": 21,
   "engine-gap:delayed-unless-branch": 5,
   "target-selector": 2,
-  "supporter": 108,
-  "needs-authoring": 21,
+  "supporter": 122,
+  "needs-authoring": 23,
   "approved": 8,
   "engine-gap:shield-condition": 3
  },
@@ -803,7 +808,7 @@
   },
   {
    "passiveId": 1031202,
-   "name": null,
+   "name": "以爱与憎之名- !E.G.O装备同步率过高警告!",
    "refs": 3,
    "kinds": [
     "battle"
@@ -812,19 +817,35 @@
     10312
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "status-missing",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:delayed-unless-branch"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "爱/憎",
+    "歇斯底里",
+    "魔法少女登场！",
+    "反转-逆位"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "本场战斗中，每当自身累计消耗10层[爱/憎]时，使自身增加1级[爱/憎]强度\n关卡开始时，若自身未带有[歇斯底里]，则对自身施加[歇斯底里]\n关卡开始时，若自身未带有[爱/憎]，则使自身获得[爱/憎]\n回合开始时\n- 若自身的理智值不低于0点，则使自身获得[魔法少女登场！]并解除自身的[反转-逆位]\n- 若自身的理智值低于0点，则对自身施加[反转-逆位]并解除自身的[魔法少女登场！]\n自身的理智值不会因自身基础攻击技能的失去理智值效果而低于-40点",
+    "desc1": "本场战斗中，每当自身累计消耗10层[爱/憎]时，使自身增加1级[爱/憎]强度\n关卡开始时，若自身未带有[歇斯底里]，则对自身施加[歇斯底里]\n关卡开始时，若自身未带有[爱/憎]，则使自身获得[爱/憎]\n回合开始时\n- 若自身的理智值不低于0点，则使自身获得[魔法少女登场！]并解除自身的[反转-逆位]\n- 若自身的理智值低于0点，则对自身施加[反转-逆位]并解除自身的[魔法少女登场！]\n自身的理智值不会因自身基础攻击技能的失去理智值效果而低于-40点",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031202"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031302,
-   "name": null,
+   "name": "亡羊之叹",
    "refs": 3,
    "kinds": [
     "battle"
@@ -833,13 +854,26 @@
     10313
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "遵命",
+    "黑兽丸染",
+    "生角"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "触发[遵命]时，鸿园的君主 鸿璐获得以下的[黑兽丸染]效果\n- 通过技能增加[破裂]强度或施加[破裂]层数时，使目标额外增加1级[沉沦]强度 (每回合最多3次)\n自身解除待命或重返战斗的回合，使自身获得3层[生角]",
+    "desc1": "触发[遵命]时，鸿园的君主 鸿璐获得以下的[黑兽丸染]效果\n- 通过技能增加[破裂]强度或施加[破裂]层数时，使目标额外增加1级[沉沦]强度 (每回合最多3次)\n自身解除待命或重返战斗的回合，使自身获得3层[生角]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031302"
+   },
    "effects": [],
    "missing": []
   },
@@ -2464,7 +2498,7 @@
   },
   {
    "passiveId": 1031001,
-   "name": null,
+   "name": "血宴",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2473,19 +2507,30 @@
     10310
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，更进一步展现洒落在战场上的潜伏之血。\n消耗[血宴]时，若有属于<拉·曼却领>且与自身同代的眷属，则自身优先消耗[血宴]。\n使用“{{罪孽颜色|怠惰|桑丘变体硬血6式-鞭}}”期间，自身的体力不会因[流血]伤害而降至1点以下。",
+    "desc1": "若自身在战斗中登场，或即将登场的单位包括自身，则从第1回合起，根据全体单位受到的[流血]伤害，相应获得[血宴]。\n自身在战斗中登场时，更进一步展现洒落在战场上的潜伏之血。\n消耗[血宴]时，若有属于<拉·曼却领>且与自身同代的眷属，则自身优先消耗[血宴]。\n使用“{{罪孽颜色|怠惰|桑丘变体硬血6式-鞭}}”期间，自身的体力不会因[流血]伤害而降至1点以下。",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031001"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031002,
-   "name": null,
+   "name": "桑丘变体硬血式",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2494,19 +2539,30 @@
     10310
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时，若自身的[硬血（我方）]层数不低于15层且以下单位中有单位参战或阵亡，强化自身最左侧的行动槽中的相应技能。\n-拉·曼却领神父格里高尔：强化1技能\n-拉·曼却领理发师奥提斯：强化2技能\n-自身：强化3技能\n-拉·曼却领公主罗佳：强化守备技能\n除自身以外的友方单位受到[流血]伤害或消耗[血宴]时，使自身获得2层[硬血（我方）](每回合最多3次)",
+    "desc1": "回合开始时，若自身的[硬血（我方）]层数不低于15层且以下单位中有单位参战或阵亡，强化自身最左侧的行动槽中的相应技能。\n-拉·曼却领神父格里高尔：强化1技能\n-拉·曼却领理发师奥提斯：强化2技能\n-自身：强化3技能\n-拉·曼却领公主罗佳：强化守备技能\n除自身以外的友方单位受到[流血]伤害或消耗[血宴]时，使自身获得2层[硬血（我方）](每回合最多3次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031002"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031003,
-   "name": null,
+   "name": "背负血族之人",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2515,13 +2571,24 @@
     10310
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "责任感"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若战斗中除自身以外属于<拉·曼却领>的友方单位阵亡：\n-通过自身的基础攻击技能获得[硬血（我方）]时，使自身额外获得1层[硬血（我方）]\n-若不低于3名除自身以外属于<拉·曼却领>的友方单位阵亡，则改为额外获得3层[硬血（我方）]，回合开始时，使自身获得1层[责任感]",
+    "desc1": "若战斗中除自身以外属于<拉·曼却领>的友方单位阵亡：\n-通过自身的基础攻击技能获得[硬血（我方）]时，使自身额外获得1层[硬血（我方）]\n-若不低于3名除自身以外属于<拉·曼却领>的友方单位阵亡，则改为额外获得3层[硬血（我方）]，回合开始时，使自身获得1层[责任感]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031003"
+   },
    "effects": [],
    "missing": []
   },
@@ -2548,7 +2615,7 @@
   },
   {
    "passiveId": 1031402,
-   "name": null,
+   "name": "由终端所传达的指令",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2557,19 +2624,36 @@
     10314
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "解放",
+    "指令【终端】I",
+    "指令【终端】II",
+    "指令【终端】III",
+    "指令【终端】IV",
+    "指令对象",
+    "指令的印记"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合开始时\n- 根据自身的[解放]阶段，使自身获得[指令【终端】I]/[指令【终端】II]/[指令【终端】III]/[指令【终端】IV]\n- 随机对1名敌方单位施加[指令对象](若是集中遭遇战，则改为1个部位)\n- 使仪表盘上自身的基础攻击技能获得[指令的印记](每个行动槽最多1个，最多2个技能)",
+    "desc1": "回合开始时\n- 根据自身的[解放]阶段，使自身获得[指令【终端】I]/[指令【终端】II]/[指令【终端】III]/[指令【终端】IV]\n- 随机对1名敌方单位施加[指令对象](若是集中遭遇战，则改为1个部位)\n- 使仪表盘上自身的基础攻击技能获得[指令的印记](每个行动槽最多1个，最多2个技能)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031402"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031403,
-   "name": null,
+   "name": "指令之意",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2578,19 +2662,32 @@
     10314
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "指令【终端】",
+    "指令加护",
+    "指令对象"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若本回合自身执行了[指令【终端】]，\n则回合结束时使自身恢复4点理智值并获得1层[指令加护](每回合最多1次)\n- 执行[指令【终端】]时，若主要目标带有[指令对象]，\n则改为恢复8点理智值并获得3层[指令加护]\n若本回合自身未执行[指令【终端】]，",
+    "desc1": "若本回合自身执行了[指令【终端】]，\n则回合结束时使自身恢复4点理智值并获得1层[指令加护](每回合最多1次)\n- 执行[指令【终端】]时，若主要目标带有[指令对象]，\n则改为恢复8点理智值并获得3层[指令加护]\n若本回合自身未执行[指令【终端】]，",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031403"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031404,
-   "name": null,
+   "name": "解放/绽放E.G.O::代行",
    "refs": 2,
    "kinds": [
     "battle"
@@ -2599,13 +2696,29 @@
     10314
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "指令加护",
+    "解放-I",
+    "解放-II",
+    "解放-III",
+    "业",
+    "解放"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": null,
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，若自身的[指令加护]层数为3层/6层/9层，则使自身获得[解放-I]/[解放-II]/[解放-III]\n若自身获得[解放-I]，则消耗15点理智值并进入绽放E.G.O::代行状态\n- 消耗理智值前，使自身理智值恢复至25点并对自身施加(自身恢复的理智值/5)层[业](向上取整)\n- 此后回合开始时，若自身带有[解放]且理智值不低于25点，",
+    "desc1": "回合结束时，若自身的[指令加护]层数为3层/6层/9层，则使自身获得[解放-I]/[解放-II]/[解放-III]\n若自身获得[解放-I]，则消耗15点理智值并进入绽放E.G.O::代行状态\n- 消耗理智值前，使自身理智值恢复至25点并对自身施加(自身恢复的理智值/5)层[业](向上取整)\n- 此后回合开始时，若自身带有[解放]且理智值不低于25点，",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031404"
+   },
    "effects": [],
    "missing": []
   },
@@ -6516,7 +6629,7 @@
   },
   {
    "passiveId": 1030101,
-   "name": null,
+   "name": "正义惩戒",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6525,19 +6638,28 @@
     10301
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 1,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "技能拼点胜利时，使自身对应技能造成的伤害+10%",
+    "desc1": "技能拼点胜利时，使自身对应技能造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030101"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030121,
-   "name": null,
+   "name": "呐喊助威",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6546,19 +6668,32 @@
     10301
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "highest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使理智值最高的1名友方造成的突刺伤害+10%",
+    "desc1": "使理智值最高的1名友方造成的突刺伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030121"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030201,
-   "name": null,
+   "name": "快速充能",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6567,19 +6702,30 @@
     10302
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:resonance-count",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使自身获得（忧郁共鸣数/3）层[充能]",
+    "desc1": "战斗开始时，使自身获得（忧郁共鸣数/3）层[充能]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030201"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030221,
-   "name": null,
+   "name": "万念俱灰",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6588,19 +6734,32 @@
     10302
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最高的1名友方单位本回合使用的首个技能最终威力+1",
+    "desc1": "使速度值最高的1名友方单位本回合使用的首个技能最终威力+1",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030301,
-   "name": null,
+   "name": "心理准备",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6609,19 +6768,30 @@
     10303
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "engine-gap:resonance-count",
    "flags": [
-    "not-on-wiki"
+    "engine-gap:resonance-count"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "下回合开始时，使自身获得(暴怒共鸣数/3)层[迅捷]",
+    "desc1": "下回合开始时，使自身获得(暴怒共鸣数/3)层[迅捷]",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030301"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030321,
-   "name": null,
+   "name": "一分为二",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6630,19 +6800,32 @@
     10303
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最高的1名友方单位造成的斩击伤害+10%",
+    "desc1": "使速度值最高的1名友方单位造成的斩击伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030401,
-   "name": null,
+   "name": "汝当锤!",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6651,19 +6834,31 @@
     10304
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "尖钉（我方）",
+    "狂信（我方）"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "对带有[尖钉（我方）]的对象施加的[震颤]层数额外+1层\n若自身带有[狂信（我方）]，则施加的[尖钉（我方）]层数额外+1层",
+    "desc1": "对带有[尖钉（我方）]的对象施加的[震颤]层数额外+1层\n若自身带有[狂信（我方）]，则施加的[尖钉（我方）]层数额外+1层",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030401"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030421,
-   "name": null,
+   "name": "盲目之锤",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6672,19 +6867,34 @@
     10304
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "missingStatus": [
+    "狂信（我方）"
+   ],
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使带有[狂信（我方）]的友方单位之中理智值最低的1名友方单位造成的伤害+10%",
+    "desc1": "使带有[狂信（我方）]的友方单位之中理智值最低的1名友方单位造成的伤害+10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030421"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030501,
-   "name": null,
+   "name": "崇高决斗",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6692,20 +6902,54 @@
    "personalityIds": [
     10305
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若全体友方单位的速度值均高于全体敌方单位，则使自身造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加6%，最多增加30%）",
+    "desc1": "若全体友方单位的速度值均高于全体敌方单位，则使自身造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加6%，最多增加30%）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030501",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030501「崇高决斗」：若全体友方单位的速度值均高于全体敌方单位，则使自身造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加6%，最多增加30%）",
+    "clauses": [
+     "条件：全体友方速度 > 全体敌方速度",
+     "结果：自身造成的伤害 += 与（速度最低的敌方单位）的速度差 ×6%，最多 +30%",
+     "★ 落地口径：速度差取「自身速度 − 当前目标速度」代替「速度最低的敌方单位」，团队级条件退化为「自身快于当前目标」"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "stat_diff",
+      "value_stat": "speed",
+      "value_per_stack": 1,
+      "value_multiplier": 6,
+      "value_max_limit": 30
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "speed_diff",
+      "op": ">",
+      "value": 0
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "「全体友方速度均高于全体敌方」是**团队级**条件；引擎条件只能读自身/目标两个单位 ⇒ 退化为「自身速度 > 当前目标速度」",
+    "「与**速度值最低的**敌方单位的速度差」需要按属性挑敌方目标的选择器；引擎没有 ⇒ 用当前主要目标的速度差代替"
+   ]
   },
   {
    "passiveId": 1030521,
-   "name": null,
+   "name": "决斗委托",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6714,19 +6958,33 @@
     10305
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest",
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "若全体友方单位的速度值均高于全体敌方单位，则使速度值最高的友方单位造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加3%，最多增加15%）",
+    "desc1": "若全体友方单位的速度值均高于全体敌方单位，则使速度值最高的友方单位造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加3%，最多增加15%）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030521"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030601,
-   "name": null,
+   "name": "仇怨纹身",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6735,13 +6993,24 @@
     10306
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "报复对象"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "-包含自身在内的友方单位每受到3次攻击，下回合使自身获得1层[嫉妒伤害强化]（最多5层）\n-回合结束时，为本回合对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n-攻击时，若主要目标带有[报复对象]，则使自身硬币威力+1",
+    "desc1": "-包含自身在内的友方单位每受到3次攻击，下回合使自身获得1层[嫉妒伤害强化]（最多5层）\n-回合结束时，为本回合对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n-攻击时，若主要目标带有[报复对象]，则使自身最终威力+1",
+    "desc2": "-包含自身在内的友方单位每受到3次攻击，下回合使自身获得1层[嫉妒伤害强化]（最多5层）\n-回合结束时，为本回合对友方单位造成最多技能伤害的1名敌方单位施加[报复对象]\n-攻击时，若主要目标带有[报复对象]，则使自身硬币威力+1",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030601"
+   },
    "effects": [],
    "missing": []
   },
@@ -6768,7 +7037,7 @@
   },
   {
    "passiveId": 1030621,
-   "name": null,
+   "name": "偏袒",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6777,19 +7046,32 @@
     10306
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-maxhp"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "除体力上限最低的1名友方单位以外的友方单位每受到6次攻击，下回合使体力上限最低的1名友方单位获得1层[打击伤害强化]（最多2层）",
+    "desc1": "除体力上限最低的1名友方单位以外的友方单位每受到6次攻击，下回合使体力上限最低的1名友方单位获得1层[打击伤害强化]（最多2层）",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030621"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1030701,
-   "name": null,
+   "name": "嚼嚼嚼",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6798,13 +7080,24 @@
     10307
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "挑衅值"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "若自身的行动槽带有[挑衅值]，则使自身拼点威力+1\n命中链接技能时攻击技能指定自身为目标的敌方单位时，使自身恢复6点体力（若是异想体，则每个部位单独判定）",
+    "desc1": "若自身的行动槽带有[挑衅值]，则使自身拼点威力+1\n命中链接技能时攻击技能指定自身为目标的敌方单位时，使自身恢复4点体力（若是异想体，则每个部位单独判定）",
+    "desc2": "若自身的行动槽带有[挑衅值]，则使自身拼点威力+1\n命中链接技能时攻击技能指定自身为目标的敌方单位时，使自身恢复6点体力（若是异想体，则每个部位单独判定）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030701"
+   },
    "effects": [],
    "missing": []
   },
@@ -6831,7 +7124,7 @@
   },
   {
    "passiveId": 1030721,
-   "name": null,
+   "name": "诱捕幻灯",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6840,13 +7133,26 @@
     10307
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
-   "missingStatus": [],
+   "missingStatus": [
+    "挑衅值"
+   ],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "行动槽[挑衅值]最高的1名友方单位命中链接技能时技能指定自身为目标的敌方单位时，使该友方单位恢复4点体力（不对未带有[挑衅值]的单位生效）",
+    "desc1": "行动槽[挑衅值]最高的1名友方单位命中链接技能时技能指定自身为目标的敌方单位时，使该友方单位恢复2点体力（不对未带有[挑衅值]的单位生效）",
+    "desc2": "行动槽[挑衅值]最高的1名友方单位命中链接技能时技能指定自身为目标的敌方单位时，使该友方单位恢复4点体力（不对未带有[挑衅值]的单位生效）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030721"
+   },
    "effects": [],
    "missing": []
   },
@@ -6873,7 +7179,7 @@
   },
   {
    "passiveId": 1030801,
-   "name": null,
+   "name": "共同呼吸",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6882,13 +7188,22 @@
     10308
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
-   ],
+   "reason": "needs-authoring",
+   "flags": [],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多5级）",
+    "desc1": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多3级）",
+    "desc2": "通过自身的技能或硬币效果使自身增加[呼吸法]强度时，使未带有[呼吸法]或[呼吸法]强度最低的1名友方单位增加1级[呼吸法]强度（最多5级）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030801"
+   },
    "effects": [],
    "missing": []
   },
@@ -6915,7 +7230,7 @@
   },
   {
    "passiveId": 1030821,
-   "name": null,
+   "name": "信步夜游",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6924,13 +7239,24 @@
     10308
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "[呼吸法]强度最低的1名友方单位通过其技能或硬币效果增加[呼吸法]强度时，令其增加的[呼吸法]强度额外+2级（最多2次，不对未带有[呼吸法]的友方单位生效）",
+    "desc1": "[呼吸法]强度最低的1名友方单位通过其技能或硬币效果增加[呼吸法]强度时，令其增加的[呼吸法]强度额外+1级（最多2次，不对未带有[呼吸法]的友方单位生效）",
+    "desc2": "[呼吸法]强度最低的1名友方单位通过其技能或硬币效果增加[呼吸法]强度时，令其增加的[呼吸法]强度额外+2级（最多2次，不对未带有[呼吸法]的友方单位生效）",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030821"
+   },
    "effects": [],
    "missing": []
   },
@@ -6957,7 +7283,7 @@
   },
   {
    "passiveId": 1030901,
-   "name": null,
+   "name": "黄金时间-收取",
    "refs": 1,
    "kinds": [
     "battle"
@@ -6965,20 +7291,90 @@
    "personalityIds": [
     10309
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "回合结束时，若现存体力为10%~20%，则立刻使自身恢复体力上限80%的体力。解除混乱状态。(每场战斗最多1次)\n自身解除[时间租赁]时，下回合使自身1个行动槽的[挑衅值]+8",
+    "desc1": "回合结束时，若现存体力为10%~20%，则立刻使自身恢复体力上限80%的体力。解除混乱状态。(每场战斗最多1次)\n自身解除[时间租赁]时，下回合使自身1个行动槽的[挑衅值]+8",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030901",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030901「黄金时间-收取」：回合结束时，若现存体力为10%~20%，则立刻使自身恢复体力上限80%的体力。解除混乱状态。(每场战斗最多1次)",
+    "clauses": [
+     "★ 顺序：同一次 turn_end 里「解除混乱」排在「回复体力」之前 —— 每条效果都会重判条件，先回血会把 HP 推出 10~20% 区间",
+     "触发：回合结束时",
+     "条件：现存体力 10%~20%",
+     "结果：恢复体力上限 80% 的体力，并解除混乱状态",
+     "限次：每场战斗最多 1 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "clear_stagger",
+     "params": {
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 80,
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "第二句「自身解除[时间租赁]时，下回合使自身1个行动槽的[挑衅值]+8」：[时间租赁]/[挑衅值] 均未在项目状态库落地（status-missing），且引擎没有「行动槽」概念"
+   ]
   },
   {
    "passiveId": 1030921,
-   "name": null,
+   "name": "T公司制物理扭曲场",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -6987,19 +7383,32 @@
     10309
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "slowest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "使速度值最低的1名友方单位受到来自带有[震颤]的敌方单位的伤害-10%",
+    "desc1": "使速度值最低的1名友方单位受到来自带有[震颤]的敌方单位的伤害-10%",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1030921"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031004,
-   "name": null,
+   "name": "血甲",
    "refs": 1,
    "kinds": [
     "battle"
@@ -7008,19 +7417,30 @@
     10310
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "血宴"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身攻击结束后，若击杀目标，则获得相当于目标体力上限10%的[血宴](每回合最多100层，若是集中遭遇战，则改为破坏部位)\n回合结束时，自身每失去15%的体力，下回合使自身获得1层[伤害强化]。(最多3层)\n战斗中友方单位受到致死的[流血]伤害时，使其在本回合内不会因[流血]伤害而阵亡。(每场战斗每名友方单位最多1次)",
+    "desc1": "自身攻击结束后，若击杀目标，则获得相当于目标体力上限10%的[血宴](每回合最多100层，若是集中遭遇战，则改为破坏部位)\n回合结束时，自身每失去15%的体力，下回合使自身获得1层[伤害强化]。(最多3层)\n战斗中友方单位受到致死的[流血]伤害时，使其在本回合内不会因[流血]伤害而阵亡。(每场战斗每名友方单位最多1次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031004"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031021,
-   "name": null,
+   "name": "“族人们啊，去满足压抑已久的饥饿吧”",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -7029,19 +7449,32 @@
     10310
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-hp"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，现存体力最低的1名友方单位每失去20%的体力，使其获得1层[伤害强化]。(最多3层)\n-若该友方单位属于<血魔>，则改为每失去15%的体力，获得1层[伤害强化]。(最多3层)",
+    "desc1": "战斗开始时，现存体力最低的1名友方单位每失去20%的体力，使其获得1层[伤害强化]。(最多3层)\n-若该友方单位属于<血魔>，则改为每失去15%的体力，获得1层[伤害强化]。(最多3层)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031021"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031101,
-   "name": null,
+   "name": "翠炎玉器",
    "refs": 1,
    "kinds": [
     "battle"
@@ -7049,16 +7482,51 @@
    "personalityIds": [
     10311
    ],
-   "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "status": "partial",
+   "reason": "partial",
+   "flags": [],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "回合结束时，自身每带有3级[呼吸法]强度，下回合使自身获得1层[迅捷](最多2层)\n下回合对自身基础攻击技能最后命中的目标(或部位)施加[点穴-堂吉诃德](每回合最多1次)\n使自身暴击时造成的伤害+(目标的[烧伤]强度)%(最多+15%)\n-目标每带有1层[点穴-堂吉诃德]，使该效果的上限+5%",
+    "desc1": "回合结束时，自身每带有5级[呼吸法]强度，下回合使自身获得1层[迅捷](最多2层)\n下回合对自身基础攻击技能最后命中的目标(或部位)施加[点穴-堂吉诃德](每回合最多1次)\n使自身暴击时造成的伤害+(目标的[烧伤]强度)%(最多+15%)",
+    "desc2": "回合结束时，自身每带有3级[呼吸法]强度，下回合使自身获得1层[迅捷](最多2层)\n下回合对自身基础攻击技能最后命中的目标(或部位)施加[点穴-堂吉诃德](每回合最多1次)\n使自身暴击时造成的伤害+(目标的[烧伤]强度)%(最多+15%)\n-目标每带有1层[点穴-堂吉诃德]，使该效果的上限+5%",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031101",
+    "rule": "Wiki《Data:Personalitypassives.json》id 1031101「翠炎玉器」升阶（level2）描述：回合结束时，自身每带有3级[呼吸法]强度，下回合使自身获得1层[迅捷](最多2层)……",
+    "clauses": [
+     "触发：回合结束时",
+     "结果：每 3 级[呼吸法]**强度** → 下回合获得 1 层[迅捷]，最多 2 层",
+     "补充：下回合对基础攻击技能最后命中的目标施加[点穴-堂吉诃德]（每回合最多1次）",
+     "补充：暴击伤害 += 目标[烧伤]强度%，最多 +15%（点穴层数使上限 +5%）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "potency_mode": "status_potency",
+      "potency_status_id": "poise",
+      "potency_target": "self",
+      "potency_per_stack": 3,
+      "potency_max_limit": 2
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
    ],
-   "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
-   "effects": [],
-   "missing": []
+   "missing": [
+    "「[点穴-堂吉诃德]」未在项目状态库落地（status-missing）；且「最后命中的目标」需要跨技能记忆选择器",
+    "暴击伤害按目标[烧伤]强度加成（上限 15%，点穴每层 +5%）：引擎的暴击增伤走 crit_dmg_up 状态（定级），没有「按目标状态动态取值 + 上限随另一状态抬升」的通道"
+   ]
   },
   {
    "passiveId": 1031111,
@@ -7083,7 +7551,7 @@
   },
   {
    "passiveId": 1031121,
-   "name": null,
+   "name": "轻功",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -7092,13 +7560,26 @@
     10311
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "速度值最高的1名友方单位与带有[烧伤]或特殊烧伤的敌方单位拼点胜利时，使该友方单位在下回合获得1层[迅捷](每回合最多1次)\n-若目标的[烧伤]强度不低于20级，则使该友方单位额外获得1层[迅捷]",
+    "desc1": "速度值最高的1名友方单位与带有[烧伤]或特殊烧伤的敌方单位拼点胜利时，使该友方单位在下回合获得1层[迅捷](每回合最多1次)",
+    "desc2": "速度值最高的1名友方单位与带有[烧伤]或特殊烧伤的敌方单位拼点胜利时，使该友方单位在下回合获得1层[迅捷](每回合最多1次)\n-若目标的[烧伤]强度不低于20级，则使该友方单位额外获得1层[迅捷]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031121"
+   },
    "effects": [],
    "missing": []
   },
@@ -7125,7 +7606,7 @@
   },
   {
    "passiveId": 1031201,
-   "name": null,
+   "name": "爱之魔法少女/憎恶皇后",
    "refs": 1,
    "kinds": [
     "battle"
@@ -7134,13 +7615,25 @@
     10312
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "爱/憎",
+    "魔法阿卡纳"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "共鸣",
+    "level1": 2,
+    "level2": 3,
+    "formChosen": 2,
+    "desc": "自身每带有1级[爱/憎]强度，使自身造成的伤害+2%(最多+10%)\n战斗开始时，使自身获得1层[魔法阿卡纳]",
+    "desc1": "自身每带有1级[爱/憎]强度，使自身造成的伤害+2%(最多+10%)",
+    "desc2": "自身每带有1级[爱/憎]强度，使自身造成的伤害+2%(最多+10%)\n战斗开始时，使自身获得1层[魔法阿卡纳]",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031201"
+   },
    "effects": [],
    "missing": []
   },
@@ -7167,7 +7660,7 @@
   },
   {
    "passiveId": 1031221,
-   "name": null,
+   "name": "魔力充能支援",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -7176,19 +7669,30 @@
     10312
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "拥有获得[充能]层数的基础攻击技能的友方单位中[充能]层数最低的1名友方单位使用获得[充能]层数的基础攻击技能时，使其获得2层[充能]\n- 若其理智值不低于0点，则使其恢复(其[充能]强度×2)点体力(最多10点，每回合最多20点)\n- 若其理智值低于0点，则使其恢复(其[充能]强度)点理智值(最多5点，每回合最多10点)",
+    "desc1": "拥有获得[充能]层数的基础攻击技能的友方单位中[充能]层数最低的1名友方单位使用获得[充能]层数的基础攻击技能时，使其获得2层[充能]\n- 若其理智值不低于0点，则使其恢复(其[充能]强度×2)点体力(最多10点，每回合最多20点)\n- 若其理智值低于0点，则使其恢复(其[充能]强度)点理智值(最多5点，每回合最多10点)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031221"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031301,
-   "name": null,
+   "name": "爆破角碎",
    "refs": 1,
    "kinds": [
     "battle"
@@ -7197,13 +7701,24 @@
     10313
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "生角"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": 4,
+    "formChosen": 2,
+    "desc": "对理智值低于0的目标造成的伤害增加(-目标的理智值/3)% (最高15%，向下取整)\n目标带有的[破裂]强度与[沉沦]强度之和每有2级，使自身造成的伤害+1%(最多+15%)\n- 对没有理智值的目标，本效果与其上限翻倍\n若自身带有[生角]，则使自身基础技能的最后一枚硬币造成的伤害+15%\n- 攻击装备了守备技能的技能槽时，最后一枚硬币造成的伤害改为+30%\n- 与可拼点守备技能拼点时，额外使自身的拼点威力+3",
+    "desc1": "目标的[破裂]强度与[沉沦]强度之和每有2级，使自身造成的伤害+1%(最多+15%)\n- 对没有理智值的目标，本效果与其上限翻倍\n若自身带有[生角]，则使自身基础技能的最后一枚硬币造成的伤害+10%\n- 攻击装备了守备技能的技能槽时，最后一枚硬币造成的伤害改为+20%\n- 与可拼点守备技能拼点时，额外使自身的拼点威力+1",
+    "desc2": "对理智值低于0的目标造成的伤害增加(-目标的理智值/3)% (最高15%，向下取整)\n目标带有的[破裂]强度与[沉沦]强度之和每有2级，使自身造成的伤害+1%(最多+15%)\n- 对没有理智值的目标，本效果与其上限翻倍\n若自身带有[生角]，则使自身基础技能的最后一枚硬币造成的伤害+15%\n- 攻击装备了守备技能的技能槽时，最后一枚硬币造成的伤害改为+30%\n- 与可拼点守备技能拼点时，额外使自身的拼点威力+3",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031301"
+   },
    "effects": [],
    "missing": []
   },
@@ -7230,7 +7745,7 @@
   },
   {
    "passiveId": 1031321,
-   "name": null,
+   "name": "破肉而生之角",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -7239,19 +7754,32 @@
     10313
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "fastest"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "持有",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "速度值最高的1名友方单位：使用基础攻击技能命中时，若目标带有的[破裂]或[沉沦]层数不低于2层，则对其施加1层[防御等级降低] (每回合最多2次)",
+    "desc1": "速度值最高的1名友方单位：使用基础攻击技能命中时，若目标带有的[破裂]或[沉沦]层数不低于2层，则对其施加1层[防御等级降低] (每回合最多2次)",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031321"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031401,
-   "name": null,
+   "name": "魔法哔哔大人果真明白吾之心愿呢！",
    "refs": 1,
    "kinds": [
     "battle"
@@ -7260,19 +7788,33 @@
     10314
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
-   "flags": [
-    "not-on-wiki"
+   "reason": "status-missing",
+   "flags": [],
+   "missingStatus": [
+    "指令加护",
+    "指令的印记",
+    "指令对象",
+    "解放"
    ],
-   "missingStatus": [],
    "selectors": [],
-   "evidence": null,
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "战斗",
+    "trigger": "持有",
+    "level1": 2,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "自身每带有1层[指令加护]，使自身被[指令的印记]标记的技能造成的伤害+2%(最多+16%)\n- 若自身的[指令加护]层数为9层，则改为使自身基础技能造成的伤害+20%\n自身基础技能命中带有[指令对象]的敌方单位时，\n使自身恢复3点理智值(每个技能最多1次，每回合最多2次)\n- 根据自身的[解放]阶段，使自身额外恢复相应的理智值",
+    "desc1": "自身每带有1层[指令加护]，使自身被[指令的印记]标记的技能造成的伤害+2%(最多+16%)\n- 若自身的[指令加护]层数为9层，则改为使自身基础技能造成的伤害+20%\n自身基础技能命中带有[指令对象]的敌方单位时，\n使自身恢复3点理智值(每个技能最多1次，每回合最多2次)\n- 根据自身的[解放]阶段，使自身额外恢复相应的理智值",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031401"
+   },
    "effects": [],
    "missing": []
   },
   {
    "passiveId": 1031421,
-   "name": null,
+   "name": "此亦为魔法哔哔大人之恩惠吧",
    "refs": 1,
    "kinds": [
     "supporter"
@@ -7281,13 +7823,26 @@
     10314
    ],
    "status": "deferred",
-   "reason": "not-on-wiki",
+   "reason": "supporter",
    "flags": [
-    "not-on-wiki"
+    "supporter"
    ],
    "missingStatus": [],
-   "selectors": [],
-   "evidence": null,
+   "selectors": [
+    "lowest-sp-ally"
+   ],
+   "evidence": {
+    "sinner": "堂吉诃德",
+    "where": "支援",
+    "trigger": "共鸣",
+    "level1": 3,
+    "level2": null,
+    "formChosen": 1,
+    "desc": "战斗开始时，使理智值最低的1名友方单位恢复15点理智值\n- 该效果优先适用于加算硬币人格\n- 若适用的单位属于食指，则使其获得1层[伤害强化]\n- E.G.O侵蚀、陷入恐慌等无法恢复理智值的单位不适用",
+    "desc1": "战斗开始时，使理智值最低的1名友方单位恢复15点理智值\n- 该效果优先适用于加算硬币人格\n- 若适用的单位属于食指，则使其获得1层[伤害强化]\n- E.G.O侵蚀、陷入恐慌等无法恢复理智值的单位不适用",
+    "desc2": "",
+    "source": "huijiwiki Data:Personalitypassives.json id::1031421"
+   },
    "effects": [],
    "missing": []
   },

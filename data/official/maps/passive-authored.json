@@ -157,6 +157,145 @@
    "missing": []
   },
   {
+   "passiveId": 1030501,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030501「崇高决斗」：若全体友方单位的速度值均高于全体敌方单位，则使自身造成的伤害根据与速度值最低的敌方单位的速度差而增加（速度值每相差1点则增加6%，最多增加30%）",
+    "clauses": [
+     "条件：全体友方速度 > 全体敌方速度",
+     "结果：自身造成的伤害 += 与（速度最低的敌方单位）的速度差 ×6%，最多 +30%",
+     "★ 落地口径：速度差取「自身速度 − 当前目标速度」代替「速度最低的敌方单位」，团队级条件退化为「自身快于当前目标」"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "on_before_hit",
+     "action": "mod_coin_dmg",
+     "params": {
+      "value_mode": "stat_diff",
+      "value_stat": "speed",
+      "value_per_stack": 1,
+      "value_multiplier": 6,
+      "value_max_limit": 30
+     },
+     "condition": {
+      "type": "stat",
+      "stat": "speed_diff",
+      "op": ">",
+      "value": 0
+     }
+    }
+   ],
+   "missing": [
+    "「全体友方速度均高于全体敌方」是**团队级**条件；引擎条件只能读自身/目标两个单位 ⇒ 退化为「自身速度 > 当前目标速度」",
+    "「与**速度值最低的**敌方单位的速度差」需要按属性挑敌方目标的选择器；引擎没有 ⇒ 用当前主要目标的速度差代替"
+   ]
+  },
+  {
+   "passiveId": 1030901,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1030901「黄金时间-收取」：回合结束时，若现存体力为10%~20%，则立刻使自身恢复体力上限80%的体力。解除混乱状态。(每场战斗最多1次)",
+    "clauses": [
+     "★ 顺序：同一次 turn_end 里「解除混乱」排在「回复体力」之前 —— 每条效果都会重判条件，先回血会把 HP 推出 10~20% 区间",
+     "触发：回合结束时",
+     "条件：现存体力 10%~20%",
+     "结果：恢复体力上限 80% 的体力，并解除混乱状态",
+     "限次：每场战斗最多 1 次"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "clear_stagger",
+     "params": {
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    },
+    {
+     "trigger": "turn_end",
+     "action": "heal_hp",
+     "params": {
+      "value_mode": "res_percent",
+      "value_target": "self",
+      "value_stat": "hp",
+      "value_factor": 80,
+      "per_battle_max": 1
+     },
+     "condition": {
+      "type": "all",
+      "conds": [
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": ">=",
+        "value": 10
+       },
+       {
+        "type": "stat",
+        "stat": "hp_percent",
+        "op": "<=",
+        "value": 20
+       }
+      ]
+     }
+    }
+   ],
+   "missing": [
+    "第二句「自身解除[时间租赁]时，下回合使自身1个行动槽的[挑衅值]+8」：[时间租赁]/[挑衅值] 均未在项目状态库落地（status-missing），且引擎没有「行动槽」概念"
+   ]
+  },
+  {
+   "passiveId": 1031101,
+   "evidence": {
+    "rule": "Wiki《Data:Personalitypassives.json》id 1031101「翠炎玉器」升阶（level2）描述：回合结束时，自身每带有3级[呼吸法]强度，下回合使自身获得1层[迅捷](最多2层)……",
+    "clauses": [
+     "触发：回合结束时",
+     "结果：每 3 级[呼吸法]**强度** → 下回合获得 1 层[迅捷]，最多 2 层",
+     "补充：下回合对基础攻击技能最后命中的目标施加[点穴-堂吉诃德]（每回合最多1次）",
+     "补充：暴击伤害 += 目标[烧伤]强度%，最多 +15%（点穴层数使上限 +5%）"
+    ]
+   },
+   "effects": [
+    {
+     "trigger": "turn_end",
+     "action": "gain_status_next_turn",
+     "params": {
+      "status_id": "haste",
+      "count_base": 0,
+      "count_mode": "fixed",
+      "potency_mode": "status_potency",
+      "potency_status_id": "poise",
+      "potency_target": "self",
+      "potency_per_stack": 3,
+      "potency_max_limit": 2
+     },
+     "condition": {
+      "type": "none"
+     }
+    }
+   ],
+   "missing": [
+    "「[点穴-堂吉诃德]」未在项目状态库落地（status-missing）；且「最后命中的目标」需要跨技能记忆选择器",
+    "暴击伤害按目标[烧伤]强度加成（上限 15%，点穴每层 +5%）：引擎的暴击增伤走 crit_dmg_up 状态（定级），没有「按目标状态动态取值 + 上限随另一状态抬升」的通道"
+   ]
+  },
+  {
    "passiveId": 1040101,
    "evidence": {
     "rule": "Wiki《Data:Personalitypassives.json》id 1040101「万般皆艺」：使自身造成与受到的伤害都+25%",
