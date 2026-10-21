@@ -99,3 +99,27 @@
   （拼点阶段触发点、"任意负面状态"条件、位置选择器、阵营标签），属引擎能力扩展而非数据填充，
   不适合在余量有限时开批。主动停在完整批次边界。
 - 下一轮入口：§3.13「下一批入口（P9d · 可选长尾）」。若用户认为 P9 已达标 → 建议暂停本自动化。
+
+## 2026-10-21 第八轮（自动化续跑 · **收官轮**）
+
+- 开场基线：sweep-all 全绿（verifier 44/44）；工作区干净。按 §3.13 只有 P9d 未完成。
+- 推进 2 批（各过门禁后提交）：
+  - **P9d-a** 前 24 条手写 → `039150f`，台账 45→69（approved 22 / partial 47），verify-passive-effects 135→**161**
+  - **P9d-b** 余 20 条（7 手写 + 13 转 engine-gap）→ `0c6d3dc`，台账 **76**，verify-passive-effects **182/182**
+    · **`needs-authoring` 归零**，P9 全组收口
+- 收尾：`d6ee302`（文档）；门禁 check 14/14 · eslint 0 · verifier 44/44 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 关键教训（详见 §3.13 P9d-a/b）：
+  ① `formula` 条件可读 `coin_index` / `target.max_hp`；`value_mode:'expression'` 可算体力损失百分比；
+  ② `on_status_gain` 只在 count>0 派发（只加 potency 会静默不触发）；
+  ③ `apply_status` 作用目标、`gain_status` 作用自身；④ 同触发点多效果必须按原文语序排。
+- **结论：全部批次 ✅，已输出完成标记并建议用户暂停本自动化。**
+  后续每轮只需跑一次 `sweep-all` 确认，不再改动。
+- 遗留待用户裁决：106 鸿璐面板 `mismatch:true`（是否按官方修正）。
+
+## 2026-10-21 第九轮（自动化续跑 · 确认轮，无改动）
+
+- 按 §3.13 核对：全部批次 ✅（`needs-authoring` = 0），无待做批次。
+- 仅跑一次 `sweep-all` 确认全绿：check 14/14 · eslint 0 error · verifier 44/44 · 矩阵 7/7 ·
+  audit 0 · actions 42/42 · skills 39/39。HEAD 仍为 `d6ee302`，未改任何代码/数据文件。
+- 已再次输出完成标记「✅ 长期目标已完成：官方资源接入 + #12/#13 收口」并建议暂停该自动化。
+- 仍待用户裁决：106 鸿璐面板 `mismatch:true`（项目 74/2.5/0/4-7 vs 官方 82/2.82/2/3-7）。
