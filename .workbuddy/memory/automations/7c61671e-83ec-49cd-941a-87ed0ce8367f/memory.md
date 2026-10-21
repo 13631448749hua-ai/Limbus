@@ -49,3 +49,18 @@
 - 关键教训（已写进 §3.13）：① 只有 WebFetch 能过 Cloudflare，curl/fetch 一律 403；② 引擎能力提取锚点必须是 `switch (evt.action)`；③ `status_count` 读 primary 维度 ⇒ 新增 `status_raw_count`；④ 写进关闭维度（如 haste 的 count）会被静默丢弃。
 - 停止原因：剩余 11 个罪人取证 + 665 条手写工作量远超单轮上下文；主动停在完整批次边界（未开 P9c-b2）。
 - 下一轮入口：`AGENT_HANDOFF §3.13`「下一批入口（P9c-b2 · 剩余 11 个罪人）」，每轮 2–3 个罪人 + 10–20 条手写。
+
+## 2026-10-21 第五轮（自动化续跑）
+
+- 开场基线：sweep-all 全绿（verifier 44/44）。工作区干净，无半成品。
+- 推进 2 批（各过门禁后提交）：
+  - **P9c-b2a** 良秀(38)+希斯克利夫(43) 取证 + 9 条手写 → `a31cec3`
+    · 覆盖 78→159/665；verify-passive-effects 11→36
+  - **P9c-b2b** 默尔索(36) 取证 + 4 条手写 → `adf3016`
+    · 覆盖 159→195/665；verify-passive-effects 36→49；台账 17 条（approved 6 / partial 11）
+- 收尾门禁：check 14/14 · eslint 0 · verifier 44/44 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39。
+- 关键教训（已写进 §3.13）：① `consume_status` 扣到 0 会把 potency 一起清零 →「消耗N层并按强度」必须先读后消耗；
+  ② 动态数值可用 `*_mode: status_potency|status_count` + `_per_stack/_multiplier/_max_limit`；
+  ③ `max_speed_up` 等状态在 STATUS_TYPES 但不在 LANDED 白名单 → 需先补 buff-keywords。
+- 停止原因：上下文余量不足，主动停在完整批次边界（未开 109 罗佳）。
+- 下一轮入口：§3.13「下一批入口（P9c-b2c · 剩余 8 个罪人）」，先 109 罗佳 → 111 奥提斯。
