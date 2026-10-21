@@ -388,6 +388,10 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 （单文件断言数：`verify-passive-effects` **182/182**，`verify-official-passives` 31/31。）
 
+**后续确认轮（无改动）**：2026-10-21 第九 / 第十轮、**2026-10-22 第十一轮** —— 每轮只跑一次 `sweep-all` 确认全绿，
+未改任何代码 / 数据文件。台账终态复核：`passive-effects.json` counts = `approved 22 / partial 54 / deferred 589`，
+**`needs-authoring` 恒为 0**。本表已无待做批次 ⇒ 本轮第四次输出完成标记并建议**暂停本自动化**。
+
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
 **键位**（`window.OFFICIAL_STORAGE_KEYS`）
