@@ -104,6 +104,50 @@ const nameById = new Map();
 [...namesAuto, ...namesManual].forEach((n) => nameById.set(String(n.officialId), n));
 const linkedIds = new Set(link.filter((l) => l.officialId !== null && l.officialId !== undefined).map((l) => String(l.officialId)));
 
+/* ---------- 技能中文名（2026-10-22） ----------
+ * 官方 static_data 的 personality-skill 表**没有名字字段**（922 条只有 11 条带 textID，且值是别人的技能 id），
+ * 名字唯一来源是灰机 Wiki 人格页的 {{技能链接}} 模板 → data/official/maps/skill-names.json。
+ * 对齐规则：official skills[] = skillSlots 升序 + defenseSkillIdList，长度与 names 必须一致；
+ * 逐条做类型交叉校验（斩击/突刺/打击 ↔ dmgType；守备 ↔ guard|evade；第 4 位若是攻击属性 ↔ counter）。
+ * **任何一条对不上就整条丢弃**，保持占位名，宁可不命名也不猜。
+ */
+const skillNamePath = path.join(OUT, 'maps', 'skill-names.json');
+const skillNames = (() => {
+  if (!fs.existsSync(skillNamePath)) return {};
+  try { return JSON.parse(fs.readFileSync(skillNamePath, 'utf8')).byPersonality || {}; }
+  catch (e) { console.warn('  [warn] skill-names.json 解析失败: ' + e.message); return {}; }
+})();
+const DMG_OF_WIKI = { '斩击': 'slash', '突刺': 'pierce', '打击': 'blunt' };
+const nameStats = { applied: 0, skipped: [], mismatch: [] };
+
+function applySkillNames(unit, officialId) {
+  const rec = skillNames[String(officialId)];
+  if (!rec) return;
+  const skills = unit.skills || [];
+  const names = rec.names || [];
+  const types = rec.types || [];
+  if (!names.length || names.length !== skills.length || types.length !== skills.length) {
+    nameStats.skipped.push(officialId + '(数量 ' + names.length + ' vs ' + skills.length + ')');
+    return;
+  }
+  for (let i = 0; i < skills.length; i++) {
+    const sk = skills[i];
+    const t = types[i];
+    const isDefSlot = i === skills.length - 1;
+    let ok;
+    if (t === '守备') ok = sk.type === 'guard' || sk.type === 'evade';
+    else if (isDefSlot) ok = sk.type === 'counter';   // 第4位写的是攻击属性 + 类型=攻击 ⇒ counter
+    else ok = DMG_OF_WIKI[t] === sk.dmgType;
+    if (!ok) {
+      nameStats.mismatch.push(officialId + '#' + (i + 1) + ' wiki=' + t + ' 实际=' + (sk.dmgType || sk.type));
+      return;
+    }
+  }
+  skills.forEach((sk, i) => { sk.name = names[i]; sk.nameSource = 'wiki'; });
+  unit.skillNamesSource = 'wiki';
+  nameStats.applied++;
+}
+
 /** 混乱阈值：P0 取证口径 —— sectionList 是最大 HP 的百分比 */
 function staggerOf(pers) {
   const pcts = (pers.breakSectionPct || []).filter((x) => Number(x) > 0);
@@ -228,6 +272,8 @@ function buildUnit(pers) {
   };
   // 官方原始恐慌类型数值（9999/9994 语义未取证 → 不写 panicType，只留痕迹供 P9 对照）
   if (pers.panicTypeRaw !== null) unit.officialPanicTypeRaw = pers.panicTypeRaw;
+  // 技能中文名（有 Wiki 取证才写，否则保持「技能 #id」占位）
+  applySkillNames(unit, pers.officialId);
   if (nm._unresolved) unit.officialNameUnresolved = true;
   return unit;
 }
@@ -268,6 +314,9 @@ console.log('=== build-units ===');
 console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length));
 console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B3=' + batchCount[3] + ' B4=' + batchCount[4] + ' 合计 ' + all.length);
 console.log('  非可玩（剧情形态，默认不在列表显示）: ' + storyKidIds.length + ' → ' + storyKidIds.join(','));
+console.log('  技能中文名（Wiki 取证）: ' + nameStats.applied + ' 个人格已命名'
+  + (nameStats.skipped.length ? ' / 数量不符跳过 ' + nameStats.skipped.length + ': ' + nameStats.skipped.slice(0, 3).join(',') : '')
+  + (nameStats.mismatch.length ? ' / 类型不符丢弃 ' + nameStats.mismatch.length + ': ' + nameStats.mismatch.slice(0, 3).join(',') : ''));
 console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' 个');
 console.log('  硬币 operatorType: ' + JSON.stringify(stats.coinsOp));
 console.log('  无 coinList 的技能: ' + stats.coinListMissing + ' / 技能表缺失: ' + stats.skillMissing);
@@ -302,6 +351,13 @@ const header = [
       ids: storyKidIds,
       judge: 'officialId>=400000 && rank===1 && associationList 含 X1P1C1_*（原始表旁证：appearance=*_KidAppearance / season 0）',
       note: '序章剧情小孩形态，非可玩人格；Wiki Data:Personalities 无该 id。仍保留在基线里（规模不变），编辑器默认不列。',
+    },
+    skillNames: {
+      applied: nameStats.applied,
+      source: 'data/official/maps/skill-names.json（灰机 Wiki 人格页 {{技能链接}} 模板）',
+      rule: '长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，第4位攻击属性↔counter）；任一条不符则整条丢弃',
+      skipped: nameStats.skipped.length,
+      mismatch: nameStats.mismatch.length,
     },
   }) + ';',
   '  window.OFFICIAL_UNIT_BASELINE = [',

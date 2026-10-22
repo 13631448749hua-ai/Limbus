@@ -165,7 +165,30 @@ console.log('\n=== ⑤ 技能壳 ===');
     JSON.stringify(kinds) === JSON.stringify({ attack: want.attack, guard: want.guard, counter: want.counter, evade: want.evade }),
     JSON.stringify(kinds) + ' vs ' + JSON.stringify(want));
   check('守备技能存在（GUARD 映射不能漏）', kinds.guard > 0, String(kinds.guard));
-  check('技能名用占位（无本地化文本，不猜）', BASE.every((u) => u.skills.every((s) => /^技能 #\d+$/.test(s.name))));
+  // 技能名只允许两个来源：① skill-names.json 里逐字相符的 Wiki 取证名；② 「技能 #id」占位。
+  // 任何第三种（凭空冒出的中文名，或与取证表不一致的名字）都算伪造，直接失败。
+  {
+    const SKILL_NAMES = JSON.parse(fs.readFileSync('data/official/maps/skill-names.json', 'utf8')).byPersonality || {};
+    const phantom = [];
+    let wikiNamed = 0, placeholder = 0;
+    BASE.forEach((u) => {
+      const rec = SKILL_NAMES[String(u.officialId)];
+      (u.skills || []).forEach((s, i) => {
+        if (rec && Array.isArray(rec.names) && rec.names[i] === s.name) { wikiNamed++; return; }
+        if (/^技能 #\d+$/.test(s.name)) { placeholder++; return; }
+        phantom.push(u.officialId + '#' + (i + 1) + '=' + s.name);
+      });
+    });
+    check('技能名只允许「Wiki 取证」或「技能 #id 占位」两种', phantom.length === 0,
+      phantom.length ? phantom.slice(0, 3).join(',') : ('Wiki ' + wikiNamed + ' 条 / 占位 ' + placeholder + ' 条'));
+    // 取证表里有 17 个人格，其中 5 个是预设锚定的（不进基线），所以只比「基线内命中数」
+    const inBase = BASE.filter((u) => SKILL_NAMES[String(u.officialId)]).length;
+    check('基线内被命名的人格数 = META.skillNames.applied',
+      (META.skillNames && META.skillNames.applied) === inBase,
+      (META.skillNames && META.skillNames.applied) + ' vs ' + inBase + '（取证表共 ' + Object.keys(SKILL_NAMES).length + ' 条，含 5 个预设）');
+    check('未被取证的人格仍是占位名（不能凭空命名）',
+      BASE.filter((u) => !SKILL_NAMES[String(u.officialId)]).every((u) => (u.skills || []).every((s) => /^技能 #\d+$/.test(s.name))));
+  }
 }
 
 console.log('\n=== ⑥ 修正值归属 ===');

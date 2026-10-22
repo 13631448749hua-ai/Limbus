@@ -1053,6 +1053,77 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 
 ---
 
+## 3.16 技能中文名取证（2026-10-22 · 用户："没有就上 wiki 找找"）
+
+### ① 先确认官方表里确实没有
+
+`data/official/tables/personality-skill.json`（922 条）全部字段：
+`_file/_index/id/skillType/skillTier/requireIDList/skillData/isHiddenForUI/textID/isSupportSkill/_raw`。
+**没有 name/desc。** 922 条里只有 **11 条**带 `textID`，且值（1030603、1041605…）是**别人的技能 id**，不是文本引用。
+游戏目录 `_internal/assets` 是模拟器本体（PySide6），不含本地化包。⇒ **名字只能来自 Wiki。**
+
+### ② Wiki 侧三条通道，只有第三条能用
+
+| 通道 | 结果 |
+|---|---|
+| `Data:Skill.tabx` | **只有 1 行示例数据**（1110401 奥提斯七协会六科·预测分析），2438 字节，不是全表 |
+| `Data:Personalityskills.json` 之类汇总表 | **不存在**（`Data:P` 段只有 `Personalitypassives.json`） |
+| **人格页 `{{技能链接}}` 模板** | ✅ 唯一来源，字段 `N技能-图标` / `N技能-名称` / `N技能-类型` |
+
+`Category:人格` 的 `categorymembers` 给出 **187 个页面**（标题形如「奥提斯LCB罪人」「浮士德黑兽-卯魁首」）。
+
+### ③ ★ 抓取通道的两个致命坑（别再踩）
+
+1. **API 返回 JSON 时 WebFetch 会"透传"，不会提炼**。`action=query&prop=revisions&rvprop=content&format=json`
+   不管 prompt 怎么写，都把原文（含 `\uXXXX`）整段吐回来 → 一次 5 页就 20KB，187 页根本扛不住。
+   `format=jsonfm` 同样不稳定（同 URL 两次，一次提炼、一次透传）。
+2. **普通页面 HTML（`/wiki/页面名`）能被正常提炼，但会"串行"**：让模型输出「名称(类型)」时，
+   默尔索第 1 技能原文是「 一，二」，它输出成「直拳猛击」（把第 2 个复制上去）；
+   奥提斯黑兽-卯的 3/4 技能顺序也被读反（守备技能在视觉上另起一块）。
+   **改成"逐字照抄每行技能名、不写类型"后 3/3 全对**（默尔索/堂吉诃德/鸿璐均与 wikitext 核对一致）。
+
+结论：**要准就别用提炼，直接取 wikitext 原文自己解析**；一次 4–5 页（`rvsection=0`）体积可控。
+
+### ④ 落盘与接线
+
+- 新表 `data/official/maps/skill-names.json`：`byPersonality[officialId] = { page, names[4], types[4] }`，
+  带 `channel` / `rule` / `note`（说清 5 号替换技能、7 号守护技能**不导入**）。
+- `tools/official/build-units.mjs` 新增 `applySkillNames()`：
+  - 对齐规则：`skills[] = skillSlots 升序 + defenseSkillIdList`，**长度必须等于 names 长度**；
+  - 逐条类型校验：斩击/突刺/打击 ↔ `dmgType`；第 4 位「守备」↔ `guard|evade`；第 4 位写攻击属性 ↔ `counter`；
+  - **任一条不符 → 整条丢弃**（保持占位名），并在 `META.skillNames.skipped/mismatch` 计数。
+- `META.skillNames = { applied, source, rule, skipped, mismatch }`，供验证器比对。
+- 新增 `tools/official/build-skill-name-queue.mjs` → `data/official/queue/skill-names-queue.json`：
+  候选标题 = `sinner + title` 去空格（实测 4 例全中），**171 待取证 / 17 已取证 / 13 无页面**。
+
+### ⑤ 本轮成果（覆盖率）
+
+| 项 | 数值 |
+|---|---|
+| 已取证人格 | **17**（12 个 LCB 初始 + 5 个预设对应人格） |
+| 已取证技能名 | **52 条**（每题 4 个） |
+| 基线内实际生效 | **12 个人格 / 48 条技能**（另 5 个是预设锚定，不进基线） |
+| 仍是占位 | **839 条 / 887**（94.6%） |
+| 待取证 | **171 个人格**（≈684 条） |
+
+`verify-official-units` 加 3 条断言（52/52）：技能名只允许「Wiki 取证」或「技能 #id 占位」两种、
+基线内命名数 = `META.skillNames.applied`、未取证人格必须仍是占位（**不能凭空命名**）。
+
+### ⑥ 门禁
+
+`node --check 14/14` · eslint `0 error / 74 warning` · verifier **45/45** · 矩阵 `7/7` ·
+`audit 0` · `actions 42/42` · `skills 39/39`。
+
+### ⑦ 下一批怎么接（写给下一个 agent）
+
+1. 读 `data/official/queue/skill-names-queue.json` 的 `pending`，按 4–5 个一组；
+2. 用 `action=query&prop=revisions&rvprop=content&rvsection=0&format=json&pageids=A|B|C|D|E`
+   一次取多页（原文会透传，正常），**自己从 `N技能-名称` / `N技能-类型` 解析**，不要让模型提炼；
+3. 追加进 `skill-names.json`，重跑 `build-units.mjs --through=4` + `verify-official-units` + `sweep-all`；
+4. 每轮 40–60 个人格为宜（≈4 轮收完），**不要为了"抓完"牺牲类型校验**。
+
+---
+
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 
 ### 4.1 通道可用性（2026-09-13 实测）
