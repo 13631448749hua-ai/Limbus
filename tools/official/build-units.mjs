@@ -182,7 +182,9 @@ function applySkillNames(unit, officialId) {
     if (t === '-') continue;   // Wiki 未标注类型（如 7 号守护技能）→ 不校验，但名字照取
     let ok;
     if (DEF_WIKI_TYPES.has(t)) ok = sk.type === 'guard' || sk.type === 'evade';
-    else if (sk.type === 'counter') ok = t === '攻击' || Boolean(DMG_OF_WIKI[t]);  // 反击：Wiki 标「攻击」或以攻击属性标注
+    // 反击：Wiki 有三种写法 —— ①类型栏直接写「反击」（2026-10-22 P9e-b9 实测 10615/11014/11111 等）；
+    // ②写共享字段「攻击」（守备块未单列类型）；③以攻击属性标注（斩击/突刺/打击）。
+    else if (sk.type === 'counter') ok = t === '攻击' || t === '反击' || Boolean(DMG_OF_WIKI[t]);
     else ok = DMG_OF_WIKI[t] === sk.dmgType;
     if (!ok) {
       nameStats.mismatch.push(officialId + '#' + skillSlotNumber(sk) + ' wiki=' + t
@@ -363,7 +365,7 @@ console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B
 console.log('  非可玩（剧情形态，默认不在列表显示）: ' + storyKidIds.length + ' → ' + storyKidIds.join(','));
 console.log('  技能中文名（Wiki 取证）: ' + nameStats.applied + ' 个人格已命名'
   + (nameStats.skipped.length ? ' / 数量不符跳过 ' + nameStats.skipped.length + ': ' + nameStats.skipped.slice(0, 3).join(',') : '')
-  + (nameStats.mismatch.length ? ' / 类型不符丢弃 ' + nameStats.mismatch.length + ': ' + nameStats.mismatch.slice(0, 3).join(',') : ''));
+  + (nameStats.mismatch.length ? ' / 类型不符丢弃 ' + nameStats.mismatch.length + ': ' + (process.argv.includes('--verbose-mismatch') ? nameStats.mismatch : nameStats.mismatch.slice(0, 3)).join(',') : ''));
 console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' 个');
 console.log('  硬币 operatorType: ' + JSON.stringify(stats.coinsOp));
 console.log('  无 coinList 的技能: ' + stats.coinListMissing + ' / 技能表缺失: ' + stats.skillMissing);
