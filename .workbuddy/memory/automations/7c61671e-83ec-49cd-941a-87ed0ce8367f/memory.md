@@ -161,3 +161,25 @@
 - 106 鸿璐面板裁决项仍挂起。
 - 环境提示补充：`rm` 走 safe-delete shim 本机失败（genie-trash 不可执行 + 缺 `uname`），删临时文件用
   `node -e "require('fs').unlinkSync(...)"`；`git status` 用 node `execSync` 读，避免 coreutils 缺失。
+
+## 2026-10-22 第十四轮（自动化续跑 · 确认轮，无改动）
+
+- 核对 §3.13：全部批次 ✅，`needs-authoring` = 0（total 665 / approved 22 / partial 54 / deferred 589 / withEffects 76），无待做批次。
+- 仅跑一次 `sweep-all`：check 14/14 · eslint 0 error/74 warning · verifier 44/44 · 矩阵 7/7（未结束 0 / 异常 0）·
+  audit 0 · actions 42/42 · skills 39/39。
+- 唯一改动：§3.13 确认轮记录 + 当日 memory，提交 `50fe3e7`。未改任何代码/数据。
+- **更正**：计划文件 `swift-aurora-einstein-6wFN3r9J.md` 实际仍在磁盘（15805 字节），前两轮"不在磁盘"是误判。
+- 第 7 次输出完成标记，强烈建议暂停本自动化。
+- 106 鸿璐面板裁决项仍挂起。
+- 环境提示：重定向到 `/tmp/x` 时 bash 落在 `%TEMP%`，node 却解析成 `E:\tmp` → 读回用 `process.env.TEMP`。
+
+## 2026-10-22 第十五轮（确认轮 + 协议冲突上报）
+
+- 门禁：check 14/14 · eslint 0 error/74 warning · verifier 44/44 · 矩阵 7/7 · audit 0 · actions 42/42 · skills 39/39；
+  台账 `needs-authoring` = 0（total 665 / approved 22 / partial 54 / deferred 589 / withEffects 76）。无待做批次。
+- **发现并上报一处制度性冲突**（新文档 `BLOCKERS_HANDOFF.md`，本轮首次纳入 git）：
+  `ERROR_LEDGER` R18 说「监工 §1 有 OPEN 就不得宣布完成」（N14 ①/④ + §五 3 项仍 OPEN，监工停更于 09-14），
+  与 §3.13「全批次 ✅ 即完成」互斥。已把三个裁决选项写进 §3.13，等用户拍板。
+- 本轮不再单独提交"确认轮"记录型提交（避免继续给空转供燃料），改动只有：BLOCKERS_HANDOFF 入库 + §3.13 一段 + memory。
+- 第 8 次输出完成标记；明确建议：要么停调度，要么先答协议裁决。
+- 新环境教训：bash 双引号内的 `node -e "…反引号…"` 会被命令替换吞正文 → Markdown 一律用 Edit/Write。
