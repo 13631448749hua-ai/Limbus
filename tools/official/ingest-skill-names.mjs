@@ -69,6 +69,7 @@ for (const f of files) {
     let types;
     let slotNumbers;
     let skillIds;
+    let positional = false;   // 无槽号证据 → 按页面位置对齐（HTML 通道）
     if (Object.keys(kv).length) {
       // 带字段名格式（防串行首选）。按 `*-名称` 动态收集，**不假定槽数、不假定前缀**：
       // 实测三类页都有：① 标准 1..4；② 多槽 1,2,3,5,4（10114/10211/10213）；
@@ -96,18 +97,28 @@ for (const f of files) {
         if (slotNumbers.some((n) => n === null)) slotNumbers = names.map((_, i) => i + 1);
       }
     } else {
-      // 提炼格式：title|名1/类型1|名2/类型2|名3/类型3|名4/类型4
+      // 提炼格式（HTML 页面通道，2026-10-22 支持 N 槽）：
+      //   title|名1/类型1|名2/类型2|…         ← 页面顺序；槽号由 build-units 按**位置**对齐
+      //   title|1:名1/类型1|5:名5/类型5|…     ← 页面带编号时用显式槽号
       // 名称里可能含 /，所以从最后一个 / 切；类型必须是已知值，否则整段判为名称。
       const KNOWN = new Set(['斩击', '突刺', '打击', '守备', '攻击', '闪避', '反击', '防御']);
-      const pairs = segs.slice(1).map((s) => {
+      const explicit = [];
+      const pairs = segs.slice(1).map((s0) => {
+        let s = s0.trim();
+        let slot = null;
+        const m = /^(\d+)\s*[:：]\s*([\s\S]+)$/.exec(s);
+        if (m) { slot = Number(m[1]); s = m[2].trim(); }
         const i = s.lastIndexOf('/');
+        explicit.push(slot);
         if (i > 0 && KNOWN.has(s.slice(i + 1).trim())) return [s.slice(0, i).trim(), s.slice(i + 1).trim()];
         return [s.trim(), null];
       });
-      names = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][0] : undefined));
-      types = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][1] : undefined));
-      slotNumbers = [1, 2, 3, 4];
-      skillIds = [null, null, null, null];
+      names = pairs.map((p) => p[0]);
+      types = pairs.map((p) => p[1]);
+      // 全部带编号才认槽号；否则记 order='page'（页面顺序 === 本地 skills[] 顺序，见 §3.16 ⑩）
+      slotNumbers = explicit.every((x) => Number.isFinite(x)) ? explicit : names.map((_, i) => i + 1);
+      skillIds = names.map(() => null);
+      if (!explicit.every((x) => Number.isFinite(x))) positional = true;
     }
     if (!names) { stats.badShape.push(title + ' 无可识别技能段'); return; }
     const missingKeys = [...names, ...types].filter((v) => !v || v === 'MISSING');
@@ -123,8 +134,9 @@ for (const f of files) {
     if (map.byPersonality[key]) { stats.dup++; return; }
     const rec = { page: title, names, types };
     // slotNumbers / skillIds 与 names 一一对应；只在不是 1..n 时才写，保持旧记录体积不变
-    if (slotNumbers.some((n, i) => n !== i + 1)) rec.slotNumbers = slotNumbers;
-    if (skillIds && skillIds.every((x) => Number.isFinite(x))) rec.skillIds = skillIds;
+    if (positional) rec.order = 'page';
+    else if (slotNumbers.some((n, i) => n !== i + 1)) rec.slotNumbers = slotNumbers;
+    if (!positional && skillIds && skillIds.every((x) => Number.isFinite(x))) rec.skillIds = skillIds;
     map.byPersonality[key] = rec;
     stats.applied++;
   });

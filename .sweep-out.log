@@ -1,0 +1,11 @@
+
+===== limbussimPro 一键自检 =====
+✅ node --check     15/15
+✅ eslint           error=0 warning=74
+✅ verifier         48/48 全绿
+✅ battle-run 0..6  7/7 未结束=0 异常=0
+✅ sweep-audit      0 问题
+✅ sweep-actions    42/42 生效
+✅ sweep-skills     完全留痕 39 / 部分 0 / 异常 0
+
+✅ 全部通过

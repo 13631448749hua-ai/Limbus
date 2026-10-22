@@ -142,6 +142,10 @@ function applySkillNames(unit, officialId) {
   const skills = unit.skills || [];
   const names = rec.names || [];
   const types = rec.types || [];
+  // ★ 位置对齐（2026-10-22 新增）：HTML 通道只能拿到「页面顺序」，拿不到槽号。
+  //   而 Wiki 页内顺序 === 本地 skills[] 顺序（skillSlots 升序 + defenseSkillIdList，见 §3.16 ⑩），
+  //   所以缺 slotNumbers/skillIds 时按位置一一对应；类型校验仍然兜底，错位会被整条丢弃。
+  const positional = !Array.isArray(rec.slotNumbers) && !Array.isArray(rec.skillIds);
   const nums = Array.isArray(rec.slotNumbers) && rec.slotNumbers.length
     ? rec.slotNumbers
     : names.map((_, i) => i + 1);
@@ -156,13 +160,15 @@ function applySkillNames(unit, officialId) {
   // 对齐优先级：① skillIds（Wiki 模板 `N技能-图标`，最硬）→ ② 槽号（officialSkillId % 100）
   const ids = Array.isArray(rec.skillIds) && rec.skillIds.length === names.length ? rec.skillIds : null;
   const pick = [];
-  for (const sk of skills) {
+  for (let si = 0; si < skills.length; si++) {
+    const sk = skills[si];
     let j = -1;
     if (ids) j = ids.findIndex((x) => Number(x) === Number(sk.officialSkillId));
-    if (j < 0) {
+    if (j < 0 && !positional) {
       const num = skillSlotNumber(sk);
       if (num !== null && idxByNum.has(String(num))) j = idxByNum.get(String(num));
     }
+    if (j < 0 && positional) j = si;
     if (j < 0) {
       nameStats.mismatch.push(officialId + ' 技能 ' + sk.officialSkillId + ' 在 Wiki 页找不到对应槽');
       return;
@@ -396,7 +402,7 @@ const header = [
     skillNames: {
       applied: nameStats.applied,
       source: 'data/official/maps/skill-names.json（灰机 Wiki 人格页 {{技能链接}} 模板）',
-      rule: '按槽号对齐（officialSkillId % 100 = 槽号，slotNumbers 缺省 [1..n]）；长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，反击按 Wiki 标注的攻击属性）；任一条不符则整条丢弃',
+      rule: '对齐优先级 ① skillIds（Wiki 模板 `N技能-图标`=官方 skillId）→ ② 槽号（officialSkillId % 100）→ ③ 位置（HTML 通道无槽号时，页面顺序 === 本地 skills[] 顺序）；长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，反击按 Wiki 标注的攻击属性）；任一条不符则整条丢弃',
       skipped: nameStats.skipped.length,
       mismatch: nameStats.mismatch.length,
     },
