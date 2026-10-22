@@ -93,6 +93,18 @@ function boot({ withList }) {
   check('D2 越界 idx 给出回列表提示', (els['editor-area'].innerHTML || '').includes('找不到该单位'));
 }
 
+// ── E: 直接打开（无 ?idx=）不瞎猜要编辑谁 ────────────
+{
+  const { sandbox, els } = boot({ withList: false });
+  sandbox.location.search = '';
+  let threw = null;
+  try { sandbox.initUnitEditorPage(); } catch (e) { threw = e.message; }
+  const html = els['editor-area'].innerHTML || '';
+  check('E1 无 ?idx= 不抛异常', threw === null, threw || '');
+  check('E2 无 ?idx= 提示先选人格而不是渲染某个单位', html.includes('请先从单位列表选择'), html.slice(0, 60));
+  check('E3 无 ?idx= 渲染的是提示而非编辑表单', !html.includes('基本信息'));
+}
+
 const passed = results.filter(Boolean).length;
 console.log('\n' + passed + '/' + results.length + (passed === results.length ? '  ✅ 全部通过' : '  ❌ 有失败'));
 process.exit(passed === results.length ? 0 : 1);

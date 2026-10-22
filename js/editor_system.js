@@ -358,7 +358,12 @@ window.initEditorPage = function() { renderUnitList(); }
 window.initUnitEditorPage = function() {
     const area = document.getElementById('editor-area');
     const m = /[?&]idx=(\d+)/.exec((window.location && window.location.search) || '');
-    const idx = m ? Number(m[1]) : -1;
+    if (!m) {
+        // 直接打开本页（没带 ?idx=）→ 不猜要编辑谁，给回列表的入口
+        if (area) area.innerHTML = '<div class="empty-hint">请先从单位列表选择要编辑的人格。<a href="editor.html">← 返回单位列表</a></div>';
+        return;
+    }
+    const idx = Number(m[1]);
     const u = window.unitDatabase[idx];
     if (!u) {
         if (area) area.innerHTML = '<div class="empty-hint">找不到该单位（可能已被删除或存档已重置）。<a href="editor.html">← 返回单位列表</a></div>';
