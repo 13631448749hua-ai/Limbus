@@ -120,30 +120,64 @@ const skillNames = (() => {
 const DMG_OF_WIKI = { '斩击': 'slash', '突刺': 'pierce', '打击': 'blunt' };
 const nameStats = { applied: 0, skipped: [], mismatch: [] };
 
+/* 对齐口径（2026-10-22 晚修正，替代"第 4 位即守备"的位置假设）：
+ *   本地 skills[] = skillSlots 按 skillId 升序 + defenseSkillIdList；
+ *   官方 skillId 的编码是 `<人格id>NN`，尾部两位 NN 就是**技能槽号**（也是 Wiki 模板的 `NN技能-名称` 序号）。
+ *   Wiki 页里 5 技能（替换技能）排在 4 技能（守备）之前，页内顺序恰好等于「1,2,3,5,4」——
+ *   而本地升序正好也是 1,2,3,5,4，所以**不要按位置对齐，按槽号对齐**。
+ *   slotNumbers[i] = names[i] 对应的槽号；缺省 [1..n]。映射不到槽号 / 槽号重复 → 整条丢弃。
+ */
+const DEF_WIKI_TYPES = new Set(['守备', '闪避', '防御']);
+
+function skillSlotNumber(sk) {
+  const id = Number(sk.officialSkillId);
+  if (!Number.isFinite(id)) return null;
+  const n = id % 100;
+  return n > 0 ? n : null;
+}
+
 function applySkillNames(unit, officialId) {
   const rec = skillNames[String(officialId)];
   if (!rec) return;
   const skills = unit.skills || [];
   const names = rec.names || [];
   const types = rec.types || [];
-  if (!names.length || names.length !== skills.length || types.length !== skills.length) {
-    nameStats.skipped.push(officialId + '(数量 ' + names.length + ' vs ' + skills.length + ')');
+  const nums = Array.isArray(rec.slotNumbers) && rec.slotNumbers.length
+    ? rec.slotNumbers
+    : names.map((_, i) => i + 1);
+  if (!names.length || nums.length !== names.length || types.length !== names.length
+      || names.length !== skills.length) {
+    nameStats.skipped.push(officialId + '(数量 ' + names.length + '/' + nums.length + '/' + types.length
+      + ' vs ' + skills.length + ')');
     return;
+  }
+  const idxByNum = new Map();
+  nums.forEach((n, i) => { if (!idxByNum.has(String(n))) idxByNum.set(String(n), i); });
+  const pick = [];
+  for (const sk of skills) {
+    const num = skillSlotNumber(sk);
+    if (num === null || !idxByNum.has(String(num))) {
+      nameStats.mismatch.push(officialId + ' 槽号 ' + num + ' 在 Wiki 页不存在');
+      return;
+    }
+    const j = idxByNum.get(String(num));
+    if (pick.includes(j)) { nameStats.mismatch.push(officialId + ' 槽号 ' + num + ' 重复'); return; }
+    pick.push(j);
   }
   for (let i = 0; i < skills.length; i++) {
     const sk = skills[i];
-    const t = types[i];
-    const isDefSlot = i === skills.length - 1;
+    const t = types[pick[i]];
     let ok;
-    if (t === '守备') ok = sk.type === 'guard' || sk.type === 'evade';
-    else if (isDefSlot) ok = sk.type === 'counter';   // 第4位写的是攻击属性 + 类型=攻击 ⇒ counter
+    if (DEF_WIKI_TYPES.has(t)) ok = sk.type === 'guard' || sk.type === 'evade';
+    else if (sk.type === 'counter') ok = t === '攻击' || Boolean(DMG_OF_WIKI[t]);  // 反击：Wiki 标「攻击」或以攻击属性标注
     else ok = DMG_OF_WIKI[t] === sk.dmgType;
     if (!ok) {
-      nameStats.mismatch.push(officialId + '#' + (i + 1) + ' wiki=' + t + ' 实际=' + (sk.dmgType || sk.type));
+      nameStats.mismatch.push(officialId + '#' + skillSlotNumber(sk) + ' wiki=' + t
+        + ' 实际=' + (sk.dmgType || sk.type));
       return;
     }
   }
-  skills.forEach((sk, i) => { sk.name = names[i]; sk.nameSource = 'wiki'; });
+  skills.forEach((sk, i) => { sk.name = names[pick[i]]; sk.nameSource = 'wiki'; });
   unit.skillNamesSource = 'wiki';
   nameStats.applied++;
 }
@@ -355,7 +389,7 @@ const header = [
     skillNames: {
       applied: nameStats.applied,
       source: 'data/official/maps/skill-names.json（灰机 Wiki 人格页 {{技能链接}} 模板）',
-      rule: '长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，第4位攻击属性↔counter）；任一条不符则整条丢弃',
+      rule: '按槽号对齐（officialSkillId % 100 = 槽号，slotNumbers 缺省 [1..n]）；长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，反击按 Wiki 标注的攻击属性）；任一条不符则整条丢弃',
       skipped: nameStats.skipped.length,
       mismatch: nameStats.mismatch.length,
     },

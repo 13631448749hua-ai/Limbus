@@ -24,5 +24,8 @@ data/official/.tmp/
 data/official/.tmp-*/
 data/official/diff/
 
+# 抓取原文临时区（正式证据落 wiki-cache/skill-names/*.psv）
+.dsh-battle-test/tmp/
+
 # 临时门禁日志（不提交）
 .dsh-battle-test/.*.txt

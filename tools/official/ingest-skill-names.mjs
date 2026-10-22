@@ -13,7 +13,8 @@
  *
  * 行为：
  *   - 按标题（去空格，忽略全/半角差异）从 queue 的 pending 里查 officialId；
- *   - 只接受 4 个名称 + 4 个类型齐全的页，任何 MISSING 一律跳过并登记；
+ *   - 只接受「名称数 = 类型数 = 槽号数」且无 MISSING 的页；支持 1,2,3,5,4 这类多槽页
+ *     （守备块用共享字段 `|类型=守备`，恰好一段缺类型时自动回填）；任何 MISSING 一律跳过并登记；
  *   - 合并进 data/official/maps/skill-names.json 的 byPersonality，已有 id 不覆盖（防重复抓）；
  *   - 打印 applied / skipped / unmatched，以及每条的来源文件行号，便于回查。
  */
@@ -38,6 +39,16 @@ const map = JSON.parse(fs.readFileSync(MAP, 'utf8'));
 const queue = JSON.parse(fs.readFileSync(QUEUE, 'utf8'));
 const byTitle = new Map();
 [...queue.pending, ...queue.skipped].forEach((it) => byTitle.set(norm(it.page), it.officialId));
+// 已取证过的 id 不在 pending 里 —— 「多槽页补录」时必须能重新对上标题，
+// 所以再用 names.auto 反推一次页面标题（规则与 build-skill-name-queue.mjs 完全一致）。
+const NAMES_AUTO = path.join(ROOT, 'data', 'official', 'maps', 'names.auto.json');
+if (fs.existsSync(NAMES_AUTO)) {
+  for (const n of JSON.parse(fs.readFileSync(NAMES_AUTO, 'utf8')).names || []) {
+    if (!n.sinner || !n.title) continue;
+    const page = (String(n.sinner) + String(n.title)).replace(/\s+/g, '').replace(/(LCE)(E\.G\.O)/g, '$1 $2');
+    if (!byTitle.has(norm(page))) byTitle.set(norm(page), n.officialId);
+  }
+}
 
 const stats = { parsed: 0, applied: 0, dup: 0, missing: [], unmatched: [], badShape: [] };
 
@@ -56,10 +67,20 @@ for (const f of files) {
     }
     let names;
     let types;
+    let slotNumbers;
     if (Object.keys(kv).length) {
-      // 带字段名的格式（防串行首选）
-      names = ['1技能-名称', '2技能-名称', '3技能-名称', '4技能-名称'].map((k) => kv[k]);
-      types = ['1技能-类型', '2技能-类型', '3技能-类型', '类型'].map((k) => kv[k]);
+      // 带字段名格式（防串行首选）。**动态**收集 `N技能-名称`，不再假定恰好 4 槽：
+      // 实测 10114 李箱黑兽-午魁首 的页内顺序是 1,2,3,5(替换技能),4(守备)，共 5 槽。
+      const numKeys = Object.keys(kv).filter((k) => /^\d+技能-名称$/.test(k));
+      if (numKeys.length) {
+        slotNumbers = numKeys.map((k) => Number(k.replace(/[^0-9]/g, '')));
+        names = numKeys.map((k) => kv[k]);
+        types = numKeys.map((k) => kv[k.replace('名称', '类型')]);
+        // 守备技能在 Wiki 模板里写的是共享字段 `|类型=守备`（没有 `N技能-类型`）：
+        // 只允许"恰好一段缺类型"时回填，多段缺就判缺字段，不猜。
+        const lack = types.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+        if (lack.length === 1 && kv['类型']) types[lack[0]] = kv['类型'];
+      }
     } else {
       // 提炼格式：title|名1/类型1|名2/类型2|名3/类型3|名4/类型4
       // 名称里可能含 /，所以从最后一个 / 切；类型必须是已知值，否则整段判为名称。
@@ -71,15 +92,24 @@ for (const f of files) {
       });
       names = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][0] : undefined));
       types = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][1] : undefined));
+      slotNumbers = [1, 2, 3, 4];
     }
+    if (!names) { stats.badShape.push(title + ' 无可识别技能段'); return; }
     const missingKeys = [...names, ...types].filter((v) => !v || v === 'MISSING');
     if (missingKeys.length) { stats.missing.push(title + '（缺 ' + missingKeys.length + '）'); return; }
+    if (names.length !== slotNumbers.length || names.length !== types.length) {
+      stats.badShape.push(title + ' 数量 ' + names.length + '/' + types.length + '/' + slotNumbers.length);
+      return;
+    }
     const id = byTitle.get(norm(title));
     if (!id) { stats.unmatched.push(title); return; }
     stats.parsed++;
     const key = String(id);
     if (map.byPersonality[key]) { stats.dup++; return; }
-    map.byPersonality[key] = { page: title, names, types };
+    const rec = { page: title, names, types };
+    // 槽号与 names 一一对应；只在不是 1..n 时才写，保持旧记录体积不变
+    if (slotNumbers.some((n, i) => n !== i + 1)) rec.slotNumbers = slotNumbers;
+    map.byPersonality[key] = rec;
     stats.applied++;
   });
 }

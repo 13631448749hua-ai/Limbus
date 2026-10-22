@@ -36,7 +36,11 @@ const doneSet = new Set(done.map(String));
 const pageOf = (id) => {
   const nm = nameById.get(String(id));
   if (!nm || !nm.sinner || !nm.title) return null;      // 没有中文名 → 没有页面，不猜
-  return (String(nm.sinner) + String(nm.title)).replace(/\s+/g, '');
+  // 标题归一化：Wiki 真名是「李箱LCE E.G.O::提灯」（LCE 后有空格）。
+  // 全量去空格会拼成「LCEE.G.O::提灯」→ API 直接返回 missing，这里把那个空格补回来。
+  return (String(nm.sinner) + String(nm.title))
+    .replace(/\s+/g, '')
+    .replace(/(LCE)(E\.G\.O)/g, '$1 $2');
 };
 
 const pending = [];
