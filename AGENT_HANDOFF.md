@@ -388,13 +388,16 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 （单文件断言数：`verify-passive-effects` **182/182**，`verify-official-passives` 31/31。）
 
-**后续确认轮（无改动）**：2026-10-21 第九 / 第十轮、**2026-10-22 第十一 / 第十二 / 第十三轮** —— 每轮只跑一次 `sweep-all` 确认全绿，
+**后续确认轮（无改动）**：2026-10-21 第九 / 第十轮、**2026-10-22 第十一 / 第十二 / 第十三 / 第十四轮** —— 每轮只跑一次 `sweep-all` 确认全绿，
 未改任何代码 / 数据文件。台账终态复核：`passive-effects.json` counts = `total 665 / approved 22 / partial 54 /
-deferred 589 / withEffects 76`，**`needs-authoring` 恒为 0**。本表已无待做批次 ⇒ 已第 **6** 次输出完成标记并建议
+deferred 589 / withEffects 76`，**`needs-authoring` 恒为 0**。本表已无待做批次 ⇒ 已第 **7** 次输出完成标记并建议
 **暂停本自动化**（每 2 小时空跑只剩确认价值）。
 第十三轮补充：`sweep-all` = check 14/14 · eslint 0 error/74 warning · verifier 44/44 · 矩阵 7/7（未结束 0 / 异常 0）·
 audit 0 · actions 42/42 · skills 39/39。唯一待用户裁决项未变：106 鸿璐面板 `mismatch:true`
 （项目 74/2.5/0/4-7 vs 官方 82/2.82/2/3-7）。
+第十四轮（2026-10-22）：同上全绿，台账逐条扫描 `needs-authoring` = 0。**并更正一条旧记录**：计划文件
+`swift-aurora-einstein-6wFN3r9J.md` 实际**仍在磁盘**（15805 字节，2026-10-18 21:34），前两轮"已不在磁盘"是误判；
+本表仍是唯一进度依据。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
