@@ -391,6 +391,7 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9f** | 输入控件规范（用户复查："文本框只填数字/名字，其它必须下拉"） | ✅ 完成（`verify-input-norms` **15/15**，verifier 47→**48**；详见 §3.16 ⑫） |
 | **P9e-b4** | 长尾续 · **HTML 提炼通道** + 位置对齐；堂吉诃德 8 / 良秀 9 / 默尔索 7 共 24 人格 | ✅ 完成（`4a0d454`，命名 42→**66**，`skill-names.json` 72 人格/307 条，verify-official-units **56/56**） |
 | **P9e-b5** | 长尾续 · 默尔索 Cinq西部3科 + 鸿璐黑云会若众 | ✅ 完成（命名 66→**68**，315 条；详见 §3.16 ⑬） |
+| **P9e-b6** | 长尾续 · 默尔索六协会南部6科 + 鸿璐 W公司/吊钩/Dieci | ✅ 完成（`b9f2`… 命名 68→**72**，`skill-names.json` 78 人格 / 331 条） |
 
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 **门禁现状（P9e-a 后 · 2026-10-22 22:xx）**：verifier 已随会话外提交增至 **46/46**（+`verify-unit-editor-page`、+`verify-dynamic-value-modes`），
