@@ -178,22 +178,30 @@ console.log('\n=== ⑤ 技能壳 ===');
     const slotsOf = (rec) => (Array.isArray(rec.slotNumbers) && rec.slotNumbers.length
       ? rec.slotNumbers
       : (rec.names || []).map((_, i) => i + 1));
-    // 对齐优先级必须与 build-units 一致：① skillIds（Wiki `*-图标`）→ ② 槽号。
-    // 10216 的页内顺序是 1,强化1,2,3,5,4,强化4，按下标比会把「联合」当成 2 技能。
-    const nameFor = (rec, sk) => {
-      if (Array.isArray(rec.skillIds) && rec.skillIds.length === (rec.names || []).length) {
+    // 对齐优先级必须与 build-units 完全一致（否则会出现"生成器错、验证器还绿"的最坏情况）：
+    // ① skillIds（Wiki `*-图标`）→ ② slotNumbers（仅当记录里真有）→ ③ 位置（HTML 通道无槽号，
+    //   页面顺序 === 本地 skills[] 顺序）。
+    // 10216 的页内顺序是 1,强化1,2,3,5,4,强化4，按下标比会把「联合」当成 2 技能；
+    // 11009 / 11215 走 HTML 通道、页面末位是守备，与本地末位一致 ⇒ 只能按位置比。
+    const nameFor = (rec, sk, unit) => {
+      const names = rec.names || [];
+      if (Array.isArray(rec.skillIds) && rec.skillIds.length === names.length) {
         const j = rec.skillIds.findIndex((x) => Number(x) === Number(sk.officialSkillId));
-        if (j >= 0) return rec.names[j];
+        if (j >= 0) return names[j];
       }
-      const j = slotsOf(rec).indexOf(slotOf(sk));
-      return j >= 0 ? rec.names[j] : null;
+      if (Array.isArray(rec.slotNumbers) && rec.slotNumbers.length) {
+        const j = rec.slotNumbers.indexOf(slotOf(sk));
+        return j >= 0 ? names[j] : null;
+      }
+      const i = (unit.skills || []).indexOf(sk);
+      return i >= 0 && i < names.length ? names[i] : null;
     };
     const phantom = [];
     let wikiNamed = 0, placeholder = 0;
     BASE.forEach((u) => {
       const rec = SKILL_NAMES[String(u.officialId)];
       (u.skills || []).forEach((s, i) => {
-        if (rec && Array.isArray(rec.names) && nameFor(rec, s) === s.name) { wikiNamed++; return; }
+        if (rec && Array.isArray(rec.names) && nameFor(rec, s, u) === s.name) { wikiNamed++; return; }
         if (/^技能 #\d+$/.test(s.name)) { placeholder++; return; }
         phantom.push(u.officialId + '#' + (i + 1) + '=' + s.name);
       });
@@ -201,16 +209,26 @@ console.log('\n=== ⑤ 技能壳 ===');
     check('技能名只允许「Wiki 取证」或「技能 #id 占位」两种', phantom.length === 0,
       phantom.length ? phantom.slice(0, 3).join(',') : ('Wiki ' + wikiNamed + ' 条 / 占位 ' + placeholder + ' 条'));
     // 取证表里有 17 个人格，其中 5 个是预设锚定的（不进基线），所以只比「基线内命中数」。
-    // 基线内命中 ≠ 全部生效：多技能槽人格长度对不上会被跳过，类型不符会被整条丢弃。
-    // 因此恒等式是 inBase = applied + skipped + mismatch。
+    // 基线内命中 ≠ 全部生效：多技能槽人格长度对不上会被跳过，类型不符会被整条丢弃，
+    // 「Wiki 页记录数少于本地槽数」则只命名对得上的槽（partial，其余仍是占位）。
+    // 因此恒等式是 inBase = applied + partial + skipped + mismatch。
     const inBase = BASE.filter((u) => SKILL_NAMES[String(u.officialId)]).length;
     const sn = META.skillNames || {};
-    check('基线内取证人格 = 已命名 + 长度跳过 + 类型丢弃',
-      inBase === (sn.applied || 0) + (sn.skipped || 0) + (sn.mismatch || 0),
-      inBase + ' vs ' + (sn.applied || 0) + '+' + (sn.skipped || 0) + '+' + (sn.mismatch || 0)
+    check('基线内取证人格 = 已命名 + 部分命名 + 长度跳过 + 类型丢弃',
+      inBase === (sn.applied || 0) + (sn.partial || 0) + (sn.skipped || 0) + (sn.mismatch || 0),
+      inBase + ' vs ' + (sn.applied || 0) + '+' + (sn.partial || 0) + '+' + (sn.skipped || 0) + '+' + (sn.mismatch || 0)
         + '（取证表共 ' + Object.keys(SKILL_NAMES).length + ' 条，含 5 个预设）');
     check('未被取证的人格仍是占位名（不能凭空命名）',
       BASE.filter((u) => !SKILL_NAMES[String(u.officialId)]).every((u) => (u.skills || []).every((s) => /^技能 #\d+$/.test(s.name))));
+    // 部分命名（Wiki 页只记录了 n−1 个技能）必须"两头都有证据"：既有 Wiki 名、又留着占位。
+    // 用「混合状态人格数」独立重算，防止把"整体失败"记成 partial 蒙混过关。
+    const mixedPers = BASE.filter((u) => {
+      const sk = u.skills || [];
+      const w = sk.filter((s) => s.nameSource === 'wiki').length;
+      return w > 0 && w < sk.length;
+    }).length;
+    check('部分命名人格数 = 混合状态人格数（既有 Wiki 名又留占位）',
+      mixedPers === (sn.partial || 0), mixedPers + ' vs ' + (sn.partial || 0));
     // ⑥ 多槽槽号自洽：slotNumbers 必须与 names 等长、槽号为正整数且唯一。
     const badSlots = Object.entries(SKILL_NAMES).filter(([, rec]) => {
       const nums = slotsOf(rec);

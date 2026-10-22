@@ -118,7 +118,7 @@ const skillNames = (() => {
   catch (e) { console.warn('  [warn] skill-names.json 解析失败: ' + e.message); return {}; }
 })();
 const DMG_OF_WIKI = { '斩击': 'slash', '突刺': 'pierce', '打击': 'blunt' };
-const nameStats = { applied: 0, skipped: [], mismatch: [] };
+const nameStats = { applied: 0, partial: [], skipped: [], mismatch: [] };
 
 /* 对齐口径（2026-10-22 晚修正，替代"第 4 位即守备"的位置假设）：
  *   本地 skills[] = skillSlots 按 skillId 升序 + defenseSkillIdList；
@@ -145,12 +145,28 @@ function applySkillNames(unit, officialId) {
   // ★ 位置对齐（2026-10-22 新增）：HTML 通道只能拿到「页面顺序」，拿不到槽号。
   //   而 Wiki 页内顺序 === 本地 skills[] 顺序（skillSlots 升序 + defenseSkillIdList，见 §3.16 ⑩），
   //   所以缺 slotNumbers/skillIds 时按位置一一对应；类型校验仍然兜底，错位会被整条丢弃。
-  const positional = !Array.isArray(rec.slotNumbers) && !Array.isArray(rec.skillIds);
+  let positional = !Array.isArray(rec.slotNumbers) && !Array.isArray(rec.skillIds);
   const nums = Array.isArray(rec.slotNumbers) && rec.slotNumbers.length
     ? rec.slotNumbers
     : names.map((_, i) => i + 1);
+  // ★ 部分命名（2026-10-23 P9e-b11）：Wiki 页有时只记录 n−1 个技能
+  //   （实测 10712 希斯克利夫黑云会若众：页面只有 1~4，官方表另有 1071205 第 5 槽）。
+  //   缺原文的那个槽**保持「技能 #id」占位**，只命名有原文的槽 —— 不猜、不补位。
+  //   仅在 skillIds（Wiki `N技能-图标`）齐全时允许：图标是唯一可靠的 join 键，
+  //   缺槽时"位置对齐"必然错位。全量命名的计数口径（applied）不变。
+  const earlyIds = Array.isArray(rec.skillIds) && rec.skillIds.length === names.length ? rec.skillIds : null;
+  // 槽号兜底也允许 partial，但只在「Wiki 只记录了 1..n 这个前缀」时启用：
+  // 10306 堂吉诃德中指幼妹的 `*-图标` 是模板名（非数字 id），页面只有 1~4，官方表有第 5 槽。
+  // 前缀语义最保守（等于"Wiki 页写到第 4 个就停了"），不会像错位页那样把名字安错槽。
+  const explicitNums = Array.isArray(rec.slotNumbers) && rec.slotNumbers.length === names.length;
+  const prefixByNum = !earlyIds && !explicitNums && nums.every((n, i) => n === i + 1);
+  const shortByWiki = (Boolean(earlyIds) || prefixByNum)
+    && names.length > 0 && names.length < skills.length;
+  // 前缀 partial 必须按「槽号」对齐，不能按位置：本地可能是 1,2,3,5,4（守备在末位），
+  // 页面却是 1..4 的顺序，位置法会把守备名安到第 5 槽的攻击技能上。
+  if (prefixByNum && shortByWiki) positional = false;
   if (!names.length || nums.length !== names.length || types.length !== names.length
-      || names.length !== skills.length) {
+      || (names.length !== skills.length && !shortByWiki)) {
     nameStats.skipped.push(officialId + '(数量 ' + names.length + '/' + nums.length + '/' + types.length
       + ' vs ' + skills.length + ')');
     return;
@@ -158,7 +174,7 @@ function applySkillNames(unit, officialId) {
   const idxByNum = new Map();
   nums.forEach((n, i) => { if (!idxByNum.has(String(n))) idxByNum.set(String(n), i); });
   // 对齐优先级：① skillIds（Wiki 模板 `N技能-图标`，最硬）→ ② 槽号（officialSkillId % 100）
-  const ids = Array.isArray(rec.skillIds) && rec.skillIds.length === names.length ? rec.skillIds : null;
+  const ids = earlyIds;
   const pick = [];
   for (let si = 0; si < skills.length; si++) {
     const sk = skills[si];
@@ -169,6 +185,7 @@ function applySkillNames(unit, officialId) {
       if (num !== null && idxByNum.has(String(num))) j = idxByNum.get(String(num));
     }
     if (j < 0 && positional) j = si;
+    if (j < 0 && shortByWiki) { pick.push(-1); continue; }   // Wiki 无该槽原文 → 占位
     if (j < 0) {
       nameStats.mismatch.push(officialId + ' 技能 ' + sk.officialSkillId + ' 在 Wiki 页找不到对应槽');
       return;
@@ -178,6 +195,7 @@ function applySkillNames(unit, officialId) {
   }
   for (let i = 0; i < skills.length; i++) {
     const sk = skills[i];
+    if (pick[i] < 0) continue;                  // 未命名的槽不参与类型校验
     const t = types[pick[i]];
     if (t === '-') continue;   // Wiki 未标注类型（如 7 号守护技能）→ 不校验，但名字照取
     let ok;
@@ -192,9 +210,20 @@ function applySkillNames(unit, officialId) {
       return;
     }
   }
-  skills.forEach((sk, i) => { sk.name = names[pick[i]]; sk.nameSource = 'wiki'; });
+  let named = 0;
+  skills.forEach((sk, i) => {
+    if (pick[i] < 0) return;                    // 保持「技能 #id」占位
+    sk.name = names[pick[i]];
+    sk.nameSource = 'wiki';
+    named++;
+  });
+  if (!named) {
+    nameStats.skipped.push(officialId + '(Wiki 名字一个都没对上本地槽)');
+    return;
+  }
   unit.skillNamesSource = 'wiki';
-  nameStats.applied++;
+  if (named === skills.length) nameStats.applied++;
+  else nameStats.partial.push(officialId + '(' + named + '/' + skills.length + ')');
 }
 
 /** 混乱阈值：P0 取证口径 —— sectionList 是最大 HP 的百分比 */
@@ -364,6 +393,7 @@ console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length));
 console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B3=' + batchCount[3] + ' B4=' + batchCount[4] + ' 合计 ' + all.length);
 console.log('  非可玩（剧情形态，默认不在列表显示）: ' + storyKidIds.length + ' → ' + storyKidIds.join(','));
 console.log('  技能中文名（Wiki 取证）: ' + nameStats.applied + ' 个人格已命名'
+  + (nameStats.partial.length ? ' / 部分命名 ' + nameStats.partial.length + ': ' + nameStats.partial.slice(0, 4).join(',') : '')
   + (nameStats.skipped.length ? ' / 数量不符跳过 ' + nameStats.skipped.length + ': ' + nameStats.skipped.slice(0, 3).join(',') : '')
   + (nameStats.mismatch.length ? ' / 类型不符丢弃 ' + nameStats.mismatch.length + ': ' + (process.argv.includes('--verbose-mismatch') ? nameStats.mismatch : nameStats.mismatch.slice(0, 3)).join(',') : ''));
 console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' 个');
@@ -403,8 +433,9 @@ const header = [
     },
     skillNames: {
       applied: nameStats.applied,
+      partial: nameStats.partial.length,
       source: 'data/official/maps/skill-names.json（灰机 Wiki 人格页 {{技能链接}} 模板）',
-      rule: '对齐优先级 ① skillIds（Wiki 模板 `N技能-图标`=官方 skillId）→ ② 槽号（officialSkillId % 100）→ ③ 位置（HTML 通道无槽号时，页面顺序 === 本地 skills[] 顺序）；长度必须等于技能数；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，反击按 Wiki 标注的攻击属性）；任一条不符则整条丢弃',
+      rule: '对齐优先级 ① skillIds（Wiki 模板 `N技能-图标`=官方 skillId）→ ② 槽号（officialSkillId % 100）→ ③ 位置（HTML 通道无槽号时，页面顺序 === 本地 skills[] 顺序）；长度必须等于技能数，唯一例外是「Wiki 页记录数少于本地槽数且带 skillIds」→ 只命名对得上的槽、其余保持占位（partial）；逐条类型校验（斩击/突刺/打击↔dmgType，守备↔guard|evade，反击按 Wiki 标注的攻击属性）；任一条不符则整条丢弃',
       skipped: nameStats.skipped.length,
       mismatch: nameStats.mismatch.length,
     },
