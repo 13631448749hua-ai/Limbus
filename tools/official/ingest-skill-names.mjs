@@ -68,18 +68,32 @@ for (const f of files) {
     let names;
     let types;
     let slotNumbers;
+    let skillIds;
     if (Object.keys(kv).length) {
-      // 带字段名格式（防串行首选）。**动态**收集 `N技能-名称`，不再假定恰好 4 槽：
-      // 实测 10114 李箱黑兽-午魁首 的页内顺序是 1,2,3,5(替换技能),4(守备)，共 5 槽。
-      const numKeys = Object.keys(kv).filter((k) => /^\d+技能-名称$/.test(k));
-      if (numKeys.length) {
-        slotNumbers = numKeys.map((k) => Number(k.replace(/[^0-9]/g, '')));
-        names = numKeys.map((k) => kv[k]);
-        types = numKeys.map((k) => kv[k.replace('名称', '类型')]);
-        // 守备技能在 Wiki 模板里写的是共享字段 `|类型=守备`（没有 `N技能-类型`）：
-        // 只允许"恰好一段缺类型"时回填，多段缺就判缺字段，不猜。
-        const lack = types.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
-        if (lack.length === 1 && kv['类型']) types[lack[0]] = kv['类型'];
+      // 带字段名格式（防串行首选）。按 `*-名称` 动态收集，**不假定槽数、不假定前缀**：
+      // 实测三类页都有：① 标准 1..4；② 多槽 1,2,3,5,4（10114/10211/10213）；
+      // ③ 带「强化」段（10216 的 `强化1技能-名称=联合`、`强化4技能攻击-名称=正午的解体`）。
+      const nameKeys = Object.keys(kv).filter((k) => /-名称$/.test(k));
+      if (nameKeys.length) {
+        names = nameKeys.map((k) => kv[k]);
+        types = nameKeys.map((k) => kv[k.replace(/-名称$/, '-类型')]);
+        // ★ 最硬的 join 键：模板里的 `*-图标` 就是官方 skillId（实测 10213 的「7技能」图标=1021306，
+        //   即 Wiki 序号 ≠ 槽号；10216 的强化段更是靠图标 id 才能对上）。
+        skillIds = nameKeys.map((k) => {
+          const v = kv[k.replace(/-名称$/, '-图标')];
+          const n = Number(String(v || '').replace(/[^0-9]/g, ''));
+          return Number.isFinite(n) && n > 0 ? n : null;
+        });
+        slotNumbers = nameKeys.map((k) => {
+          const m = /^(\d+)技能-名称$/.exec(k);
+          return m ? Number(m[1]) : null;
+        });
+        // 守备 / 反击技能在 Wiki 模板里写的是共享字段 `|类型=守备`：只回填**第一段**缺类型的；
+        // 仍缺的（如 7 号守护技能）记做 '-'＝**Wiki 未标注**，导入时跳过该槽类型校验（名字照取，不猜）。
+        const lack = types.map((v, i) => (v ? null : i)).filter((i) => i !== null);
+        if (lack.length && kv['类型']) { types[lack[0]] = kv['类型']; lack.shift(); }
+        lack.forEach((i) => { types[i] = '-'; });
+        if (slotNumbers.some((n) => n === null)) slotNumbers = names.map((_, i) => i + 1);
       }
     } else {
       // 提炼格式：title|名1/类型1|名2/类型2|名3/类型3|名4/类型4
@@ -93,6 +107,7 @@ for (const f of files) {
       names = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][0] : undefined));
       types = [0, 1, 2, 3].map((i) => (pairs[i] ? pairs[i][1] : undefined));
       slotNumbers = [1, 2, 3, 4];
+      skillIds = [null, null, null, null];
     }
     if (!names) { stats.badShape.push(title + ' 无可识别技能段'); return; }
     const missingKeys = [...names, ...types].filter((v) => !v || v === 'MISSING');
@@ -107,8 +122,9 @@ for (const f of files) {
     const key = String(id);
     if (map.byPersonality[key]) { stats.dup++; return; }
     const rec = { page: title, names, types };
-    // 槽号与 names 一一对应；只在不是 1..n 时才写，保持旧记录体积不变
+    // slotNumbers / skillIds 与 names 一一对应；只在不是 1..n 时才写，保持旧记录体积不变
     if (slotNumbers.some((n, i) => n !== i + 1)) rec.slotNumbers = slotNumbers;
+    if (skillIds && skillIds.every((x) => Number.isFinite(x))) rec.skillIds = skillIds;
     map.byPersonality[key] = rec;
     stats.applied++;
   });

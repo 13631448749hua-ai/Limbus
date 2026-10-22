@@ -2,7 +2,7 @@
  "schema": "skill-names-queue/1",
  "generatedBy": "tools/official/build-skill-name-queue.mjs",
  "note": "技能名取证队列。page 为**候选** Wiki 页面标题（sinner+title 去空格），抓取前需用 Category:人格 核对。",
- "fetched": 46,
+ "fetched": 45,
  "fetchedIds": [
   "10101",
   "10102",
@@ -31,7 +31,6 @@
   "10212",
   "10213",
   "10214",
-  "10215",
   "10216",
   "10301",
   "10302",
@@ -51,7 +50,7 @@
   "11112",
   "11201"
  ],
- "pendingCount": 142,
+ "pendingCount": 143,
  "pending": [
   {
    "officialId": 10111,
@@ -70,6 +69,12 @@
    "page": "李箱LCE E.G.O::次元撕裂者",
    "sinner": "李箱",
    "title": "LCE E.G.O:: 次元撕裂者"
+  },
+  {
+   "officialId": 10215,
+   "page": "浮士德蜘蛛巢环指子辈",
+   "sinner": "浮士德",
+   "title": "蜘蛛巢 环指子辈"
   },
   {
    "officialId": 10305,

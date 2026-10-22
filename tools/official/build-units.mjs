@@ -153,20 +153,27 @@ function applySkillNames(unit, officialId) {
   }
   const idxByNum = new Map();
   nums.forEach((n, i) => { if (!idxByNum.has(String(n))) idxByNum.set(String(n), i); });
+  // 对齐优先级：① skillIds（Wiki 模板 `N技能-图标`，最硬）→ ② 槽号（officialSkillId % 100）
+  const ids = Array.isArray(rec.skillIds) && rec.skillIds.length === names.length ? rec.skillIds : null;
   const pick = [];
   for (const sk of skills) {
-    const num = skillSlotNumber(sk);
-    if (num === null || !idxByNum.has(String(num))) {
-      nameStats.mismatch.push(officialId + ' 槽号 ' + num + ' 在 Wiki 页不存在');
+    let j = -1;
+    if (ids) j = ids.findIndex((x) => Number(x) === Number(sk.officialSkillId));
+    if (j < 0) {
+      const num = skillSlotNumber(sk);
+      if (num !== null && idxByNum.has(String(num))) j = idxByNum.get(String(num));
+    }
+    if (j < 0) {
+      nameStats.mismatch.push(officialId + ' 技能 ' + sk.officialSkillId + ' 在 Wiki 页找不到对应槽');
       return;
     }
-    const j = idxByNum.get(String(num));
-    if (pick.includes(j)) { nameStats.mismatch.push(officialId + ' 槽号 ' + num + ' 重复'); return; }
+    if (pick.includes(j)) { nameStats.mismatch.push(officialId + ' 槽 ' + sk.officialSkillId + ' 重复'); return; }
     pick.push(j);
   }
   for (let i = 0; i < skills.length; i++) {
     const sk = skills[i];
     const t = types[pick[i]];
+    if (t === '-') continue;   // Wiki 未标注类型（如 7 号守护技能）→ 不校验，但名字照取
     let ok;
     if (DEF_WIKI_TYPES.has(t)) ok = sk.type === 'guard' || sk.type === 'evade';
     else if (sk.type === 'counter') ok = t === '攻击' || Boolean(DMG_OF_WIKI[t]);  // 反击：Wiki 标「攻击」或以攻击属性标注

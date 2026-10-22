@@ -178,15 +178,22 @@ console.log('\n=== ⑤ 技能壳 ===');
     const slotsOf = (rec) => (Array.isArray(rec.slotNumbers) && rec.slotNumbers.length
       ? rec.slotNumbers
       : (rec.names || []).map((_, i) => i + 1));
+    // 对齐优先级必须与 build-units 一致：① skillIds（Wiki `*-图标`）→ ② 槽号。
+    // 10216 的页内顺序是 1,强化1,2,3,5,4,强化4，按下标比会把「联合」当成 2 技能。
+    const nameFor = (rec, sk) => {
+      if (Array.isArray(rec.skillIds) && rec.skillIds.length === (rec.names || []).length) {
+        const j = rec.skillIds.findIndex((x) => Number(x) === Number(sk.officialSkillId));
+        if (j >= 0) return rec.names[j];
+      }
+      const j = slotsOf(rec).indexOf(slotOf(sk));
+      return j >= 0 ? rec.names[j] : null;
+    };
     const phantom = [];
     let wikiNamed = 0, placeholder = 0;
     BASE.forEach((u) => {
       const rec = SKILL_NAMES[String(u.officialId)];
       (u.skills || []).forEach((s, i) => {
-        if (rec && Array.isArray(rec.names)) {
-          const j = slotsOf(rec).indexOf(slotOf(s));
-          if (j >= 0 && rec.names[j] === s.name) { wikiNamed++; return; }
-        }
+        if (rec && Array.isArray(rec.names) && nameFor(rec, s) === s.name) { wikiNamed++; return; }
         if (/^技能 #\d+$/.test(s.name)) { placeholder++; return; }
         phantom.push(u.officialId + '#' + (i + 1) + '=' + s.name);
       });
@@ -213,6 +220,15 @@ console.log('\n=== ⑤ 技能壳 ===');
     }).map(([k]) => k);
     check('slotNumbers 与 names 等长 · 槽号 1-9 且不重复', badSlots.length === 0,
       badSlots.length ? badSlots.slice(0, 5).join(',') : ('多槽记录 ' + Object.values(SKILL_NAMES).filter((r) => r.slotNumbers).length + ' 条'));
+    // ⑥b skillIds（Wiki `*-图标`）若存在，必须与 names 等长、正整数且唯一 —— 它是首选 join 键。
+    const badIds = Object.entries(SKILL_NAMES).filter(([, rec]) => {
+      if (!rec.skillIds) return false;
+      if (rec.skillIds.length !== (rec.names || []).length) return true;
+      if (new Set(rec.skillIds).size !== rec.skillIds.length) return true;
+      return rec.skillIds.some((n) => !Number.isInteger(n) || n < 100);
+    }).map(([k]) => k);
+    check('skillIds 与 names 等长 · 唯一 · 形如官方 skillId', badIds.length === 0,
+      badIds.length ? badIds.slice(0, 5).join(',') : ('带 skillIds 记录 ' + Object.values(SKILL_NAMES).filter((r) => r.skillIds).length + ' 条'));
 
     // ⑦ 端到端：10114 李箱黑兽-午魁首 是首个多槽用例 —— 替换技能「黑风马蹄月斩」必须落在槽 5，
     //    守备「突击前，须准备周全。」必须落在槽 4；且顺序不能按数组下标错位。
@@ -227,6 +243,18 @@ console.log('\n=== ⑤ 技能壳 ===');
         [4, 5].map((n) => n + '=' + (bySlot[n] ? bySlot[n].name : '缺失')).join(' | '));
     } else {
       check('10114 多槽按槽号命名（5=黑风马蹄月斩 / 4=守备）', false, '基线内找不到 10114');
+    }
+
+    // ⑧ 10216 是「强化」段样板：`强化1技能-图标=1021605`（联合）、`强化4技能攻击-图标=1021607`（正午的解体）。
+    //    Wiki 页内顺序是 1,强化1,2,3,5,4,强化4，只有按图标 id 才对得上；按下标会全错位。
+    const u16 = BASE.find((u) => u.officialId === 10216);
+    if (u16) {
+      const nm = (id) => (u16.skills.find((s) => Number(s.officialSkillId) === id) || {}).name;
+      check('10216 强化段按图标 id 命名（1021605=联合 / 1021607=正午的解体）',
+        nm(1021605) === '联合' && nm(1021607) === '正午的解体' && nm(1021601) === '黎明闪光',
+        ['1021601', '1021605', '1021607'].map((id) => id + '=' + nm(Number(id))).join(' | '));
+    } else {
+      check('10216 强化段按图标 id 命名（1021605=联合 / 1021607=正午的解体）', false, '基线内找不到 10216');
     }
   }
 }
