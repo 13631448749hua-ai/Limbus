@@ -389,6 +389,8 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9e-b2** | 长尾续 · 10215 浮士德 蜘蛛巢环指子辈（**9 槽**） | ✅ 完成（2026-10-22 晚，命名 39→**40**，verify-official-units 仍 **56/56**） |
 | **P9e-b3** | 长尾续 · 10111 李箱 LCE E.G.O::提灯（4 槽）/ 10116 次元撕裂者（5 槽 1,2,3,5,4） | ✅ 完成（命名 40→**42**，`skill-names.json` 48 人格 / 205 条） |
 | **P9f** | 输入控件规范（用户复查："文本框只填数字/名字，其它必须下拉"） | ✅ 完成（`verify-input-norms` **15/15**，verifier 47→**48**；详见 §3.16 ⑫） |
+| **P9e-b4** | 长尾续 · **HTML 提炼通道** + 位置对齐；堂吉诃德 8 / 良秀 9 / 默尔索 7 共 24 人格 | ✅ 完成（`4a0d454`，命名 42→**66**，`skill-names.json` 72 人格/307 条，verify-official-units **56/56**） |
+| **P9e-b5** | 长尾续 · 默尔索 Cinq西部3科 + 鸿璐黑云会若众 | ✅ 完成（命名 66→**68**，315 条；详见 §3.16 ⑬） |
 
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 **门禁现状（P9e-a 后 · 2026-10-22 22:xx）**：verifier 已随会话外提交增至 **46/46**（+`verify-unit-editor-page`、+`verify-dynamic-value-modes`），
@@ -1378,7 +1380,6 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
    —— 这才是"状态录入"的真正收益点。
 
 ### ⑫ 输入控件规范（2026-10-22 用户复查："文本框里只能填数字（触发是名字），其它必须下拉"）
-
 **规范落地口径**：`<input>` 只允许三种身份 —— ①数值（`type="number"`）、②开关/文件（checkbox/file）、
 ③名字（带 `list=` 的 datalist，可从候选里挑也可手打新名字）。**其余参数一律 `<select>`**。
 
@@ -1416,6 +1417,48 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 
 **门禁**：`node --check 15/15` · eslint `0 error / 74 warning` · verifier **48/48** ·
 矩阵 `7/7`（未结束 0 / 异常 0）· `audit 0` · `actions 42/42` · `skills 39/39`。
+
+### ⑬ 技能名第三条通道：HTML 页面提炼 + 位置对齐（2026-10-22 第二十四轮）
+
+**为什么换通道**：`action=parse&prop=wikitext` 的内容**无论 prompt 怎么写都会原样透传**（实测 10115 单页 6KB、
+10306 4KB），140 个待办人格按 4KB 算就是 ~560KB，扛不住。改抓**普通页面 HTML**（`/wiki/页面名`），
+WebFetch 会先转 markdown 再按 prompt 提炼，单页输出只要 **4–9 行、≈40 token**，便宜两个数量级。
+
+**通道分工（本轮的硬规则）**：
+
+| 页型 | 通道 | 理由 |
+|---|---|---|
+| **4 槽页**（99 个待办的绝大多数） | HTML 提炼 | 页面顺序就是 1,2,3,4，守备/闪避/反击在末位，类型序列能逐位校验 |
+| **>4 槽页**（38 个） | wikitext + `N技能-图标` | 页内顺序不是 1..n，且末尾常有两段「强化」/多枚反击，位置法会错位 |
+
+**HTML 通道的两个坑（务必按此写法）**：
+
+1. **必须写「只读第一个技能等级档位」**。不写这句时，模型会把 1/2/3/4 阶四档全部读进来，
+   输出 14 行重复（10305 实测：延续进攻/飞刺/防守闪避 循环 3 遍 + 向您致敬！）。
+2. **末位技能经常漏读**（约一半的 4 槽页只回 3 行：10502/10514/10515/10603/10604 全中）。
+   守备块在视觉上自成一块，模型读到攻击块就收工。补读提示要写「该人格共 4 个技能，第 4 个常为守备/闪避/反击」；
+   若补读把「类型」读成**罪孽属性**（10508 出现 色欲/暴怒/暴食、10509 出现 攻击×4），**整条作废改走 wikitext**，
+   不要拿两次读的结果拼一条（10509 是唯一例外：名称与类型来自同一次首读、补读只补了一个漏掉的名字）。
+
+**对齐规则改造（工具层，运行时零改动）**：
+
+- `ingest-skill-names.mjs` 的提炼分支原来**硬编码 4 槽**（`[0,1,2,3]`），5 槽页第 5 个名字被静默丢掉；
+  已改成**动态收集 N 段**，并支持 `title|1:名/类型|5:名/类型` 这种显式槽号；无槽号时不写 `slotNumbers`、
+  改记 `order:'page'`。
+- `build-units.mjs::applySkillNames` 新增**位置对齐**分支：无 `skillIds`、无 `slotNumbers` 时
+  `skills[i] ← names[i]`（依据：Wiki 页内顺序 === 本地 `skills[]` = skillSlots 升序 + defenseSkillIdList）。
+  类型校验、整条丢弃、`META.skillNames.rule` 文案同步更新。
+
+**本轮覆盖率**：`skill-names.json` 48 → **74 人格 / 315 条**；基线内已命名 42 → **68**；
+4 槽待办 **78**、多槽待办 **38**。`verify-official-units` **56/56**（`inBase = applied + skipped + mismatch` 仍成立）。
+
+**下一批（P9e-b6）怎么接**：
+1. `node tools/official/probe-skill-slots.mjs --slots=4 --limit=6` —— 新提交的排班器，直接给出待办 id、页面 URL、
+   **本地槽位类型序列**与建议通道（`--id=10502` 查单个）。取证时**先核对类型序列再写 psv**，
+   守备/闪避/反击一律排到末位；
+2. 6 个一组抓 HTML → 写 psv（`.dsh-battle-test/tmp/skill-raw/*.txt`）→ `ingest` → `build-units --through=4`
+   → `verify-official-units` → `sweep-all`；
+3. 本轮已确认「HTML 只回 3 行」的 10502 / 10505 / 10514 / 10515 / 10603 / 10604 直接走 wikitext，别再重试 HTML。
 
 ---
 
