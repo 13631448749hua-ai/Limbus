@@ -94,7 +94,7 @@ staggerThresholds = sectionList.map(p => Math.round(maxHp * p / 100)).sort((a,b)
 | 技能壳（威力/硬币/容量/类型） | **100%**（922 技能） |
 | 硬币效果 | 约 55–65%（591 个 scriptName，前 4 个占 67.9%） |
 | 被动效果 | **0%** |
-| 技能名 / 被动名 | 技能名 **12/196 人格（48 条）已 Wiki 取证**，余 171 人格在 `data/official/queue/skill-names-queue.json`（见 AGENT_HANDOFF §3.16）；被动名仍 0% |
+| 技能名 / 被动名 | 技能名 **35/196 人格（140 条 / 887）已 Wiki 取证**，另 11 个人格取证但未生效（5 个多技能槽待对齐 + 1 个 Wiki 与官方表类型互相矛盾）；余 142 人格在 `data/official/queue/skill-names-queue.json`（见 AGENT_HANDOFF §3.16）；被动名仍 0% |
 
 ---
 

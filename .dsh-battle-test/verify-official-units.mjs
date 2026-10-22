@@ -181,11 +181,15 @@ console.log('\n=== ⑤ 技能壳 ===');
     });
     check('技能名只允许「Wiki 取证」或「技能 #id 占位」两种', phantom.length === 0,
       phantom.length ? phantom.slice(0, 3).join(',') : ('Wiki ' + wikiNamed + ' 条 / 占位 ' + placeholder + ' 条'));
-    // 取证表里有 17 个人格，其中 5 个是预设锚定的（不进基线），所以只比「基线内命中数」
+    // 取证表里有 17 个人格，其中 5 个是预设锚定的（不进基线），所以只比「基线内命中数」。
+    // 基线内命中 ≠ 全部生效：多技能槽人格（本地顺序 1,2,3,5,4[,6]）长度对不上会被跳过，
+    // 类型不符会被整条丢弃。因此恒等式是 inBase = applied + skipped + mismatch。
     const inBase = BASE.filter((u) => SKILL_NAMES[String(u.officialId)]).length;
-    check('基线内被命名的人格数 = META.skillNames.applied',
-      (META.skillNames && META.skillNames.applied) === inBase,
-      (META.skillNames && META.skillNames.applied) + ' vs ' + inBase + '（取证表共 ' + Object.keys(SKILL_NAMES).length + ' 条，含 5 个预设）');
+    const sn = META.skillNames || {};
+    check('基线内取证人格 = 已命名 + 长度跳过 + 类型丢弃',
+      inBase === (sn.applied || 0) + (sn.skipped || 0) + (sn.mismatch || 0),
+      inBase + ' vs ' + (sn.applied || 0) + '+' + (sn.skipped || 0) + '+' + (sn.mismatch || 0)
+        + '（取证表共 ' + Object.keys(SKILL_NAMES).length + ' 条，含 5 个预设）');
     check('未被取证的人格仍是占位名（不能凭空命名）',
       BASE.filter((u) => !SKILL_NAMES[String(u.officialId)]).every((u) => (u.skills || []).every((s) => /^技能 #\d+$/.test(s.name))));
   }
