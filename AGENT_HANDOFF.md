@@ -391,7 +391,13 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9f** | 输入控件规范（用户复查："文本框只填数字/名字，其它必须下拉"） | ✅ 完成（`verify-input-norms` **15/15**，verifier 47→**48**；详见 §3.16 ⑫） |
 | **P9e-b4** | 长尾续 · **HTML 提炼通道** + 位置对齐；堂吉诃德 8 / 良秀 9 / 默尔索 7 共 24 人格 | ✅ 完成（`4a0d454`，命名 42→**66**，`skill-names.json` 72 人格/307 条，verify-official-units **56/56**） |
 | **P9e-b5** | 长尾续 · 默尔索 Cinq西部3科 + 鸿璐黑云会若众 | ✅ 完成（命名 66→**68**，315 条；详见 §3.16 ⑬） |
-| **P9e-b6** | 长尾续 · 默尔索六协会南部6科 + 鸿璐 W公司/吊钩/Dieci | ✅ 完成（`b9f2`… 命名 68→**72**，`skill-names.json` 78 人格 / 331 条） |
+| **P9e-b6** | 长尾续 · 默尔索六协会南部6科 + 鸿璐 W公司/吊钩/Dieci | ✅ 完成（`4aea2a2`，命名 68→**72**，`skill-names.json` 78 人格 / 331 条） |
+
+**门禁现状（2026-10-22 第二十四轮 P9e-b4/b5/b6 后）**：`node --check 15/15` · eslint `0 error / 74 warning` ·
+verifier **48/48** · 矩阵 `7/7`（未结束 0 / 异常 0）· `audit 0` · `actions 42/42` · `skills 39/39`；
+`verify-official-units` **56/56**（`inBase = applied + skipped + mismatch` 恒等成立）。
+技能名覆盖率：`skill-names.json` **78 人格 / 331 条**，基线内已命名 **72/196**（36.7%），
+待取证 **127**（4 槽 76 / 5 槽 16 / 6 槽 10 / 7 槽 5 / 8 槽 6 / 11 槽 1 / 本地无槽 13）。
 
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 **门禁现状（P9e-a 后 · 2026-10-22 22:xx）**：verifier 已随会话外提交增至 **46/46**（+`verify-unit-editor-page`、+`verify-dynamic-value-modes`），
