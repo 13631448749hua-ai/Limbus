@@ -96,10 +96,12 @@
   const STAT_LABEL = {
     speed_diff: '速度差', speed: '速度值', hp: '体力', hp_percent: '体力百分比',
     sp: '理智值', offense: '攻击等级', defense: '防御等级',
+    level: '等级', level_diff: '等级差(自身-目标)', level_gap: '等级差(目标-自身)',
   };
   const SOURCE_LABEL = {
     speed_diff: '速度差', speed: '速度值', hp: '体力', hp_percent: '体力百分比', sp: '理智值',
     offense: '攻击等级', defense: '防御等级',
+    level: '等级', level_diff: '等级差(自身-目标)', level_gap: '等级差(目标-自身)',
     self_status_count: '自身状态层数', self_status_potency: '自身状态强度',
     target_status_count: '目标状态层数', target_status_potency: '目标状态强度',
     coin_index: '硬币序号', remaining_coins: '剩余硬币数', skill_coins: '技能硬币总数',
@@ -121,6 +123,7 @@
     if (m === 'status_count_diff') return sm(p.value_status_id) + '与' + sm(p.value_status_id_b) + '的层数差';
     if (m === 'skill_consumed') return sm(p.value_status_id) + '的本次消耗量';
     if (m === 'stat_diff') return STAT_LABEL[p.value_stat] || p.value_stat || '属性差';
+    if (m === 'clash_count') return '拼点次数';
     if (STAT_LABEL[m]) return STAT_LABEL[m];
     if (SOURCE_LABEL[m]) return SOURCE_LABEL[m];
     return null;
@@ -154,8 +157,16 @@
     if (!src) return { head: String(P(p, 'value', d)), tail: '' };
     const per = (p.value_per_stack !== undefined && p.value_per_stack !== '') ? Number(p.value_per_stack) : 1;
     const mult = (p.value_multiplier !== undefined && p.value_multiplier !== '') ? Number(p.value_multiplier) : 1;
-    const unit = /count|consumed|remaining_coins|coin_index|skill_coins/.test(mode) ? '层' : (mode === 'stat_diff' ? '点' : '级');
-    return { head: String(mult), tail: '（' + src + '每' + per + unit + '+' + mult + cap + '）' };
+    const unit = mode === 'clash_count' ? '次'
+      : (mode === 'stat_diff'
+          ? (/^level/.test(p.value_stat || '') ? '级' : '点')
+          : (/count|consumed|remaining_coins|coin_index|skill_coins/.test(mode) ? '层' : '级'));
+    // ★ 2026-10-22: 基础值（offset）。有它时 head 显示基础值，tail 里注明每单位增量，
+    //   例：「10 点（基础10，等级差(目标-自身)每1级+10）」= 10 + max(0, 目标等级-自身等级)×10
+    const off = (p.value_offset !== undefined && p.value_offset !== '' && Number(p.value_offset) !== 0)
+      ? Number(p.value_offset) : null;
+    const offStr = off !== null ? ('基础' + off + '，') : '';
+    return { head: off !== null ? String(off) : String(mult), tail: '（' + offStr + src + '每' + per + unit + '+' + mult + cap + '）' };
   }
   const withValue = (prefix, p, d, suffix) => {
     const v = valuePhrase(p, d);

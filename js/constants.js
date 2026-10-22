@@ -896,27 +896,37 @@ primary:'potency',
 // 约定: per_stack = "每N点折算" (除数), multiplier = "倍率"(默认1, 可0.5/2), max_limit = 上限
 const VALUE_MODES = {
     "fixed": { name: "固定数值", params: ["base"] },
-    "stat_diff": { name: "属性差值 (自身-目标)", params: ["stat", "per_stack", "multiplier", "max_limit"] },
-    "status_potency": { name: "状态强度 (单项)", params: ["target", "status_id", "per_stack", "multiplier", "max_limit"] },
-    "status_count": { name: "状态层数 (单项)", params: ["target", "status_id", "per_stack", "multiplier", "max_limit"] },
-    "status_sum": { name: "强度求和 (自身+目标)", params: ["status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
-    "status_count_sum": { name: "层数求和 (自身+目标)", params: ["status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
-    "status_diff": { name: "强度差 (自身-目标)", params: ["status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
-    "status_count_diff": { name: "层数差 (自身-目标)", params: ["status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
+    // ★ 2026-10-22: 所有「按量换算」模式加 offset（基础值）。
+    //   语义 = offset + floor(量 ÷ per_stack) × multiplier，再取上限。
+    //   这样 "10 + max(0, target.level - self.level) × 10" 能配成
+    //   [等级差(目标-自身)] + 基础10 + 每1级×10，不必再写表达式。
+    "stat_diff": { name: "属性差值 (自身-目标)", params: ["offset", "stat", "per_stack", "multiplier", "max_limit"] },
+    "status_potency": { name: "状态强度 (单项)", params: ["offset", "target", "status_id", "per_stack", "multiplier", "max_limit"] },
+    "status_count": { name: "状态层数 (单项)", params: ["offset", "target", "status_id", "per_stack", "multiplier", "max_limit"] },
+    "status_sum": { name: "强度求和 (自身+目标)", params: ["offset", "status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
+    "status_count_sum": { name: "层数求和 (自身+目标)", params: ["offset", "status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
+    "status_diff": { name: "强度差 (自身-目标)", params: ["offset", "status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
+    "status_count_diff": { name: "层数差 (自身-目标)", params: ["offset", "status_id", "status_id_b", "per_stack", "multiplier", "max_limit"] },
     "damage_percent": { name: "造成伤害比例(%)", params: ["percent", "max_limit"] },
     "res_percent": { name: "当前体力/理智比例", params: ["target", "stat", "factor"] },
     "coin_toss": { name: "硬币正反面", params: ["factor"] },
-    "consumed_amount": { name: "上次消耗量", params: ["per_stack", "multiplier", "max_limit"] },
-    "consumed_total": { name: "本次累计消耗量", params: ["per_stack", "multiplier", "max_limit"] },
-    "remaining_coins": { name: "剩余硬币数", params: ["per_stack", "multiplier", "max_limit"] },
-    "coin_index": { name: "当前硬币序号(0起)", params: ["per_stack", "multiplier", "max_limit"] },
-    "skill_coins": { name: "技能总硬币数", params: ["per_stack", "multiplier", "max_limit"] },
-    "skill_consumed": { name: "该技能累计消耗的指定状态层数", params: ["status_id", "per_stack", "multiplier", "max_limit"] },
+    "consumed_amount": { name: "上次消耗量", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    "consumed_total": { name: "本次累计消耗量", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    "remaining_coins": { name: "剩余硬币数", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    "coin_index": { name: "当前硬币序号(0起)", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    // ★ 2026-10-22: 拼点次数（从第 2 次起算，即 max(0, n-1)）。
+    //   Wiki 的「基础值10，从第二次拼点起每次增加10%」= 基础10 + (n-1)×0.5 之类，
+    //   以前只能写表达式，现在配 [基础10 + 拼点次数×2] 即可。
+    "clash_count": { name: "拼点次数(从第2次起)", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    "skill_coins": { name: "技能总硬币数", params: ["offset", "per_stack", "multiplier", "max_limit"] },
+    "skill_consumed": { name: "该技能累计消耗的指定状态层数", params: ["offset", "status_id", "per_stack", "multiplier", "max_limit"] },
     "multiply": { name: "乘法值 (A×B÷因子)", params: ["source_a", "stat_a", "status_id_a", "source_b", "stat_b", "status_id_b", "factor", "max_limit"] },
     "expression": { name: "表达式 (self/target/status 可引用)", params: ["formula"] }
 };
 
 // ★★★ 修复：添加了 hp_percent 选项 ★★★
+// ★ 2026-10-22: 补 level / level_diff / level_gap（此前等级差只能写表达式）；
+//   offense/defense 之前在下拉里能选、但 calculateDynamicValue 里没实现 → 恒为 0，已同步修好。
 const STAT_OPTIONS = {
     "speed": "速度",
     "speed_diff": "速度差(自身-目标)",
@@ -924,7 +934,10 @@ const STAT_OPTIONS = {
     "hp_percent": "体力(%)", 
     "sp": "理智",
     "offense": "攻击等级",
-    "defense": "防御等级"
+    "defense": "防御等级",
+    "level": "等级",
+    "level_diff": "等级差(自身-目标)",
+    "level_gap": "等级差(目标-自身)"
 };
 
 // === 动作定义 ===

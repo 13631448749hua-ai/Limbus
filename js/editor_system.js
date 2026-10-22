@@ -1463,6 +1463,12 @@ function renderEffectParams(eff, cIdx, eIdx) {
                     const fullKey = `${key}_${pKey}`;
                     const val = params[fullKey];
                     if (pKey === 'base') block += `<input class="iu2-w-56px" type="number" placeholder="数值" value="${val||0}" onchange="${updateFnName}, '${fullKey}', this.value)">`;
+                    // ★ 2026-10-22: 基础值 —— 换算结果在它之上累加（可为负）。
+                    //   配「等级差(目标-自身) + 基础10 + 每1级×10」就等于 10 + max(0, 目标等级-自身等级)×10。
+                    else if (pKey === 'offset') block += `<input class="iu2-w-52px" type="number" placeholder="基础" value="${val !== undefined && val !== '' ? val : 0}" onchange="${updateFnName}, '${fullKey}', this.value)" title="基础值：换算结果在它之上累加，可为负">`;
+                    // ★ 2026-10-22: 表达式框此前**根本没有渲染分支** —— 下拉能选到"表达式"，却没有地方填公式。
+                    //   保留它作兜底，但提示优先用上面的下拉组合。
+                    else if (pKey === 'formula') block += `<input class="iu2-w-118px--fs-07rem" type="text" placeholder="兜底用：如 min(20, floor(self.sp/2))" value="${String(val === undefined ? '' : val).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" onchange="${updateFnName}, '${fullKey}', this.value)" title="能用下拉组合出来就别写公式">`;
                     else if (pKey === 'target') block += `<select class="iu2-w-48px" onchange="${updateFnName}, '${fullKey}', this.value)"><option value="self" ${val==='self'?'selected':''}>自身</option><option value="target" ${val==='target'?'selected':''}>目标</option></select>`;
                     else if (pKey === 'stat') block += `<select class="iu2-w-72px" onchange="${updateFnName}, '${fullKey}', this.value)">${Object.entries(STAT_OPTIONS).map(([k,v]) => `<option value="${k}" ${val===k?'selected':''}>${v}</option>`).join('')}</select>`;
                     else if (pKey === 'status_id') block += `<span class="iu2-fs-062rem--c-888">自身</span><select class="iu2-w-74px" onchange="${updateFnName}, '${fullKey}', this.value)">${getAllStatusOptions().map(s => `<option value="${s.id}" ${val===s.id?'selected':''}>${s.name}</option>`).join('')}</select>`;

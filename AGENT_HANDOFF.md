@@ -1165,6 +1165,48 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 **验证器修正**：`verify-official-units` 原断言「基线内命名数 === META.applied」在出现"长度跳过/类型丢弃"后必然失败，
 已改成恒等式 **`inBase === applied + skipped + mismatch`**（41 = 35 + 5 + 1），仍是 52/52。
 
+### ⑨ 数值参数全面控件化（2026-10-22 晚 · 用户："本来只应该填数字+下拉框的却要改成这种形式"）
+
+**痛点**：`10 + max(0, target.level - self.level) * 10` 这类「基础值 + 每级增量」，编辑器里只能靠
+`value_mode: 'expression'` 手写公式。操作者配一个效果要记语法，很难受。
+
+**根因有三条，全部修掉**：
+
+1. **换算模式缺「基础值」**。`calculateDynamicValue` 的 `scale()` 原来是
+   `floor(raw/per_stack) × multiplier`，没有加数项，所以「10 + …」只能写公式。
+   → `VALUE_MODES` 的 13 个换算模式全部增加 `offset` 参数（`value_offset`），
+   `scale()` 改为 **`offset + floor(raw/per_stack) × multiplier`**，再取上限。
+   旧数据没有 `value_offset` 字段 → 0，**行为完全不变**。
+2. **下拉里没有「等级」**。`STAT_OPTIONS` 只有 speed/hp/sp/攻防等级。
+   → 补 `level`（等级）、`level_diff`（等级差 自身-目标）、`level_gap`（等级差 **目标-自身**，负值取 0）。
+   现在 `10 + max(0, 目标等级-自身等级)×10` = [等级差(目标-自身)] + 基础10 + 每1级×10。
+3. **`offense` / `defense` 是死选项**。下拉里早就有，但 `getStat()` 从没实现 → 永远返回 0。
+   → 已接 `unit.offenseLevel` / `unit.defenseLevel`。
+
+**顺带补的两个洞**：
+
+- `clash_count` 模式（「拼点次数，从第 2 次起」= `max(0, n-1)`）。
+  原 `10 + (context.clash_count - 1) * 2` 与 `5 + (context.clash_count - 1) * 0.5` 都能下拉化了。
+- **表达式框此前根本没有渲染分支**：下拉能选到「表达式」，界面上却没地方填公式。
+  已在 `renderEffectParams` 补 `formula` 输入框（兜底用，placeholder 写明"能用下拉组合出来就别写公式"）。
+
+**已迁移的内置效果（3 条，逐值等价）**：
+
+| 位置 | 原表达式 | 现配置 |
+|---|---|---|
+| on_clash_win / heal_sp | `10 + (context.clash_count - 1) * 2` | `clash_count` + offset10 ×2 |
+| on_ally_death / lose_sp | `10 + max(0, target.level - self.level) * 10` | `stat_diff:level_gap` + offset10 ×10 |
+| 罗佳·泪锋之剑 on_clash_lose | `5 + (context.clash_count - 1) * 0.5` | `clash_count` + offset5 ×0.5 |
+
+**边界**：`context.clash_count` 缺失时，旧公式会算出 8 / 4.5（负数增量），新配置取 `max(0, n-1)` 退回基础值 10 / 5。
+实际触发点 `clash_count` 必 ≥1，不会走到；新行为更合理（不产生负增量）。
+
+**验证器**：新增 `.dsh-battle-test/verify-dynamic-value-modes.mjs`（15/15），覆盖
+等级差双向、offset 不影响旧数据、攻防等级生效、上限夹在基础值之后、拼点次数与旧公式逐值比对、模式表完整性。
+
+**剩余**：`core_logic.js` 还有 **28 处** `expression`。多数是真实组合公式（`min(floor(self.status.x.count/5),10)`、
+跨状态求和等），继续迁的前提是先补对应模式；**不要为了好看硬拆**，每一处都要有等价性用例。
+
 ---
 
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）

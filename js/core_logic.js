@@ -1224,8 +1224,9 @@ window.seedSpBaseRules = function(unit) {
     const rules = [
         // 「拼点胜利后根据拼点次数按比例增加（增加量：基础值为10，从第二次拼点起，每次拼点增加20%）」
         //   → 每次+20%×基础10 = +2/次 → 表达式与原引擎硬编码 10+(n-1)*2 完全一致, 行为不变。
+        //   ★ 2026-10-22: 已改成结构化（基础10 + 拼点次数×2），与公式逐值等价，编辑器里不再显示表达式。
         { trigger: 'on_clash_win', action: 'heal_sp', spBase: true,
-          params: { value_mode: 'expression', value_formula: '10 + (context.clash_count - 1) * 2', kind: 'clash_win' },
+          params: { value_mode: 'clash_count', value_offset: 10, value_per_stack: 1, value_multiplier: 2, kind: 'clash_win' },
           condition: { type: 'none' },
           _src: 'OnWinDuelAsParryingCountMultiply10AndPlus20Percent' },
         // 「击杀敌方单位时，若击杀的敌方单位等级不低于自身，则增加10」
@@ -1240,8 +1241,9 @@ window.seedSpBaseRules = function(unit) {
           _src: 'OnKillEnemyByOtherAllyAsLevelRatioMultiply5' },
         // 「友方单位阵亡时，若该友方单位等级不低于自身等级，根据等级差相应减少
         //   （减少量：基础值为10，根据等级差相应增加10）」→ 10 + 等级差×10
+        //   ★ 2026-10-22: 结构化 —— 等级差(目标-自身) + 基础10 + 每1级×10，与公式逐值等价。
         { trigger: 'on_ally_death', action: 'lose_sp', spBase: true,
-          params: { value_mode: 'expression', value_formula: '10 + max(0, target.level - self.level) * 10', kind: 'death' },
+          params: { value_mode: 'stat_diff', value_stat: 'level_gap', value_offset: 10, value_per_stack: 1, value_multiplier: 10, kind: 'death' },
           condition: { type: 'level_compare', side: 'target', op: '>=' },
           _src: 'OnDieAllyAsLevelRatio10' }
     ];
@@ -1250,7 +1252,8 @@ window.seedSpBaseRules = function(unit) {
     //   → 5 + (n-1)*0.5; adjustSP 对总量四舍五入 (n=2 → 5.5→6)。⚠ 递进读法与胜利侧同构, 已在收割文档登记。
     if (/罗佳/.test(unit.name || '') && /泪锋/.test(unit.name || '')) {
         rules.push({ trigger: 'on_clash_lose', action: 'lose_sp', spBase: true,
-            params: { value_mode: 'expression', value_formula: '5 + (context.clash_count - 1) * 0.5', kind: 'clash_lose' },
+            // ★ 2026-10-22: 结构化（基础5 + 拼点次数×0.5），与 5+(n-1)*0.5 逐值等价。
+            params: { value_mode: 'clash_count', value_offset: 5, value_per_stack: 1, value_multiplier: 0.5, kind: 'clash_lose' },
             condition: { type: 'none' },
             _src: 'OnLoseDuelAsParryingCountMultiply5AndPlus10Percent (仅罗佳泪锋之剑)' });
     }
@@ -2797,6 +2800,12 @@ window.calculateDynamicValue = function(keyPrefix, params, unit, target, context
         if(stat === 'hp') return u.currentHp;
         if(stat === 'sp') return u.currentSp;
         if(stat === 'hp_percent') return (u.currentHp/u.hp)*100;
+        // ★ 2026-10-22: 补攻防等级与等级差（下拉里早就有 offense/defense，但这里一直没实现 → 恒 0）
+        if(stat === 'offense') return Number(u.offenseLevel) || 0;
+        if(stat === 'defense') return Number(u.defenseLevel) || 0;
+        if(stat === 'level') return Number(u.level) || 0;
+        if(stat === 'level_diff') return (Number(unit && unit.level) || 0) - (Number(target && target.level) || 0);
+        if(stat === 'level_gap') return (Number(target && target.level) || 0) - (Number(unit && unit.level) || 0);
         return 0;
     };
     const potOf = (who, sid) => window.getStatusPotency(getU(who), sid);
@@ -2805,10 +2814,14 @@ window.calculateDynamicValue = function(keyPrefix, params, unit, target, context
     const perStack = Number(params[`${keyPrefix}_per_stack`] || 0) || 1;   // 每N点折算 (除数)
     const multiplier = Number(params[`${keyPrefix}_multiplier`] || 0) || 1; // 倍率 (默认1, 可0.5/2)
     const maxLimit = Number(params[`${keyPrefix}_max_limit`] || 9999);
+    // ★ 2026-10-22: 基础值。旧数据没有 value_offset 字段 → 0，行为完全不变。
+    //   有了它，"10 + max(0, target.level - self.level) × 10" 这类"基础 + 每级增量"
+    //   就能用下拉组合出来，不必让操作者写表达式。
+    const offset = Number(params[`${keyPrefix}_offset`] || 0) || 0;
 
-    // 折算: raw → floor(raw / 每N点) × 倍率 → 上限
+    // 折算: offset + floor(raw / 每N点) × 倍率 → 上限
     const scale = (raw) => {
-        let v = Math.floor(raw / perStack) * multiplier;
+        let v = offset + Math.floor(raw / perStack) * multiplier;
         if (maxLimit > 0 && maxLimit < 9999) v = Math.min(v, maxLimit);
         return v;
     };
@@ -2821,6 +2834,8 @@ window.calculateDynamicValue = function(keyPrefix, params, unit, target, context
             const statName = params[`${keyPrefix}_stat`];
             let raw;
             if (statName === 'speed_diff') raw = Math.max(0, (unit.currentSpeed||0) - (target.currentSpeed||0));
+            else if (statName === 'level_diff') raw = Math.max(0, (Number(unit.level)||0) - (Number(target.level)||0));
+            else if (statName === 'level_gap') raw = Math.max(0, (Number(target.level)||0) - (Number(unit.level)||0));
             else raw = Math.max(0, getStat(unit, statName) - getStat(target, statName));
             return scale(raw);
         }
@@ -2875,6 +2890,10 @@ window.calculateDynamicValue = function(keyPrefix, params, unit, target, context
     }
     else if (mode === 'coin_index') {
         return scale(context.coin_index || 0);
+    }
+    else if (mode === 'clash_count') {
+        // ★ 2026-10-22: 从第 2 次拼点起算 —— 等价于原表达式 10 + (context.clash_count - 1) × 2
+        return scale(Math.max(0, (Number(context.clash_count) || 0) - 1));
     }
     else if (mode === 'skill_coins') {
         return scale(context.coin_count || 0);
