@@ -80,7 +80,7 @@ const MAP = {
   'color:#fff': 'iu-white',
 };
 
-const PAGES = ['index.html', 'editor.html', 'status_editor.html', 'data_manager.html'];
+const PAGES = ['index.html', 'editor.html', 'unit_editor.html', 'status_editor.html', 'data_manager.html'];
 const norm = (s) => s.trim().replace(/\s+/g, ' ').replace(/;$/, '');
 
 // ---- 1. 生成 css/page-utils.css ----

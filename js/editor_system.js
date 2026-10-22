@@ -353,11 +353,48 @@ window.initBattlePage = function() {
 
 window.initEditorPage = function() { renderUnitList(); }
 
+// ★ 2026-10-22：人格编辑独立页（unit_editor.html?idx=N）的入口。
+//   判定依据同 main.js：本页**没有** #unit-list-container，只有 #editor-area。
+window.initUnitEditorPage = function() {
+    const area = document.getElementById('editor-area');
+    const m = /[?&]idx=(\d+)/.exec((window.location && window.location.search) || '');
+    const idx = m ? Number(m[1]) : -1;
+    const u = window.unitDatabase[idx];
+    if (!u) {
+        if (area) area.innerHTML = '<div class="empty-hint">找不到该单位（可能已被删除或存档已重置）。<a href="editor.html">← 返回单位列表</a></div>';
+        return;
+    }
+    startEditUnit(idx);
+};
+
+// 编辑页「返回」：列表页内联编辑时清空表单；独立编辑页时回列表页。
+window.exitUnitEditor = () => {
+    const area = document.getElementById('editor-area');
+    if (document.getElementById('unit-list-container')) {
+        renderUnitList();
+        if (area) area.innerHTML = '';
+    } else {
+        location.href = 'editor.html';
+    }
+};
+
+// ★ 2026-10-22：序章剧情形态（400025–400036 的小孩形态）不是可玩人格，
+//   生成器已打 `_nonPlayable` 标记（见 tools/official/build-units.mjs）。默认不列，
+//   否则列表尾部会连着 12 个「官方人格 #4000xx」，看起来像"一堆没名字的人格"。
+let showNonPlayableUnits = false;
+window.toggleNonPlayableUnits = () => {
+    showNonPlayableUnits = !showNonPlayableUnits;
+    renderUnitList(window._unitListKeyword || '');
+};
+
 window.renderUnitList = function(keyword) {
     const c = document.getElementById('unit-list-container');
     if (!c) return;
     const kw = (keyword || '').trim().toLowerCase();
+    window._unitListKeyword = keyword || '';
+    const hidden = window.unitDatabase.filter((u) => u && u._nonPlayable).length;
     const list = window.unitDatabase.map((u, i) => ({ u, i }))
+        .filter(({ u }) => showNonPlayableUnits || !u._nonPlayable)
         .filter(({ u }) => !kw || (u.name || '').toLowerCase().includes(kw));
     const cards = list.length === 0
         ? `<div class="empty-hint">${window.icon('search')}没有匹配「${keyword}」的单位</div>`
@@ -385,6 +422,15 @@ window.renderUnitList = function(keyword) {
     c.innerHTML = `
         <div class="search-box"><input type="text" placeholder="搜索单位名称..." value="${keyword||''}" oninput="renderUnitList(this.value)"></div>
         ${cards}
+        ${hidden ? `<div class="unit-list-card">
+            <div class="iu2-minw-0--fl-1">
+                <div class="unit-list-name">${showNonPlayableUnits ? '已显示' : '已隐藏'} ${hidden} 个序章剧情形态</div>
+                <div class="unit-list-meta">非可玩人格（KidAppearance / season 0 / rank 1 / Wiki 无该 id）</div>
+            </div>
+            <div class="unit-list-actions">
+                <button class="btn btn-secondary btn-sm" onclick="toggleNonPlayableUnits()">${showNonPlayableUnits ? '隐藏' : '显示'}</button>
+            </div>
+        </div>` : ''}
         <div class="iu2-mt-15px--d-grid--gridtemplatecolumns-1fr1fr--gap-10p">
             <button class="btn btn-primary" onclick="createNewUnit()">${window.icon('plus')} 新建单位</button>
             <a href="data_manager.html" class="btn btn-secondary iu2-ta-center--lh-36px--textdecoration-none">${window.icon('save')} 导入/导出</a>
@@ -421,9 +467,17 @@ window.uploadAvatar = function(input) {
 }
 
 window.startEditUnit = (idx) => {
+    // ★ 2026-10-22：列表页 / 编辑页分页。
+    //   有 #unit-list-container = 在列表页 → 跳独立编辑页，不在原地展开长表单；
+    //   没有 = 已经在编辑页（含 uploadAvatar 回调用 startEditUnit 重绘）→ 原地渲染。
+    if (document.getElementById('unit-list-container')) {
+        location.href = 'unit_editor.html?idx=' + idx;
+        return;
+    }
     editingUnitIndex = idx;
     const u = window.unitDatabase[idx];
     const editor = document.getElementById('editor-area');
+    if (!editor) return;
     const res = u.resistances || { slash:1, pierce:1, blunt:1 };
     
     const sMin = u.speedMinBase !== undefined ? u.speedMinBase : (u.speedMin || 2);
@@ -444,7 +498,7 @@ window.startEditUnit = (idx) => {
 
     editor.innerHTML = `
     <div class="editor-section">
-        <div class="section-header"><span>基本信息</span><button class="btn btn-secondary btn-sm" onclick="renderUnitList(); document.getElementById('editor-area').innerHTML='';">返回</button></div>
+        <div class="section-header"><span>基本信息</span><button class="btn btn-secondary btn-sm" onclick="exitUnitEditor()">返回</button></div>
         <div class="input-row"><div class="input-group iu2-fl-2"><label>名称</label><input value="${u.name}" onchange="updateUnitKV('name', this.value)"></div>
         <div class="input-group"><label>类型</label><select onchange="updateUnitKV('type', this.value)"><option value="HUMAN" ${u.type==='HUMAN'?'selected':''}>人类</option><option value="ABNO" ${u.type==='ABNO'?'selected':''}>异想体</option></select></div></div>
         <div class="input-group full-width iu2-mb-8px">

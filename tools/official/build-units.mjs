@@ -232,10 +232,32 @@ function buildUnit(pers) {
   return unit;
 }
 
+/* ---------- 非可玩人格标记（数据事实判定，不猜、不删） ----------
+ * 400025–400036 = 序章剧情里的「小孩形态」12 罪人。三条判据同时成立才标记：
+ *   ① officialId 落在 400000+ 段（正式人格是 1xxxx）
+ *   ② rank === 1
+ *   ③ associationList 含 X1P1C1_* 前缀（X1P1C1 = 序章脚本号）
+ * 原始表 `personality.json` 另有 appearance=*_KidAppearance 与 season=0 两条旁证
+ * （normalized index 不携带这两列，故生成器只用上面三条，效果等价、零误伤）。
+ * 标记 ≠ 删除：它们仍是官方基线的一部分（规模仍 196），只是编辑器默认不列，
+ * 避免"一屏全是官方人格 #4000xx"的观感问题。不写 id 白名单，防同类新形态漏判。
+ */
+const isStoryKid = (p) => Number(p.officialId) >= 400000
+  && Number(p.rank) === 1
+  && (p.associationList || []).some((a) => /^X1P1C1_/.test(String(a)));
+const storyKidIds = idxPers.filter(isStoryKid).map((p) => p.officialId);
+
 // ---------- 组装 ----------
 const all = idxPers
   .filter((p) => !linkedIds.has(String(p.officialId)))     // 5 个预设已锚定，不重复导入
   .map(buildUnit)
+  .map((u) => {
+    if (storyKidIds.includes(u.officialId)) {
+      u._nonPlayable = true;
+      u._nonPlayableReason = '序章剧情形态（KidAppearance / season 0 / rank 1 / Wiki 无该 id）';
+    }
+    return u;
+  })
   .sort((a, b) => a.officialId - b.officialId);
 
 const batchCount = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -245,6 +267,7 @@ const units = all.filter((u) => u.officialBatch <= THROUGH);
 console.log('=== build-units ===');
 console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length));
 console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B3=' + batchCount[3] + ' B4=' + batchCount[4] + ' 合计 ' + all.length);
+console.log('  非可玩（剧情形态，默认不在列表显示）: ' + storyKidIds.length + ' → ' + storyKidIds.join(','));
 console.log('  本次输出 --through=' + THROUGH + ' → ' + units.length + ' 个');
 console.log('  硬币 operatorType: ' + JSON.stringify(stats.coinsOp));
 console.log('  无 coinList 的技能: ' + stats.coinListMissing + ' / 技能表缺失: ' + stats.skillMissing);
@@ -274,6 +297,12 @@ const header = [
     effectsGenerated: genStats.ok,
     effectsSkipped: stats.effectsSkipped - genStats.ok,
     scriptMap: 'data/official/maps/script-map.json',
+    nonPlayable: {
+      count: storyKidIds.length,
+      ids: storyKidIds,
+      judge: 'officialId>=400000 && rank===1 && associationList 含 X1P1C1_*（原始表旁证：appearance=*_KidAppearance / season 0）',
+      note: '序章剧情小孩形态，非可玩人格；Wiki Data:Personalities 无该 id。仍保留在基线里（规模不变），编辑器默认不列。',
+    },
   }) + ';',
   '  window.OFFICIAL_UNIT_BASELINE = [',
   units.map((u) => JSON.stringify(u)).join(',\n'),

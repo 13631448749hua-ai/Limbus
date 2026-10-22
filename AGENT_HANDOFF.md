@@ -964,6 +964,71 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 
 ---
 
+## 3.15 无名称官方人格处置 + 人物编辑分页（2026-10-22 · 用户直接指令）
+
+### ① 「一堆没名字的官方人格」的真相
+
+用户反馈：编辑器列表里有很多没有名称的官方人格。逐层核对后，**没有任何一条 `name` 为空**，问题出在 **13 个占位名**：
+
+| id | 实体 | 数据事实 |
+|---|---|---|
+| 400025–400036（12 条） | **序章剧情里「小孩形态」的 12 罪人** | `appearance=*_KidAppearance`、`season:0`、`rank:1`、`associationList=X1P1C1_ASSO_*`（X1P1C1 = 序章脚本号）、**无被动**、Wiki `Data:Personalities` 无该 id |
+| 10315 | 堂吉诃德 **Le Noir 船长**（第 8 赛季新人格，真人格） | `charId:3`、`season:8`、`rank:3`、`associationList=LE_NOIR/SISYPHE`；Wiki 数据页尚未同步 |
+
+12 条 `officialId` 连号排列，一屏里能连着看到 12 个「官方人格 #4000xx」——视觉上就是"很多没名字的人格"。
+生成器按「无原文不猜」写占位名，是**正确行为**，问题在于**剧情形态混进了可玩人格列表**。
+
+### ② 处置：标记不删除（规模仍 196）
+
+- `tools/official/build-units.mjs` 新增 `isStoryKid()` 判定（**三条数据事实，零误伤，不写 id 白名单**）：
+  `officialId >= 400000 && rank === 1 && associationList 含 X1P1C1_*`
+  → 命中恰好 12 条（400025–400036），给它们打 `_nonPlayable: true` + `_nonPlayableReason`。
+- `META.nonPlayable = { count:12, ids:[…], judge, note }`，供前端 / 验证器读取。
+- **为什么不直接删**：删了就要改 `verify-official-units` 里 196/分批计数一共 5 处断言，且丢掉证据；
+  标记法对既有门禁零破坏，且 `loadData()` 后标记仍在（已实测 12/12 保留）。
+- `js/editor_system.js` `renderUnitList()`：默认过滤 `_nonPlayable`，列表底部加一张说明卡
+  「已隐藏 12 个序章剧情形态」+「显示/隐藏」按钮（复用 `unit-list-card` 样式，**零新增 CSS**）。
+- 10315 试过改名「堂吉诃德 · 未收录人格 10315」（sinner 由 characterId 推），被
+  `verify-official-names` 的「缺口用「官方人格 #id」占位（不猜中文名）」断言拦下 → **已回滚**，
+  保持 `官方人格 #10315`，只在 `names.manual.json` 的 reason 里补了 appearance/characterId 线索。
+  这条断言的立场是对的：sinner 不能由 id 段推断，宁可留空。
+
+### ③ 人物编辑分页（回应"编辑人物另外开一个页面，没必要合并"）
+
+原状：`editor.html` 同时装「单位列表 + 完整编辑表单」，点「编辑」只是 `scrollIntoView` 往下滚。
+
+改法（不改 §3.14 的积木合并成果，只拆"列表 / 表单"）：
+
+- 新增 **`unit_editor.html`**：只有 `#editor-area`，**没有** `#unit-list-container`；
+  导航 4 项保留，「单位」指回 `editor.html`。
+- `js/main.js` 路由新增一支：`#editor-area` 存在且无列表容器 → `initUnitEditorPage()`。
+- `js/editor_system.js`：
+  - `startEditUnit(idx)`：**有** `#unit-list-container` → `location.href='unit_editor.html?idx='+idx` 后 return；
+    **没有** → 原地渲染（`uploadAvatar` 回调重绘也走这条，不会绕圈跳转）。
+  - `initUnitEditorPage()`：解析 `?idx=N` → `startEditUnit(N)`；越界显示「找不到该单位」+ 返回链接。
+  - `exitUnitEditor()`：「返回」按钮改为调它 —— 列表页内联清空 / 编辑页回 `editor.html`。
+- 页面清单从 4 → 5：`verify-styles`、`audit-style-attr-conflicts`、`build-page-utils`、`build-js-classes`
+  各加 `unit_editor.html`（`audit-visual-equivalence` 的基线对照**不加**，新页无历史基线）。
+- **两个验证器的 harness 需同步**：`verify-editor-ui` / `verify-trait` 原本对任意 id 都返回元素，
+  于是 `startEditUnit` 误判为列表页 → 跳转分支 → `location is not defined`。
+  改为对 `unit-list-container` 返回 `null`（模拟编辑页）并补 `location` 桩。
+  **这不是迁就实现**：架构已变成"表单只在编辑页"，测试环境本就该模拟编辑页。
+
+### ④ 门禁（本轮收口）
+
+`node --check 14/14` · eslint `0 error / 74 warning` · **verifier 45/45**（新增 `verify-unit-editor-page` 10/10）·
+矩阵 `7/7`（未结束 0 / 异常 0）· `audit 0` · `actions 42/42` · `skills 39/39` · `verify-styles` 86→**94/94** ·
+`verify-official-units` 37→**44/44**（新增 ①b 非可玩标记 7 条断言）。
+
+### ⑤ 教训
+
+- **"没名字"先查 `name` 字段，不要凭感觉**：196 条全部有值，真正的问题是"占位名 + 不该出现在该列表里的实体"。
+- **改数据口径优先用"标记 + 默认隐藏"，不要删**：删除会把 5 处规模断言和证据链一起带走。
+- 给占位名"补一个看起来合理的中文名"会被自己的门禁拦住——**这条门禁设计得对**，别绕过它。
+- 页面拆分最先炸的不是业务代码，是**验证器 harness 的 DOM 桩件**（`getElementById` 对任意 id 都返回元素）。
+
+---
+
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 
 ### 4.1 通道可用性（2026-09-13 实测）

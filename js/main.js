@@ -19,6 +19,11 @@ window.onload = function() {
         console.log("Mode: Editor (Unit)");
         if (window.initEditorPage) window.initEditorPage();
     }
+    // ★ 2026-10-22：人格编辑独立页（unit_editor.html?idx=N）—— 只有 #editor-area，没有列表容器
+    else if (document.getElementById('editor-area') && window.initUnitEditorPage) {
+        console.log("Mode: Editor (Single Unit)");
+        window.initUnitEditorPage();
+    }
     else if (document.getElementById('status-list-container')) {
         console.log("Mode: Status Editor");
         if (window.renderStatusList) window.renderStatusList();

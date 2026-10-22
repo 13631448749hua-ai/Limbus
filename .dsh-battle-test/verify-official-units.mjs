@@ -77,6 +77,28 @@ check('全部 _src=official', BASE.every((u) => u._src === 'official'));
 check('名称非空且唯一', BASE.every((u) => u.name && u.name.trim()) && new Set(BASE.map((u) => u.name)).size === BASE.length);
 check('officialKey 唯一', new Set(BASE.map((u) => u.officialKey)).size === BASE.length);
 
+console.log('\n=== ①b 非可玩人格标记（序章剧情形态） ===');
+{
+  // 400025–400036 = 序章「小孩形态」12 罪人。它们是官方基线的一部分（规模仍 196），
+  // 但被打上 _nonPlayable，编辑器默认不列 —— 只标记、不删除，故此处同时验"标记到位"和"没多标"。
+  const marked = BASE.filter((u) => u._nonPlayable);
+  const meta = (META && META.nonPlayable) || {};
+  const ids = (arr) => arr.map((x) => Number(x)).sort((a, b) => a - b);
+  check('META.nonPlayable.count = 12', meta.count === 12, String(meta.count));
+  check('基线标记数 = META.count', marked.length === meta.count, marked.length + ' vs ' + meta.count);
+  check('标记 id 集合与 META.ids 完全一致',
+    JSON.stringify(ids(marked.map((u) => u.officialId))) === JSON.stringify(ids(meta.ids || [])),
+    marked.map((u) => u.officialId).join(','));
+  check('标记全部落在 400000+ 段（正式人格为 1xxxx）', marked.every((u) => u.officialId >= 400000));
+  check('标记项都带非空原因码',
+    marked.every((u) => typeof u._nonPlayableReason === 'string' && u._nonPlayableReason.length > 0));
+  check('未标记项不含 _nonPlayable 字段', BASE.filter((u) => !u._nonPlayable).every((u) => u._nonPlayable === undefined));
+  // 反向：正式人格绝不能被误标（rank1 的 10101/10201… 也在 400000 段之外，此处兜底）
+  const formal = BASE.filter((u) => u.officialId < 400000);
+  check('正式人格 184 条无一条被误标', formal.length === 184 && formal.every((u) => !u._nonPlayable),
+    formal.length + ' 条正式 / 误标 ' + formal.filter((u) => u._nonPlayable).length);
+}
+
 console.log('\n=== ② link 锚定的 5 个不重复导入 ===');
 {
   const linked = link.filter((l) => l.officialId != null).map((l) => String(l.officialId));

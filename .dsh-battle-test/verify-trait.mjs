@@ -25,11 +25,15 @@ const makeEl = (id) => {
 globalThis.window = globalThis;
 globalThis.document = {
   readyState: 'complete',
-  getElementById: (id) => (captured.has('__el_' + id) ? captured.get('__el_' + id)
-                            : (() => { const e = makeEl(id); captured.set('__el_' + id, e); return e; })()),
+  // ★ 2026-10-22：列表页 / 人物编辑页分页后，本验证器断言的是编辑页里的「标签」字段 →
+  //   模拟编辑页环境（无 #unit-list-container），否则 startEditUnit 会走 location 跳转分支。
+  getElementById: (id) => (id === 'unit-list-container' ? null
+    : (captured.has('__el_' + id) ? captured.get('__el_' + id)
+      : (() => { const e = makeEl(id); captured.set('__el_' + id, e); return e; })())),
   querySelector: () => makeEl('qs'), querySelectorAll: () => [],
   createElement: (t) => makeEl('created_' + t), addEventListener() {}, body: makeEl('body'), head: makeEl('head'),
 };
+globalThis.location = { search: '', href: '' };
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'node' }, configurable: true });
 globalThis.alert = () => {};

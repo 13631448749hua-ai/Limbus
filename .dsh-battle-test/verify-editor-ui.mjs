@@ -24,10 +24,16 @@ const makeEl = (id) => {
 globalThis.window = globalThis;
 globalThis.document = {
   readyState: 'complete',
-  getElementById: (id) => (captured.has(id) ? captured.get('__el_' + id) : (() => { const e = makeEl(id); captured.set('__el_' + id, e); return e; })()),
+  // ★ 2026-10-22：列表页与人物编辑页已分页（editor.html / unit_editor.html）。
+  //   本验证器断言的是**编辑页**里的表单字段 → 模拟编辑页环境：没有 #unit-list-container
+  //   （有它 startEditUnit 会改成 location 跳转，不再原地渲染，后续断言会全部落空）。
+  getElementById: (id) => (id === 'unit-list-container' ? null
+    : (captured.has('__el_' + id) ? captured.get('__el_' + id)
+      : (() => { const e = makeEl(id); captured.set('__el_' + id, e); return e; })())),
   querySelector: () => makeEl('qs'), querySelectorAll: () => [],
   createElement: (t) => makeEl('created_' + t), addEventListener() {}, body: makeEl('body'), head: makeEl('head'),
 };
+globalThis.location = { search: '', href: '' };
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'node' }, configurable: true });
 globalThis.alert = () => {};

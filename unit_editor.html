@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Limbus Sim - 人格编辑</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page-utils.css">
+    <link rel="stylesheet" href="css/js-utils.css">
+</head>
+<!--
+  ★ 2026-10-22：列表页（editor.html）与编辑表单分页。
+  原先把「单位列表 + 完整编辑表单」塞同一页，点「编辑」只是往下滚，长表单和列表互相挤。
+  现在：editor.html 只留列表 → 点编辑跳本页 ?idx=N → 本页独占整屏放表单。
+  技能 / 被动的积木编辑仍在**本页**内（不回到 §3.14 之前那个"直开是空页"的独立积木页）。
+  本页没有 #unit-list-container，main.js 靠这一点路由到 initUnitEditorPage。
+-->
+<body>
+    <div class="mobile-container">
+        <nav class="top-nav">
+            <span class="nav-title nav-title-sep">LIMBUS SIM</span>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-btn" title="跳转到: 战斗模拟页面"><span data-icon="swords"></span>战斗<i class="nav-go">›</i></a>
+                <a href="editor.html" class="nav-btn" title="返回: 单位列表"><span data-icon="users"></span>单位<i class="nav-go">›</i></a>
+                <a href="status_editor.html" class="nav-btn" title="跳转到: 状态逻辑构建页面"><span data-icon="spark"></span>状态<i class="nav-go">›</i></a>
+                <a href="data_manager.html" class="nav-btn" title="跳转到: 数据管理中心页面"><span data-icon="data"></span>数据<i class="nav-go">›</i></a>
+            </div>
+        </nav>
+
+        <div class="container iu-page-pad">
+            <section id="editor-area">
+                <!-- 由 initUnitEditorPage() 按 URL ?idx= 渲染 -->
+            </section>
+        </div>
+    </div>
+
+    <script src="js/icons.js?v=20260914d"></script>
+    <script>
+        document.querySelectorAll('[data-icon]').forEach(el => {
+            el.outerHTML = (window.ICONS && window.ICONS[el.dataset.icon]) || '';
+        });
+    </script>
+    <script src="js/constants.js?v=20260914d"></script>
+    <script src="js/core_logic.js?v=20260914d"></script>
+    <script src="js/units_honglu.js?v=20260914d"></script>
+    <script src="js/units_yukari.js?v=20260914d"></script>
+    <script src="js/units_official.js?v=20261018a"></script>
+    <script src="js/official-assets.js?v=20261018a"></script>
+    <script src="js/battle_system.js?v=20260914d"></script>
+    <script src="js/editor_system.js?v=20260914d"></script>
+    <script src="js/skill-blocks.js?v=20260914d"></script>
+    <script src="js/main.js?v=20260914d"></script>
+</body>
+</html>

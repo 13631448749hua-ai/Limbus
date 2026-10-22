@@ -7,8 +7,8 @@
    "title": null,
    "displayName": "官方人格 #10315",
    "_unresolved": true,
-   "reason": "Wiki 数据页无该 id",
-   "note": "请补 names.manual.json 的 sinner/title 后重跑；未补前显示占位名，**不猜**"
+   "reason": "Wiki 数据页无该 id（第 8 赛季新人格，appearance=10315_DonQuixote_LeNoir_Captain，characterId=3；sinner 不能由 id 段推断，按「不猜」留空）",
+   "note": "待 Wiki 同步后补 sinner/title 再重跑；未补前显示占位名，**不猜**"
   },
   {
    "officialId": 400025,
