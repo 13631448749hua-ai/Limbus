@@ -458,6 +458,20 @@ audit 0 · actions 42/42 · skills 39/39。唯一待用户裁决项未变：106 
 - 待裁决项 A（R18 协议冲突）/ B（106 鸿璐面板 74/2.5/0/4-7 → 82/2.82/2/3-7）**仍挂起，未动**。
 - 结论不变：连续 11 轮纯确认，本自动化边际价值为 0，**强烈建议暂停调度**。
 
+**第二十轮（2026-10-22 17:42）· 确认轮（未改代码/数据）**
+
+- 批次表逐条核对：**P5→P9d-b 全部 ✅，无待做行、无活「下一批入口」**；
+  台账 `data/official/maps/passive-effects.json` = `total 665 / approved 22 / partial 54 / deferred 589 / withEffects 76`，
+  逐条 `status === 'needs-authoring'` 计数 = **0**。
+- 门禁：`node --check 14/14` · eslint `error=0 / warning=74` · verifier **45/45** · 矩阵 `7/7`（未结束 0 / 异常 0）·
+  `audit 0` · `actions 42/42` · `skills 39/39`；耗时 1m12s，退出码 0，末行「✅ 全部通过」。
+- **口径更新（本轮唯一实质信息）**：verifier 由 44 → **45**，增量是会话外提交
+  `721425c`「人物编辑独立成页 + 序章剧情人格默认隐藏」新增的 `verify-unit-editor-page.mjs`（10/10），
+  非本自动化产物；`node --check` 仍 14/14（新增验证器不在 `--check` 名单）。§3.13 的「门禁现状 44/44」
+  以本行为准读作 **45/45**。
+- 进轮前工作区 clean（HEAD `42985b5`）；本轮临时 `sweep-out.log` 只落 `%TEMP%`，未进仓库。
+- 改动仅本段 + 当日 memory，一次 `chore(auto)` 提交。**第 13 次输出完成标记**。
+
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
 **键位**（`window.OFFICIAL_STORAGE_KEYS`）
