@@ -387,6 +387,7 @@ mod_coin_dmg / mod_base_power / mod_final_power / lose_sp / trigger_reuse_coin
 | **P9e-a** | 长尾续 · 技能名**多槽按官方 skillId 对齐**（`slotNumbers` / `skillIds`）+ 解析器支持 N 槽与共享`类型` + 队列标题 `LCE E.G.O` 修正 | ✅ 完成（2026-10-22 晚，基线内命名 35→**36**，verify-official-units 52→**54**） |
 | **P9e-b1** | 长尾续 · 多槽页重抓 3/4（10114 已含 / 10211 5 槽 / 10213 6 槽 / 10216 7 槽「强化」段） | ✅ 完成（命名 36→**39**，verify-official-units **56/56**） |
 | **P9e-b2** | 长尾续 · 10215 浮士德 蜘蛛巢环指子辈（**9 槽**）+ 其余 143 条 pending | ⏳ 待做（步骤见 §3.16 ⑩「下一批」） |
+| **P9f** | 输入控件规范（用户复查："文本框只填数字/名字，其它必须下拉"） | ✅ 完成（`verify-input-norms` **15/15**，verifier 47→**48**；详见 §3.16 ⑫） |
 
 **门禁现状（P9d-b 后 · 全批完成）**：`node --check 14/14` · eslint `0 error` · verifier **44/44** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
 **门禁现状（P9e-a 后 · 2026-10-22 22:xx）**：verifier 已随会话外提交增至 **46/46**（+`verify-unit-editor-page`、+`verify-dynamic-value-modes`），
@@ -505,6 +506,21 @@ audit 0 · actions 42/42 · skills 39/39。唯一待用户裁决项未变：106 
   10215（9 槽）页过大，留下一轮 —— 不硬塞。
 - **下一批入口 = P9e-b2**（仅 10215 + 143 条 pending），步骤见 §3.16 ⑩。
 - 裁决项 A（R18 协议冲突）/ B（106 鸿璐面板）仍挂起。
+
+**第二十三轮（2026-10-22 21:0x）· 用户中途复查：输入控件规范（P9f）**
+
+- 用户原话：「我之前要求过文本框里只能填数字（触发是名字），其它必须下拉。你做到了没有」⇒ 暂停批次推进，先核查。
+- 全量扫描 **83 个 `<input>`**：效果参数（14 种 `input.type`）/ 积木 / 条件 / 状态编辑**早已合规**，
+  真漏 **2 处**，都在单位面板，本轮已修（`js/editor_system.js`）：
+  - 混乱阈值 `"60, 30"` 逗号自由文本 → 最多 **4 个 number 框** + `window.setStaggerAt(idx,v)`
+    （写回仍走 `updateUnitKV('staggerThresholds')` 的解析+降序，旧存档格式零变化）；
+  - 标签 `"鸿璐, H公司"` 逗号自由文本 → **多选 `<select multiple>`** + `list=datalist` 新增入口
+    （`window.addUnitTrait`），`window.updateUnitTraits(逗号串)` 契约**原样保留**（`verify-trait.mjs` 直接调）。
+- 保留 4 类例外：头像 URL / 名称·内部ID / 数值公式框（**全局仅 1 处**）/ 描述文案。
+- 新增 `verify-input-norms.mjs` **15/15**（白名单 14 条带用途注释；公式框断言"全局只能 1 处"；
+  注册表 14 种 `input.type` 必须在两个渲染器都有分支，防"参数静默变死文字"）。
+- 门禁：`check 15/15` · eslint `0/74` · verifier **48/48** · 矩阵 `7/7` · `audit 0` · `actions 42/42` · `skills 39/39`。
+- 下一批入口**不变**，仍是 P9e-b2（10215 + 143 条 pending）。裁决项 A/B 仍挂起。
 
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
@@ -1334,6 +1350,46 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 3. 落进 `constants.js` 的 `STATUS_TYPES`，重跑 `build-status-meta.mjs` + `verify-status-meta` + `sweep-all`；
 4. 状态本体上线后，`passive-effects.json` 里 **158 条卡在 `status-missing` 的被动效果**才能解锁
    —— 这才是"状态录入"的真正收益点。
+
+### ⑫ 输入控件规范（2026-10-22 用户复查："文本框里只能填数字（触发是名字），其它必须下拉"）
+
+**规范落地口径**：`<input>` 只允许三种身份 —— ①数值（`type="number"`）、②开关/文件（checkbox/file）、
+③名字（带 `list=` 的 datalist，可从候选里挑也可手打新名字）。**其余参数一律 `<select>`**。
+
+**核查结论（83 个 input 全量扫描）**：
+
+| 区域 | 状态 |
+|---|---|
+| 效果参数（`renderEffectParams`，14 种 `input.type`） | ✅ 早已全下拉/数字，无自由文本；注释原文「其余一切非数字参数一律用下拉框」 |
+| 积木编辑器（`skill-blocks.js`，触发/动作/状态/目标/来源） | ✅ 全 `sellOptions()` 下拉；技能名走 datalist |
+| 条件编辑器（26 种 `COND_TYPES`） | ✅ 类型/状态/属性/标签/罪孽/技能类型全下拉，阈值是 number |
+| 状态编辑（`status_editor.html`） | ✅ 除「显示名称 / 内部ID」外全 number/checkbox/select |
+| **单位面板「混乱阈值」** | ❌ 原是 `"60, 30"` 逗号自由文本 → **本轮改掉** |
+| **单位面板「标签」** | ❌ 原是 `"鸿璐, H公司"` 逗号自由文本 → **本轮改掉** |
+
+**本轮改动（`js/editor_system.js`）**：
+- 混乱阈值 → 最多 **4 个 `type="number"` 框**（Limbus 最多 4 段），留空=该段不存在，
+  写回统一交 `window.setStaggerAt(idx, v)` → 复用 `updateUnitKV('staggerThresholds')` 的
+  **解析 + 降序**口径，数据格式与旧存档完全一致（`"144, 77, 33"`）。
+- 标签 → 多选 `<select multiple>`（候选 = 全库现有 traits + 本单位 traits，点选即生效），
+  另留一个 `list="dl_unit_traits"` 的「＋ 新增标签」入口（新标签名属"名字"类，符合规范），
+  走 `window.addUnitTrait(v)` 后重绘。**`window.updateUnitTraits(逗号串)` 契约原样保留**
+  —— `verify-trait.mjs` L116-125 直接调用它，改 UI 不能改函数。
+
+**仍保留的 4 类例外（都是"数字"或"名字"，不是参数）**：
+1. 头像 URL（资源路径，旁边已有文件上传）；
+2. 名称 / 内部ID（名字、标识符）；
+3. **数值公式框（全局仅 1 处**，`value_mode:'expression'` 时才出现，title 写明"能用下拉组合出来就别写公式"）；
+4. 恐慌/状态描述文案（Wiki 句子，非参数）。
+
+**新验证器 `.dsh-battle-test/verify-input-norms.mjs`（15/15）**：纯静态扫描 83 个 input →
+① 无参数型自由文本（白名单 14 条，逐条带用途注释）；①b 数值处必须是 number；
+①c **公式框全局只能 1 处**（防止被复制成通用文本框）；③ 阈值/标签不得回到逗号文本；
+③b/③c 阈值 4 框 + 写回链路；④b/④c/④d 标签多选 + 新增 + 函数契约；
+⑤ 注册表 14 种 `input.type` **两个渲染器都覆盖**（防"参数静默变死文字"）。
+
+**门禁**：`node --check 15/15` · eslint `0 error / 74 warning` · verifier **48/48** ·
+矩阵 `7/7`（未结束 0 / 异常 0）· `audit 0` · `actions 42/42` · `skills 39/39`。
 
 ---
 

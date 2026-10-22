@@ -497,9 +497,26 @@ window.startEditUnit = (idx) => {
     const panicOptions = `<option value="" ${_curPanic === '' ? 'selected' : ''}>（未配置）</option>`
         + Object.keys(_panicTable).map((k) =>
             `<option value="${k}" ${k === _curPanic ? 'selected' : ''}>${_panicTable[k].name}</option>`).join('');
-    // ★★★ 单位标签: 用于"只对某类单位生效"的效果 (例: 贾丘恐慌只对 鸿璐 以外的目标加成)。
+    // ★ 单位标签: 用于"只对某类单位生效"的效果 (例: 贾丘恐慌只对 鸿璐 以外的目标加成)。
     //   引擎侧由 set_unit_trait 效果写入 unit.traits, 这里提供直接的编辑入口。★★★
-    const traitsStr = Array.isArray(u.traits) ? u.traits.join(', ') : (u.traits || '');
+
+    // ★ 2026-10-22 用户规范：文本框只允许「填数字」或「填名字」，其它参数一律控件化（下拉/勾选）。
+    //   混乱阈值原是 "60, 30" 逗号自由文本 → 改成最多 4 个 number 框（Limbus 最多 4 段混乱）。
+    //   单位「标签」原也是逗号自由文本 → 改成「点选已有标签 + 新增入口(datalist)」。
+    const stagParts = String(u.staggerThresholds || '').split(/[,，\s]+/).map((x) => parseInt(x)).filter((n) => !isNaN(n));
+    const stagCells = [0, 1, 2, 3].map((i) => (
+        `<input class="iu2-w-52px" type="number" min="0" placeholder="${i === 0 ? '例如 163' : '—'}" ` +
+        `value="${stagParts[i] !== undefined ? stagParts[i] : ''}" onchange="setStaggerAt(${i}, this.value)" ` +
+        `title="第 ${i + 1} 段混乱阈值（绝对值；留空=没有这一段）">`
+    )).join('') + '<span class="iu2-fs-062rem--c-888">留空=无 · 自动降序</span>';
+    const _traitPool = (() => {
+        const out = (typeof getAllTraitOptions === 'function') ? Object.keys(getAllTraitOptions()) : [];
+        (Array.isArray(u.traits) ? u.traits : []).forEach((t) => { if (t && out.indexOf(t) < 0) out.push(t); });
+        return out;
+    })();
+    const traitOpts = _traitPool.map((t) => (
+        `<option value="${t}" ${(Array.isArray(u.traits) ? u.traits : []).indexOf(t) >= 0 ? 'selected' : ''}>${t}</option>`
+    )).join('');
 
     editor.innerHTML = `
     <div class="editor-section">
@@ -525,10 +542,19 @@ window.startEditUnit = (idx) => {
             <div class="input-group"><label>速度上限</label><input type="number" value="${sMax}" onchange="updateUnitKV('speedMaxBase', this.value)"></div>
         </div>
 
-        <div class="input-group full-width"><label>混乱阈值</label><input value="${u.staggerThresholds||''}" onchange="updateUnitKV('staggerThresholds', this.value)" placeholder="例: 60, 30 (自动排序)"></div>
+        <div class="input-group full-width"><label>混乱阈值</label>
+            <div class="iu2-d-flex--gap-6px--ai-center">${stagCells}</div>
+        </div>
         <div class="input-row iu2-bg-222--pad-4px--br-4px--mb-5px">
             <div class="input-group"><label>恐慌类型</label><select onchange="updateUnitKV('panicType', this.value)">${panicOptions}</select></div>
-            <div class="input-group"><label>标签</label><input value="${traitsStr}" onchange="updateUnitTraits(this.value)" placeholder="逗号分隔, 例: 鸿璐, H公司"></div>
+            <div class="input-group"><label>标签</label>
+                <div class="iu2-d-flex--gap-6px--ai-center">
+                    <select class="iu2-w-150px--fs-07rem" multiple size="3" title="点选已有标签（按住 Ctrl 可多选）"
+                        onchange="updateUnitTraits(Array.from(this.selectedOptions).map(function(o){return o.value}).join(', '))">${traitOpts}</select>
+                    <input class="iu2-w-132px--fs-07rem" list="dl_unit_traits" placeholder="＋ 新增标签" onchange="addUnitTrait(this.value); this.value=''">
+                    <datalist id="dl_unit_traits">${_traitPool.map((t) => `<option value="${t}"></option>`).join('')}</datalist>
+                </div>
+            </div>
         </div>
         <div class="input-group full-width iu2-mb-4px">
             <label class="iu2-d-flex--gap-6px--ai-center" title="Wiki《理智值》原文: 拥有理智槽的单位理智值不高于-20 且不为-45 时, 按自身恐慌类型进入[士气低落]。默认**无** —— 勾选后该单位才会在 SP≤-20 时进入士气低落(并赋予敌人1层同类型效果)。">
@@ -586,6 +612,27 @@ window.updateUnitTraits = (v) => {
     if (!u) return;
     u.traits = String(v || '').split(/[,，\s]+/).map(s => s.trim()).filter(Boolean);
     window.saveData();
+};
+// ★ 2026-10-22 用户规范（文本框只填数字/名字）：混乱阈值拆成 4 个 number 框后，
+//   由这里按「第 idx 段」写回，空串表示该段不存在；写回统一交 updateUnitKV 做解析+降序。
+window.setStaggerAt = (idx, v) => {
+    const u = window.unitDatabase[editingUnitIndex];
+    if (!u) return;
+    const cur = String(u.staggerThresholds || '').split(/[,，\s]+/).map((x) => parseInt(x)).filter((n) => !isNaN(n));
+    const cells = [0, 1, 2, 3].map((i) => (cur[i] !== undefined ? cur[i] : ''));
+    cells[idx] = (v === '' || v === null || v === undefined) ? '' : parseInt(v);
+    window.updateUnitKV('staggerThresholds', cells.filter((x) => x !== '' && !isNaN(x)).join(','));
+};
+// ★ 标签的新增入口：已有标签只能点选（下拉），新标签名属「名字」类 → 允许输入一次即并入候选。
+window.addUnitTrait = (v) => {
+    const u = window.unitDatabase[editingUnitIndex];
+    if (!u) return;
+    const add = String(v || '').trim();
+    if (!add) return;
+    if (!Array.isArray(u.traits)) u.traits = [];
+    if (u.traits.indexOf(add) < 0) u.traits.push(add);
+    window.saveData();
+    startEditUnit(editingUnitIndex);
 };
 window.updateRes = (k,v) => { if(!window.unitDatabase[editingUnitIndex].resistances) window.unitDatabase[editingUnitIndex].resistances={slash:1,pierce:1,blunt:1}; window.unitDatabase[editingUnitIndex].resistances[k]=parseFloat(v); window.saveData(); }
 
