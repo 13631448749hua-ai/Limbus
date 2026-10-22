@@ -426,6 +426,14 @@ audit 0 · actions 42/42 · skills 39/39。唯一待用户裁决项未变：106 
   会命中 `verify-official-units` / `verify-*honglu*` 相关断言（需同步），**但仍须用户点头**，本轮不动。
 - 环境：本轮 `node .dsh-battle-test/sweep-all.mjs` 耗时 1m48s，退出码 0。
 
+**第十七轮（2026-10-22 14:35）· 确认轮（未改代码/数据）**
+
+- 批次表逐条核对：**全部 ✅，无待做行、无活「下一批入口」**；台账 `needs-authoring` = **0**。
+- 门禁：`check 14/14` · eslint `0 error / 74 warning` · verifier `44/44` · 矩阵 `7/7`（未结束 0 / 异常 0）·
+  `audit 0` · `actions 42/42` · `skills 39/39`；耗时 1m18s，退出码 0；进轮前工作区 clean（HEAD `f3dd263`）。
+- 改动仅本段 + 当日 memory，一次 `chore(auto)` 提交。**第 10 次输出完成标记**。
+- 请求：本自动化已连续 9 轮纯确认，**建议暂停调度**，待裁决项 A（R18 协议冲突）/ B（106 鸿璐面板换权威值）答复后再恢复。
+
 ### P2 已完成（2026-10-18）：存储分层 + 官方单位隔离
 
 **键位**（`window.OFFICIAL_STORAGE_KEYS`）
