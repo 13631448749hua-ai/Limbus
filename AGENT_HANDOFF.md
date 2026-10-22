@@ -1294,7 +1294,49 @@ node .dsh-battle-test/verify-official-names.mjs              # 22/22
 按 ⑩ 的格式写成一行丢进 `.dsh-battle-test/tmp/skill-raw/`，跑 `ingest` → `build-units --through=4` →
 `verify-official-units` → `sweep-all`。之后 143 条 pending 照 ⑦ 的节奏继续，2–3 页一组。
 
+### ⑪ 状态元数据录入与缺口台账（2026-10-22 晚 · 用户："状态那些你有逐个录入吗"）
+
+**先给结论：没有。** 改造前 `STATUS_TYPES` 的 123 条只有「名字 + 数值轴 + 衰减 + 结算」，
+`desc` / `icon` / Wiki 出处 / 正负极性 **全是 0 条** —— 状态能算，但没人知道它在 Wiki 上是什么意思。
+
+**数据源早就落盘了，只是没用起来**：
+`wiki-cache/Data-Buff.tabx.full.json` = 灰机 `Data:Buff.tabx` 全量 **1424 行 / 去重 1117 个中文名**，
+每行带 `0 名称 | 3 图标 | 6 可否解除 | 7 描述 | 9 分类 | 11 wiki 链接 | 12 正面/负面`。
+
+**本轮产出（`tools/official/build-status-meta.mjs`）**：
+
+| 产物 | 内容 |
+|---|---|
+| `data/official/maps/status-meta.json` | 123 条的匹配结果 + 11 条无对应行清单 |
+| `js/status-meta.js`（38KB 生成物） | 运行时版本，挂 `window.STATUS_META`；5 个页面已在 constants.js 之后引入 |
+| `data/official/queue/status-queue.json` | 159 条待建状态 + 12 条 Wiki 未同步 |
+
+**匹配结果**：123 → **112 命中**（描述全非空）/ **11 条无对应 Wiki 行**。
+
+那 11 条不是漏录，是**引擎内部状态**，Wiki 本来就没有对应 Buff 条目：
+硬币威力提升/降低、速度上限/下限提升、攻击欲望提升/降低、基础威力降低、震颤转化、士气提升/低落、陷入恐慌。
+（后三个在 Wiki 上是「自残（士气低落）」这种"情绪名（状态名）"结构。）**下轮别再拿这 11 条去 Wiki 找。**
+
+**缺口台账 159 条**（技能实际引用、项目没有本体）：
+- **159/159 都带 Wiki 描述**，`buff-keywords.json` 已取好，不用重新联网；
+- **106 条能抽到「最大值：N」**（`maxFromDesc`），余 53 条要读描述人工定上限；
+- 按 `refs` 降序：撕裂的回忆(20)、尖钉（我方）(19)、所解真知(18)、炎蝶之棺（一阶段）(17)；
+- 另有 **12 条连中文名都没有**（`NoirNailDonQuixote`、`VibrationFocusing`、`AmberResistDown` 等，
+  第 8 赛季新机制，Wiki 未同步）→ `noWikiName`。
+
+**展示层**：`renderStatusList`（`editor_system.js`）的卡片新增一行 Wiki 描述
+（清洗 `<br>`、`[[链接]]`、`{0}`→`N`），title 放全文。**只读展示，不参与结算。**
+
+**下一轮怎么落本体（不要跳步）**：
+1. 从 `status-queue.json` 按 `refs` 从高到低取，一次 5–8 个；
+2. 每个状态定四件事：`id`（英文）、`primary`（potency/count）、`dims.max`（优先 `maxFromDesc`，
+   没有就按描述推并留证据）、`decay`（描述写"回合结束时"才动；**无原文不猜**）；
+3. 落进 `constants.js` 的 `STATUS_TYPES`，重跑 `build-status-meta.mjs` + `verify-status-meta` + `sweep-all`；
+4. 状态本体上线后，`passive-effects.json` 里 **158 条卡在 `status-missing` 的被动效果**才能解锁
+   —— 这才是"状态录入"的真正收益点。
+
 ---
+
 
 ## 4. ⭐ Wiki 取数速查（**本轮有重大更正**）
 

@@ -898,11 +898,23 @@ window.renderStatusList = function(keyword) {
         ? `<div class="empty-hint iu2-gridcolumn-span2">${window.icon('search')}没有匹配「${keyword}」的状态</div>`
         : list.map(({ s, i }) => {
             const cat = catInfo[s.category] || catInfo.status;
+            // ★ 2026-10-22: 列表卡片显示 Wiki 描述（来自 js/status-meta.js）。
+            //   只做展示，不参与任何结算；没有元数据的自定义状态不显示这一行。
+            const _m = (window.STATUS_META && window.STATUS_META.byStatusId) ? window.STATUS_META.byStatusId[s.id] : null;
+            const _plain = (d) => String(d || '')
+                .replace(/<br\s*\/?>/gi, ' ')
+                .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')
+                .replace(/\[\[([^\]]+)\]\]/g, '$1')
+                .replace(/\{(\d)\}/g, 'N')
+                .replace(/\s+/g, ' ').trim();
+            const _esc = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const _desc = _m && _m.desc ? _plain(_m.desc) : '';
             return `
         <div class="editor-section iu2-m-0--bc-rgba2011639204--cursor-pointer--pad-10px" onclick="startEditStatus(${i})">
             <div class="iu2-c-goldbright--fw-bold--overflow-hidden--te-ellipsis">${s.name}</div>
             <div class="iu2-fs-068rem--c-textdim--ff-uimonospacemonospace--overf">${s.id}</div>
             <div class="iu2-mt-4px"><span class="sin-badge" style="color:${cat.color};">${cat.label}</span></div>
+            ${_desc ? `<div class="iu2-fs-068rem--c-textdim--ff-uimonospacemonospace--overf" title="${_esc(_desc)}">${_esc(_desc)}</div>` : ''}
         </div>`;
         }).join('');
     c.innerHTML = cards + `<button class="btn btn-primary iu2-gridcolumn-span2--mt-10px" onclick="createNewStatus()">${window.icon('plus')} 新建状态</button>`;
