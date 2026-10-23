@@ -52,19 +52,26 @@ const all = [...Q.pending, ...Q.skipped];
 if (oneId) {
   const it = all.find((x) => String(x.officialId) === String(oneId));
   const rows = byPerson.get(Number(oneId)) || [];
-  console.log('id ' + oneId + ' · ' + (it ? it.page : '(队列里没有)') + ' · ' + (done.has(String(oneId)) ? '已取证' : '待取证'));
+  console.log('id ' + oneId + ' · ' + (it ? (it.page || '(无页面/不可取证)') : '(队列里没有)')
+    + ' · ' + (done.has(String(oneId)) ? '已取证' : '待取证'));
   console.log('本地槽位(' + rows.length + '): ' + desc(rows));
-  if (it) console.log('URL: https://limbuscompany.huijiwiki.com/wiki/' + encodeURIComponent(it.page.replace(/ /g, '_')));
+  if (it && it.page) console.log('URL: https://limbuscompany.huijiwiki.com/wiki/' + encodeURIComponent(it.page.replace(/ /g, '_')));
   process.exit(0);
 }
 
-const pending = all.filter((x) => !done.has(String(x.officialId)));
+// ★ 队列里有一类项**没有 page 字段**（`{id, reason}` 形态）：无中文名 / 序章剧情形态（非可玩）。
+//   它们结构上就不可取证，之前 `it.page.replace` 会在打印阶段抛 TypeError 让整个排班器崩掉；
+//   现在单独计数并排除，避免"待取证 N"把不可取证项混进来虚高。
+const pendingAll = all.filter((x) => !done.has(String(x.officialId)));
+const noPage = pendingAll.filter((x) => !x.page);
+const pending = pendingAll.filter((x) => x.page);
 const dist = {};
 for (const it of pending) {
   const n = (byPerson.get(it.officialId) || []).length;
   dist[n] = (dist[n] || 0) + 1;
 }
-console.log('待取证 ' + pending.length + ' · 槽数分布 ' + JSON.stringify(dist));
+console.log('待取证 ' + pending.length + ' · 槽数分布 ' + JSON.stringify(dist)
+  + (noPage.length ? ' · 无页面/不可取证 ' + noPage.length : ''));
 console.log('已完成 ' + done.size + ' · wiki 页不存在(skipped) ' + (Q.skipped || []).length);
 
 const picked = pending
