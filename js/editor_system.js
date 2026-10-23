@@ -142,9 +142,13 @@ window.renderTeamSide = function(side) {
         const staggeredClass = unit.isStaggered ? ' staggered' : '';
         const deadClass = unit.currentHp <= 0 ? ' dead' : '';
         const sideClass = side === 'ally' ? 'ally-side' : 'enemy-side';
+        // ★ U2e: 无自定义头像时，官方人格改用 SD 小人（Q 版战斗形象）；素材缺失回退「?」
+        const _sd = (!unit.avatar && window.officialSdOf) ? window.officialSdOf(unit) : '';
         const avatarHtml = unit.avatar
             ? `<img src="${unit.avatar}" class="unit-avatar" onerror="this.parentElement.querySelector('.unit-avatar').outerHTML='<div class=\\'unit-avatar avatar-absent\\'>?</div>'">`
-            : `<div class="unit-avatar avatar-absent">?</div>`;
+            : (_sd
+                ? `<img src="${_sd}" class="unit-avatar" onerror="this.outerHTML='<div class=\\'unit-avatar avatar-absent\\'>?</div>'">`
+                : `<div class="unit-avatar avatar-absent">?</div>`);
 
         // 混乱阈值杠 (血条上的黄色刻度)
         let thresholds = unit.currentThresholds;

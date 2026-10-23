@@ -2184,6 +2184,22 @@ window.officialPortraitOf = function(u) {
     if (!id) return '';
     return window.OFFICIAL_ASSETS.portraits[id] || '';
 };
+// SD 小人（战斗卡 Q 版形象）：按 officialId 前缀匹配 sd_chibi 键（如 10101_YiSang_BaseAppearance）。
+//   懒构建 id→path 索引并缓存（战斗卡每回合重渲染，不能每次扫 821 个键）。
+let _sdChibiIndex = null;
+window.officialSdOf = function(u) {
+    if (!u || !window.OFFICIAL_ASSETS || !window.OFFICIAL_ASSETS.sdChibi) return '';
+    const id = (u.officialId !== undefined && u.officialId !== null) ? String(u.officialId) : null;
+    if (!id) return '';
+    if (!_sdChibiIndex) {
+        _sdChibiIndex = {};
+        Object.keys(window.OFFICIAL_ASSETS.sdChibi).forEach((k) => {
+            const m = /^(\d+)_/.exec(k);
+            if (m && !_sdChibiIndex[m[1]]) _sdChibiIndex[m[1]] = window.OFFICIAL_ASSETS.sdChibi[k];
+        });
+    }
+    return _sdChibiIndex[id] || '';
+};
 window.officialSkillIconOf = function(skillId) {
     if (!window.OFFICIAL_ASSETS || !window.OFFICIAL_ASSETS.skills) return '';
     const id = (skillId !== undefined && skillId !== null) ? String(skillId) : '';

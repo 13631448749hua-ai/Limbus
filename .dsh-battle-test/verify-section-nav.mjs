@@ -147,6 +147,31 @@ console.log('\n=== ⑦ 混乱阈值百分比联动（U2c，真实行为） ===')
   check('staggerMaxHp(null) = 0 不崩', window.staggerMaxHp(null) === 0);
 }
 
+console.log('\n=== ⑧ SD 小人接入（U2e） ===');
+{
+  const u10101 = window.unitDatabase.find((u) => String(u.officialId) === '10101');
+  const sd = window.officialSdOf(u10101);
+  check('officialSdOf(10101) 返回 sd_chibi 路径且文件存在',
+    !!sd && sd.indexOf('assets/official/core/sd_chibi/') === 0 && fs.existsSync(sd), sd);
+  check('officialSdOf 命中的是 10101 开头的键', /10101_/.test(Object.keys(window.OFFICIAL_ASSETS.sdChibi).find((k) => window.OFFICIAL_ASSETS.sdChibi[k] === sd) || ''));
+  check('手写预设（鸿路有 officialId=10616）也能拿到 SD',
+    !!window.officialSdOf({ officialId: 10616 }));
+  check('无 officialId → 空串（回退「?」）', window.officialSdOf({ name: 'x' }) === '');
+  check('null → 空串不崩', window.officialSdOf(null) === '');
+  check('索引缓存复用（第二次不重建）', window.officialSdOf(u10101) === sd);
+  // 战斗卡渲染路径：renderTeamSide 输出含 sd 图（官方单位入队）
+  const ally = window.unitDatabase[4];   // 默尔索（无 avatar，有 officialId 10512）
+  window.allyTeam = [JSON.parse(JSON.stringify(ally))];
+  window.allyTeam[0].statuses = {}; window.allyTeam[0].nextTurnStatuses = {};
+  window.allyTeam[0].currentHp = window.allyTeam[0].hp; window.allyTeam[0].currentSp = 0;
+  if (window.calculateStats) window.calculateStats(window.allyTeam[0]);
+  window.renderTeamSide('ally');
+  const teamHtml = getEl('ally-team-units').innerHTML;
+  const sd10512 = window.officialSdOf(ally);
+  check('战斗卡对官方单位渲染 SD 小人 img', !!sd10512 && teamHtml.includes(sd10512), sd10512);
+  window.allyTeam = [];
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED` + (pass === results.length ? '  ✅' : '  ❌'));
 process.exit(pass === results.length ? 0 : 1);
