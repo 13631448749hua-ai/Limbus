@@ -111,8 +111,8 @@ console.log('\n=== ⑤ core 目录无孤儿 / 无缺失 ===');
   const absent = [...recorded].filter((r) => !onDisk.includes(r));
   check('core 里没有 manifest 之外的文件', orphans.length === 0, orphans.slice(0, 3).join(',') || `${onDisk.length} 个全登记`);
   check('manifest 记录的 core 文件全部存在', absent.length === 0, absent.slice(0, 3).join(','));
-  // ★ U1: 双源后含 SD 小人三套，core 预算放宽到 90MB（用户点名要的 SD 小人 + 官方硬币）
-  check('core 体积在预算内（≤ 90MB）', m.bytes <= 90 * 1048576, (m.bytes / 1048576).toFixed(1) + 'MB');
+  // ★ U1b: 全类别入库后 core ≈ 310MB（用户裁定「都陆陆续续入库」），预算放宽到 400MB
+  check('core 体积在预算内（≤ 400MB）', m.bytes <= 400 * 1048576, (m.bytes / 1048576).toFixed(1) + 'MB');
 }
 
 console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
@@ -146,6 +146,33 @@ console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
     Object.keys(A.battles || {}).filter((k) => /coin/i.test(k)).join(','));
   check('官方战斗素材（battle ≥ 20，含 panel_dark/result_panel 等）',
     Object.keys(A.battles).length >= 20, String(Object.keys(A.battles).length));
+  // ★ U1b: 全类别断言 —— 期望值**动态重算**（读 LCT 源目录的图片扩展名文件数，
+  //   因为源里混着 .json/.txt 非图片会被导入器跳过，写死 3264/2146 会假红）
+  const LCT = 'E:////LCT终端////_internal////assets';
+  const countImgs = (cat) => {
+    try {
+      return fs.readdirSync(path.join(LCT, cat))
+        .filter((f) => /\.(png|webp|jpe?g|gif|bmp)$/i.test(f)).length;
+    } catch { return -1; }   // 源未挂载时跳过精确断言
+  };
+  const dyn = (cat, got) => {
+    const want = countImgs(cat);
+    return want < 0 ? true : got === want;
+  };
+  check('art = personality_art 源图片数（全变体）', dyn('personality_art', Object.keys(A.art).length),
+    String(Object.keys(A.art).length));
+  check('skillAll = skill_icon 源图片数', dyn('skill_icon', Object.keys(A.skillAll).length),
+    String(Object.keys(A.skillAll).length));
+  check('statusAll = status_icon 源图片数（跳过 .json）', dyn('status_icon', Object.keys(A.statusAll).length),
+    String(Object.keys(A.statusAll).length));
+  check('misc/items/ego/uiKit/ui = 各源图片数',
+    dyn('misc_art', Object.keys(A.misc).length) && dyn('item_icon', Object.keys(A.items).length)
+    && dyn('ego_art', Object.keys(A.ego).length) && dyn('ui_kit', Object.keys(A.uiKit).length)
+    && dyn('official_ui', Object.keys(A.ui).length),
+    [A.misc, A.items, A.ego, A.uiKit, A.ui].map((x) => Object.keys(x).length).join('/'));
+  check('突破立绘抽样存在（10101_gacksung_profile）',
+    !!A.art['10101_gacksung_profile'] && fs.existsSync(A.art['10101_gacksung_profile']),
+    A.art['10101_gacksung_profile'] || '');
   const sample = [A.portraits['10101'], A.skills['1010101'], A.frames['傲慢-等级1'], A.types['反击'],
     A.battles.coin_head, A.sdChibi['10101_YiSang_BaseAppearance'], A.sinLogos['暴怒logo']].filter(Boolean);
   check('抽样 7 条路径全部存在且是相对项目根', sample.length === 7
@@ -205,9 +232,12 @@ console.log('\n=== ⑩ UI 接入（立绘真的用得上） ===');
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
   const noScript = pages.filter((p) => !fs.readFileSync(p, 'utf8').includes('js/official-assets.js'));
   check('5 个页面都引入了 js/official-assets.js', noScript.length === 0, noScript.join(',') || '5/5');
+  // ⚠ 顺序检查只对**同时引了 units_official.js** 的页面有意义（preview-visual 等纯预览页不引基线）
   const orderBad = pages.filter((p) => {
     const t = fs.readFileSync(p, 'utf8');
-    const a = t.indexOf('js/units_official.js'), b = t.indexOf('js/official-assets.js');
+    const a = t.indexOf('js/units_official.js');
+    if (a < 0) return false;
+    const b = t.indexOf('js/official-assets.js');
     return !(a >= 0 && b > a);
   });
   check('引入顺序在 units_official.js 之后', orderBad.length === 0, orderBad.join(',') || '顺序正确');

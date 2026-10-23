@@ -118,7 +118,8 @@ const PORTRAIT_SUFFIX = ['_normal', '_portrait', '_gacksung_profile', '_profile_
 console.log('=== import-assets ===');
 console.log('  profile=' + PROFILE + (DRY ? '  [dry-run]' : '') + (FORCE ? '  [force]' : ''));
 
-const tasks = [];   // {key, category, srcRel, outRel}
+const tasks = [];   // {key, category, srcRel, outRel, root?}
+let nonImage = 0;   // ★ U1b: 跳过的非图片文件数（status_icon 里有 .json、ui_kit 里有 .txt）
 let portraitMissing = [];   // 顶层声明: else 块里的是块作用域, manifest 读不到(踩过)
 const dirOf = (cat) => path.join(PROFILE === 'full' ? 'full' : 'core', cat);
 
@@ -190,11 +191,15 @@ if (PROFILE === 'full') {
   });
 
   // ★ U1: LCT 源新增类别（SD 小人三套 + 徽标 + 官方战斗素材 + 官方硬币）
+  const IMG_EXT = /\.(png|webp|jpe?g|gif|bmp)$/i;   // ★ U1b: 只收图片（status_icon 里有 .json 索引、ui_kit 里有 .txt 配置）
   const lctFull = (cat, category) => {
     const dir = path.join(SRC_LCT, cat);
     fs.readdirSync(dir).forEach((f) => {
+      if (!IMG_EXT.test(f)) { nonImage++; return; }
       const base = f.replace(/\.(png|webp|jpg)$/i, '');
-      tasks.push({ key: cat + '/' + base, category, root: SRC_LCT,
+      // ⚠ key 前缀必须用 **category**（putKey 按 key 第一段分组）——
+      //   用 cat 的话 personality_art -> 'personality_art' 不在 groups，整组会静默丢失（踩过）
+      tasks.push({ key: category + '/' + base, category, root: SRC_LCT,
                    srcRel: path.join(cat, f), outRel: path.join(dirOf(category), base + '.png') });
     });
   };
@@ -203,11 +208,25 @@ if (PROFILE === 'full') {
   lctFull('chibi_extra', 'chibi_extra');
   lctFull('sinner_logo', 'sinner_logo');
   lctFull('sin_logo', 'sin_logo');
+  // ★ U1b (2026-10-23 用户裁定): LCT 源**剩余图片大类全量入库**（「都继续陆陆续续地入库」）
+  //   art = personality_art 全变体（含突破/觉醒/侵蚀/档案立绘，4958 张）→ 破阶立绘的素材基础
+  //   skillAll/statusAll = 官方全量图标（与 F 盘精选档同文件的部分经 sha 去重自动合并为别名）
+  //   misc/items/ego/uiKit/ui = 杂项/道具/EGO 卡图/UI 套件/官方 UI
+  //   static_data（数据表）与 audio（音频）不在本次「图片」范围，仍跳过
+  lctFull('personality_art', 'art');
+  lctFull('skill_icon', 'skillAll');
+  lctFull('status_icon', 'statusAll');
+  lctFull('misc_art', 'misc');
+  lctFull('item_icon', 'items');
+  lctFull('ego_art', 'ego');
+  lctFull('ui_kit', 'uiKit');
+  lctFull('official_ui', 'ui');
   // official_battle 递归（含 bg 子目录：panel_dark / result_panel 等战斗页素材）
   const walkLct = (rel, category) => {
     fs.readdirSync(path.join(SRC_LCT, rel), { withFileTypes: true }).forEach((e) => {
       const r = path.join(rel, e.name);
       if (e.isDirectory()) { walkLct(r, category); return; }
+      if (!IMG_EXT.test(e.name)) { nonImage++; return; }
       const base = e.name.replace(/\.(png|webp|jpg)$/i, '');
       tasks.push({ key: category + '/' + base, category, root: SRC_LCT,
                    srcRel: r, outRel: path.join(dirOf(category), base + '.png') });
@@ -224,7 +243,7 @@ if (PROFILE === 'full') {
   lctPick('ui_kit', 'Coin_B.png', 'ui_coin_back_dark', 'battle');
 }
 
-console.log('  待处理条目: ' + tasks.length);
+console.log('  待处理条目: ' + tasks.length + '；跳过非图片 ' + nonImage + ' 个');
 
 // ---------- 抽样 sniff 判断格式 ----------
 const entries = [];
@@ -310,6 +329,24 @@ const manifest = {
   entries,
 };
 const MANIFEST = manifestPath();
+
+// ★ U1b 清理孤儿：磁盘上存在但 manifest 不记录的旧文件（改 key/改扩展名后的残留），只清 core/
+if (PROFILE !== 'full') {
+  const recorded = new Set(entries.map((e) => path.join(OUT_DIR, e.rel)));
+  const orphans = [];
+  const sweepCore = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+      const abs = path.join(dir, d.name);
+      if (d.isDirectory()) { sweepCore(abs); return; }
+      if (!recorded.has(abs)) orphans.push(abs);
+    });
+  };
+  sweepCore(CORE);
+  orphans.forEach((abs) => { try { fs.unlinkSync(abs); } catch { /* 忽略 */ } });
+  if (orphans.length) console.log('  清理孤儿文件 ' + orphans.length + ' 个（不在 manifest 的旧残留）');
+}
+
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1), 'utf8');
 console.log('  写入 ' + path.relative(ROOT, MANIFEST).replace(/\\/g, '/') + '（' + (fs.statSync(MANIFEST).size / 1024).toFixed(1) + ' KB）');
 
@@ -322,7 +359,8 @@ if (PROFILE === 'full') {
 
 // ---------- js 索引 ----------
 const groups = { portrait: {}, skill: {}, status: {}, frame: {}, type: {}, full: {},
-  chibi: {}, sd_chibi: {}, chibi_extra: {}, sinner_logo: {}, sin_logo: {}, battle: {} };
+  chibi: {}, sd_chibi: {}, chibi_extra: {}, sinner_logo: {}, sin_logo: {}, battle: {},
+  art: {}, skillAll: {}, statusAll: {}, misc: {}, items: {}, ego: {}, uiKit: {}, ui: {} };
 const putKey = (key, rel) => {
   const i = key.indexOf('/');
   if (i < 0) return;
@@ -348,6 +386,8 @@ const jsOut = [
     // ★ U1: LCT 源新增（SD 小人 / 徽标 / 官方战斗素材与硬币）
     chibi: groups.chibi, sdChibi: groups.sd_chibi, chibiExtra: groups.chibi_extra,
     sinnerLogos: groups.sinner_logo, sinLogos: groups.sin_logo, battles: groups.battle,
+    art: groups.art, skillAll: groups.skillAll, statusAll: groups.statusAll,
+    misc: groups.misc, items: groups.items, ego: groups.ego, uiKit: groups.uiKit, ui: groups.ui,
   }) + ';',
   '',
 ].join('\n');
