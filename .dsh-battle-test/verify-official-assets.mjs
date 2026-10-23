@@ -111,7 +111,8 @@ console.log('\n=== ⑤ core 目录无孤儿 / 无缺失 ===');
   const absent = [...recorded].filter((r) => !onDisk.includes(r));
   check('core 里没有 manifest 之外的文件', orphans.length === 0, orphans.slice(0, 3).join(',') || `${onDisk.length} 个全登记`);
   check('manifest 记录的 core 文件全部存在', absent.length === 0, absent.slice(0, 3).join(','));
-  check('core 体积在预算内（≤ 40MB）', m.bytes <= 40 * 1048576, (m.bytes / 1048576).toFixed(1) + 'MB');
+  // ★ U1: 双源后含 SD 小人三套，core 预算放宽到 90MB（用户点名要的 SD 小人 + 官方硬币）
+  check('core 体积在预算内（≤ 90MB）', m.bytes <= 90 * 1048576, (m.bytes / 1048576).toFixed(1) + 'MB');
 }
 
 console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
@@ -129,8 +130,25 @@ console.log('\n=== ⑥ js/official-assets.js 与 manifest 一致 ===');
   check('statuses 索引非空', Object.keys(A.statuses).length > 100, String(Object.keys(A.statuses).length));
   check('frames = 63（7 罪 × 9 变体）', Object.keys(A.frames).length === 63, String(Object.keys(A.frames).length));
   check('types = 6（反击/打击/斩击/突刺/闪避/防御）', Object.keys(A.types).length === 6, Object.keys(A.types).join(','));
-  const sample = [A.portraits['10101'], A.skills['1010101'], A.frames['傲慢-等级1'], A.types['反击']].filter(Boolean);
-  check('抽样 4 条路径全部存在且是相对项目根', sample.length === 4
+  // ★ U1: LCT 源新增（双源合并）
+  check('counts 含 LCT 新类别', !!m.counts.chibi && !!m.counts.sd_chibi && !!m.counts.chibi_extra
+    && m.counts.sinner_logo === 12 && m.counts.sin_logo === 7 && !!m.counts.battle,
+    JSON.stringify(m.counts));
+  check('SD 小人三套（chibi/sd_chibi/chibi_extra 合计 ≥ 1000）',
+    Object.keys(A.chibi).length + Object.keys(A.sdChibi).length + Object.keys(A.chibiExtra).length >= 1000,
+    `${Object.keys(A.chibi).length}+${Object.keys(A.sdChibi).length}+${Object.keys(A.chibiExtra).length}`);
+  check('罪人徽标 12 + 罪孽徽标 7',
+    Object.keys(A.sinnerLogos).length === 12 && Object.keys(A.sinLogos).length === 7,
+    `${Object.keys(A.sinnerLogos).length}/${Object.keys(A.sinLogos).length}`);
+  check('官方硬币七件套齐备（head/face/break/slot + ui 正/背/暗）',
+    ['coin_head', 'coin_face', 'coin_break', 'coin_slot', 'ui_coin_front', 'ui_coin_back', 'ui_coin_back_dark']
+      .every((k) => A.battles && A.battles[k]),
+    Object.keys(A.battles || {}).filter((k) => /coin/i.test(k)).join(','));
+  check('官方战斗素材（battle ≥ 20，含 panel_dark/result_panel 等）',
+    Object.keys(A.battles).length >= 20, String(Object.keys(A.battles).length));
+  const sample = [A.portraits['10101'], A.skills['1010101'], A.frames['傲慢-等级1'], A.types['反击'],
+    A.battles.coin_head, A.sdChibi['10101_YiSang_BaseAppearance'], A.sinLogos['暴怒logo']].filter(Boolean);
+  check('抽样 7 条路径全部存在且是相对项目根', sample.length === 7
     && sample.every((p) => p.startsWith('assets/official/core/') && fs.existsSync(path.join(ROOT, p))),
     sample.join(' | '));
 }
@@ -147,10 +165,20 @@ console.log('\n=== ⑦ 不得引用 full（本机副本、已 gitignore） ===')
   check('.gitignore 忽略 full 档', /assets\/official\/full\//.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')));
 }
 
+console.log('\n=== ⑦b 双源登记 ===');
+{
+  const lctCount = m.entries.filter((e) => (e.src || '').startsWith('chibi') || (e.src || '').startsWith('sd_chibi')
+    || (e.src || '').startsWith('official_battle') || (e.src || '').startsWith('sinner_logo') || (e.src || '').startsWith('sin_logo'));
+  // ⚠ lctCount 是数组：比较必须用 .length（array >= number 得 NaN，必红）
+  check('LCT 源条目已入 manifest（≥ 1200）', lctCount.length >= 1200, String(lctCount.length));
+  const fCount = m.entries.length - lctCount.length;
+  check('F 盘原有条目未丢（≥ 1300）', fCount >= 1300, String(fCount));
+}
+
 console.log('\n=== ⑧ 只读源守卫 ===');
 {
   const src = fs.readFileSync(path.join(ROOT, 'tools', 'official', 'import-assets.mjs'), 'utf8');
-  check('启动即断言输出不在源目录内', /assertReadOnly/.test(src) && /path\.relative\(SRC, OUT_DIR\)/.test(src));
+  check('启动即断言输出不在源目录内（双源）', /assertReadOnly/.test(src) && /ALL_SOURCES/.test(src));
   check('写盘前有前缀白名单校验', /dest\.startsWith\(OUT_DIR\)/.test(src));
   check('SOURCE READ-ONLY OK 输出', src.includes('SOURCE READ-ONLY OK'));
   check('不转码（只 writeFileSync 原始 buf）', /writeFileSync\(dest, buf\)/.test(src));

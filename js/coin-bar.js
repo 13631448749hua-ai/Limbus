@@ -27,13 +27,12 @@
   .cb-coin { width:46px; height:46px; position:relative; }
   .cb-coin img { width:46px; height:46px; object-fit:contain; mix-blend-mode:screen;
                  filter:drop-shadow(0 2px 4px #000); }
-  .cb-coin.tails img { filter:grayscale(1) sepia(.55) hue-rotate(-12deg) brightness(.34); }          /* 普通·反面 = 深褐 */
-  .cb-coin.red.tails img { filter:grayscale(1) sepia(.55) hue-rotate(-12deg) brightness(.34); }      /* 红·反面 = 暗红 */
-  .cb-coin.red.shatter img { filter:hue-rotate(-16deg) saturate(1.3) brightness(.34); }              /* 红·碎裂反面 = 暗红 */
-  .cb-coin.shatter::after { content:""; position:absolute; inset:0;
-      background:linear-gradient(128deg, transparent 42%, rgba(18,8,4,.9) 44%, rgba(18,8,4,.9) 47%, transparent 49%),
-                 linear-gradient(52deg, transparent 40%, rgba(18,8,4,.9) 42%, rgba(18,8,4,.9) 45%, transparent 47%),
-                 linear-gradient(100deg, transparent 60%, rgba(18,8,4,.8) 62%, rgba(18,8,4,.8) 64%, transparent 66%); }
+  /* ★ U1: 官方素材本就区分正反与裂纹 —— 滤镜只做轻度降亮/氛围，不再靠滤镜"造"反面 */
+  .cb-coin.tails img { filter:brightness(.82); }                                                      /* 反面微暗 */
+  .cb-coin.red.tails img { filter:brightness(.82); }
+  .cb-coin.red.shatter img { filter:brightness(.82); }
+  /* 碎裂：官方 coin_break.png 自带裂纹 → ::after 不再画裂纹渐变，只保留 cb-shatter-in 淡入动画 */
+  .cb-coin.shatter::after { content:""; position:absolute; inset:0; }
   .cb-coin.indestructible::before { content:"✦"; position:absolute; top:-8px; right:-5px;
                                     color:#7fd4ff; font-size:.7rem; z-index:2; }
   .cb-coin .cb-i { position:absolute; bottom:-13px; left:50%; transform:translateX(-50%);
@@ -87,12 +86,21 @@
     return bar;
   }
 
+  // ★ U1 (2026-10-23): 官方硬币素材（LCT 源 `official_battle` + `official_ui`，经素材索引入库）。
+  //   自制旧图 assets/coins/* 按用户裁定弃用（残留文件保留但无引用）。
   const IMG = {
-    normal: 'assets/coins/coin-normal.png',
-    red: 'assets/coins/coin-red.png',
-    severed: 'assets/coins/coin-severed.png',
-    indestructible: 'assets/coins/coin-indestructible.png'
+    front: 'assets/official/core/battle/ui_coin_front.png',  // 金色正面（OFF_BattleUI_Coin_F，干净浮雕）
+    back:  'assets/official/core/battle/ui_coin_back.png',   // 背面 LIMBUS 字样（OFF_BattleUI_Coin_B）
+    red:   'assets/official/core/battle/coin_head.png',      // 暗红（赤红 / 不可摧毁基准）
+    break: 'assets/official/core/battle/coin_break.png',     // 碎裂裂纹（官方裂纹图，自带纹）
+    dark:  'assets/official/core/battle/coin_face.png'       // 暗态（截除 severed 用）
   };
+  function pickImg(c) {
+    if (c.shatter) return IMG.break;
+    if (c.type === 'red' || c.type === 'indestructible') return IMG.red;
+    if (c.type === 'severed') return IMG.dark;
+    return c.side === 'tails' ? IMG.back : IMG.front;
+  }
 
   /** 单枚硬币的 HTML（被摧毁的直接返回空串 = 消失） */
   function coinHtml(c, i) {
@@ -100,7 +108,7 @@
     const cls = ['cb-coin', c.side === 'tails' ? 'tails' : '', c.type === 'red' ? 'red' : '',
                  c.type === 'indestructible' ? 'indestructible' : '',
                  c.shatter ? 'shatter' : ''].filter(Boolean).join(' ');
-    const img = IMG[c.type] || IMG.normal;
+    const img = pickImg(c);
     const idx = (c.side === 'tails' ? '反' : '正') + (i + 1);
     return `<div class="${cls}"><img src="${img}" alt=""><span class="cb-i">${idx}</span></div>`;
   }

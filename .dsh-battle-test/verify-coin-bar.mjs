@@ -73,10 +73,11 @@ console.log('=== ① 渲染层：七种硬币形态 ===');
   });
   const html = bar().innerHTML;
   check('单位名渲染', html.includes('罗佳'), '');
-  check('普通硬币用 coin-normal.png', html.includes('assets/coins/coin-normal.png'), '');
-  check('赤红硬币用 coin-red.png', html.includes('assets/coins/coin-red.png'), '');
-  check('截除硬币用 coin-severed.png', html.includes('assets/coins/coin-severed.png'), '');
-  check('不可摧毁硬币用 coin-indestructible.png', html.includes('assets/coins/coin-indestructible.png'), '');
+  check('普通正面用官方金色正面 ui_coin_front', html.includes('assets/official/core/battle/ui_coin_front.png'), '');
+  check('反面用官方背面 ui_coin_back（LIMBUS 字样）', html.includes('assets/official/core/battle/ui_coin_back.png'), '');
+  check('赤红/不可摧毁用官方暗红 coin_head', html.includes('assets/official/core/battle/coin_head.png'), '');
+  check('截除用官方暗态 coin_face', html.includes('assets/official/core/battle/coin_face.png'), '');
+  check('碎裂用官方裂纹图 coin_break', html.includes('assets/official/core/battle/coin_break.png'), '');
   check('反面加 .tails 类（供 CSS 派生深褐/暗红）',
         /class="cb-coin tails"/.test(html) || /cb-coin[^"]*\btails\b/.test(html), '');
   check('赤红加 .red 类', /cb-coin[^"]*\bred\b/.test(html), '');

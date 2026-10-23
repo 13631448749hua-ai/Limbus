@@ -35,7 +35,11 @@ import url from 'node:url';
 import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
+// ★ U1 (2026-10-23): 双源 —— F 盘保留 portrait/skill/status/frame/type（映射已建成），
+//   LCT 源（E:\LCT终端，比 F 盘更新更全）新增 SD 小人 / 官方战斗素材 / 罪人与罪孽徽标 / 官方硬币。
 const SRC = 'F:\\各个版本的limbussim\\①主程序-免解压版（推荐）\\_internal\\assets';
+const SRC_LCT = 'E:\\LCT终端\\_internal\\assets';
+const ALL_SOURCES = [SRC, SRC_LCT];
 const OUT_DIR = path.join(ROOT, 'assets', 'official');
 const CORE = path.join(OUT_DIR, 'core');
 const FULL = path.join(OUT_DIR, 'full');
@@ -56,16 +60,18 @@ const FORCE = args.includes('--force');
 
 // ---------- 只读源保证 ----------
 (function assertReadOnly() {
-  const rel = path.relative(SRC, OUT_DIR);
-  if (!rel.startsWith('..') && !path.isAbsolute(rel)) {
-    console.error('❌ 输出目录位于源目录内，拒绝执行：' + OUT_DIR);
-    process.exit(2);
-  }
-  if (!fs.existsSync(SRC)) {
-    console.error('❌ 源目录不存在（F 盘未挂载？）：' + SRC);
-    process.exit(2);
-  }
-  console.log('SOURCE READ-ONLY OK → ' + SRC);
+  ALL_SOURCES.forEach((src) => {
+    const rel = path.relative(src, OUT_DIR);
+    if (!rel.startsWith('..') && !path.isAbsolute(rel)) {
+      console.error('❌ 输出目录位于源目录内，拒绝执行：' + OUT_DIR);
+      process.exit(2);
+    }
+    if (!fs.existsSync(src)) {
+      console.error('❌ 源目录不存在（未挂载？）：' + src);
+      process.exit(2);
+    }
+  });
+  console.log('SOURCE READ-ONLY OK × ' + ALL_SOURCES.length);
 })();
 
 // ---------- magic bytes ----------
@@ -182,6 +188,40 @@ if (PROFILE === 'full') {
     tasks.push({ key: 'type/' + base, category: 'type',
                  srcRel: path.join('skill_type_ref', f), outRel: path.join(dirOf('type'), base + '.png') });
   });
+
+  // ★ U1: LCT 源新增类别（SD 小人三套 + 徽标 + 官方战斗素材 + 官方硬币）
+  const lctFull = (cat, category) => {
+    const dir = path.join(SRC_LCT, cat);
+    fs.readdirSync(dir).forEach((f) => {
+      const base = f.replace(/\.(png|webp|jpg)$/i, '');
+      tasks.push({ key: cat + '/' + base, category, root: SRC_LCT,
+                   srcRel: path.join(cat, f), outRel: path.join(dirOf(category), base + '.png') });
+    });
+  };
+  lctFull('chibi', 'chibi');
+  lctFull('sd_chibi', 'sd_chibi');
+  lctFull('chibi_extra', 'chibi_extra');
+  lctFull('sinner_logo', 'sinner_logo');
+  lctFull('sin_logo', 'sin_logo');
+  // official_battle 递归（含 bg 子目录：panel_dark / result_panel 等战斗页素材）
+  const walkLct = (rel, category) => {
+    fs.readdirSync(path.join(SRC_LCT, rel), { withFileTypes: true }).forEach((e) => {
+      const r = path.join(rel, e.name);
+      if (e.isDirectory()) { walkLct(r, category); return; }
+      const base = e.name.replace(/\.(png|webp|jpg)$/i, '');
+      tasks.push({ key: category + '/' + base, category, root: SRC_LCT,
+                   srcRel: r, outRel: path.join(dirOf(category), base + '.png') });
+    });
+  };
+  walkLct('official_battle', 'battle');
+  // 官方硬币（UI 用）：正面/背面/暗态变体 —— coin 主四件套从 battle 目录来，这里补 UI 档
+  const lctPick = (cat, name, keyName, category) => {
+    tasks.push({ key: category + '/' + keyName, category, root: SRC_LCT,
+                 srcRel: path.join(cat, name), outRel: path.join(dirOf(category), keyName + '.png') });
+  };
+  lctPick('official_ui', 'OFF_BattleUI_Coin_F.png', 'ui_coin_front', 'battle');
+  lctPick('official_ui', 'OFF_BattleUI_Coin_B.png', 'ui_coin_back', 'battle');
+  lctPick('ui_kit', 'Coin_B.png', 'ui_coin_back_dark', 'battle');
 }
 
 console.log('  待处理条目: ' + tasks.length);
@@ -193,7 +233,7 @@ let copied = 0, aliasCount = 0, bytesOut = 0;
 const extMismatch = [];
 
 for (const t of tasks) {
-  const abs = path.join(SRC, t.srcRel);
+  const abs = path.join(t.root || SRC, t.srcRel);
   let buf;
   try { buf = readFileBuf(abs); } catch (e) { console.log('  ⚠ 读取失败 ' + t.srcRel + ': ' + e.message); continue; }
   const { ext, mime } = sniff(buf);
@@ -281,7 +321,8 @@ if (PROFILE === 'full') {
 }
 
 // ---------- js 索引 ----------
-const groups = { portrait: {}, skill: {}, status: {}, frame: {}, type: {}, full: {} };
+const groups = { portrait: {}, skill: {}, status: {}, frame: {}, type: {}, full: {},
+  chibi: {}, sd_chibi: {}, chibi_extra: {}, sinner_logo: {}, sin_logo: {}, battle: {} };
 const putKey = (key, rel) => {
   const i = key.indexOf('/');
   if (i < 0) return;
@@ -304,6 +345,9 @@ const jsOut = [
     schema: 1, profile: PROFILE, counts, aliasCount: aliasCount,
     portraits: groups.portrait, skills: groups.skill,
     statuses: groups.status, frames: groups.frame, types: groups.type,
+    // ★ U1: LCT 源新增（SD 小人 / 徽标 / 官方战斗素材与硬币）
+    chibi: groups.chibi, sdChibi: groups.sd_chibi, chibiExtra: groups.chibi_extra,
+    sinnerLogos: groups.sinner_logo, sinLogos: groups.sin_logo, battles: groups.battle,
   }) + ';',
   '',
 ].join('\n');
