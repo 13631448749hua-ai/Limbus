@@ -18,7 +18,7 @@
 | 硬币属性编辑（加算/减算/不可摧毁/威力） | ✅ | 已有（10-22 控件化轮次落地；引擎 `coinType`/`isIndestructible` 两处消费点核实生效） |
 | 官方人格参考库「填入起点」 | ✅ | 196 个官方单位已在库，编辑器可直接编辑（等价能力） |
 | 官方恐慌预设一键填两段效果 | ⚠ | 我们有 28 条内置 `PANIC_FX` + `panic-blocks`，缺一个「从内置选一条 → 自动填 low/panic」的入口。**下轮候选**（纯 UI，半天） |
-| 突破/觉醒立绘（awaken/erosion 变体） | ⚠ | LCT `personality_art` 4958 张含全变体；我们 core 只入了 `_normal` 一张/人。需在 import-assets 的 portrait 规则里扩变体并给单位加 `portraitAwaken` 字段。**下轮候选** |
+| 突破/觉醒立绘（awaken/erosion 变体） | ⚠→素材已就位 | **U1b 已全量入库**（`art/` 4958 张全变体，索引 `OFFICIAL_ASSETS.art`）。剩余：给单位加 `portraitAwaken` 字段 + 编辑页 01 区「基础/突破」双图选择 UI |
 | 官方素材浏览器（十分类统一素材库） | ⚠ | 素材已入库+索引，缺一个「浏览/选用」UI 页。**下轮候选**（配合破阶立绘一起做） |
 | 技能槽位权重（attributeList.number） | ✖ | 引擎无消费点（玩家手操 + 敌方简单 AI）。加了也是死数据，等战斗 AI 扩展再议 |
 | E.G.O 资源自动检测 | ✖ | 引擎无 E.G.O 槽位概念；先有目录（P9a `ego.catalog.json`） |
