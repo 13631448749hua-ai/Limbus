@@ -32,13 +32,21 @@ html { color-scheme: dark; }
     --stagger-color: #e6b800;
     --coin-yellow: #d4a017;
     --passive-border: #c9a35c;
+    /* ★ U2a: LCT 主题令牌补充（tokens.txt 取值），供分区导航/徽章等新 UI 使用 */
+    --panel-bg-3: #202024;          /* LCT bg_panel3 */
+    --metal-mid: #33333a;           /* LCT metal_mid 描边/分隔 */
+    --sand: #b8b0a2;                /* LCT sand_dark 次要文字 */
+    --ok-green: #5fa17a;            /* LCT 功能绿 */
+    --danger-hi: #c0442f;           /* LCT danger_hi */
+    --section-num: #9e8a57;         /* LCT 分区编号文字 */
 }
 
-/* Limbus 罪孽属性色 */
-.sin-wrath    { color:#c33b3b; } .sin-lust     { color:#d67bb2; }
-.sin-sloth    { color:#c9973f; } .sin-gluttony { color:#7bab5e; }
-.sin-gloom    { color:#5b8fd4; } .sin-pride    { color:#d8cf7a; }
-.sin-envy     { color:#8f6fc9; }
+/* ★ U2a (2026-10-23): 罪孽色换官方高饱和值（LCT 主题令牌，与 js/editor_system.js sinColors 双定义同步改）
+   映射依据：LCT theme/tokens.txt 高饱和组 7 色 → 7 罪（红橙黄绿蓝靛紫） */
+.sin-wrath    { color:#E23B2E; } .sin-lust     { color:#F2A03C; }
+.sin-sloth    { color:#F5E13A; } .sin-gluttony { color:#7DA24E; }
+.sin-gloom    { color:#2FA8E0; } .sin-pride    { color:#6A7BE8; }
+.sin-envy     { color:#C04FE0; }
 
 body {
     background-color: var(--bg-color);

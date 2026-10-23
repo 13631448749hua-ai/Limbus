@@ -323,7 +323,7 @@ window.updateSinResourceDisplay = function() {
     if (!bar) return;
     if (!window.battleGlobals) { bar.style.display = 'none'; return; }
     const sinNames = { wrath:'愤', lust:'色', sloth:'怠', gluttony:'暴', gloom:'郁', pride:'傲', envy:'嫉' };
-    const sinColors = { wrath:'#c33b3b', lust:'#d67bb2', sloth:'#c9973f', gluttony:'#7bab5e', gloom:'#5b8fd4', pride:'#d8cf7a', envy:'#8f6fc9' };
+    const sinColors = { wrath:'#E23B2E', lust:'#F2A03C', sloth:'#F5E13A', gluttony:'#7DA24E', gloom:'#2FA8E0', pride:'#6A7BE8', envy:'#C04FE0' };  // ★ U2a: 与 css/style.css .sin-* 同步（官方高饱和）
     const buildPips = (pool) => Object.entries(sinNames).map(([id, name]) => {
         const val = (pool && pool[id]) || 0;
         return `<span class="sin-pip${val===0?' zero':''}" style="color:${sinColors[id]};">${name}${val}</span>`;
