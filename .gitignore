@@ -30,3 +30,7 @@ data/official/diff/
 # 临时门禁日志（不提交）
 .dsh-battle-test/.*.txt
 .sweep-out.log
+
+# ── 第三方程序逆向分析中间产物（仅本机参考，不入库）──────────
+# 解包出的 .pyc / 字符串清单属于他人程序的内容，只在本机留存；结论写在 LCT_UI_ANALYSIS.md
+reverse/
