@@ -118,6 +118,35 @@ console.log('\n=== ⑥ 接线 ===');
     css.includes('.sec-divider') && css.includes('#sec-nav'));
 }
 
+console.log('\n=== ⑦ 混乱阈值百分比联动（U2c，真实行为） ===');
+{
+  // 用默尔索官方数据做锚点：baseHp 82 + 2.82×60 = 251（P0 取证），65% → 163 与官方一致
+  vm.runInThisContext('editingUnitIndex = 4;');   // db[4] = 默尔索
+  const me = window.unitDatabase[4];
+  const snap = JSON.stringify(me.staggerThresholds);
+  check('staggerMaxHp 口径 = round(baseHp + hpGrowth×level) = 251',
+    window.staggerMaxHp(me) === 251, String(window.staggerMaxHp(me)));
+  check('按体力自动计算 → 163/88/38（251 的 65/35/15）',
+    window.setStaggerAuto() === true && me.staggerThresholds === '163, 88, 38', me.staggerThresholds);
+  // 锁定后改体力 → 按快照占比重算
+  window.toggleStaggerLock(true);
+  window.updateUnitKV('baseHp', 100);   // 新 maxHp = 100+2.82×60 = 269
+  const after = String(me.staggerThresholds).split(',').map((x) => parseInt(x));
+  check('锁定后改体力 → 阈值按占比重算且首档≈175（269×163/251）',
+    after.length === 3 && Math.abs(after[0] - 175) <= 1, me.staggerThresholds);
+  check('锁定后仍是降序', after[0] > after[1] && after[1] > after[2]);
+  window.toggleStaggerLock(false);
+  const before = me.staggerThresholds;      // 解锁状态下的当前值
+  window.updateUnitKV('baseHp', 82);        // 改体力
+  check('解锁后改体力 → 阈值保持不变（不再联动）', me.staggerThresholds === before, me.staggerThresholds);
+  me.staggerThresholds = JSON.parse(snap);   // 还原
+  window.saveData();
+  check('refreshStaggerPctsFromInputs 在残缺 DOM 下不崩', (() => {
+    try { window.refreshStaggerPctsFromInputs(); return true; } catch (e) { return false; }
+  })());
+  check('staggerMaxHp(null) = 0 不崩', window.staggerMaxHp(null) === 0);
+}
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} PASSED` + (pass === results.length ? '  ✅' : '  ❌'));
 process.exit(pass === results.length ? 0 : 1);

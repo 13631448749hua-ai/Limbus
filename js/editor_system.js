@@ -574,11 +574,20 @@ window.startEditUnit = (idx) => {
     //   混乱阈值原是 "60, 30" 逗号自由文本 → 改成最多 4 个 number 框（Limbus 最多 4 段混乱）。
     //   单位「标签」原也是逗号自由文本 → 改成「点选已有标签 + 新增入口(datalist)」。
     const stagParts = String(u.staggerThresholds || '').split(/[,，\s]+/).map((x) => parseInt(x)).filter((n) => !isNaN(n));
+    // ★ U2c: 每档后面显示「占体力上限的百分比」（绝对值↔百分比 双向视角，LCT 05 区同款交互）
     const stagCells = [0, 1, 2, 3].map((i) => (
-        `<input class="iu2-w-52px" type="number" min="0" placeholder="${i === 0 ? '例如 163' : '—'}" ` +
+        `<input class="iu2-w-52px stag-input" type="number" min="0" placeholder="${i === 0 ? '例如 163' : '—'}" ` +
         `value="${stagParts[i] !== undefined ? stagParts[i] : ''}" onchange="setStaggerAt(${i}, this.value)" ` +
-        `title="第 ${i + 1} 段混乱阈值（绝对值；留空=没有这一段）">`
+        `oninput="refreshStaggerPctsFromInputs()" ` +
+        `title="第 ${i + 1} 段混乱阈值（绝对值；留空=没有这一段）">` +
+        `<span class="stag-pct" id="stag-pct-${i}">—</span>`
     )).join('') + '<span class="iu2-fs-062rem--c-888">留空=无 · 自动降序</span>';
+    // 官方口径 = 体力上限的 65% / 35% / 15%（P0 取证：breakSection.sectionList 即百分比；LCT 同款文案「灰机数据校对」）
+    const stagTools = '<div class="iu2-d-flex--gap-8px--ai-center">' +
+        '<button class="btn btn-secondary btn-sm iu2-w-auto" onclick="setStaggerAuto()" ' +
+        'title="按官方占比 65% / 35% / 15% 填三档（P0 已取证：官方 sectionList 即最大体力百分比）">按体力自动计算</button>' +
+        '<label class="iu2-d-flex--ai-center--gap-4px" title="锁定后，改体力/等级会按当前各档百分比重算绝对值">' +
+        `<input type="checkbox" ${window._stagLockPct ? 'checked' : ''} onchange="toggleStaggerLock(this.checked)">锁定为百分比</label></div>`;
     const _traitPool = (() => {
         const out = (typeof getAllTraitOptions === 'function') ? Object.keys(getAllTraitOptions()) : [];
         (Array.isArray(u.traits) ? u.traits : []).forEach((t) => { if (t && out.indexOf(t) < 0) out.push(t); });
@@ -614,6 +623,7 @@ window.startEditUnit = (idx) => {
 
         <div class="input-group full-width"><label>混乱阈值</label>
             <div class="iu2-d-flex--gap-6px--ai-center">${stagCells}</div>
+            ${stagTools}
         </div>
         <div class="input-row iu2-bg-222--pad-4px--br-4px--mb-5px">
             <div class="input-group"><label>恐慌类型</label><select onchange="updateUnitKV('panicType', this.value)">${panicOptions}</select></div>
@@ -654,6 +664,7 @@ window.startEditUnit = (idx) => {
     }
     // ★ U2b: 表单分区装饰（纯 DOM 注入，不改表单 HTML 字符串；失败静默不影响表单）
     if (window.decorateUnitSections) { try { window.decorateUnitSections(); } catch (e) { console.warn('[sec-nav] 分区装饰失败:', e && e.message); } }
+    if (window.refreshStaggerPctsFromInputs) { try { window.refreshStaggerPctsFromInputs(); } catch (e) { console.warn('[stagger-pct] 刷新失败:', e && e.message); } }
     editor.scrollIntoView({behavior:'smooth'});
 }
 
@@ -674,8 +685,18 @@ window.updateUnitKV = (k,v) => {
         if (v === '') { delete window.unitDatabase[editingUnitIndex][k]; window.saveData(); return; }
         finalVal = v;
     }
-    window.unitDatabase[editingUnitIndex][k] = finalVal; 
-    window.saveData(); 
+    window.unitDatabase[editingUnitIndex][k] = finalVal;
+    // ★ U2c: 「锁定为百分比」开启时，体力/等级/成长变更 → 按快照百分比重算各档绝对值（双向联动）
+    if ((k === 'baseHp' || k === 'level' || k === 'hpGrowth') && window._stagLockPct
+        && Array.isArray(window._stagPctSnap) && window._stagPctSnap.length) {
+        const _u2 = window.unitDatabase[editingUnitIndex];
+        const _mh = window.staggerMaxHp ? window.staggerMaxHp(_u2) : 0;
+        if (_mh > 0) {
+            _u2.staggerThresholds = window._stagPctSnap.map((r) => Math.round(_mh * r))
+                .filter((v) => v > 0).sort((a, b) => b - a).join(', ');
+        }
+    }
+    window.saveData();
 }
 // ★★★ 单位标签编辑 (逗号分隔) —— 供"只对某类单位生效"的效果使用 ★★★
 //   例: 给鸿璐打上 "鸿璐" 标签后, 贾丘恐慌的「对除鸿璐以外的目标造成的伤害+20%」才能正确判定。
@@ -694,6 +715,52 @@ window.setStaggerAt = (idx, v) => {
     const cells = [0, 1, 2, 3].map((i) => (cur[i] !== undefined ? cur[i] : ''));
     cells[idx] = (v === '' || v === null || v === undefined) ? '' : parseInt(v);
     window.updateUnitKV('staggerThresholds', cells.filter((x) => x !== '' && !isNaN(x)).join(','));
+};
+
+// ★★★ U2c (2026-10-23): 混乱阈值「绝对值 ↔ 百分比」联动 ★★★
+//   口径（P0 已取证）：官方 breakSection.sectionList = 最大体力百分比；
+//   maxHp = round(baseHp + hpGrowth × level) —— 与 calculateStats 同式，纯函数无副作用。
+window.staggerMaxHp = function (u) {
+    if (!u) return 0;
+    return Math.round((Number(u.baseHp) || 0) + (Number(u.hpGrowth) || 0) * (Number(u.level) || 45));
+};
+// 读 DOM 输入框即时算百分比（oninput 时存档未更新，必须读输入框而不是 staggerThresholds）
+window.refreshStaggerPctsFromInputs = function () {
+    const u = window.unitDatabase[editingUnitIndex];
+    const maxHp = window.staggerMaxHp(u);
+    const inputs = document.querySelectorAll ? document.querySelectorAll('#editor-area .stag-input') : [];
+    for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('stag-pct-' + i);
+        if (!el) continue;
+        const raw = (inputs[i] && inputs[i].value !== undefined) ? inputs[i].value : '';
+        const v = parseInt(raw, 10);
+        el.textContent = (maxHp > 0 && !isNaN(v) && v > 0) ? Math.round(v / maxHp * 100) + '%' : '—';
+    }
+};
+// 按官方 65/35/15 一键填三档
+window.setStaggerAuto = function () {
+    const u = window.unitDatabase[editingUnitIndex];
+    if (!u) return false;
+    const maxHp = window.staggerMaxHp(u);
+    if (!(maxHp > 0)) return false;
+    const pcts = [65, 35, 15];
+    window.updateUnitKV('staggerThresholds', pcts.map((p) => Math.round(maxHp * p / 100)).join(','));
+    if (window._stagLockPct) window._stagPctSnap = pcts.map((p) => p / 100);
+    return true;
+};
+// 锁定开关：开启时快照当前各档占比；之后改体力/等级自动重算（见 updateUnitKV）
+window.toggleStaggerLock = function (on) {
+    window._stagLockPct = !!on;
+    if (on) {
+        const u = window.unitDatabase[editingUnitIndex];
+        const maxHp = window.staggerMaxHp(u);
+        const parts = String((u && u.staggerThresholds) || '').split(/[,，\s]+/)
+            .map((x) => parseInt(x, 10)).filter((n) => !isNaN(n));
+        window._stagPctSnap = maxHp > 0 ? parts.map((v) => v / maxHp) : [];
+    } else {
+        window._stagPctSnap = null;
+    }
+    return window._stagLockPct;
 };
 // ★ 标签的新增入口：已有标签只能点选（下拉），新标签名属「名字」类 → 允许输入一次即并入候选。
 window.addUnitTrait = (v) => {

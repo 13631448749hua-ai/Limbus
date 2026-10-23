@@ -586,3 +586,5 @@ option { background: #131318; color: #ddd; }
     border:1px solid transparent; border-radius:6px; }
 #sec-nav .sec-nav-item:hover { color:var(--gold-bright); border-color:var(--gold-dim); }
 #sec-nav .sec-nav-item .sec-nav-num { color:var(--section-num); margin-right:4px; }
+/* ★ U2c (2026-10-23): 混乱阈值百分比提示 */
+.stag-pct { min-width:34px; font-size:0.66rem; color:var(--section-num); }
