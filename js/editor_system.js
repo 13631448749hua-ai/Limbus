@@ -372,6 +372,76 @@ window.initUnitEditorPage = function() {
     startEditUnit(idx);
 };
 
+// ★★★ U2b (2026-10-23): 人格编辑页「分区导航」★★★
+//   对照 LCT 终端的人格自制器（认知顺序分区：长啥样 → 叫什么 → 数值 → 技能 → 状态）。
+//   做法：startEditUnit 渲染完成后，扫描表单内 label 文本，在语义边界插 .sec-divider，
+//   并在 #editor-area 之前生成 #sec-nav 顶部导航条。**不改动表单本身的 HTML 字符串**，
+//   所有插入都是 DOM 级操作；列表页（有 #unit-list-container）不分区。
+//   幂等：重复调用先清旧 divider/nav 再重建（uploadAvatar 重绘会再次触发）。
+const UNIT_SECTIONS = [
+    { id: 'sec-01', num: '01', name: '基本信息',   match: (t) => t === '名称' },
+    { id: 'sec-02', num: '02', name: '能力值',     match: (t) => t === 'HP' },
+    { id: 'sec-03', num: '03', name: '混乱阈值',   match: (t) => t.indexOf('混乱阈值') >= 0 },
+    { id: 'sec-04', num: '04', name: '理智与标签', match: (t) => t === '恐慌类型' },
+    { id: 'sec-05', num: '05', name: '物理抗性',   match: (t) => t.indexOf('抗性倍率') >= 0 },
+    { id: 'sec-06', num: '06', name: '战斗被动',   match: (t) => t.indexOf('被动技能') >= 0 },
+    { id: 'sec-07', num: '07', name: '战斗技能',   match: (t) => t.indexOf('战斗技能') >= 0 },
+];
+// 纯逻辑：由 label 文本序列规划分区挂载点（与 DOM 解耦 → verify-section-nav 可直接喂真实文本断言）。
+window.planUnitSections = function (labels) {
+    const placed = [];
+    if (!Array.isArray(labels)) return placed;
+    UNIT_SECTIONS.forEach((sec) => {
+        for (let i = 0; i < labels.length; i++) {
+            if (placed.some((p) => p.at === i)) continue;      // 同一行只放一个分区
+            const t = String(labels[i] || '').trim();
+            if (sec.match(t)) { placed.push({ sec, at: i }); break; }
+        }
+    });
+    return placed;
+};
+window.decorateUnitSections = function () {
+    const area = document.getElementById('editor-area');
+    if (!area || !area.innerHTML) return false;
+    if (document.getElementById('unit-list-container')) return false;   // 列表页不分区
+    // 幂等：清旧的
+    (area.querySelectorAll ? area.querySelectorAll('.sec-divider') : []).forEach((n) => n.remove());
+    let nav = document.getElementById('sec-nav');
+    if (nav && nav.parentNode) nav.parentNode.removeChild(nav);
+    // 扫描挂载点（向上找最近的行容器，divider 插在它的前面）
+    const LABEL_SEL = '.input-group label, .input-row label, .res-group label, .section-sub span';
+    const nodes = area.querySelectorAll ? area.querySelectorAll(LABEL_SEL) : [];
+    // ★ 必须按挂载点排序后再插 —— plan 按分区定义序返回，直接插会把后面的分区插到前面
+    const plan = window.planUnitSections(nodes.map((n) => (n.textContent || '')))
+        .slice().sort((a, b) => a.at - b.at);
+    const placed = [];
+    plan.forEach(({ sec, at }) => {
+        const n = nodes[at];
+        if (!n) return;
+        let host = (n.closest ? n.closest('.input-row') : null) || (n.closest ? n.closest('.input-group') : null)
+            || (n.closest ? n.closest('.res-group') : null) || n.parentNode;
+        if (!host || !host.parentNode) return;
+        placed.push({ sec, host });
+    });
+    if (!placed.length) return false;
+    placed.forEach(({ sec, host }) => {
+        const d = document.createElement('div');
+        d.className = 'sec-divider';
+        d.id = sec.id;
+        d.innerHTML = '<span class="sec-num">' + sec.num + '</span>' +
+            '<span class="sec-name">' + sec.name + '</span><span class="sec-rule"></span>';
+        host.parentNode.insertBefore(d, host);
+    });
+    // 顶部导航条（插在 editor-area 之前）
+    nav = document.createElement('nav');
+    nav.id = 'sec-nav';
+    nav.innerHTML = placed.map(({ sec }) =>
+        '<a class="sec-nav-item" href="#' + sec.id + '"><span class="sec-nav-num">' + sec.num + '</span>' + sec.name + '</a>'
+    ).join('');
+    area.parentNode.insertBefore(nav, area);
+    return true;
+};
+
 // 编辑页「返回」：列表页内联编辑时清空表单；独立编辑页时回列表页。
 window.exitUnitEditor = () => {
     const area = document.getElementById('editor-area');
@@ -582,6 +652,8 @@ window.startEditUnit = (idx) => {
     if (window.SkillBlocks && window.SkillBlocks.renderSpRules) {
         try { window.SkillBlocks.renderSpRules(idx); } catch (e) { console.warn('[sp-rules] 渲染失败:', e && e.message); }
     }
+    // ★ U2b: 表单分区装饰（纯 DOM 注入，不改表单 HTML 字符串；失败静默不影响表单）
+    if (window.decorateUnitSections) { try { window.decorateUnitSections(); } catch (e) { console.warn('[sec-nav] 分区装饰失败:', e && e.message); } }
     editor.scrollIntoView({behavior:'smooth'});
 }
 
