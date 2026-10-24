@@ -21,7 +21,7 @@
   "items": 172,
   "ego": 220,
   "uiKit": 2107,
-  "ui": 291,
+  "ui": 296,
   "battle": 23
  },
  "unresolved": {
@@ -41,9 +41,9 @@
   ],
   "note": "这些 officialId 在 personality_art 里没有 _normal/_portrait/_gacksung_profile 任一形态 → 不猜、不用占位图冒充，由 UI 回退到首字/图标。"
  },
- "total": 17081,
- "aliases": 5299,
- "bytes": 325030928,
+ "total": 17086,
+ "aliases": 5294,
+ "bytes": 291419268,
  "note": "ext/mime 由 magic bytes 判定（源 .png 大量实为 WebP），**未转码**；路径一律从本 manifest / js/official-assets.js 取。",
  "entries": [
   {
@@ -17471,11 +17471,12 @@
    "key": "chibi/10114_Yisang_Heishou_WuAppearance",
    "category": "chibi",
    "src": "chibi/10114_Yisang_Heishou_WuAppearance.png",
-   "rel": "core/chibi/10114_Yisang_Heishou_WuAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 170062,
-   "sha256": "ba7162d843ef450c016a3d746d7c8dd8157241a497971a55ae0936717c9b647d"
+   "rel": "core/chibi/10114_Yisang_Heishou_WuAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 67536,
+   "sha256": "d84803c87e279b7c300934fb2e072f11613a54a83a2257e3baf2b7aa0f09a374",
+   "compressed": true
   },
   {
    "key": "chibi/10115_YiSang_Index_FatherAppearance",
@@ -17601,11 +17602,12 @@
    "key": "chibi/10213_Faust_Shi_EastAppearance",
    "category": "chibi",
    "src": "chibi/10213_Faust_Shi_EastAppearance.png",
-   "rel": "core/chibi/10213_Faust_Shi_EastAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 141835,
-   "sha256": "50e6f2ed1a954cc374deec991442152d0b7a26da551ebf63768eb9b5820144f1"
+   "rel": "core/chibi/10213_Faust_Shi_EastAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 85178,
+   "sha256": "77c3f3b04c572d8b9456dd2831cf0b34fa74c21f1d81c224997089518bb66931",
+   "compressed": true
   },
   {
    "key": "chibi/10214_Faust_IndexFinger_ProselyteAppearance",
@@ -17621,21 +17623,23 @@
    "key": "chibi/10215_Faust_Ring_DiscipleAppearance",
    "category": "chibi",
    "src": "chibi/10215_Faust_Ring_DiscipleAppearance.png",
-   "rel": "core/chibi/10215_Faust_Ring_DiscipleAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 110643,
-   "sha256": "a64aafa4a5e45245b478fa8e114b4dad35a549f889a264de6f967f451bc2f7d9"
+   "rel": "core/chibi/10215_Faust_Ring_DiscipleAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57780,
+   "sha256": "c956b93cdb62d3409d45b4c0c8c5cfc8119ce55f3e7235d2bd90c8a7291478ea",
+   "compressed": true
   },
   {
    "key": "chibi/10215_Faust_Ring_Disciple_CastOffAppearance",
    "category": "chibi",
    "src": "chibi/10215_Faust_Ring_Disciple_CastOffAppearance.png",
-   "rel": "core/chibi/10215_Faust_Ring_Disciple_CastOffAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 105637,
-   "sha256": "8d7183ea5f66559eb3e1d96539c301664e9df17737f5f7177f490ed317bfd404"
+   "rel": "core/chibi/10215_Faust_Ring_Disciple_CastOffAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 53624,
+   "sha256": "29caedbddb5a9ddded51222e99d76116c2ff925e0922a9724e48e63b261e4dcb",
+   "compressed": true
   },
   {
    "key": "chibi/10216_Faust_YunaAppearance",
@@ -17664,11 +17668,12 @@
    "key": "chibi/10304_Donquixote_NCorpAppearance",
    "category": "chibi",
    "src": "chibi/10304_Donquixote_NCorpAppearance.png",
-   "rel": "core/chibi/10304_Donquixote_NCorpAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 115678,
-   "sha256": "cfe16b37c33a7ed41d68c45e88705d4c0805a409d65400e0c7a84a166abf8eb5"
+   "rel": "core/chibi/10304_Donquixote_NCorpAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 58972,
+   "sha256": "877ee34c9d59d539b8d4faa42ddb244f38dbdd82a59ca60121cb8d700db78c88",
+   "compressed": true
   },
   {
    "key": "chibi/10305_Donquixote_CinqAppearance",
@@ -17714,21 +17719,23 @@
    "key": "chibi/10309_Donquixote_TCorpAppearance",
    "category": "chibi",
    "src": "chibi/10309_Donquixote_TCorpAppearance.png",
-   "rel": "core/chibi/10309_Donquixote_TCorpAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 140030,
-   "sha256": "19b89f945363467dc6011ad2f12eb24b50f83fb271b66fd7bc25f07f054e1c02"
+   "rel": "core/chibi/10309_Donquixote_TCorpAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 79820,
+   "sha256": "de6b58e65606480c3245215af0ada6a7cecbf8ec679f08f891c18423e4d85b3d",
+   "compressed": true
   },
   {
    "key": "chibi/10310_Donquixote_DarkSanchoAppearance",
    "category": "chibi",
    "src": "chibi/10310_Donquixote_DarkSanchoAppearance.png",
-   "rel": "core/chibi/10310_Donquixote_DarkSanchoAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 116959,
-   "sha256": "e585454a1fbdec41cc7ddfee7e71381f424bc63ba644e4b9957d7969cde30874"
+   "rel": "core/chibi/10310_Donquixote_DarkSanchoAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 53072,
+   "sha256": "d5e0d430a45ff5e0f7ce575748ba8d706f6136ff6158d01085178514ee1f63d8",
+   "compressed": true
   },
   {
    "key": "chibi/10311_Donquixote_Cinq_EastAppearance",
@@ -17839,11 +17846,12 @@
    "key": "chibi/10410_Ryoshu_SpiderBudAppearance",
    "category": "chibi",
    "src": "chibi/10410_Ryoshu_SpiderBudAppearance.png",
-   "rel": "core/chibi/10410_Ryoshu_SpiderBudAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 111487,
-   "sha256": "e05fc3bf514aaccf3cb21ad9d98f9d77253c339a603a451534e0041f0fd0ac13"
+   "rel": "core/chibi/10410_Ryoshu_SpiderBudAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57484,
+   "sha256": "2dc628393894c86458931a4268932a6bd1b2d34e35a6ce45943cfa17bf1282c8",
+   "compressed": true
   },
   {
    "key": "chibi/10413_Ryoshu_LindaiyuAppearance",
@@ -17979,11 +17987,12 @@
    "key": "chibi/10513_Meursault_CassettiAppearance",
    "category": "chibi",
    "src": "chibi/10513_Meursault_CassettiAppearance.png",
-   "rel": "core/chibi/10513_Meursault_CassettiAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 142780,
-   "sha256": "e87d419b422f45e02495eb2a301386fc1b2cfedb8da1fa504d5d6bbd2f5b9ad2"
+   "rel": "core/chibi/10513_Meursault_CassettiAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 92486,
+   "sha256": "56c6e7f6e5a944ac7140b2e3254c38b9f0d4d19b1f2034921df3d0611fc1d554",
+   "compressed": true
   },
   {
    "key": "chibi/10514_Meursault_HornetAppearance",
@@ -18129,21 +18138,23 @@
    "key": "chibi/10613_Honglu_JiaqiuAppearance",
    "category": "chibi",
    "src": "chibi/10613_Honglu_JiaqiuAppearance.png",
-   "rel": "core/chibi/10613_Honglu_JiaqiuAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 115651,
-   "sha256": "b85218665cd4b84730b30d1dae031bc052a018d72513b815077324d7430528f6"
+   "rel": "core/chibi/10613_Honglu_JiaqiuAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 60386,
+   "sha256": "337f799ea484676a45eeed017b5e86e1565dd197b31ed0d2e97d5aefac3c4afa",
+   "compressed": true
   },
   {
    "key": "chibi/10614_Honglu_RingFinger_FatherAppearance",
    "category": "chibi",
    "src": "chibi/10614_Honglu_RingFinger_FatherAppearance.png",
-   "rel": "core/chibi/10614_Honglu_RingFinger_FatherAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 145245,
-   "sha256": "8fabcbac837d06e1b4913d37d61977673ba7bc843e938a741dbd7b8f10c72d93"
+   "rel": "core/chibi/10614_Honglu_RingFinger_FatherAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 74982,
+   "sha256": "c990d3a02ed811dc7b0733ddb311244b4f096b0d91e31cea07c4fbb8772c36f8",
+   "compressed": true
   },
   {
    "key": "chibi/10615_Honglu_Scorp_SlaveHunterAppearance",
@@ -18209,21 +18220,24 @@
    "key": "chibi/10710_Heathclif_WHuntAppearance",
    "category": "chibi",
    "src": "chibi/10710_Heathclif_WHuntAppearance.png",
-   "rel": "core/chibi/10710_Heathclif_WHuntAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 121572,
-   "sha256": "bbaf6de6fed13cfb2917cc2e62f31f2c708fda307e635900d2a768197922f17a"
+   "rel": "core/chibi/10710_Heathclif_WHuntAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57022,
+   "sha256": "e7ef00721358e078c085e6777ecae78bd12fcd6a927e65baa4785b552d57793f",
+   "compressed": true
   },
   {
    "key": "chibi/10710_Heathclif_WHunt_RideAppearance",
    "category": "chibi",
    "src": "chibi/10710_Heathclif_WHunt_RideAppearance.png",
-   "rel": "core/chibi/10710_Heathclif_WHunt_RideAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 234776,
-   "sha256": "459ab31835938d510c1f8c2f451e048f17046877061fbbfde1737da5eb4d567c"
+   "rel": "core/chibi/10710_Heathclif_WHunt_RideAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 65950,
+   "sha256": "ad4bf140ac9f1f1889b6dfa4fa4f10dffe8db1aac5d6bb758de03d55b7b472f7",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "chibi/10711_Heathcliff_TamakiAppearance",
@@ -18249,21 +18263,23 @@
    "key": "chibi/10713_Heathclif_WCorpAppearance",
    "category": "chibi",
    "src": "chibi/10713_Heathclif_WCorpAppearance.png",
-   "rel": "core/chibi/10713_Heathclif_WCorpAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 116027,
-   "sha256": "be36172f633bb62e01e63832621645a3a775d15ee80cfcdb182762f045262c04"
+   "rel": "core/chibi/10713_Heathclif_WCorpAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 68750,
+   "sha256": "8eb1cf7c3b6fb02b9d0f223e2c3855f64edb409837dbf8efbe791211b7369240",
+   "compressed": true
   },
   {
    "key": "chibi/10714_Heathcliff_Heishou_YouAppearance",
    "category": "chibi",
    "src": "chibi/10714_Heathcliff_Heishou_YouAppearance.png",
-   "rel": "core/chibi/10714_Heathcliff_Heishou_YouAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 129497,
-   "sha256": "2cff6559495737f30f6041e7be63ec87bf65ccdc19192823a20f2f254c272d5c"
+   "rel": "core/chibi/10714_Heathcliff_Heishou_YouAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 66080,
+   "sha256": "bca0fd775ddeb8a7f375dc14d88feb5ca1e2b714fe8e73a211b6d4ee81bd3b24",
+   "compressed": true
   },
   {
    "key": "chibi/10716_Heathcliff_Thumb_DiscipleAppearance",
@@ -18339,11 +18355,12 @@
    "key": "chibi/10810_Ishmael_ZweiAppearance",
    "category": "chibi",
    "src": "chibi/10810_Ishmael_ZweiAppearance.png",
-   "rel": "core/chibi/10810_Ishmael_ZweiAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 106391,
-   "sha256": "b3365aa6e9758c7fde48cb4d86a0cf6829663f192f52a31a896c4b8e8718d785"
+   "rel": "core/chibi/10810_Ishmael_ZweiAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 71178,
+   "sha256": "9d9f09b0aea5a02371d969b2e9b86ae7b83f762def299fa8b1679575f72d88ff",
+   "compressed": true
   },
   {
    "key": "chibi/10811_Ishmael_kurokumoAppearance",
@@ -18379,11 +18396,12 @@
    "key": "chibi/10814_Ishmael_MiddleFinger_DiscipleAppearacne",
    "category": "chibi",
    "src": "chibi/10814_Ishmael_MiddleFinger_DiscipleAppearacne.png",
-   "rel": "core/chibi/10814_Ishmael_MiddleFinger_DiscipleAppearacne.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 128361,
-   "sha256": "e5eb82141abb2ddf989570289f46f4216ab14f11f282574e96e63bfaa05c836d"
+   "rel": "core/chibi/10814_Ishmael_MiddleFinger_DiscipleAppearacne.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 76608,
+   "sha256": "a21597362feb19d66c5d38db90475d81af9fb13b23a9137188a99ac64fb7f0e8",
+   "compressed": true
   },
   {
    "key": "chibi/10815_Ishmael_LCD_AengduAppearance",
@@ -18399,11 +18417,12 @@
    "key": "chibi/10904_Rodion_NCorpAppearance",
    "category": "chibi",
    "src": "chibi/10904_Rodion_NCorpAppearance.png",
-   "rel": "core/chibi/10904_Rodion_NCorpAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 111464,
-   "sha256": "28bf1c3fa58d12773b3a7914c979f29305ef4fb82d8ce48fb0c66d038a4dbcf2"
+   "rel": "core/chibi/10904_Rodion_NCorpAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 55138,
+   "sha256": "553856192a90a23371fce0938bd20dcc471e4c1d8bf885317622c47f42138dd0",
+   "compressed": true
   },
   {
    "key": "chibi/10905_Rodion_EliteFixerAppearance",
@@ -18459,31 +18478,35 @@
    "key": "chibi/10910_Rodion_DevyatAppearance",
    "category": "chibi",
    "src": "chibi/10910_Rodion_DevyatAppearance.png",
-   "rel": "core/chibi/10910_Rodion_DevyatAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 111986,
-   "sha256": "bf708eb64f8e995ef2bca91cc7c5988913929b5fbd9d92283cb8f2f0663f936f"
+   "rel": "core/chibi/10910_Rodion_DevyatAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 63074,
+   "sha256": "132a5bf102f6f2411b8bad8e4694488dbc312676d88ebaa197bd6f7b3add7e75",
+   "compressed": true
   },
   {
    "key": "chibi/10911_Rodion_DulcineaAppearance",
    "category": "chibi",
    "src": "chibi/10911_Rodion_DulcineaAppearance.png",
-   "rel": "core/chibi/10911_Rodion_DulcineaAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 222113,
-   "sha256": "fd1293e203f52408777564b83baf38962c9900db8d6af5c0644ac3839501fa75"
+   "rel": "core/chibi/10911_Rodion_DulcineaAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 62774,
+   "sha256": "ff618806f0350d34ce265c2285f3d0dcd6d3ae4de27a8708243c014471bc33b1",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "chibi/10912_Rodion_Heishou_SiAppearance",
    "category": "chibi",
    "src": "chibi/10912_Rodion_Heishou_SiAppearance.png",
-   "rel": "core/chibi/10912_Rodion_Heishou_SiAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 108559,
-   "sha256": "39b7aceeb6e38f334b265ebe0a8b1adaa5b66b9484e268d9e696664a0fcb3ba5"
+   "rel": "core/chibi/10912_Rodion_Heishou_SiAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57778,
+   "sha256": "cd9732b91f3b38d5bd810bc8f0f507214c01ea566a1919d6f02d699441a1178b",
+   "compressed": true
   },
   {
    "key": "chibi/10913_Rodion_KnightOfDespairAppearance",
@@ -18519,11 +18542,12 @@
    "key": "chibi/10916_Rodion_Thumb_FatherAppearance",
    "category": "chibi",
    "src": "chibi/10916_Rodion_Thumb_FatherAppearance.png",
-   "rel": "core/chibi/10916_Rodion_Thumb_FatherAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 132104,
-   "sha256": "9b18143510a46921992de8a014eba6a6e71bc043430680ad24866cd8970f3400"
+   "rel": "core/chibi/10916_Rodion_Thumb_FatherAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 84692,
+   "sha256": "2dfa0ee046cedda6273cff1c553e8aa951ef1ff65f74e713992b51776d8441fd",
+   "compressed": true
   },
   {
    "key": "chibi/11001_Sinclair_BaseAppearance",
@@ -18609,11 +18633,12 @@
    "key": "chibi/11011_Sinclair_DevyatAppearance",
    "category": "chibi",
    "src": "chibi/11011_Sinclair_DevyatAppearance.png",
-   "rel": "core/chibi/11011_Sinclair_DevyatAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 151698,
-   "sha256": "04d983674a776dfbfd9d48f621fe071216983869bfde17f593bf268367f27925"
+   "rel": "core/chibi/11011_Sinclair_DevyatAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 95084,
+   "sha256": "4774584b374348b55086a7d2ac03fe4ef523f5bb3e1203652846678d5469c5df",
+   "compressed": true
   },
   {
    "key": "chibi/11012_Sinclair_MiddleAppearance",
@@ -18639,21 +18664,23 @@
    "key": "chibi/11014_Sinclair_Heishou_YouAppearance",
    "category": "chibi",
    "src": "chibi/11014_Sinclair_Heishou_YouAppearance.png",
-   "rel": "core/chibi/11014_Sinclair_Heishou_YouAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 113373,
-   "sha256": "47785d7d6c4994d3ad6818998ce9e0631e41efea606f008a117dfcd97e3c26c2"
+   "rel": "core/chibi/11014_Sinclair_Heishou_YouAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 62318,
+   "sha256": "d5da0e15149aabce033d8f745dc42f1e61247fa5e047b1ef393806ca80a4b850",
+   "compressed": true
   },
   {
    "key": "chibi/11015_Sinclair_PinkyFinger_DiscipleAppearance",
    "category": "chibi",
    "src": "chibi/11015_Sinclair_PinkyFinger_DiscipleAppearance.png",
-   "rel": "core/chibi/11015_Sinclair_PinkyFinger_DiscipleAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 118438,
-   "sha256": "4db05a18989a33d25fa254621d917144e6bdb455973192bd5fd7e6a6582e7bd7"
+   "rel": "core/chibi/11015_Sinclair_PinkyFinger_DiscipleAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 71084,
+   "sha256": "b7bfb828a70e948685f45d84f531d8201871dad13d2c75a96e0a0d7a194dbc97",
+   "compressed": true
   },
   {
    "key": "chibi/11101_Outis_BaseAppearance",
@@ -18742,11 +18769,12 @@
    "key": "chibi/11111_Outis_BarberAppearance",
    "category": "chibi",
    "src": "chibi/11111_Outis_BarberAppearance.png",
-   "rel": "core/chibi/11111_Outis_BarberAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 102945,
-   "sha256": "e8235d172c7eb594791004e4dcddc632f2cb4dfcf9da13cf4568784439fc1ed3"
+   "rel": "core/chibi/11111_Outis_BarberAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 53860,
+   "sha256": "0cf6a258e67e9e63fe6b444befddb7bdb33a3c3f0468c53548150f2e88fc4214",
+   "compressed": true
   },
   {
    "key": "chibi/11112_Outis_BlackHand_MaoAppearance",
@@ -18892,11 +18920,12 @@
    "key": "chibi/11212_Gregor_Heishou_SiAppearance",
    "category": "chibi",
    "src": "chibi/11212_Gregor_Heishou_SiAppearance.png",
-   "rel": "core/chibi/11212_Gregor_Heishou_SiAppearance.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 104924,
-   "sha256": "d63e172479245795db40d3bcab0d807a2731b9fa2364747c82bb7c7651bb5b4b"
+   "rel": "core/chibi/11212_Gregor_Heishou_SiAppearance.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57868,
+   "sha256": "7f5f92c1d9b9975459dc15b86886ff23bad59350b9b7b05fef4f3258156910ef",
+   "compressed": true
   },
   {
    "key": "chibi/11213_Gregor_AllenAppearance",
@@ -18922,11 +18951,13 @@
    "key": "chibi/11215_Gregor_ElectricCentipedeAppearacne",
    "category": "chibi",
    "src": "chibi/11215_Gregor_ElectricCentipedeAppearacne.png",
-   "rel": "core/chibi/11215_Gregor_ElectricCentipedeAppearacne.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 179242,
-   "sha256": "439ff630685c50a08f9e01a9f524694321c6c4a0a09cd59f30485de8b7e5d92a"
+   "rel": "core/chibi/11215_Gregor_ElectricCentipedeAppearacne.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 37600,
+   "sha256": "b3cb4cfb3814126c71733b802cffcc5726a5347a5678f35605f485ce65831931",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "chibi/11216_Gregor_SalvadorAppearance",
@@ -92726,51 +92757,59 @@
    "key": "statusAll/back_B1",
    "category": "statusAll",
    "src": "status_icon/back_B1.png",
-   "rel": "core/statusAll/back_B1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 372694,
-   "sha256": "ef48ddec4a76e9adf5af5cfd25a873a6fad4b599a07a4287d4bba80eee3aca93"
+   "rel": "core/statusAll/back_B1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 62924,
+   "sha256": "09860ba55a30585ae1ad7e0ba02204fef41535cc95b98c4eb5792ba7f3eda994",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/back_B2",
    "category": "statusAll",
    "src": "status_icon/back_B2.png",
-   "rel": "core/statusAll/back_B2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 148928,
-   "sha256": "9e79b43b7055274c91430dd1971db41a6597c99a6a8970e2f36f68b2ead8967f"
+   "rel": "core/statusAll/back_B2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 96656,
+   "sha256": "26f03f6a39f53197837e5cea7b925318351caf5c780c9cfd901d48938de11294",
+   "compressed": true
   },
   {
    "key": "statusAll/back_fog01",
    "category": "statusAll",
    "src": "status_icon/back_fog01.png",
-   "rel": "core/statusAll/back_fog01.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 234294,
-   "sha256": "df7ea250b2f212454ad13a11ba8a14c6996606facf1c6c686e9e3d479e5e621a"
+   "rel": "core/statusAll/back_fog01.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 85254,
+   "sha256": "3345e37af00346dc49f569d21d77beaa6d983f391f4ca7b178ec8e2c5c9d968c",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/back_fog02",
    "category": "statusAll",
    "src": "status_icon/back_fog02.png",
-   "rel": "core/statusAll/back_fog02.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 211754,
-   "sha256": "b67583b732dc44bee9881288acdc4f9b8eb264581b057c489a5b9ed9f04c1b90"
+   "rel": "core/statusAll/back_fog02.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 103784,
+   "sha256": "2dca69e1127e7013c1565d5fb1b89fa2863a7c781acdb427e24e41da745b1b86",
+   "compressed": true
   },
   {
    "key": "statusAll/back_fog03",
    "category": "statusAll",
    "src": "status_icon/back_fog03.png",
-   "rel": "core/statusAll/back_fog03.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 219829,
-   "sha256": "ce8cb065c282896abb3d6e1ae5ddfce1a5f716ac1bf003a0099c5cee348bd93e"
+   "rel": "core/statusAll/back_fog03.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 92492,
+   "sha256": "d63ab91ac447cda37b797622eedea5e1b85af035fe869b9cc7da38d9d13195ec",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/BandageOfTheBoundKing",
@@ -92836,11 +92875,12 @@
    "key": "statusAll/battle_D_backsteat_a",
    "category": "statusAll",
    "src": "status_icon/battle_D_backsteat_a.png",
-   "rel": "core/statusAll/battle_D_backsteat_a.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 989672,
-   "sha256": "7bc164a143dceb1b07a03371ef31e3b5adb5f641a442a4b5c1405c2fd92838a3"
+   "rel": "core/statusAll/battle_D_backsteat_a.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 131844,
+   "sha256": "38fc53678e539f2decd1b82788a3cc85bc73e4379a6371268818d5fa96b14707",
+   "compressed": true
   },
   {
    "key": "statusAll/BeastEyes_Panic",
@@ -98816,11 +98856,13 @@
    "key": "statusAll/fire2",
    "category": "statusAll",
    "src": "status_icon/fire2.png",
-   "rel": "core/statusAll/fire2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 384713,
-   "sha256": "6cfe8f543d781a4438ee870d8f1ad164bccbce05fa11490bc5a4745eba81db92"
+   "rel": "core/statusAll/fire2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 62408,
+   "sha256": "f309e00f43293e82b5582452dda3fe114bff7205baeef123e397c9ef90b1936e",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/FireBulletPropellant",
@@ -99936,21 +99978,25 @@
    "key": "statusAll/gud_f1_l2_p1_d",
    "category": "statusAll",
    "src": "status_icon/gud_f1_l2_p1_d.png",
-   "rel": "core/statusAll/gud_f1_l2_p1_d.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 220003,
-   "sha256": "54f74f7148051a8122e905e9222d8c5f764113ea5c8cd586ee87a417309401ee"
+   "rel": "core/statusAll/gud_f1_l2_p1_d.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 67290,
+   "sha256": "dc45fb7f937e35096fbb156b85448c0acad0ef4803356fd811a55b5873dc3c4e",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/gud_f1_l2_p1_n",
    "category": "statusAll",
    "src": "status_icon/gud_f1_l2_p1_n.png",
-   "rel": "core/statusAll/gud_f1_l2_p1_n.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 249574,
-   "sha256": "a41f4f5a6946b36713d1863dcffdc7e1faad42f2b110a35cc41343faddaf973f"
+   "rel": "core/statusAll/gud_f1_l2_p1_n.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 75552,
+   "sha256": "8249ad0b827cfd813d3a5949103aa94f8faefddf778db4b05434f6049480a88d",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "statusAll/gud_f1_l2_p3_n",
@@ -105803,21 +105849,23 @@
    "key": "statusAll/miss_f1_l1_p1_d",
    "category": "statusAll",
    "src": "status_icon/miss_f1_l1_p1_d.png",
-   "rel": "core/statusAll/miss_f1_l1_p1_d.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 119224,
-   "sha256": "8190b1165358c3aa4f3599d8e6aeccde0aada1cfd98b023514c17ba1e06e9fe6"
+   "rel": "core/statusAll/miss_f1_l1_p1_d.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 64258,
+   "sha256": "85547f2bc1e9e71a41885e2c5b9696324cb01bf2f9a70b773e705259e5111019",
+   "compressed": true
   },
   {
    "key": "statusAll/miss_f1_l1_p1_n",
    "category": "statusAll",
    "src": "status_icon/miss_f1_l1_p1_n.png",
-   "rel": "core/statusAll/miss_f1_l1_p1_n.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 138550,
-   "sha256": "6ae4bd2127924ad3a16ec8fc7665f9b62c3150b1665fdf0ef29ec79698a24fff"
+   "rel": "core/statusAll/miss_f1_l1_p1_n.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 77104,
+   "sha256": "eeea052cc8370e0a9c9ba3ee1a9f87fd03ce21885dcd86f20f4963d411b1607d",
+   "compressed": true
   },
   {
    "key": "statusAll/miss_f1_l2_p1_nd",
@@ -109103,11 +109151,12 @@
    "key": "statusAll/piece 1",
    "category": "statusAll",
    "src": "status_icon/piece 1.png",
-   "rel": "core/statusAll/piece 1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 617255,
-   "sha256": "b22ca05d5b3e964f49cafb7f120c20294b1307a7540e5b3cdcb555e2fbd6a98e"
+   "rel": "core/statusAll/piece 1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 121042,
+   "sha256": "190ee87c4ab406046bfcc884dfda26bb0e045f6d6a606d6a441fe3bd2699a07b",
+   "compressed": true
   },
   {
    "key": "statusAll/PileObedient",
@@ -109281,11 +109330,12 @@
    "key": "statusAll/portal",
    "category": "statusAll",
    "src": "status_icon/portal.png",
-   "rel": "core/statusAll/portal.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 105812,
-   "sha256": "45a7c897305780d4b595ee086f8fb528204fe9cf58bc91668ac325887ab1f490"
+   "rel": "core/statusAll/portal.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 63144,
+   "sha256": "8b3b3919a0d7a1233abbb027ccdf201fb9aaff8af8d7c37ce065658452093a54",
+   "compressed": true
   },
   {
    "key": "statusAll/PowerOfLoveAndJustice",
@@ -134128,8 +134178,9 @@
    "rel": "core/misc/10705_back_rain.webp",
    "ext": ".webp",
    "mime": "image/webp",
-   "bytes": 105552,
-   "sha256": "e1ca573b0f1fe716b97e7f44ce7b8f6610e15d7c2aecaad32f597a24c15e8f61"
+   "bytes": 104852,
+   "sha256": "5f6c578241e44483c87ec432ec75a8c2abd8960f9a883a2a60f232aaa2f7ea7a",
+   "compressed": true
   },
   {
    "key": "misc/10705_dead",
@@ -137261,8 +137312,9 @@
    "rel": "core/misc/10808_Ahab_ism_Rain.webp",
    "ext": ".webp",
    "mime": "image/webp",
-   "bytes": 128162,
-   "sha256": "fddb4e58a777f715847ce7623f1829823d5e3f3cd1e5d8652236a65485ed8f7c"
+   "bytes": 121638,
+   "sha256": "3333c8bd002fceaefb62571184d1d8f39c5a9a272160ab75cd676548c55e93f3",
+   "compressed": true
   },
   {
    "key": "misc/10808_Ahab_ism_Shadow",
@@ -156189,61 +156241,69 @@
    "key": "items/QuestFieldItem_1",
    "category": "items",
    "src": "item_icon/QuestFieldItem_1.png",
-   "rel": "core/items/QuestFieldItem_1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 2763037,
-   "sha256": "2f389054fc573f00bd14a3d942a58acec39a69f8bbc258228d1b3ef98934b6da"
+   "rel": "core/items/QuestFieldItem_1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 836692,
+   "sha256": "a239c259eb48e88a092e7b9be462db363f5db90747d332b1c3dd552ce44d7ccb",
+   "compressed": true
   },
   {
    "key": "items/RPG_Item_Icons-a1c10p1",
    "category": "items",
    "src": "item_icon/RPG_Item_Icons-a1c10p1.png",
-   "rel": "core/items/RPG_Item_Icons-a1c10p1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1532143,
-   "sha256": "aada694ce76d7b8b9c2bcf9eec52a8fa90993bcd62a4ed4b5569e6630899409e"
+   "rel": "core/items/RPG_Item_Icons-a1c10p1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 448430,
+   "sha256": "c8d4a7414fd808cbb33e36013c23110788b274c06abb1bd8f40558feb1fde89b",
+   "compressed": true
   },
   {
    "key": "items/RPG_Item_Icons-a1c10p1_1",
    "category": "items",
    "src": "item_icon/RPG_Item_Icons-a1c10p1_1.png",
-   "rel": "core/items/RPG_Item_Icons-a1c10p1_1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 775397,
-   "sha256": "7cd83af14508b13cd7cc67d666610b8c371827c388baacf443962a2142ec4c7c"
+   "rel": "core/items/RPG_Item_Icons-a1c10p1_1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 214668,
+   "sha256": "2b54432e7171782a689c545aa28a71981b30c4bf126c04ae4f068ee44d647643",
+   "compressed": true
   },
   {
    "key": "items/RPG_Item_Icons-a1c10p2",
    "category": "items",
    "src": "item_icon/RPG_Item_Icons-a1c10p2.png",
-   "rel": "core/items/RPG_Item_Icons-a1c10p2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1558602,
-   "sha256": "0d55a9b9568a991ca51734fed3fd2c9a7a4718971dc8fc46000b877cf6ff2162"
+   "rel": "core/items/RPG_Item_Icons-a1c10p2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 521156,
+   "sha256": "b76023fed4de6085e0dd2bca1b5088b2a00a91af78362cc273340ef52f2e8d9f",
+   "compressed": true
   },
   {
    "key": "items/RPG_Item_Icons-a1c10p2_1",
    "category": "items",
    "src": "item_icon/RPG_Item_Icons-a1c10p2_1.png",
-   "rel": "core/items/RPG_Item_Icons-a1c10p2_1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 255318,
-   "sha256": "0f6cbc57efd41dd648df5399697a8428f76442a641c97dbf74c66c13892d60d5"
+   "rel": "core/items/RPG_Item_Icons-a1c10p2_1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 75590,
+   "sha256": "bd1e04f3a4908323487b79af94399fe07138c02ff1374f1172254e380a2c26f6",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "items/RPG_Item_Icons-a1c10p3",
    "category": "items",
    "src": "item_icon/RPG_Item_Icons-a1c10p3.png",
-   "rel": "core/items/RPG_Item_Icons-a1c10p3.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 241808,
-   "sha256": "0bb0982d681f2ff86e102ca5f587bdcb988065039fde7d87a9492a69bf7df09d"
+   "rel": "core/items/RPG_Item_Icons-a1c10p3.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 65830,
+   "sha256": "f0389e715ad4acb7d234621486372f72f0c59572728d2697170aada95e207249",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ego/20101_cg",
@@ -179628,11 +179688,13 @@
    "key": "ui/AttackTypeBlunt_effective_boss",
    "category": "ui",
    "src": "official_ui/AttackTypeBlunt_effective_boss.png",
-   "rel": "core/ui/AttackTypeBlunt_effective_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 177440,
-   "sha256": "63f7e40d6b426dd6e78c2a141944659bb320dfe74281f5b651a7db21671ef43f"
+   "rel": "core/ui/AttackTypeBlunt_effective_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 39042,
+   "sha256": "3d79867d98533140352c74f5dee0bdd92bf7fa70d12942b8cf72c5e29fd907c8",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackTypeBlunt_effective_boss_silhouette",
@@ -179648,11 +179710,12 @@
    "key": "ui/AttackTypeBlunt_hard_boss",
    "category": "ui",
    "src": "official_ui/AttackTypeBlunt_hard_boss.png",
-   "rel": "core/ui/AttackTypeBlunt_hard_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 116558,
-   "sha256": "988e5c49d2b4188ee44668c64cf072066a671eb884729c9354cb0da7205df22d"
+   "rel": "core/ui/AttackTypeBlunt_hard_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 81418,
+   "sha256": "faf2b516ea9bc1a5bdc4bfe1cd0b6662b604e745456f3cca89c83b0c5b4d646f",
+   "compressed": true
   },
   {
    "key": "ui/AttackTypeBlunt_hard_boss_silhouette",
@@ -179668,11 +179731,13 @@
    "key": "ui/AttackTypePierce_effective_boss",
    "category": "ui",
    "src": "official_ui/AttackTypePierce_effective_boss.png",
-   "rel": "core/ui/AttackTypePierce_effective_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 210070,
-   "sha256": "31748c71aaec56f580043b9089c3145e0039f9cbe0dfada8e07435adb2f37413"
+   "rel": "core/ui/AttackTypePierce_effective_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 38798,
+   "sha256": "d72aad5e33ec7d6b88bae0b2bcee8deb0dfd7d1d273b3f19fbad5db4a30a8c7f",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackTypePierce_effective_boss_silhouette",
@@ -179688,11 +179753,12 @@
    "key": "ui/AttackTypePierce_hard_boss",
    "category": "ui",
    "src": "official_ui/AttackTypePierce_hard_boss.png",
-   "rel": "core/ui/AttackTypePierce_hard_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 144802,
-   "sha256": "1998fee9266d5c7f5e4e87e07770a94d988cb55a5decc9df678c8e4a5d17195c"
+   "rel": "core/ui/AttackTypePierce_hard_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 88656,
+   "sha256": "b64bef05a2c1e1fa39081503feb56dc1474b1a974aa5725169b7a4c8159565d1",
+   "compressed": true
   },
   {
    "key": "ui/AttackTypePierce_hard_boss_silhouette",
@@ -179708,11 +179774,13 @@
    "key": "ui/AttackTypeSlash_effective_boss",
    "category": "ui",
    "src": "official_ui/AttackTypeSlash_effective_boss.png",
-   "rel": "core/ui/AttackTypeSlash_effective_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 172424,
-   "sha256": "4266c3d741d74e26b7b1997390c576f90b7af0418f733c2a4578dc065b532596"
+   "rel": "core/ui/AttackTypeSlash_effective_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 37362,
+   "sha256": "5caa3abcc12f1dcc20ecc1c21b02fce613688b0c730dfc4dbf35965c97f70452",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackTypeSlash_effective_boss_silhouette",
@@ -179728,11 +179796,13 @@
    "key": "ui/AttackTypeSlash_hard_boss",
    "category": "ui",
    "src": "official_ui/AttackTypeSlash_hard_boss.png",
-   "rel": "core/ui/AttackTypeSlash_hard_boss.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 182538,
-   "sha256": "be0ae567711ffb64fb2640ec6b98f09f68a429287801ce82d3557a721d69c90b"
+   "rel": "core/ui/AttackTypeSlash_hard_boss.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 44654,
+   "sha256": "8b4df8e8fc3cb405688f4f3ba4175fc9c4262bea0f8b774b65ad455dc48ba394",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackTypeSlash_hard_boss_silhouette",
@@ -179748,31 +179818,37 @@
    "key": "ui/AttackType_effective",
    "category": "ui",
    "src": "official_ui/AttackType_effective.png",
-   "rel": "core/ui/AttackType_effective.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 489032,
-   "sha256": "f98934477c1f30494ca0d8e8139440c3da21b437cf06b10ac8c2a20ff5950023"
+   "rel": "core/ui/AttackType_effective.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 68232,
+   "sha256": "51fcf70f0c4a595060a8cc231b7d950b27f6bad34cff3c41f3667437718c2134",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackType_hard",
    "category": "ui",
    "src": "official_ui/AttackType_hard.png",
-   "rel": "core/ui/AttackType_hard.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 475145,
-   "sha256": "bbdead2c5d25ff1453f2bb0f2bebbf7c087b7e7d9be889b815bb228d526c9e1a"
+   "rel": "core/ui/AttackType_hard.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 60750,
+   "sha256": "ca061047c2d3e624fb9d9d5b0cb6ff1b2fd4543deb0f9a467ab47eb7a1acc866",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/AttackType_normal",
    "category": "ui",
    "src": "official_ui/AttackType_normal.png",
-   "rel": "core/ui/AttackType_normal.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 337205,
-   "sha256": "67945a6a3e745e12daab1a63e253d8ddeb1041c36220cc6c766e82b78d38022e"
+   "rel": "core/ui/AttackType_normal.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 19216,
+   "sha256": "0e87ddfaa3f3b41b65ded9dc0163d0189e80e7b40e6a9a7e4d75913fde0b2a7d",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/Drive_1",
@@ -179818,11 +179894,12 @@
    "key": "ui/Drive_13",
    "category": "ui",
    "src": "official_ui/Drive_13.png",
-   "rel": "core/ui/Drive_13.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 708454,
-   "sha256": "833f05445d273fc89d703bd41340d726ae7d9da66180209c1a4a886cf055bcd3"
+   "rel": "core/ui/Drive_13.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 182966,
+   "sha256": "5a5bd1b16361014516370c429e6fe92951e45246b9afc20c560ee0f3355af781",
+   "compressed": true
   },
   {
    "key": "ui/Drive_14",
@@ -179848,11 +179925,12 @@
    "key": "ui/Drive_16",
    "category": "ui",
    "src": "official_ui/Drive_16.png",
-   "rel": "core/ui/Drive_16.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 427142,
-   "sha256": "63c67086eda5a822e951df5fe9de6b0bca715bddec2fe8dbe26be56bfbd38cab"
+   "rel": "core/ui/Drive_16.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 124494,
+   "sha256": "285fddbf6534c4070d23b8d54b6986a92b916d083d053d0c6d1fe289bb0bc5a8",
+   "compressed": true
   },
   {
    "key": "ui/Drive_17",
@@ -179888,11 +179966,12 @@
    "key": "ui/Drive_2",
    "category": "ui",
    "src": "official_ui/Drive_2.png",
-   "rel": "core/ui/Drive_2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 109197,
-   "sha256": "d50f9a1536fd014a5d27aff7ce1177bdfcf47743be26d692a5d3961418436ec6"
+   "rel": "core/ui/Drive_2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 81752,
+   "sha256": "c9f30e74b5d4d0998515179030ef4725b448a5ffad0e636cc55a87565b0f8143",
+   "compressed": true
   },
   {
    "key": "ui/Drive_20",
@@ -179918,14 +179997,14 @@
    "key": "ui/Drive_22",
    "category": "ui",
    "src": "official_ui/Drive_22.png",
-   "rel": "core/ui/Drive_22.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 858128,
-   "sha256": "4819f0f572e16794a35d8fa44bcfa75196ccd05715707cc5702e079e39c47212",
-   "aliases": [
-    "ui/Drive_7"
-   ]
+   "rel": "core/ui/Drive_22.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57938,
+   "sha256": "b6bdf1ef1d41986a604b8f58f4f61cd68ec8d280d65c559fba44248eb76f9a62",
+   "aliases": [],
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/Drive_23",
@@ -180001,11 +180080,12 @@
    "key": "ui/Drive_3",
    "category": "ui",
    "src": "official_ui/Drive_3.png",
-   "rel": "core/ui/Drive_3.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 106887,
-   "sha256": "35f31be27048e7a84138ee33790082f42add5977cbb455efb3c065928d4f5357"
+   "rel": "core/ui/Drive_3.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 71832,
+   "sha256": "6da3dbc55b71d1c284735eb93b267d854e37c1996d865bcf7ae9253065fa7ddb",
+   "compressed": true
   },
   {
    "key": "ui/Drive_30",
@@ -180021,11 +180101,12 @@
    "key": "ui/Drive_31",
    "category": "ui",
    "src": "official_ui/Drive_31.png",
-   "rel": "core/ui/Drive_31.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 115933,
-   "sha256": "bf9b2147d3ca6d34ff08016f35c984b0c9f2a11daeea2b67d66b7f06ead8a35b"
+   "rel": "core/ui/Drive_31.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 67132,
+   "sha256": "560e673c463997ca0dc099cf1b66545506c7ab46ab2d068861e9b2b1b9d4bd63",
+   "compressed": true
   },
   {
    "key": "ui/Drive_32",
@@ -180131,11 +180212,12 @@
    "key": "ui/Drive_41",
    "category": "ui",
    "src": "official_ui/Drive_41.png",
-   "rel": "core/ui/Drive_41.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 485761,
-   "sha256": "fcbc5897f678d9cd6ee1c455f6be50be6bbe1539adf1ca44e9ea0ba2c2e8a008"
+   "rel": "core/ui/Drive_41.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 184198,
+   "sha256": "22fb99f9327b622bc7e21931e3c8de560f90e7960fe53098043a9e593cec5f18",
+   "compressed": true
   },
   {
    "key": "ui/Drive_42",
@@ -180151,11 +180233,12 @@
    "key": "ui/Drive_43",
    "category": "ui",
    "src": "official_ui/Drive_43.png",
-   "rel": "core/ui/Drive_43.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 116433,
-   "sha256": "d89734b3cf1f3b282a2d8c3636449d57a605851560cd695867226f2edf55e234"
+   "rel": "core/ui/Drive_43.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 67368,
+   "sha256": "ac1fc510e8058400f8913081f28ff73610e914243c4d7e562d5f4119e3879867",
+   "compressed": true
   },
   {
    "key": "ui/Drive_44",
@@ -180281,14 +180364,14 @@
    "key": "ui/Drive_55",
    "category": "ui",
    "src": "official_ui/Drive_55.png",
-   "rel": "core/ui/Drive_55.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 514796,
-   "sha256": "b72306b17b58224f5dced5bb4992eeaab3699e3afa3f939eb2e485af321c2291",
-   "aliases": [
-    "ui/Drive_70"
-   ]
+   "rel": "core/ui/Drive_55.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 94996,
+   "sha256": "b244782735e4a8e2ea51abdec7ab455640e6de80b50f6eaeb745a3e6f544ba19",
+   "aliases": [],
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/Drive_56",
@@ -180344,11 +180427,12 @@
    "key": "ui/Drive_60",
    "category": "ui",
    "src": "official_ui/Drive_60.png",
-   "rel": "core/ui/Drive_60.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 119487,
-   "sha256": "9475527b085659bc933cc8eede216ea3de9520c20085997f9da61ceae61f7d15"
+   "rel": "core/ui/Drive_60.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 56274,
+   "sha256": "ae2bf08f176525e025b87f6551cbd9d6eb0a6df09e505ad841a2cef2b17ebe93",
+   "compressed": true
   },
   {
    "key": "ui/Drive_61",
@@ -180404,11 +180488,12 @@
    "key": "ui/Drive_66",
    "category": "ui",
    "src": "official_ui/Drive_66.png",
-   "rel": "core/ui/Drive_66.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 314278,
-   "sha256": "7174bdaf4e374ca4c94bc796e1ffb17e23fac7e7fa1c28e003c436e73550c723"
+   "rel": "core/ui/Drive_66.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 111472,
+   "sha256": "df50c4b0ca176da6fad63beb5f6d1c733c93b27bbe48162035940a4c1392399a",
+   "compressed": true
   },
   {
    "key": "ui/Drive_67",
@@ -180439,6 +180524,28 @@
    "mime": "image/png",
    "bytes": 1722,
    "sha256": "cdd0ff1674148a9ead543990330384b71e93d3048c1ccfa3da226b0ee4e0d0a7"
+  },
+  {
+   "key": "ui/Drive_7",
+   "category": "ui",
+   "src": "official_ui/Drive_7.png",
+   "rel": "core/ui/Drive_7.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 57938,
+   "sha256": "b6bdf1ef1d41986a604b8f58f4f61cd68ec8d280d65c559fba44248eb76f9a62",
+   "compressed": true
+  },
+  {
+   "key": "ui/Drive_70",
+   "category": "ui",
+   "src": "official_ui/Drive_70.png",
+   "rel": "core/ui/Drive_70.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 94996,
+   "sha256": "b244782735e4a8e2ea51abdec7ab455640e6de80b50f6eaeb745a3e6f544ba19",
+   "compressed": true
   },
   {
    "key": "ui/Drive_71",
@@ -180564,11 +180671,12 @@
    "key": "ui/Drive_82",
    "category": "ui",
    "src": "official_ui/Drive_82.png",
-   "rel": "core/ui/Drive_82.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 432775,
-   "sha256": "1f6163875b52c5d86d8c39d41777b623cb154fa36f5b93dfa1d2ec886794408e"
+   "rel": "core/ui/Drive_82.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 125492,
+   "sha256": "07089b3840511f89834ae0c426a1a73504859c3770736f5a7e73d4ed67e04160",
+   "compressed": true
   },
   {
    "key": "ui/Drive_83",
@@ -180723,11 +180831,13 @@
    "key": "ui/LowerControl_17",
    "category": "ui",
    "src": "official_ui/LowerControl_17.png",
-   "rel": "core/ui/LowerControl_17.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 187981,
-   "sha256": "e8e6bf708abdee0a6ac8a6e311e005171a3b4fa12de0eb50e14acc9cebbf57a7"
+   "rel": "core/ui/LowerControl_17.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 93048,
+   "sha256": "a629c74812ee72ab33a8d01821c9b91c876493272849667ca8677034f37eceaa",
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/LowerControl_18",
@@ -180943,11 +181053,12 @@
    "key": "ui/LowerControl_Left_5",
    "category": "ui",
    "src": "official_ui/LowerControl_Left_5.png",
-   "rel": "core/ui/LowerControl_Left_5.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 154263,
-   "sha256": "ef12a0796984daf54fcda6b37009b772399ccfcc2b08d9a8649a35506c53e483"
+   "rel": "core/ui/LowerControl_Left_5.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 76286,
+   "sha256": "e17b73cfb2c08e8e49879144f470f5b3714fb250846e4adeaa0b4d65c5df768b",
+   "compressed": true
   },
   {
    "key": "ui/LowerControl_Left_6",
@@ -181038,25 +181149,24 @@
    "key": "ui/MainPanel_11",
    "category": "ui",
    "src": "official_ui/MainPanel_11.png",
-   "rel": "core/ui/MainPanel_11.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1621532,
-   "sha256": "104a2e0ff525051899f0a2ec652e377472b661ad71d9f085e0650130ede3552b",
-   "aliases": [
-    "ui/MainPanel_3",
-    "ui/OFF_MainPanel_MainBG"
-   ]
+   "rel": "core/ui/MainPanel_11.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 171734,
+   "sha256": "3b8670341957450f5c4205dcc96a5e6af91991e028852239550cdd174b9ce513",
+   "aliases": [],
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_12",
    "category": "ui",
    "src": "official_ui/MainPanel_12.png",
-   "rel": "core/ui/MainPanel_12.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 399010,
-   "sha256": "6142e1e11327342111e85698a5ee95de7c9d7adc0b874571bb5f7bff30e3ae33"
+   "rel": "core/ui/MainPanel_12.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 98030,
+   "sha256": "a8f6856b2c8dd6cc565ec5c6e39a7fa09510c47484e340aa851a8443fe796282",
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_13",
@@ -181115,11 +181225,12 @@
    "key": "ui/MainPanel_18",
    "category": "ui",
    "src": "official_ui/MainPanel_18.png",
-   "rel": "core/ui/MainPanel_18.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 889477,
-   "sha256": "fe46033f144f0e33f59b040dec352d7157089c35b26faaed139c37b9bca4431d"
+   "rel": "core/ui/MainPanel_18.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 105608,
+   "sha256": "094698e1a56e16b693000ede8745f532af52ac717ffdf7a4850ce7c16462b59a",
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_19",
@@ -181178,21 +181289,23 @@
    "key": "ui/MainPanel_23",
    "category": "ui",
    "src": "official_ui/MainPanel_23.png",
-   "rel": "core/ui/MainPanel_23.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 322176,
-   "sha256": "7d14b8bed600b1560ad724fddea23fa3e1df3f15b391a0b477bd4b84a5140901"
+   "rel": "core/ui/MainPanel_23.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 62836,
+   "sha256": "2b41cadb1b072cea6e55f74b3e249d66976661c7564b7370a3f8b747aa7715a9",
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_24",
    "category": "ui",
    "src": "official_ui/MainPanel_24.png",
-   "rel": "core/ui/MainPanel_24.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 889515,
-   "sha256": "046ca3868f120f0fbce82e67718d5ca7a5455cc93457cfb214ad93ba87a9c013"
+   "rel": "core/ui/MainPanel_24.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 104938,
+   "sha256": "78ed1c762ccb92f35606555b7ec2cdefb0340e7d8e00571c83d2101219e75c71",
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_25",
@@ -181221,11 +181334,12 @@
    "key": "ui/MainPanel_27",
    "category": "ui",
    "src": "official_ui/MainPanel_27.png",
-   "rel": "core/ui/MainPanel_27.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 360099,
-   "sha256": "bac419763a9a822cf2a9e3a37a0ea32d85af468a5c81ce89e5cd215cf550b9d7"
+   "rel": "core/ui/MainPanel_27.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 87016,
+   "sha256": "abf023083cb28e39ceca60c140283453bec66b519e02627567b4da6e1398bf08",
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_28",
@@ -181249,6 +181363,18 @@
    "mime": "image/png",
    "bytes": 3520,
    "sha256": "14b0283921f61e8f0667aab6454e0064ef4a628d066f7d2d6c404be697c925cd"
+  },
+  {
+   "key": "ui/MainPanel_3",
+   "category": "ui",
+   "src": "official_ui/MainPanel_3.png",
+   "rel": "core/ui/MainPanel_3.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 186268,
+   "sha256": "8f2edbe7a752327d0e3822d6d7a1332d6608e29c8852887bd01a74a893e67d03",
+   "aliases": [],
+   "compressed": true
   },
   {
    "key": "ui/MainPanel_30",
@@ -181277,14 +181403,14 @@
    "key": "ui/MainPanel_4",
    "category": "ui",
    "src": "official_ui/MainPanel_4.png",
-   "rel": "core/ui/MainPanel_4.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 189580,
-   "sha256": "f53ba9521481a0083dd318a62df20cb2ddebb4e739f0c94a0316bd72aea72f99",
-   "aliases": [
-    "ui/OFF_MainPanel_MainPanel"
-   ]
+   "rel": "core/ui/MainPanel_4.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 25102,
+   "sha256": "ca15929fde21245cab5143025ece63cef05aa6d807da1b8c24a7e3cd72050701",
+   "aliases": [],
+   "compressed": true,
+   "resynced": true
   },
   {
    "key": "ui/MainPanel_5",
@@ -181369,21 +181495,23 @@
    "key": "ui/MainUI_HiddenTheme_1",
    "category": "ui",
    "src": "official_ui/MainUI_HiddenTheme_1.png",
-   "rel": "core/ui/MainUI_HiddenTheme_1.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 2702060,
-   "sha256": "32ac8c9f57d1461dc745618ac0377bccf4c759252d8a4e28a79100001c646f62"
+   "rel": "core/ui/MainUI_HiddenTheme_1.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 128858,
+   "sha256": "ab9b0cc938d96b42f0c427cd39ee77ed08b085312caf5e83cdda273a59001ec5",
+   "compressed": true
   },
   {
    "key": "ui/MainUI_HiddenTheme_2",
    "category": "ui",
    "src": "official_ui/MainUI_HiddenTheme_2.png",
-   "rel": "core/ui/MainUI_HiddenTheme_2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 148559,
-   "sha256": "f693a2aa5fd0c07fe9dcd59d29579697c6385884acc54625a25ab9b2e70de920"
+   "rel": "core/ui/MainUI_HiddenTheme_2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 45584,
+   "sha256": "e03af632a4ba0bbc716dfe74c60163ee8b29309e4f24f7851662a3c4f2ca4ae5",
+   "compressed": true
   },
   {
    "key": "ui/MainUI_NightSweep_10",
@@ -181399,11 +181527,12 @@
    "key": "ui/MainUI_XichunMaker_05",
    "category": "ui",
    "src": "official_ui/MainUI_XichunMaker_05.png",
-   "rel": "core/ui/MainUI_XichunMaker_05.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1937844,
-   "sha256": "0a4e9967d2a2fa7c54258dc49e6132cfa9de420268aee0cb9576d0f23ff5677d"
+   "rel": "core/ui/MainUI_XichunMaker_05.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 161838,
+   "sha256": "167dab0670a8d1e563be10a0d0f82e8616680bd2c1fe03eb65d07fc74f9ae979",
+   "compressed": true
   },
   {
    "key": "ui/MainUI_XichunMaker_07",
@@ -181419,11 +181548,12 @@
    "key": "ui/MainUI_XichunMaker_09",
    "category": "ui",
    "src": "official_ui/MainUI_XichunMaker_09.png",
-   "rel": "core/ui/MainUI_XichunMaker_09.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1211315,
-   "sha256": "16deb7850150da2b72515d2206fa17ed9a654cef18c91cfe9eca145ccf6f5671"
+   "rel": "core/ui/MainUI_XichunMaker_09.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 117444,
+   "sha256": "2e8bd643fb390a6b0dd424725441e4ac96ff36d31461bf7de72738d73644e9e6",
+   "compressed": true
   },
   {
    "key": "ui/OFF_BattlePass_MissionBG",
@@ -181515,11 +181645,12 @@
    "key": "ui/OFF_EgoGift_EgoGiftPopup_desc",
    "category": "ui",
    "src": "official_ui/OFF_EgoGift_EgoGiftPopup_desc.png",
-   "rel": "core/ui/OFF_EgoGift_EgoGiftPopup_desc.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 154609,
-   "sha256": "56f1bdfa55eb409281820bedea13d5021a50ef584a5f125ef595b7671a0f5167"
+   "rel": "core/ui/OFF_EgoGift_EgoGiftPopup_desc.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 33586,
+   "sha256": "20f9d59ff083ff8d5aee47f3ecd73ed5cd42df95c2c6c57976ef0a6fc5805b70",
+   "compressed": true
   },
   {
    "key": "ui/OFF_EgoGift_EgoGiftUpGradeBg",
@@ -181615,11 +181746,12 @@
    "key": "ui/OFF_ExpDungeon_exp_panel",
    "category": "ui",
    "src": "official_ui/OFF_ExpDungeon_exp_panel.png",
-   "rel": "core/ui/OFF_ExpDungeon_exp_panel.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 555897,
-   "sha256": "f8fa3eca2fa00e05c4d276153678974a315bf2608c5e19bde2e6307d44db6020"
+   "rel": "core/ui/OFF_ExpDungeon_exp_panel.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 54520,
+   "sha256": "ea99f04180f571daa3b361215ed10df049020cd62bf211f9e8be3bdb8fc11562",
+   "compressed": true
   },
   {
    "key": "ui/OFF_ExpDungeon_exp_panel_border",
@@ -181655,11 +181787,12 @@
    "key": "ui/OFF_Formation_bg",
    "category": "ui",
    "src": "official_ui/OFF_Formation_bg.png",
-   "rel": "core/ui/OFF_Formation_bg.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1959268,
-   "sha256": "908a739a82028b19cc67080094e833dd94213917a0083d1914a0e717435eead6"
+   "rel": "core/ui/OFF_Formation_bg.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 131958,
+   "sha256": "905078736acc1ff36ad614257cbc673fe0ce15ba2aef47aef606630490aa598c",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Formation_char-slot",
@@ -181705,11 +181838,12 @@
    "key": "ui/OFF_Formation_filter-bg",
    "category": "ui",
    "src": "official_ui/OFF_Formation_filter-bg.png",
-   "rel": "core/ui/OFF_Formation_filter-bg.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 140560,
-   "sha256": "1c7671cbb527620c656b18229fa5dc039c3beddf5b3dbdd352a528021fcf8908"
+   "rel": "core/ui/OFF_Formation_filter-bg.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 75172,
+   "sha256": "896dfde50f77c0e845fe08679b169c4404b8f266e2b326d3dba177b27c10447e",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Formation_FormationPanel",
@@ -181795,11 +181929,12 @@
    "key": "ui/OFF_Gacha_gacha_base_large",
    "category": "ui",
    "src": "official_ui/OFF_Gacha_gacha_base_large.png",
-   "rel": "core/ui/OFF_Gacha_gacha_base_large.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 196137,
-   "sha256": "b73dd65537e294e2907ccd71b391d1a5a300d5415c531ac06259a8b921e9c97f"
+   "rel": "core/ui/OFF_Gacha_gacha_base_large.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 51738,
+   "sha256": "bde3872196e3cb76c7df33d4054664fca1673cc7d11705aee569bc2fb5398f17",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Gacha_gacha_btn",
@@ -181855,11 +181990,12 @@
    "key": "ui/OFF_Glossary_Glossary_2",
    "category": "ui",
    "src": "official_ui/OFF_Glossary_Glossary_2.png",
-   "rel": "core/ui/OFF_Glossary_Glossary_2.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 152302,
-   "sha256": "d8b2b461cea6980572e82dfbbfe9576b52b0c7abb219e7644048b2deaa3cfb35"
+   "rel": "core/ui/OFF_Glossary_Glossary_2.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 97538,
+   "sha256": "2143b0b7e93e9d67219af26c3c98f815386d7f7849f38ba110cbce1d469132de",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Glossary_Glossary_3",
@@ -181885,21 +182021,23 @@
    "key": "ui/OFF_Glossary_Glossary_BG",
    "category": "ui",
    "src": "official_ui/OFF_Glossary_Glossary_BG.png",
-   "rel": "core/ui/OFF_Glossary_Glossary_BG.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1335824,
-   "sha256": "aad14d2fce1bf0cdedca23881a5c521769bbe5ecd1b73a67e3053eb853cdc22d"
+   "rel": "core/ui/OFF_Glossary_Glossary_BG.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 79942,
+   "sha256": "7fbc05c6910983f304cee60d72285c79af948e3bcc5d894d31ce24fb3f0916b9",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Glossary_Glossary_main",
    "category": "ui",
    "src": "official_ui/OFF_Glossary_Glossary_main.png",
-   "rel": "core/ui/OFF_Glossary_Glossary_main.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 369884,
-   "sha256": "1f8ff6250f171017b956a98464e9186f2a658a1f08827e25485858be4546fe27"
+   "rel": "core/ui/OFF_Glossary_Glossary_main.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 54380,
+   "sha256": "b630c5c8c9e849c56569aeac0ef8a65041cabdac426ed579e22a5600ae582644",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Inventory_category_btn",
@@ -181925,11 +182063,12 @@
    "key": "ui/OFF_Inventory_responsive_screen_inventory",
    "category": "ui",
    "src": "official_ui/OFF_Inventory_responsive_screen_inventory.png",
-   "rel": "core/ui/OFF_Inventory_responsive_screen_inventory.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1258876,
-   "sha256": "ecf6ace8fe9e9a50d3443e0900366a1627cbe65255e047c11d17dfacdc925f92"
+   "rel": "core/ui/OFF_Inventory_responsive_screen_inventory.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 79244,
+   "sha256": "6e8ca93157a3dd58ea60d631fcca1960fccd316d36d1a5a8fee3f214b181d623",
+   "compressed": true
   },
   {
    "key": "ui/OFF_Mail_wait_item_back",
@@ -181945,21 +182084,23 @@
    "key": "ui/OFF_MainChapter_Chap_BG",
    "category": "ui",
    "src": "official_ui/OFF_MainChapter_Chap_BG.png",
-   "rel": "core/ui/OFF_MainChapter_Chap_BG.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 116654,
-   "sha256": "108f528c3cc004d2e30bd03b036e23135eba4df59c22836f4af1d6e97672b1d8"
+   "rel": "core/ui/OFF_MainChapter_Chap_BG.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 55376,
+   "sha256": "e21218eef0685fe7d82f0cc8e9efbe3d4313e2455c58089ebf81d427fac66ef9",
+   "compressed": true
   },
   {
    "key": "ui/OFF_MainChapter_Chap_BGDeco",
    "category": "ui",
    "src": "official_ui/OFF_MainChapter_Chap_BGDeco.png",
-   "rel": "core/ui/OFF_MainChapter_Chap_BGDeco.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 165872,
-   "sha256": "2821af92407e23760e945af4b26b0020819dbc0e1671a49864be208be0429ac6"
+   "rel": "core/ui/OFF_MainChapter_Chap_BGDeco.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 19576,
+   "sha256": "b54d8625f7179c02376462fd0a9adef5f71ee53b0c594787a72760ab5b167814",
+   "compressed": true
   },
   {
    "key": "ui/OFF_MainChapter_Chap_BGline",
@@ -181995,11 +182136,12 @@
    "key": "ui/OFF_MainChapter_Chap_Panel",
    "category": "ui",
    "src": "official_ui/OFF_MainChapter_Chap_Panel.png",
-   "rel": "core/ui/OFF_MainChapter_Chap_Panel.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 110918,
-   "sha256": "b0cf2f6b67f0ef02f16c989d1f25e3b3bfd8950b7b6127935ac1015c2610a12d"
+   "rel": "core/ui/OFF_MainChapter_Chap_Panel.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 77068,
+   "sha256": "151eff6c193e559a401e0f41df123459cbd1cdb2d44be568534faffbfd53436d",
+   "compressed": true
   },
   {
    "key": "ui/OFF_MainChapter_Chap_ScreenFrame",
@@ -182022,14 +182164,37 @@
    "sha256": "d9e7b964878a615ea789fa87a5573c0b739065720b1a5dfedfa8cb0c9861956b"
   },
   {
+   "key": "ui/OFF_MainPanel_MainBG",
+   "category": "ui",
+   "src": "official_ui/OFF_MainPanel_MainBG.png",
+   "rel": "core/ui/OFF_MainPanel_MainBG.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 1216894,
+   "sha256": "f8d5bb719bd329219b69557591f29c7fb6b915cd000b786740cea098ddd728f0",
+   "compressed": true
+  },
+  {
+   "key": "ui/OFF_MainPanel_MainPanel",
+   "category": "ui",
+   "src": "official_ui/OFF_MainPanel_MainPanel.png",
+   "rel": "core/ui/OFF_MainPanel_MainPanel.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 25102,
+   "sha256": "ca15929fde21245cab5143025ece63cef05aa6d807da1b8c24a7e3cd72050701",
+   "compressed": true
+  },
+  {
    "key": "ui/OFF_MainUI_Formation_Frame",
    "category": "ui",
    "src": "official_ui/OFF_MainUI_Formation_Frame.png",
-   "rel": "core/ui/OFF_MainUI_Formation_Frame.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 314015,
-   "sha256": "5ae05c76365086fa723ae4666f3329c3b99d1b649a6cb76a906e012e84caef8c"
+   "rel": "core/ui/OFF_MainUI_Formation_Frame.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 43528,
+   "sha256": "96df41ce5c46ae8a033324ae7aa79375a5fa1ab031df81008787601f4987f24e",
+   "compressed": true
   },
   {
    "key": "ui/OFF_main_enter_btn",
@@ -182545,11 +182710,12 @@
    "key": "ui/OFF_ThreadDungeon_thread_bg_deco",
    "category": "ui",
    "src": "official_ui/OFF_ThreadDungeon_thread_bg_deco.png",
-   "rel": "core/ui/OFF_ThreadDungeon_thread_bg_deco.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 122653,
-   "sha256": "dec5019a84f654e9344912fc37d7b8ab37ecef16a399441843f10cd45f10d046"
+   "rel": "core/ui/OFF_ThreadDungeon_thread_bg_deco.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 64308,
+   "sha256": "ee4024f78c6fb5264da5fe8771e3f15f5f2c5c4c86bcfcb16c6166faf50c2289",
+   "compressed": true
   },
   {
    "key": "ui/OFF_ThreadDungeon_thread_bg_divider",
@@ -182565,11 +182731,12 @@
    "key": "ui/OFF_ThreadDungeon_thread_bg_panel",
    "category": "ui",
    "src": "official_ui/OFF_ThreadDungeon_thread_bg_panel.png",
-   "rel": "core/ui/OFF_ThreadDungeon_thread_bg_panel.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 617095,
-   "sha256": "0ee1d741519f4d6064d6835fa741a612a2ac054cd2a468122e5c8ef49616caba"
+   "rel": "core/ui/OFF_ThreadDungeon_thread_bg_panel.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 43098,
+   "sha256": "a5415f749c455f10fe6e1816dd2ed593f0cb4973a5816c32642a7e569b4d64e2",
+   "compressed": true
   },
   {
    "key": "ui/OFF_ThreadDungeon_thread_border",
@@ -182585,11 +182752,12 @@
    "key": "ui/OFF_ThreadDungeon_thread_panel",
    "category": "ui",
    "src": "official_ui/OFF_ThreadDungeon_thread_panel.png",
-   "rel": "core/ui/OFF_ThreadDungeon_thread_panel.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 522875,
-   "sha256": "832fa5911de89d0c04cf5618a77730b6e66b20b424e61b801ee7e4ba1cc84911"
+   "rel": "core/ui/OFF_ThreadDungeon_thread_panel.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 85510,
+   "sha256": "630a824536d03f53adcaeb13ad4939a81f6cd4b3136ffa2adecee89d4abc0167",
+   "compressed": true
   },
   {
    "key": "ui/OFF_TopControl_MailIcon",
@@ -182635,41 +182803,45 @@
    "key": "battle/bg_alley",
    "category": "battle",
    "src": "official_battle/bg/bg_alley.png",
-   "rel": "core/battle/bg_alley.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 622184,
-   "sha256": "b432607a8f9517129fd90d1fed014585c94dcac340855a3f8c2c607d589ac594"
+   "rel": "core/battle/bg_alley.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 41764,
+   "sha256": "102f920fc1771a0af1cc3ac7ea651baeebd24b56ad0b3c2e821e65a35f47d687",
+   "compressed": true
   },
   {
    "key": "battle/bg_broadcast",
    "category": "battle",
    "src": "official_battle/bg/bg_broadcast.png",
-   "rel": "core/battle/bg_broadcast.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 895259,
-   "sha256": "605815d081313573a47e702c87b9c88d790860acc62f94124cf9d231eeb508cf"
+   "rel": "core/battle/bg_broadcast.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 117852,
+   "sha256": "1a42ca6c776bbd53488eb126373259228ef229b92dfc6944d899c2c966aead94",
+   "compressed": true
   },
   {
    "key": "battle/bg_office",
    "category": "battle",
    "src": "official_battle/bg/bg_office.png",
-   "rel": "core/battle/bg_office.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1038419,
-   "sha256": "ff1a67a9bdac01181fb29067681ba7a49c98778b743110656af54aee1d958bf9"
+   "rel": "core/battle/bg_office.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 107366,
+   "sha256": "c3b234258c7930e38e8e4007f5bd0b291d014e4b4f2d5def95f6fda9f445fff1",
+   "compressed": true
   },
   {
    "key": "battle/bg_shelter",
    "category": "battle",
    "src": "official_battle/bg/bg_shelter.png",
-   "rel": "core/battle/bg_shelter.png",
-   "ext": ".png",
-   "mime": "image/png",
-   "bytes": 1765121,
-   "sha256": "2c35699d77f1c04271cae981a350683293e32067fdd28c8057870ae871ddb066"
+   "rel": "core/battle/bg_shelter.webp",
+   "ext": ".webp",
+   "mime": "image/webp",
+   "bytes": 294584,
+   "sha256": "ca4e0ad3b948873dddf7ada4cd38ba72aec3e882614b58cbb7479916f919ed82",
+   "compressed": true
   },
   {
    "key": "battle/coin_break",

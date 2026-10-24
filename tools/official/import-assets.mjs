@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
 // ★ U1 (2026-10-23): 双源 —— F 盘保留 portrait/skill/status/frame/type（映射已建成），
@@ -119,6 +120,13 @@ console.log('=== import-assets ===');
 console.log('  profile=' + PROFILE + (DRY ? '  [dry-run]' : '') + (FORCE ? '  [force]' : ''));
 
 const tasks = [];   // {key, category, srcRel, outRel, root?}
+// ★ 已压缩条目登记（上一轮 manifest 里 compressed=true 的 key）——
+//   重跑时**沿用磁盘上的压缩产物**：① 防止 q80 二次叠损；② 防止源 png 被重新拷回（压缩成果回滚）
+let prevByKey = new Map();
+try {
+  const prev = JSON.parse(fs.readFileSync(manifestPath(), 'utf8'));
+  (prev.entries || []).forEach((e) => { if (e && e.compressed) prevByKey.set(e.key, e); });
+} catch { /* 首跑无 manifest */ }
 let nonImage = 0;   // ★ U1b: 跳过的非图片文件数（status_icon 里有 .json、ui_kit 里有 .txt）
 let portraitMissing = [];   // 顶层声明: else 块里的是块作用域, manifest 读不到(踩过)
 const dirOf = (cat) => path.join(PROFILE === 'full' ? 'full' : 'core', cat);
@@ -252,6 +260,14 @@ let copied = 0, aliasCount = 0, bytesOut = 0;
 const extMismatch = [];
 
 for (const t of tasks) {
+  const prevE = prevByKey.get(t.key);
+  if (prevE && prevE.compressed && fs.existsSync(path.join(OUT_DIR, prevE.rel))) {
+    const e = Object.assign({}, prevE, { key: t.key, category: t.category });
+    entries.push(e);
+    digestToEntry.set(prevE.sha256, e);
+    bytesOut += e.bytes;
+    continue;
+  }
   const abs = path.join(t.root || SRC, t.srcRel);
   let buf;
   try { buf = readFileBuf(abs); } catch (e) { console.log('  ⚠ 读取失败 ' + t.srcRel + ': ' + e.message); continue; }
@@ -281,7 +297,8 @@ for (const t of tasks) {
     const dest = path.join(OUT_DIR, entry.rel);
     if (!dest.startsWith(OUT_DIR)) { console.error('❌ 写盘越界: ' + dest); process.exit(3); }
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    if (!fs.existsSync(dest) || FORCE) fs.writeFileSync(dest, buf);
+    // ★ 无条件重写（源只读、dest 恒由源重建）：曾用 exists 跳过导致磁盘旧压缩版与 manifest 漂移 22 条
+    fs.writeFileSync(dest, buf);
     copied++;
   }
   bytesOut += buf.length;
@@ -291,6 +308,52 @@ function profile_ext(p, realExt) {
   const dir = path.dirname(p);
   const base = path.basename(p, path.extname(p));
   return path.join(dir, base + realExt);
+}
+
+// ★ V2 (2026-10-23 用户裁定): 大图压缩 —— >100KB 的图用 Pillow 重编码
+//   .png -> .webp 无损（UI 素材零损失） / .webp 重编码 q80 / .jpg q82。
+//   压缩后更新 entries 的 ext/rel/bytes/sha256（manifest 与 js 索引随后构建，天然一致）。
+const COMPRESS_OVER = 100 * 1024;
+if (!DRY) {
+  const bigList = [];
+  entries.forEach((e) => {
+    const abs = path.join(OUT_DIR, e.rel);
+    try { if (fs.statSync(abs).size > COMPRESS_OVER) bigList.push({ rel: e.rel, ext: e.ext }); } catch { /* 忽略 */ }
+  });
+  if (bigList.length) {
+    const py = 'C:/Users/86135/AppData/Local/Programs/Python/Python311/python.exe';
+    const script = path.join(ROOT, 'tools', 'official', 'compress.py');
+    const listFile = path.join(OUT_DIR, '.compress-list.json');
+    fs.writeFileSync(listFile, JSON.stringify(bigList));
+    const bytesBefore = bigList.reduce((acc, b) => {
+      try { return acc + fs.statSync(path.join(OUT_DIR, b.rel)).size; } catch { return acc; }
+    }, 0);
+    spawnSync(py, [script, listFile], { encoding: 'utf8', timeout: 600000 });
+    let res = [];
+    try { res = JSON.parse(fs.readFileSync(listFile + '.out', 'utf8')); } catch { console.log('  ⚠ 压缩输出解析失败'); }
+    let bytesAfter = 0, failed = 0, done = 0;
+    res.forEach((o) => {
+      const e = entries.find((x) => x.rel === o.oldRel);
+      if (!e || o.error || o.bytes < 0) { if (o && o.error) failed++; return; }
+      try {
+        const abs = path.join(OUT_DIR, o.newRel);
+        const buf = fs.readFileSync(abs);
+        bytesAfter += buf.length;
+        e.ext = path.extname(o.newRel);
+        e.mime = e.ext === '.webp' ? 'image/webp' : (e.ext === '.jpg' ? 'image/jpeg' : e.mime);
+        e.rel = o.newRel;
+        e.bytes = buf.length;
+        e.sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+        e.compressed = true;
+        done++;
+      } catch { failed++; }
+    });
+    console.log('  ★ 压缩大图 ' + done + '/' + bigList.length + ' 张（>100KB，png 无损 webp / webp q80）'
+      + '：' + (bytesBefore / 1048576).toFixed(1) + 'MB → ' + (bytesAfter / 1048576).toFixed(1) + 'MB');
+    if (failed) console.log('  ⚠ 压缩失败 ' + failed + ' 张');
+    try { fs.unlinkSync(listFile); fs.unlinkSync(listFile + '.out'); } catch { /* 忽略 */ }
+    bytesOut = entries.reduce((a, e) => a + (e.bytes || 0), 0);   // 压缩改了 bytes，总量同步重算
+  }
 }
 
 console.log('  唯一文件 ' + entries.length + '（去重别名 ' + aliasCount + '，体积 ' + (bytesOut / 1048576).toFixed(1) + ' MB）');
@@ -323,7 +386,7 @@ const manifest = {
     note: '这些 officialId 在 personality_art 里没有 _normal/_portrait/_gacksung_profile 任一形态 → 不猜、不用占位图冒充，由 UI 回退到首字/图标。',
   },
   total: entries.length,
-  aliases: aliasCount,
+  aliases: entries.reduce((a, e) => a + (e.aliases || []).length, 0),   // ★ 构建后重算（压缩/去重会动）
   bytes: bytesOut,
   note: 'ext/mime 由 magic bytes 判定（源 .png 大量实为 WebP），**未转码**；路径一律从本 manifest / js/official-assets.js 取。',
   entries,
