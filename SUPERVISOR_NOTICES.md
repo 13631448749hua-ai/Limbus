@@ -12,7 +12,6 @@
 
 ## §EXEC-LOG 执行者改动日志（最新在上）
 
-| 2026-10-25 | 小GLM5.3 | **交接补强**: ①HANDOFF-2026-10-25 新增 §3「LCT 是什么」（实物路径 E:////LCT终端//// + reverse/lct 产物索引 + 已落地清单），杜绝接手者对 LCT 靠猜；②优先级调整（用户裁定）：毕设初稿延后，项目任务优先（#9 单页化第一） |
 | 2026-10-25 | 小GLM5.3 | **交接补强**: ①HANDOFF-2026-10-25 新增 §3「LCT 是什么」（实物路径 E:\LCT终端\ + reverse/lct 产物索引 + 已落地清单），杜绝接手者对 LCT 靠猜；②优先级调整（用户裁定）：毕设初稿延后，项目任务优先（#9 单页化第一） |
 | 2026-10-25 | 小GLM5.3 | **U1b/U2 素材收尾 + V2 大图压缩 + 交接**: ①磁盘满事故（ENOSPC 伪装 EPERM）复盘并恢复 47.5GB；②`tools/official/compress.py` + import-assets 压缩管线化：>100KB 大图 103 张 43→24MB，core 310→**277.9MB**，含压缩产物复用/无条件重写/孤儿清理三重防护；③manifest 22 条 resync + 别名链修复；④素材入库 17085 张/277.9MB，新增 art 等八组索引；⑤遗留 **#9 V1 编辑页单页化** 移交下一任；⑥交接通告板 `HANDOFF-2026-10-25.md`（→ GPT6.1 Sol） | verify-official-assets **59/59** · sweep-all **全绿**（verifier 49/49）· 提交 4d604566 / a1d5f649 |
 | 2026-10-15 | 小GLM5.3 | **#12 积木编辑器表达力对齐 + #13 硬币条门禁**: ①发现 `audit-editor-coverage` **只查旧渲染器** ⇒ 扩到 `skill-blocks.js`（②b/⑤b），暴露真缺口：条件缺 `has_tag`/`sin_resource`/`coin_ammo_used`、参数类型缺 `select_flag`/`select_resource`/`select_trait`/`select_tremor_variant`/`select_status_multi`（原先只渲染**死文字**，用户改不了）→ 全部补齐；②`verify-block-mode` 原先**未加载 skill-blocks.js**（该编辑器从未被验证）→ 现加载并加 §⑦ 9 条断言（17→**26/26**）；③新增 `verify-coin-bar.mjs` **17/17**（七种硬币形态 + 被摧毁即消失 + 真实结算接线） | audit-editor-coverage **0 问题** · verifier **33/33** · sweep-all 全绿 |
