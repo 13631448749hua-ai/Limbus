@@ -1,0 +1,118 @@
+/* Shared layout for the unit and status editors. */
+.editor-page {
+    background: #101012 linear-gradient(180deg, #171617, #101012 32rem);
+}
+
+.editor-page .mobile-container {
+    background: rgba(12, 12, 15, .94);
+}
+
+.editor-page--unit {
+    background-image:
+        linear-gradient(180deg, rgba(13, 13, 16, .78), #101012 42rem),
+        url("../assets/official/core/ui/OFF_MainPanel_MainBG.webp");
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: 100% auto, max(100%, 1200px) auto;
+}
+
+.editor-page--status .mobile-container {
+    width: 100%;
+    max-width: 920px;
+}
+
+.editor-page .editor-section {
+    min-width: 0;
+    padding: clamp(12px, 2vw, 20px);
+}
+
+.editor-page .input-row {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: end;
+}
+
+.editor-page .input-row > .input-group {
+    flex: 1 1 12rem;
+    min-width: min(100%, 10rem);
+    max-width: 27rem;
+}
+
+.editor-page .input-row > .input-group:has(input[type="number"]) {
+    flex: 0 1 8rem;
+    min-width: min(100%, 6rem);
+}
+
+.editor-page .input-row > .input-group.full-width,
+.editor-page .input-row > .input-group:has(textarea) {
+    flex-basis: 100%;
+    max-width: 48rem;
+}
+
+.editor-page .input-group label {
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.editor-page .input-group :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    max-inline-size: 100%;
+    min-block-size: 36px;
+    text-overflow: clip;
+}
+
+.editor-page .param-grid .input-row > .input-group {
+    display: grid;
+    flex: 1 1 13rem !important;
+    align-content: start;
+    min-inline-size: min(100%, 11rem);
+    padding: 8px 10px;
+}
+
+.editor-page .param-grid .input-group :is(input, select) {
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 8px !important;
+}
+
+.editor-page .sb-row,
+.editor-page .sb-pill {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+}
+
+.editor-page .sb-pill :is(select, input) {
+    min-block-size: 30px;
+    max-inline-size: 100%;
+}
+
+.editor-page .sb-pill select {
+    max-width: min(100%, 24rem);
+    width: auto !important;
+    box-sizing: border-box;
+}
+
+.editor-page .sb-pill input[type="number"] {
+    min-inline-size: 4.5rem;
+}
+
+.editor-page .sb-pill input[type="text"] {
+    width: min(100%, 23rem) !important;
+}
+
+.editor-page :is(.section-header, .section-sub, .unit-list-name, .skill-name) {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .editor-page .param-grid .cond-box {
+        margin-left: 0 !important;
+    }
+
+    .editor-page .section-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
