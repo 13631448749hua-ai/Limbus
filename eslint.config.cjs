@@ -2,10 +2,18 @@
 // 目标: 抓「笔误级」bug —— 未定义变量(如 params 裸引用)、重复键、不可达代码、
 //       注释吞代码等。不做风格强制(引号/缩进不管, 项目已有自己的样式)。
 // 运行: node tools/run-eslint.mjs 或直接 npx eslint js/ .dsh-battle-test/
-// ⚠ eslint 与 @eslint/js 安装在 WorkBuddy 隔离工作区, 用 createRequire 显式解析
-const { createRequire } = require('module');
-const _ws = createRequire('C:/Users/86135/.workbuddy/binaries/node/workspace/node_modules/');
-const js = _ws('@eslint/js');
+// ⚠ @eslint/js 优先从本机 node_modules 解析；没有就退回 WorkBuddy 隔离工作区
+//   （2026-12-04: WorkBuddy 工作区被清空 → 改为本地安装兜底，两边都能跑）
+function loadEslintJs() {
+  try {
+    return require('@eslint/js');
+  } catch (e) {
+    const { createRequire } = require('module');
+    const _ws = createRequire('C:/Users/86135/.workbuddy/binaries/node/workspace/node_modules/');
+    return _ws('@eslint/js');
+  }
+}
+const js = loadEslintJs();
 
 module.exports = [
   { ignores: ['其它/**', 'assets/**', 'image/**', 'icon/**', 'limbussim/**', '**/*.bak', '**/*.bak-*'] },
@@ -35,14 +43,19 @@ module.exports = [
         editingStatusIndex: 'writable',
         // ★ P8: panic-blocks.js 需要读 editor_system.js 的当前编辑下标（跨 <script> 共享全局词法作用域）
         editingPanicIndex: 'writable',
+        // editor_lct_sections.js 读 editor_system.js 顶层 let（同一全局词法作用域）
+        editingUnitIndex: 'writable',
         // 编辑器/战斗页跨文件函数 (editor_system ↔ skill-blocks ↔ battle_system ↔ HTML onclick)
         editSkillDetail: 'writable', editPassiveDetail: 'writable', startEditUnit: 'writable',
         renderUnitList: 'writable', renderTeamPanels: 'writable', renderTeamSide: 'writable',
+        // ★ 2026-10-25（任务 #9）: LCT 式单页新增的两个跨函数引用（都挂在 window 上）
+        renderEditorEmpty: 'writable', refreshUnitListSelection: 'writable',
         renderStatusEvents: 'writable', renderStatusList: 'writable', startEditStatus: 'writable',
         closeStatusEditor: 'writable', closeSinCost: 'writable', updateSinResourceDisplay: 'writable',
         getUnitTarget: 'writable', getTeamSkill: 'writable',
         // 浏览器补充
         location: 'readonly', confirm: 'readonly', FileReader: 'readonly',
+        MutationObserver: 'readonly', ResizeObserver: 'readonly',
         // 项目跨文件全局 (battle_system.js 的函数被同文件/HTML 调用)
         allyTeam: 'writable', enemyTeam: 'writable', battleGlobals: 'writable',
         log: 'writable', sleep: 'writable', handleKill: 'writable',

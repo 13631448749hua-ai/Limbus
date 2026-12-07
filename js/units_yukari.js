@@ -26,6 +26,12 @@
 
     const unit = {
         name: "魔女岛的魔女 橘雪莉",
+        // ★ 2026-12-06 自制素材：从用户提供的「橘雪莉替换中指辛」Unity AssetBundle 解包得到
+        //   源 11012_normal(1920×1080) → 512×288 webp，与官方 portrait 同规格；
+        //   源 idle(224×486) 站姿 Q 版 → 原尺寸 PNG。原 bundle 未改动，只取这两张。
+        //   该预设 officialId=null，走自定义素材而非官方映射；unit.avatar 仍可覆盖二者。
+        portrait: "assets/mod/orangesherry/portrait.webp",
+        chibi: "assets/mod/orangesherry/chibi.png",
         type: "HUMAN",
         level: 60,
         // ★★★ 监工修复(mod README 权威原文·2026-09-14 轮 93) ★★★

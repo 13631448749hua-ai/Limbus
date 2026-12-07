@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可复用性样例 · 文字冒险</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: #14161a; color: #d8dbe0;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #app { width: min(760px, 92vw); padding: 40px 0; }
+  .title {
+    font-size: 13px; letter-spacing: .18em; color: #6b7280;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .chapter { font-size: 22px; color: #f0d9a8; margin-bottom: 24px; font-weight: 600; }
+  .prose { font-size: 16px; line-height: 2; margin-bottom: 28px; white-space: pre-wrap; }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  button {
+    background: #1e2128; border: 1px solid #333844; color: #cfd3da;
+    padding: 14px 18px; font-size: 15px; text-align: left;
+    border-radius: 6px; cursor: pointer; font-family: inherit;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover:not(:disabled) { background: #262a33; border-color: #4b5364; }
+  button:disabled { opacity: .4; cursor: default; }
+  .battle-box {
+    border: 1px solid #2f3542; border-radius: 6px; padding: 16px;
+    margin-bottom: 20px; font-size: 14px; line-height: 1.9;
+    background: #101216; max-height: 300px; overflow-y: auto;
+  }
+  .battle-box .hp { color: #9ec5a8; }
+  .battle-box .dmg { color: #c98a7a; }
+  .meta { margin-top: 32px; font-size: 12px; color: #5a616e; line-height: 1.8; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 3px; background: #23272f; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="title">可复用性样例 &nbsp;/&nbsp; 引擎驱动</div>
+  <div class="chapter" id="chapter-title">载入中…</div>
+  <div class="prose" id="prose"></div>
+  <div class="battle-box" id="battle-box" style="display:none"></div>
+  <div class="choices" id="choices"></div>
+  <div class="meta" id="meta"></div>
+</div>
+
+<!-- 引擎：与战斗模拟器共用同一套脚本，不改一行内核 -->
+<script src="js/constants.js"></script>
+<script src="js/status-meta.js"></script>
+<script src="js/core_logic.js"></script>
+<script src="js/units_official.js"></script>
+<script src="js/official-assets.js"></script>
+<script src="js/battle_system.js"></script>
+
+<script>
+/* ─────────────────────────────────────────────
+   叙事层：章节数据。全部是数据，没有逻辑。
+   每个节点三个字段：标题、正文、选项。
+   选项的对象里，next 指向下一节点，battle 触发一场战斗。
+   ───────────────────────────────────────────── */
+const STORY = {
+  start: {
+    title: '第一章 · 醒',
+    prose: '你在一条没有窗的走廊里醒来。\n地面是湿的，墙上的灯管有一半不亮。\n右手边一扇铁门，左手边是无尽延伸的走廊。',
+    choices: [
+      { text: '推开铁门', next: 'vault' },
+      { text: '继续往前走', next: 'corridor' }
+    ]
+  },
+
+  vault: {
+    title: '第二章 · 铁门之后',
+    prose: '门后是一间库房，堆着生锈的架子。\n最里面的架子上有一把刀，刀身上有一道暗红色的锈。\n你伸手去拿，架子后面有东西动了一下。',
+    choices: [
+      { text: '拿起刀，准备迎敌', battle: { ally: 0, enemy: 2, win: 'win_blade', lose: 'lose' } },
+      { text: '退出去', next: 'corridor' }
+    ]
+  },
+
+  corridor: {
+    title: '第二章 · 走廊尽头',
+    prose: '走廊比看上去更长。\n走了大约十分钟，前方出现一个岔口，左边有光，右边有风。\n岔口正中站着一个人影，看不清脸。',
+    choices: [
+      { text: '迎上去', battle: { ally: 0, enemy: 1, win: 'win_fist', lose: 'lose' } },
+      { text: '退回铁门那侧', next: 'vault' }
+    ]
+  },
+
+  win_blade: {
+    title: '第三章 · 刀',
+    prose: '它倒下去的时候没有声音。\n你握着那把锈刀，发现刀柄上刻着一行字，已经被磨得看不清。\n走廊尽头的灯，这时全亮了。',
+    choices: [{ text: '（结束）', next: null }]
+  },
+
+  win_fist: {
+    title: '第三章 · 空手',
+    prose: '人影散成一团雾。\n你低头看自己的手，掌心里多了一片薄薄的、还在发烫的东西。\n左边的光和右边的风同时停了。',
+    choices: [{ text: '（结束）', next: null }]
+  },
+
+  lose: {
+    title: '第三章 · 停',
+    prose: '你倒在地上。\n灯管闪了两下，彻底灭掉。\n走廊还在，只是你走不动了。',
+    choices: [{ text: '（结束）', next: null }]
+  }
+};
+
+/* ─────────────────────────────────────────────
+   战斗：只调用引擎对外暴露的 startCombat()，
+   不进内核，不改任何一个 js 文件。
+   ───────────────────────────────────────────── */
+let UNIT_DB = [];
+const clone = (u, name) => JSON.parse(JSON.stringify({ ...u, name }));
+
+function freshUnit(src, name) {
+  const u = clone(src, name);
+  u.isStaggered = false;
+  u.statuses = {};
+  u.nextTurnStatuses = {};
+  window.calculateStats(u);
+  u.currentHp = u.hp;
+  u.currentSp = 0;
+  if (window.initUnitState) window.initUnitState(u);
+  return u;
+}
+
+async function runBattle(box, allyIdx, enemyIdx) {
+  const ally = freshUnit(UNIT_DB[allyIdx], '你');
+  const enemy = freshUnit(UNIT_DB[enemyIdx], '它');
+  window.allyTeam = [ally];
+  window.enemyTeam = [enemy];
+  window.battleGlobals = { totalAmmoConsumed: 0 };
+
+  box.style.display = 'block';
+  box.innerHTML = '';
+
+  const line = (html) => {
+    box.insertAdjacentHTML('beforeend', html + '<br>');
+    box.scrollTop = box.scrollHeight;
+  };
+
+  line(`<span class="badge">战斗开始</span>${ally.name} ${ally.currentHp} HP　vs　${enemy.name} ${enemy.currentHp} HP`);
+
+  const MAX_TURNS = 40;
+  for (let t = 1; t <= MAX_TURNS; t++) {
+    if (ally.currentHp <= 0 || enemy.currentHp <= 0) break;
+    await window.startCombat();
+    line(
+      `T${t}　<span class="hp">你 ${Math.max(0, Math.round(ally.currentHp))}</span>` +
+      `　<span class="dmg">它 ${Math.max(0, Math.round(enemy.currentHp))}</span>` +
+      (ally.isStaggered ? '　[混乱]' : '') +
+      (enemy.isStaggered ? '　[它混乱]' : '')
+    );
+  }
+
+  const won = enemy.currentHp <= 0 && ally.currentHp > 0;
+  line(`<span class="badge">${won ? '胜利' : '落败'}</span>共 ${ally.currentHp <= 0 || enemy.currentHp <= 0 ? '' : MAX_TURNS} 回合结束`);
+  return won;
+}
+
+/* ─────────────────────────────────────────────
+   渲染：叙事层自己管界面，和引擎零耦合。
+   ───────────────────────────────────────────── */
+const elTitle = document.getElementById('chapter-title');
+const elProse = document.getElementById('prose');
+const elChoices = document.getElementById('choices');
+const elBox = document.getElementById('battle-box');
+const elMeta = document.getElementById('meta');
+
+let visited = [];
+
+function render(nodeKey) {
+  const node = STORY[nodeKey];
+  if (!node) return;
+  visited.push(nodeKey);
+
+  elTitle.textContent = node.title;
+  elProse.textContent = node.prose;
+  elChoices.innerHTML = '';
+  elBox.style.display = 'none';
+  elBox.innerHTML = '';
+
+  node.choices.forEach((c) => {
+    const btn = document.createElement('button');
+    btn.textContent = c.text;
+
+    btn.onclick = async () => {
+      if (c.battle) {
+        [...elChoices.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+        const won = await runBattle(elBox, c.battle.ally, c.battle.enemy);
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = '继续';
+        nextBtn.onclick = () => render(won ? c.battle.win : c.battle.lose);
+        elChoices.innerHTML = '';
+        elChoices.appendChild(nextBtn);
+      } else if (c.next) {
+        render(c.next);
+      } else {
+        elMeta.textContent = `路径：${visited.join(' → ')}　（引擎未改动，叙事层只调 startCombat）`;
+        [...elChoices.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+      }
+    };
+
+    elChoices.appendChild(btn);
+  });
+}
+
+/* 启动：走引擎自己的载入路径，和模拟器首页一致 */
+if (!window.loadData) {
+  elTitle.textContent = '引擎载入失败';
+  elProse.textContent = 'js/ 下的脚本没有加载成功，确认文件路径。';
+} else {
+  window.loadData();
+  UNIT_DB = window.unitDatabase || [];
+  if (!UNIT_DB.length) {
+    elTitle.textContent = '单位库为空';
+  } else {
+    render('start');
+  }
+}
+</script>
+</body>
+</html>

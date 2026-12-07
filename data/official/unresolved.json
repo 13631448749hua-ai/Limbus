@@ -79,88 +79,83 @@
  "scripts": {
   "note": "P9b 后：只有 script-map.json 里 status=approved 的文法会生成效果（GiveBuffOn* 白名单 + 关键字符已落引擎状态）。本台账保留**全部**脚本名与「已生成/总引用」，未落地部分按频次排，供 P9c/后续消化。",
   "updatedFor": "P9b (--through=4)",
-  "count": 1338,
-  "generated": 1507,
+  "count": 1243,
+  "generated": 1298,
   "byFrequency": [
    {
     "scriptName": "GiveBuffOnSucceedAttack",
-    "refs": 1344,
-    "generated": 1112
+    "refs": 1180,
+    "generated": 969
    },
    {
     "scriptName": "GiveBuffOnUse",
-    "refs": 239,
-    "generated": 156
+    "refs": 213,
+    "generated": 140
    },
    {
     "scriptName": "SuperCoin",
-    "refs": 141,
+    "refs": 137,
     "generated": 0
    },
    {
     "scriptName": "GiveBuffOnSucceedAttackHead",
-    "refs": 128,
-    "generated": 116
-   },
-   {
-    "scriptName": "CoinScaleAdderViaBuffCheck",
-    "refs": 77,
-    "generated": 0
+    "refs": 86,
+    "generated": 80
    },
    {
     "scriptName": "GiveBuffOnSuccessCriticalAttack",
-    "refs": 70,
-    "generated": 42
+    "refs": 68,
+    "generated": 40
    },
    {
-    "scriptName": "GiveBuffOnWinDuel",
+    "scriptName": "CoinScaleAdderViaBuffCheck",
     "refs": 65,
-    "generated": 43
+    "generated": 0
    },
    {
     "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheck",
-    "refs": 59,
+    "refs": 58,
     "generated": 0
+   },
+   {
+    "scriptName": "GiveBuffOnWinDuel",
+    "refs": 58,
+    "generated": 40
    },
    {
     "scriptName": "GiveBuffOnBattleStart",
-    "refs": 31,
-    "generated": 6
-   },
-   {
-    "scriptName": "VibrationExplosionOnSucceedAttackAndLoseTargetVibrationTurn1",
-    "refs": 31,
-    "generated": 0
+    "refs": 29,
+    "generated": 5
    },
    {
     "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckDevideByStackWithLimit2",
-    "refs": 30,
+    "refs": 27,
     "generated": 0
    },
    {
     "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit2",
-    "refs": 28,
+    "refs": 27,
+    "generated": 0
+   },
+   {
+    "scriptName": "VibrationExplosionOnSucceedAttackAndLoseTargetVibrationTurn1",
+    "refs": 27,
     "generated": 0
    },
    {
     "scriptName": "AttackDmgUpByRatioViaBuffCheck",
-    "refs": 26,
+    "refs": 24,
     "generated": 0
    },
    {
     "scriptName": "AddTauntOnUse5",
-    "refs": 23,
+    "refs": 22,
     "generated": 0
    },
    {
     "scriptName": "GiveBuffOnLoseDuel",
-    "refs": 22,
-    "generated": 17
-   },
-   {
-    "scriptName": "GiveBuffOnSucceedEvade",
-    "refs": 21,
-    "generated": 3
+    "refs": 20,
+    "generated": 16
    },
    {
     "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheck",
@@ -168,28 +163,13 @@
     "generated": 0
    },
    {
+    "scriptName": "GiveBuffOnSucceedEvade",
+    "refs": 18,
+    "generated": 1
+   },
+   {
     "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheckDevideByStack",
-    "refs": 18,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheck",
-    "refs": 18,
-    "generated": 0
-   },
-   {
-    "scriptName": "AddTauntOnUse3",
-    "refs": 16,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckAndUse",
-    "refs": 16,
-    "generated": 0
-   },
-   {
-    "scriptName": "DmgUpByBuff",
-    "refs": 15,
+    "refs": 17,
     "generated": 0
    },
    {
@@ -198,19 +178,19 @@
     "generated": 0
    },
    {
+    "scriptName": "AddTauntOnUse3",
+    "refs": 14,
+    "generated": 0
+   },
+   {
+    "scriptName": "CoinScaleAdderOnStartTurnViaBuffCheckAndUse",
+    "refs": 14,
+    "generated": 0
+   },
+   {
     "scriptName": "MarkGiveChargeBodyArtTurn",
     "refs": 14,
     "generated": 0
-   },
-   {
-    "scriptName": "ParryingPowerResultAdderSelfViaBuffCheck",
-    "refs": 14,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnKillTarget",
-    "refs": 13,
-    "generated": 1
    },
    {
     "scriptName": "GiveBuffOnSucceedAttackIfUsableInDuel",
@@ -223,13 +203,13 @@
     "generated": 0
    },
    {
-    "scriptName": "UseBuffAllStackOnEndAttack",
+    "scriptName": "ParryingPowerResultAdderSelfViaBuffCheck",
     "refs": 13,
     "generated": 0
    },
    {
-    "scriptName": "AddTauntOnUse4",
-    "refs": 12,
+    "scriptName": "UseBuffAllStackOnEndAttack",
+    "refs": 13,
     "generated": 0
    },
    {
@@ -238,17 +218,17 @@
     "generated": 0
    },
    {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheck",
+    "refs": 12,
+    "generated": 0
+   },
+   {
+    "scriptName": "AddTauntOnUse4",
+    "refs": 11,
+    "generated": 0
+   },
+   {
     "scriptName": "CannotReusedSkill",
-    "refs": 12,
-    "generated": 0
-   },
-   {
-    "scriptName": "HiddenSkill",
-    "refs": 12,
-    "generated": 0
-   },
-   {
-    "scriptName": "AttackDmgUpOnUseViaBuffCheckDivideByStack",
     "refs": 11,
     "generated": 0
    },
@@ -258,22 +238,12 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnEndAttack",
+    "scriptName": "GiveBuffOnKillTarget",
     "refs": 11,
     "generated": 1
    },
    {
-    "scriptName": "GiveBuffOnSucceedAttackTail",
-    "refs": 11,
-    "generated": 7
-   },
-   {
     "scriptName": "SkillPowerResultAdderOnUseViaBuffDevide",
-    "refs": 11,
-    "generated": 0
-   },
-   {
-    "scriptName": "UseBullet[necessary:Bullet:1]",
     "refs": 11,
     "generated": 0
    },
@@ -283,7 +253,22 @@
     "generated": 0
    },
    {
+    "scriptName": "AttackDmgUpOnUseViaBuffCheckDivideByStack",
+    "refs": 10,
+    "generated": 0
+   },
+   {
     "scriptName": "DealRandomTargetAmongTargetsMTFirst",
+    "refs": 10,
+    "generated": 0
+   },
+   {
+    "scriptName": "DmgUpByBuff",
+    "refs": 10,
+    "generated": 0
+   },
+   {
+    "scriptName": "HiddenSkill",
     "refs": 10,
     "generated": 0
    },
@@ -298,13 +283,8 @@
     "generated": 0
    },
    {
-    "scriptName": "VibrationExplosionOnSucceedAttack",
+    "scriptName": "GiveBuffOnEndAttack",
     "refs": 9,
-    "generated": 0
-   },
-   {
-    "scriptName": "AttackDmgMultiplierOnUseDivideByLessThenTargetNum_1",
-    "refs": 8,
     "generated": 0
    },
    {
@@ -319,11 +299,6 @@
    },
    {
     "scriptName": "CriticalDmgUpByJsonValue",
-    "refs": 8,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderDivideBySumOfTwoBuffStack_Combustion_Laceration",
     "refs": 8,
     "generated": 0
    },
@@ -368,16 +343,6 @@
     "generated": 0
    },
    {
-    "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheckDevideByTurn",
-    "refs": 7,
-    "generated": 0
-   },
-   {
-    "scriptName": "WCorpRipSpace",
-    "refs": 7,
-    "generated": 0
-   },
-   {
     "scriptName": "CoinScaleAdderOnSTViaBurstAndBuffDivide",
     "refs": 6,
     "generated": 0
@@ -389,11 +354,6 @@
    },
    {
     "scriptName": "CoinScaleAdderViaBuffCheckDevideByTurnWithLimit2",
-    "refs": 6,
-    "generated": 0
-   },
-   {
-    "scriptName": "CriticalDmgUpByRatioViaBuffCheck",
     "refs": 6,
     "generated": 0
    },
@@ -423,6 +383,11 @@
     "generated": 0
    },
    {
+    "scriptName": "ParryingPowerResultAdderOnStartTurnSelfViaBuffCheckDevideByTurn",
+    "refs": 6,
+    "generated": 0
+   },
+   {
     "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Vibration",
     "refs": 6,
     "generated": 0
@@ -433,7 +398,17 @@
     "generated": 0
    },
    {
+    "scriptName": "UseBullet[necessary:Bullet:1]",
+    "refs": 6,
+    "generated": 0
+   },
+   {
     "scriptName": "VibrationExplosionOSAIfBuffCheckAndLoseTargetVibrationTurn1",
+    "refs": 6,
+    "generated": 0
+   },
+   {
+    "scriptName": "WCorpRipSpace",
     "refs": 6,
     "generated": 0
    },
@@ -448,12 +423,12 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit50",
+    "scriptName": "AttackDmgMultiplierOnUseDivideByLessThenTargetNum_1",
     "refs": 5,
     "generated": 0
    },
    {
-    "scriptName": "ChangeSkillOnBeforeTurnViaBuffCheck",
+    "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStackWithLimit50",
     "refs": 5,
     "generated": 0
    },
@@ -498,11 +473,6 @@
     "generated": 0
    },
    {
-    "scriptName": "Empty",
-    "refs": 5,
-    "generated": 0
-   },
-   {
     "scriptName": "ForceToActivateBuffOSA",
     "refs": 5,
     "generated": 0
@@ -518,22 +488,7 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnSucceedAttack[necessary:Bullet:1]",
-    "refs": 5,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveBuffOnSucceedAttackAfterWinDuel",
-    "refs": 5,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion6",
-    "refs": 5,
-    "generated": 0
-   },
-   {
-    "scriptName": "KeywordForUI",
     "refs": 5,
     "generated": 0
    },
@@ -548,17 +503,12 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerAdderViaBuffCheck",
+    "scriptName": "SkillPowerResultAdderDivideBySumOfTwoBuffStack_Combustion_Laceration",
     "refs": 5,
     "generated": 0
    },
    {
     "scriptName": "SkillPowerResultAdderIndexMark",
-    "refs": 5,
-    "generated": 0
-   },
-   {
-    "scriptName": "TagetNumAdderOnUseViaBuffCheck",
     "refs": 5,
     "generated": 0
    },
@@ -583,11 +533,6 @@
     "generated": 0
    },
    {
-    "scriptName": "1040102_2",
-    "refs": 4,
-    "generated": 0
-   },
-   {
     "scriptName": "AddShieldOnBattleStartSelfByHpRatioViaBuffStack",
     "refs": 4,
     "generated": 0
@@ -608,12 +553,12 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpIfFasterThanEachTargetByRatio20",
+    "scriptName": "AttackLevelAdder1101203Reinforced_3_100",
     "refs": 4,
     "generated": 0
    },
    {
-    "scriptName": "AttackLevelAdder1101203Reinforced_3_100",
+    "scriptName": "ChangeSkillOnBeforeTurnViaBuffCheck",
     "refs": 4,
     "generated": 0
    },
@@ -644,6 +589,11 @@
    },
    {
     "scriptName": "DamageFirstBreakSectionOnSAByDmgRatioWithOnes5",
+    "refs": 4,
+    "generated": 0
+   },
+   {
+    "scriptName": "Empty",
     "refs": 4,
     "generated": 0
    },
@@ -713,12 +663,12 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnUseByAccumulatedBloodDinner1091103",
+    "scriptName": "GiveBuffOnSucceedAttackTail",
     "refs": 4,
-    "generated": 0
+    "generated": 3
    },
    {
-    "scriptName": "GiveBuffOSAIfUsedChargeTurnNotLessThanValueByThisSkill",
+    "scriptName": "GiveBuffOnUseByAccumulatedBloodDinner1091103",
     "refs": 4,
     "generated": 0
    },
@@ -739,11 +689,6 @@
    },
    {
     "scriptName": "GiveSlashDmgOSACByRatioViaBuffDiv",
-    "refs": 4,
-    "generated": 0
-   },
-   {
-    "scriptName": "LastCoinDmgUpOnSucceedAttackHeadByRatio10",
     "refs": 4,
     "generated": 0
    },
@@ -798,6 +743,11 @@
     "generated": 0
    },
    {
+    "scriptName": "VibrationExplosionOnSucceedAttack",
+    "refs": 4,
+    "generated": 0
+   },
+   {
     "scriptName": "10416DmgMultiplierOSTByUseBuffTurn",
     "refs": 3,
     "generated": 0
@@ -848,11 +798,6 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit60",
-    "refs": 3,
-    "generated": 0
-   },
-   {
     "scriptName": "AttackDmgUpIfTargetVibrationConvertedOrMerged",
     "refs": 3,
     "generated": 0
@@ -864,11 +809,6 @@
    },
    {
     "scriptName": "AttackLevelAdder10814Reinforced_3_100",
-    "refs": 3,
-    "generated": 0
-   },
-   {
-    "scriptName": "BuffToAlly1091701",
     "refs": 3,
     "generated": 0
    },
@@ -889,16 +829,6 @@
    },
    {
     "scriptName": "CoinPowerAdder1031303_6_1_2",
-    "refs": 3,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdder1IfSpeedNotLessThan6",
-    "refs": 3,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdderCheckSumOfTwoBuffStack_Combustion_Laceration",
     "refs": 3,
     "generated": 0
    },
@@ -998,11 +928,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveAdditionalDmgOnSuccessAttackTargetHead10",
-    "refs": 3,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveAdditionalHitDmgOnSATargetByRatio",
     "refs": 3,
     "generated": 0
@@ -1034,6 +959,11 @@
    },
    {
     "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Burst1",
+    "refs": 3,
+    "generated": 0
+   },
+   {
+    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion6",
     "refs": 3,
     "generated": 0
    },
@@ -1113,6 +1043,11 @@
     "generated": 0
    },
    {
+    "scriptName": "LastCoinDmgUpOnSucceedAttackHeadByRatio10",
+    "refs": 3,
+    "generated": 0
+   },
+   {
     "scriptName": "LoseBuffOnSucceedAttack",
     "refs": 3,
     "generated": 0
@@ -1153,11 +1088,6 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillLevelAdderOnBattleStartDivideByResonance_6",
-    "refs": 3,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillLevelAdderOnStartTurnDivideByResonance_3",
     "refs": 3,
     "generated": 0
@@ -1173,11 +1103,6 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerResultAdder2IfSelfHpRatioLessThan50",
-    "refs": 3,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Burst_DimensionRift",
     "refs": 3,
     "generated": 0
@@ -1189,16 +1114,6 @@
    },
    {
     "scriptName": "SkillPowerResultAdderViaNailSumDivide1031501_3",
-    "refs": 3,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckAndUse",
-    "refs": 3,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckDevideByStackWithLimit2",
     "refs": 3,
     "generated": 0
    },
@@ -1248,11 +1163,6 @@
     "generated": 0
    },
    {
-    "scriptName": "1010103_1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "1010503_coin",
     "refs": 2,
     "generated": 0
@@ -1279,6 +1189,11 @@
    },
    {
     "scriptName": "103100101[20]",
+    "refs": 2,
+    "generated": 0
+   },
+   {
+    "scriptName": "1040102_2",
     "refs": 2,
     "generated": 0
    },
@@ -1328,16 +1243,6 @@
     "generated": 0
    },
    {
-    "scriptName": "1070103_1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "1070203_1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "1071005_21",
     "refs": 2,
     "generated": 0
@@ -1354,11 +1259,6 @@
    },
    {
     "scriptName": "1081501CoinRerollOSA_agilityCondition3",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "10816LoseHpBAAndAttackDmgUp_20_40",
     "refs": 2,
     "generated": 0
    },
@@ -1389,11 +1289,6 @@
    },
    {
     "scriptName": "AdditionalDmg1081403_30",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "AddShieldOnBattleStart1071504_1",
     "refs": 2,
     "generated": 0
    },
@@ -1463,11 +1358,6 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpByRatio20IfHpRatioNotLessThan50",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfAndTargetWithMax_500_10",
     "refs": 2,
     "generated": 0
@@ -1518,7 +1408,7 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit50",
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit60",
     "refs": 2,
     "generated": 0
    },
@@ -1533,12 +1423,12 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpNegativeBuffCountDivideWithLimit_10_30_2",
+    "scriptName": "AttackDmgUpIfFasterThanEachTargetByRatio20",
     "refs": 2,
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpOnlyWinDuelByRatio30",
+    "scriptName": "AttackDmgUpNegativeBuffCountDivideWithLimit_10_30_2",
     "refs": 2,
     "generated": 0
    },
@@ -1578,27 +1468,12 @@
     "generated": 0
    },
    {
-    "scriptName": "CoinScaleAdder2IfNextSkillIsAtkType_HIT",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan10",
+    "scriptName": "CoinScaleAdder1IfSpeedNotLessThan6",
     "refs": 2,
     "generated": 0
    },
    {
     "scriptName": "CoinScaleAdderCheckSumOfPerfectResonance_VIOLET_6",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn2",
     "refs": 2,
     "generated": 0
    },
@@ -1633,11 +1508,6 @@
     "generated": 0
    },
    {
-    "scriptName": "CoinScaleAdderOnUseViaBuffCheckAndUse",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "CoinScaleAdderSelfViaTargetSinkingAndWhite_div6_limit2",
     "refs": 2,
     "generated": 0
@@ -1649,11 +1519,6 @@
    },
    {
     "scriptName": "CoverMeFullStopHeath",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "CriticalChanceUpByRatioViaBuff",
     "refs": 2,
     "generated": 0
    },
@@ -1743,11 +1608,6 @@
     "generated": 0
    },
    {
-    "scriptName": "Empty[necessary:Bullet:1]",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "ForceToDestroyBuffOnEndSkill",
     "refs": 2,
     "generated": 0
@@ -1818,11 +1678,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveAdditionalHitDamageByVioletResonance1071505_30",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveAdditionalHitDmgOnSuccessAttackTarget5",
     "refs": 2,
     "generated": 0
@@ -1858,11 +1713,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnKillEnemy",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveBuffOnKillMainTarget",
     "refs": 2,
     "generated": 0
@@ -1894,11 +1744,6 @@
    },
    {
     "scriptName": "GiveBuffOnSucceedAttack1071603_1_1_1_1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStack_Charge",
     "refs": 2,
     "generated": 0
    },
@@ -2028,6 +1873,11 @@
     "generated": 0
    },
    {
+    "scriptName": "GiveBuffOSAIfUsedChargeTurnNotLessThanValueByThisSkill",
+    "refs": 2,
+    "generated": 0
+   },
+   {
     "scriptName": "GiveBuffToEnemyAttackerIfUsedThisSkill",
     "refs": 2,
     "generated": 0
@@ -2049,11 +1899,6 @@
    },
    {
     "scriptName": "GiveMpDmgOnLoseDuelSelf20",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveMpDmgOnSucceedEvadeTarget3",
     "refs": 2,
     "generated": 0
    },
@@ -2093,16 +1938,6 @@
     "generated": 0
    },
    {
-    "scriptName": "HealFirstBreakSectionOSAWithoutBreak_5",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealMpLowestTargetsOnBattleStart1071504_3_10_40_1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "HealMpLowetMpAllyOnKT6",
     "refs": 2,
     "generated": 0
@@ -2118,17 +1953,7 @@
     "generated": 0
    },
    {
-    "scriptName": "HealMpOnSucceedAttackSelfViaBuffCheck",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "HealSelfOnSuccessAttackByRatio50",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealSelfOnSuccessAttackHeadByRatio30",
     "refs": 2,
     "generated": 0
    },
@@ -2139,11 +1964,6 @@
    },
    {
     "scriptName": "LastCoinDmgUpOnSucceedAttackByRatio10",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "LastCoinDmgUpOnSucceedAttackHeadByRatio5",
     "refs": 2,
     "generated": 0
    },
@@ -2263,17 +2083,7 @@
     "generated": 0
    },
    {
-    "scriptName": "RerollOnSAViaBuffCheckUpto1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "RerollOnSAViaConditionalBuffCheckAndUseResult",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "RerollViaBuffCheckUpto1",
     "refs": 2,
     "generated": 0
    },
@@ -2308,11 +2118,6 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerAdderOnOwnMpIsNegative1",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillPowerAdderOnStartTurnByUseBuffTurn",
     "refs": 2,
     "generated": 0
@@ -2329,6 +2134,11 @@
    },
    {
     "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit4",
+    "refs": 2,
+    "generated": 0
+   },
+   {
+    "scriptName": "SkillPowerAdderViaBuffCheck",
     "refs": 2,
     "generated": 0
    },
@@ -2353,17 +2163,7 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerResultAdderDivideByResonance_VIOLET_2_3",
-    "refs": 2,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillPowerResultAdderOnSTViaSumOfTwoBuffStackDivide_Combustion_Laceration",
-    "refs": 2,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit2",
     "refs": 2,
     "generated": 0
    },
@@ -2403,7 +2203,7 @@
     "generated": 0
    },
    {
-    "scriptName": "TargetNumAdderOnStartTurnBySumOfPerfectResonanceCount_VIOLET_6",
+    "scriptName": "TagetNumAdderOnUseViaBuffCheck",
     "refs": 2,
     "generated": 0
    },
@@ -2455,6 +2255,11 @@
    {
     "scriptName": "VibrationExplosionOnWinDuelAndLoseTargetVibrationTurn1",
     "refs": 2,
+    "generated": 0
+   },
+   {
+    "scriptName": "1010103_1",
+    "refs": 1,
     "generated": 0
    },
    {
@@ -2548,16 +2353,6 @@
     "generated": 0
    },
    {
-    "scriptName": "1020202_2",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1020203_3",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "1020503_4",
     "refs": 1,
     "generated": 0
@@ -2579,11 +2374,6 @@
    },
    {
     "scriptName": "1021305UpgradeAttribute",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1030203",
     "refs": 1,
     "generated": 0
    },
@@ -2689,11 +2479,6 @@
    },
    {
     "scriptName": "10320704",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1040403_3",
     "refs": 1,
     "generated": 0
    },
@@ -2908,12 +2693,7 @@
     "generated": 0
    },
    {
-    "scriptName": "1070204_gaksung4th",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1070502_4",
+    "scriptName": "1070103_1",
     "refs": 1,
     "generated": 0
    },
@@ -2969,21 +2749,6 @@
    },
    {
     "scriptName": "1071405RerollOnSucceedAttack",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1080203_gaksung4th",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1080301_gaksung4th",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "1080302",
     "refs": 1,
     "generated": 0
    },
@@ -3298,17 +3063,7 @@
     "generated": 0
    },
    {
-    "scriptName": "AddTauntOnBattleStart1081604",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "AddTauntOnBattleStart5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "AddTauntOnUse4SetValueIfBuffLessThan",
     "refs": 1,
     "generated": 0
    },
@@ -3343,11 +3098,6 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgAdderByTargetLostHpRatio5Max20",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "AttackDmgMultiplierByBuffStackBoth10216",
     "refs": 1,
     "generated": 0
@@ -3374,11 +3124,6 @@
    },
    {
     "scriptName": "AttackDmgMultiplierIfHasThreeBullet",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "AttackDmgMultiplierIfTargetIsBreak",
     "refs": 1,
     "generated": 0
    },
@@ -3513,6 +3258,11 @@
     "generated": 0
    },
    {
+    "scriptName": "AttackDmgUpByRatio20IfHpRatioNotLessThan50",
+    "refs": 1,
+    "generated": 0
+   },
+   {
     "scriptName": "AttackDmgUpByRatio20PerConcentratedAttackTurnWithMax60",
     "refs": 1,
     "generated": 0
@@ -3568,11 +3318,6 @@
     "generated": 0
    },
    {
-    "scriptName": "AttackDmgUpByRatioByLostHpRatioSelfWithMax300",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "AttackDmgUpByRatioOnUseViaBuffCheckDevideByStack",
     "refs": 1,
     "generated": 0
@@ -3609,6 +3354,11 @@
    },
    {
     "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit100",
+    "refs": 1,
+    "generated": 0
+   },
+   {
+    "scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStackWithLimit50",
     "refs": 1,
     "generated": 0
    },
@@ -3654,6 +3404,11 @@
    },
    {
     "scriptName": "AttackDmgUpOnlyWinDuelByRatio10PerParryingCountWithLimit100",
+    "refs": 1,
+    "generated": 0
+   },
+   {
+    "scriptName": "AttackDmgUpOnlyWinDuelByRatio30",
     "refs": 1,
     "generated": 0
    },
@@ -3713,11 +3468,6 @@
     "generated": 0
    },
    {
-    "scriptName": "BlockLoseSinBuffByReactWithActionOnWinDuel_Breath",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "BlockWildHunt1041505",
     "refs": 1,
     "generated": 0
@@ -3733,27 +3483,7 @@
     "generated": 0
    },
    {
-    "scriptName": "BuffStackAdderOnWinDuel2",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "BuffStackAndTurnAdderWithBuffInfoIfSelfSpeedNotLessThan7",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "BuffToChargeAlly1091701",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "BuffToTwoAllyAndSelf10917",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "BuffToTwoAllyAndSelf10917_AttackUp1",
     "refs": 1,
     "generated": 0
    },
@@ -3983,7 +3713,7 @@
     "generated": 0
    },
    {
-    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan6",
+    "scriptName": "CoinScaleAdder2IfSpeedNotLessThan10",
     "refs": 1,
     "generated": 0
    },
@@ -3994,11 +3724,6 @@
    },
    {
     "scriptName": "CoinScaleAdder2OnUseDevideMTNegativeBuffCount3WithLimit6",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdder3IfFasterThanMainTargetMinDiff3",
     "refs": 1,
     "generated": 0
    },
@@ -4023,7 +3748,12 @@
     "generated": 0
    },
    {
-    "scriptName": "CoinScaleAdderIfMainTargetNotDamagedThisTurn3",
+    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn1",
+    "refs": 1,
+    "generated": 0
+   },
+   {
+    "scriptName": "CoinScaleAdderIfNotDamagedPrevTurn2",
     "refs": 1,
     "generated": 0
    },
@@ -4094,11 +3824,6 @@
    },
    {
     "scriptName": "CoinScaleAdderViaBuffCheck1011603_7_15_7",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "CoinScaleAdderViaBuffCheckDevideByStackWithLimit1",
     "refs": 1,
     "generated": 0
    },
@@ -4208,37 +3933,12 @@
     "generated": 0
    },
    {
-    "scriptName": "DamageFirstBreakSectionOnSuccessAttack1ByDamageRatio",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "DamageFirstBreakSectionOnSuccessAttack2ByDamageRatio",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "DamageFirstBreakSectionOnSuccessAttack3ByDamageRatio",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "DamageFirstBreakSectionOnSuccessAttack4ByDamageRatio",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "DamageFirstBreakSectionOnSuccessAttack5",
     "refs": 1,
     "generated": 0
    },
    {
     "scriptName": "DamageFirstBreakSectionOnSuccessAttackByDamageRatio5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "DamageFirstBreakSectionOnSuccessCriticalAttackByDamageRatio2",
     "refs": 1,
     "generated": 0
    },
@@ -4508,11 +4208,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveAdditionalHitDamageByVioletResonance1071505_42",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveAdditionalShamrockDmgOnSAHTargetByRatio",
     "refs": 1,
     "generated": 0
@@ -4539,16 +4234,6 @@
    },
    {
     "scriptName": "GiveAdditionalSlashDmgOnSuccessAttackTargetByRatio15",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveAttributeDmgOSADivideByBuffStackRatio_SCARLET",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveAttributeStockByKilleedTargetCount1071505",
     "refs": 1,
     "generated": 0
    },
@@ -4674,11 +4359,6 @@
    },
    {
     "scriptName": "GiveBuffOnBattleStartExceptSelf1081102_5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnBattleStartToBothSideAllies",
     "refs": 1,
     "generated": 0
    },
@@ -4873,11 +4553,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackMultipliedByValue_Charge",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveBuffOnSucceedAttackByDuplicateStackMultipliedByValue_KnowledgeExplored",
     "refs": 1,
     "generated": 0
@@ -4889,11 +4564,6 @@
    },
    {
     "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStackAdderByValue_Charge",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnSucceedAttackByDuplicateTurnByStackMultipliedByValue_Charge",
     "refs": 1,
     "generated": 0
    },
@@ -4948,11 +4618,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Charge2",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Combustion10",
     "refs": 1,
     "generated": 0
@@ -4984,11 +4649,6 @@
    },
    {
     "scriptName": "GiveBuffOnSucceedAttackIfHasStack_FocusOnActing2",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnSucceedAttackIfHasStack_Laceration1",
     "refs": 1,
     "generated": 0
    },
@@ -5138,11 +4798,6 @@
     "generated": 0
    },
    {
-    "scriptName": "GiveBuffOnUseIfSelfHpRatioNotLessThan80",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "GiveBuffOnUseIfSelfShieldNotLessThan15",
     "refs": 1,
     "generated": 0
@@ -5154,11 +4809,6 @@
    },
    {
     "scriptName": "GiveBuffOnUseIfTurnLess_Charge10",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveBuffOnUseIfUnderPercentHpSelf50",
     "refs": 1,
     "generated": 0
    },
@@ -5308,6 +4958,11 @@
     "generated": 0
    },
    {
+    "scriptName": "GiveMpDmgOnSucceedEvadeTarget3",
+    "refs": 1,
+    "generated": 0
+   },
+   {
     "scriptName": "GiveMpDmgOnUseSelf5",
     "refs": 1,
     "generated": 0
@@ -5319,11 +4974,6 @@
    },
    {
     "scriptName": "GiveMpDmgOnUseSelf8",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "GiveMpDmgOnWinDuelTarget3",
     "refs": 1,
     "generated": 0
    },
@@ -5393,22 +5043,12 @@
     "generated": 0
    },
    {
-    "scriptName": "HealFirstBreakSectionOnSuccessAttackByDamageRatio5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "HealFirstBreakSectionOnSuccessAttackViaBuffCheckDevideByTurnWithLimit10",
     "refs": 1,
     "generated": 0
    },
    {
     "scriptName": "HealFirstBreakSectionOSAWithoutBreak_10",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealHpOnBattleStartSelfByRatio100",
     "refs": 1,
     "generated": 0
    },
@@ -5423,17 +5063,7 @@
     "generated": 0
    },
    {
-    "scriptName": "HealHpOnSucceedAttackViaBuffStackCheckByRatioMax20",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "HealHpOnWinDuelSelf4",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealHpSelfAsDmgOnSuccessCriticalAttackIfSelfHpRatioLessThan25",
     "refs": 1,
     "generated": 0
    },
@@ -5463,11 +5093,6 @@
     "generated": 0
    },
    {
-    "scriptName": "HealMpOnKillTargetEveryAlly10",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "HealMpOnSucceedAttackHeadSelf6",
     "refs": 1,
     "generated": 0
@@ -5493,11 +5118,6 @@
     "generated": 0
    },
    {
-    "scriptName": "HealMpOnWinDuelSelf5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "HealMpSelfOnBreakOrKillTarget10",
     "refs": 1,
     "generated": 0
@@ -5508,17 +5128,7 @@
     "generated": 0
    },
    {
-    "scriptName": "HealSelfOnSuccessAttackViaBuffCheckByMaxHp",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealSelfRerollOnSuccessAttackByHpRatioPerChargeStackWithLimit3",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "HealSelfRerollOnSuccessAttackByHpRatioPerChargeStackWithLimit4",
+    "scriptName": "HealSelfOnSuccessAttackHeadByRatio30",
     "refs": 1,
     "generated": 0
    },
@@ -5613,16 +5223,6 @@
     "generated": 0
    },
    {
-    "scriptName": "LoseHpOnUseAttackSelf5",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "MariachiCriticalChanceAdderByTargetMp",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "MaxStackAdderOnEndAttack1041507",
     "refs": 1,
     "generated": 0
@@ -5634,11 +5234,6 @@
    },
    {
     "scriptName": "MpHealOnKill10112_1_15_1",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "NinthHeathcliffSecondSkillAbility5And10And20",
     "refs": 1,
     "generated": 0
    },
@@ -5684,11 +5279,6 @@
    },
    {
     "scriptName": "OverwriteToSuperCoinOnBattleStart",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "OverwriteToSuperCoinOnBattleStartIfHpRatioLessThanValueOrBuffCheck",
     "refs": 1,
     "generated": 0
    },
@@ -5858,11 +5448,6 @@
     "generated": 0
    },
    {
-    "scriptName": "RemoveNegativeBuffOnWinDuel",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "Reroll1081305",
     "refs": 1,
     "generated": 0
@@ -5908,6 +5493,11 @@
     "generated": 0
    },
    {
+    "scriptName": "RerollOnSAViaBuffCheckUpto1",
+    "refs": 1,
+    "generated": 0
+   },
+   {
     "scriptName": "RerollOnSAViaConditionalBuffCheckAndUseResultIfAnyTargetAlive",
     "refs": 1,
     "generated": 0
@@ -5919,11 +5509,6 @@
    },
    {
     "scriptName": "RerollOnSuccessCriticalAttackHead",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "ReserveCocoonOnBattleStartCheckHpRatio",
     "refs": 1,
     "generated": 0
    },
@@ -5998,16 +5583,6 @@
     "generated": 0
    },
    {
-    "scriptName": "ShieldToAlly1091701",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "ShieldToAllyAndSelf1091704_2",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "ShootArrow1021305",
     "refs": 1,
     "generated": 0
@@ -6078,11 +5653,6 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillLevelAdderOnBattleStartDivideByResonance_3",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillLevelAdderOnSTByAccumulatedLostHp",
     "refs": 1,
     "generated": 0
@@ -6109,11 +5679,6 @@
    },
    {
     "scriptName": "SkillPowerAdder1121502",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerAdder5IfSpeedNotLessThan10",
     "refs": 1,
     "generated": 0
    },
@@ -6198,7 +5763,7 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerResultAdder2IfHpRatioLessThan50",
+    "scriptName": "SkillPowerResultAdder2IfSelfHpRatioLessThan50",
     "refs": 1,
     "generated": 0
    },
@@ -6228,22 +5793,22 @@
     "generated": 0
    },
    {
-    "scriptName": "SkillPowerResultAdderOnUse2IfSelfMpLessThanMinus25",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "SkillPowerResultAdderOnUse3IfSelfMpLessThanMinus15",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStack",
     "refs": 1,
     "generated": 0
    },
    {
+    "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit2",
+    "refs": 1,
+    "generated": 0
+   },
+   {
     "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit4",
+    "refs": 1,
+    "generated": 0
+   },
+   {
+    "scriptName": "SkillPowerResultAdderViaOnUseBuffCheckAndUse",
     "refs": 1,
     "generated": 0
    },
@@ -6284,11 +5849,6 @@
    },
    {
     "scriptName": "SpecialSkill1071405",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "SpecialSkill1071504",
     "refs": 1,
     "generated": 0
    },
@@ -6444,16 +6004,6 @@
    },
    {
     "scriptName": "TCorpPersonalityGiveBuffOnRE",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "TenthFaustSecondSkillAbility0And10And30",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "TenthFaustSecondSkillAbility0And15And30",
     "refs": 1,
     "generated": 0
    },
@@ -6623,11 +6173,6 @@
     "generated": 0
    },
    {
-    "scriptName": "UseBuffOnEndAttack",
-    "refs": 1,
-    "generated": 0
-   },
-   {
     "scriptName": "UseBuffOnEndSkill",
     "refs": 1,
     "generated": 0
@@ -6639,11 +6184,6 @@
    },
    {
     "scriptName": "UseBuffSelfOnUseEvenIfLackBuff",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "UseBuffStackOnEndSkill",
     "refs": 1,
     "generated": 0
    },
@@ -6664,11 +6204,6 @@
    },
    {
     "scriptName": "UseChageTurnOnBattleStart1011604",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "UseChargeTurnOnBattleStart1081605Upgrade_1",
     "refs": 1,
     "generated": 0
    },
@@ -6694,16 +6229,6 @@
    },
    {
     "scriptName": "VibrationExplosionOnSucceedAttackIfRerollCoin10216_1_1",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "VibrationExplosionOnSucceedAttackIfUsingBuffTurnAndLoseTargetVibrationTurn1",
-    "refs": 1,
-    "generated": 0
-   },
-   {
-    "scriptName": "VibrationExplosionOnSucceedAttackTail",
     "refs": 1,
     "generated": 0
    },

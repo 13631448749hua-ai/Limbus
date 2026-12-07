@@ -1261,6 +1261,7 @@ function applyDamage(skill, attacker, defender, coinSeqIdx, isHeads, clashCount,
     if (takenMult !== 1) finalDmg = finalDmg * takenMult;
     finalDmg = Math.round(finalDmg);   // 原著: 伤害结果四舍五入
 
+    log(`[伤害计算] ${attacker.name} → ${defender.name}：硬币值 ${coinValue} × ${firstMult.toFixed(2)} × ${secondMult.toFixed(2)}，固定加值 ${flatAdd}，保底 ${minDmg}，承伤倍率 ${takenMult.toFixed(2)}，基础结算 ${finalDmg}`);
     let rupDmg = 0;
     if (window.getStatusVal(defender, 'rupture') > 0 && finalDmg > 0) {
         rupDmg = window.getStatusPotency(defender, 'rupture');

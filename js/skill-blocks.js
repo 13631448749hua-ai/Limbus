@@ -267,7 +267,7 @@
         return (eff.action === 'gain_status_next_turn' ? '下回合使自身获得' : '使自身获得') + (parts.length ? parts.join('和') : B(st));
       }
       case 'apply_status_all_allies': return '使全体友方获得' + B(st);
-      case 'apply_status_with_source': return '使' + tgt + '获得' + B(st) + '　(带施加者标记)';
+      case 'apply_status_with_source': return '使' + tgt + '获得' + B(st) + '　(标记施加者)';
       case 'consume_status': return '消耗' + tgt + '的' + P(p, 'count', 1) + '层' + B(st);
       case 'consume_status_on_target': return '消耗目标的' + P(p, 'count', 1) + '层' + B(st);
       case 'remove_status': return '解除' + B(st);
@@ -287,8 +287,10 @@
       case 'gain_shield_from_status': return '每层' + B(st) + '获得' + P(p, 'per', 1) + '点护盾';
       case 'heal_hp': return withValue('使' + tgt + '恢复', p, 0, '点体力');
       case 'take_damage': return withValue('使' + tgt + '受到', p, 0, '点固定伤害');
-      case 'damage_hp': case 'extra_damage': return withValue('对' + tgt + '追加', p, 0, '点伤害');
-      case 'fixed_damage': return withValue('对' + tgt + '造成', p, 0, '点固定伤害');
+      case 'damage_hp': return withValue('对' + tgt + '造成', p, 0, '点效果伤害');
+      case 'extra_damage': return withValue('对' + tgt + '追加', p, 0, '点伤害');
+      // ★ Wiki 技能原文「追加{0}点固定伤害」(wiki-cache) —— 与状态侧的「受到{0}点固定伤害」(take_damage) 分属两个语境
+      case 'fixed_damage': return withValue('对' + tgt + '追加', p, 0, '点固定伤害');
       case 'sin_damage': return withValue('对' + tgt + '造成', p, 0, '点罪孽伤害');
       case 'burst_tremor': return '震颤引爆　(倍率' + (p.factor !== undefined && p.factor !== '' ? p.factor : 1) + ')';
       case 'convert_tremor': {
@@ -304,7 +306,7 @@
         return '以' + chance + '%概率重复使用本硬币';
       }
       case 'set_unit_trait': return '为' + tgt + '附加「' + (p.trait || '?') + '」标签';
-      case 'clear_stagger': return '解除混乱并清空混乱条';
+      case 'clear_stagger': return '解除混乱';
       case 'use_skill_as_counter': return '改为使用「' + (p.skill_name || '?') + '」反击';
       case 'kill_self': return '使自身退场';
       default: {
@@ -432,7 +434,7 @@
   T.gain_shield = [{ t: 'txt', s: '使' }, { t: 'target' }, { t: 'txt', s: '获得' }, { t: 'num', key: 'value', w: 48, suf: '点护盾' }];
   T.heal_hp     = [{ t: 'txt', s: '使' }, { t: 'target' }, { t: 'txt', s: '恢复' }, { t: 'num', key: 'value', w: 48, suf: '点体力' }];
   T.extra_damage  = [{ t: 'txt', s: '对目标追加' }, { t: 'num', key: 'value', w: 48, suf: '点伤害' }];
-  T.fixed_damage  = [{ t: 'txt', s: '对目标造成' }, { t: 'num', key: 'value', w: 48, suf: '点固定伤害' }];
+  T.fixed_damage  = [{ t: 'txt', s: '对目标追加' }, { t: 'num', key: 'value', w: 48, suf: '点固定伤害' }];
   T.damage_hp     = [{ t: 'txt', s: '对目标造成' }, { t: 'num', key: 'value', w: 48, suf: '点效果伤害' }];
   T.set_unit_trait = [{ t: 'txt', s: '为' }, { t: 'target' }, { t: 'txt', s: '附加' }, { t: 'trait' }];
   // ★ chance 是引擎的**裸键**(params.chance), 不是 _base 约定 → 槽位标记 raw:true

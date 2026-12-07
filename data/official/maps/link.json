@@ -55,7 +55,7 @@
       "presetName": "魔女岛的魔女 橘雪莉",
       "officialId": null,
       "officialName": null,
-      "evidence": "用户原创 mod 角色，不在官方 201 人格内",
+      "evidence": "用户原创 mod 角色，不在官方 201 人格内（officialId 保持 null）。2026-12-06：从用户提供的「橘雪莉替换中指辛」UnityFS AssetBundle 解包出立绘(11012_normal→512×288)与站姿小人(idle 224×486)，落 assets/mod/orangesherry/，由 units_yukari.js 的 portrait/chibi 字段引用；不走官方映射。",
       "mismatch": false
     }
   ]

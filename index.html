@@ -23,12 +23,11 @@
             </div>
         </nav>
 
-        <div id="sin-resource-bar" class="sin-bar iu-sin-resource-bar"></div>
-
         <div class="battle-layout">
             <!-- 双方编队 -->
             <div class="teams-row">
                 <div class="team-panel ally" id="ally-team-panel">
+                    <div id="ally-sin-bar" class="sin-bar side-sin-bar"></div>
                     <h4>我 方 编 队</h4>
                     <select id="ally-unit-select" class="unit-picker" onchange="addToTeamFromSelect('ally')">
                         <option value="">-- 添加单位 --</option>
@@ -37,6 +36,7 @@
                 </div>
 
                 <div class="team-panel enemy" id="enemy-team-panel">
+                    <div id="enemy-sin-bar" class="sin-bar side-sin-bar"></div>
                     <h4>敌 方 编 队</h4>
                     <select id="enemy-unit-select" class="unit-picker" onchange="addToTeamFromSelect('enemy')">
                         <option value="">-- 添加单位 --</option>
@@ -45,6 +45,13 @@
                 </div>
             </div>
 
+            <!-- 战斗场面：SD 小人对峙（左我方 右敌方） -->
+            <section class="stage-workspace"><div id="coin-bar"></div><details open id="stage-fold"><summary>战斗画面 <small>拖动单位到对方以指定目标</small></summary><div class="battle-stage" id="battle-stage"><canvas id="target-lines" aria-hidden="true"></canvas>
+                <div class="stage-side stage-ally" id="stage-ally"></div>
+                <div class="stage-side stage-enemy" id="stage-enemy"></div>
+            </div>
+
+            </details></section>
             <!-- 拼点面板 (边狱巴士风格) -->
             <div class="clash-panel iu-hidden" id="clash-panel">
                 <div class="clash-head">
@@ -66,7 +73,7 @@
 
             <!-- 战斗记录 -->
             <div class="log-panel">
-                <div class="log-panel-title"><span>◆ 战 斗 记 录 ◆</span><button class="log-clear-btn" onclick="clearCombatLog()" title="清空记录">清空</button></div>
+                <div class="log-panel-title"><span>战斗记录</span><button class="log-clear-btn" onclick="clearCombatLog()" title="清空记录">清空</button></div>
                 <div id="combat-log" class="log-area"></div>
             </div>
         </div>
@@ -116,6 +123,8 @@
     <script src="js/core_logic.js?v=20260913c"></script>
     <script src="js/units_honglu.js?v=20260913c"></script>
     <script src="js/units_yukari.js?v=20260913c"></script>
+    <!-- ★ 2026-11-09: 追加人格 Cinq协会 南部5科科长 堂吉诃德（10305，effects 补全版跨过基线空壳） -->
+    <script src="js/units_donquixote.js?v=20261109a"></script>
     <!-- ★ P3: 官方 196 个人格基线（面板+技能壳；effects 为空，脚本→效果待 P9 取证） -->
     <script src="js/units_official.js?v=20261018a"></script>
     <!-- ★ P4: 官方素材索引（立绘/技能图标/状态图标/技能框；路径由 manifest 生成，勿硬编码） -->
@@ -125,5 +134,11 @@
     <script src="js/editor_system.js?v=20260913c"></script>
     <script src="js/music_player.js?v=20260913c"></script>
     <script src="js/main.js?v=20260913c"></script>
+    <!-- ★ SD 挑图：点场面小人从 935 张官方素材（art/chibi 等）里挑，或上传本地图（2026-11-09） -->
+    <script src="js/sd-library.js?v=20261109a"></script>
+    <script src="js/sd_picker.js?v=20261109a"></script>
+    <!-- ★ chibi 人物主体包围盒（tools/official/build-chibi-box.mjs 生成）：站位框等比缩放用 -->
+    <script src="js/official-chibi-box.js?v=20261206a"></script>
+    <script src="js/stage_view.js?v=20261206a"></script>
 </body>
 </html>

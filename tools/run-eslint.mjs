@@ -6,15 +6,22 @@ import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 const require = createRequire(import.meta.url);
+// 优先本机 node_modules；没有就退回 WorkBuddy 隔离工作区（2026-12-04 该工作区被清空，故加本地兜底）
 const workspace = 'C:/Users/86135/.workbuddy/binaries/node/workspace/node_modules';
-const eslintPkg = path.join(workspace, 'eslint');
+const localRoot = path.resolve(path.dirname(import.meta.url.replace('file:///', '')), '..');
+const localRequire = createRequire(path.join(localRoot, 'noop.js'));
 
 const quiet = process.argv.includes('--quiet');
 const targets = quiet ? process.argv.slice(3) : process.argv.slice(2);
 const files = targets.length ? targets : ['js', 'tools', '.dsh-battle-test/verify-log-i18n.mjs'];
 
 try {
-  const { ESLint } = require(eslintPkg);
+  let ESLint;
+  try {
+    ({ ESLint } = localRequire('eslint'));
+  } catch (e) {
+    ({ ESLint } = require(path.join(workspace, 'eslint')));
+  }
   const eslint = new ESLint({ cwd: 'E:/limbussimPro', overrideConfigFile: 'E:/limbussimPro/eslint.config.cjs' });
   const results = await eslint.lintFiles(files);
   const formatter = await eslint.loadFormatter('stylish');

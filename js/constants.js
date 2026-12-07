@@ -4,7 +4,7 @@
  */
 
 const TRIGGERS = {
-    "passive": "◆ 常驻/被动",
+    "passive": "常驻",
     "turn_start": "回合开始时",
     "turn_end": "回合结束时",
     "combat_start": "战斗开始时",
@@ -15,60 +15,60 @@ const TRIGGERS = {
     "on_consume": "被消耗时",
     "on_use": "使用技能时",
     "on_use_before": "使用前",
-    "on_coin_toss": "抛掷硬币时 (计算伤害前)",
+    "on_coin_toss": "抛掷硬币时",
     "on_hit": "命中时",
-    "on_reuse_hit": "[重复使用 - 命中时]",
-    "on_status_gain": "获得状态时 (含层数变化)",
-    "on_sp_decrease": "理智值降低时 (每点)",
+    "on_reuse_hit": "重复使用时命中",
+    "on_status_gain": "获得状态时",
+    "on_sp_decrease": "理智值降低时",
     "on_shield_loss": "失去护盾时",
     "on_heads_hit": "正面命中时",
     "on_tails_hit": "反面命中时",
     "on_crit_hit": "暴击命中时",
-    "on_before_hit": "命中前 (可消耗资源)",
+    "on_before_hit": "命中前",
     "on_last_coin": "最后一枚硬币命中时",
     "on_one_sided": "单方面攻击时",
-    "after_attack": "攻击后 (全部硬币结算完)",
-    "on_clash_win": "拼点胜利", 
-    "on_clash_lose": "拼点失败",
+    "after_attack": "攻击后",
+    "on_clash_win": "拼点胜利时",
+    "on_clash_lose": "拼点失败时",
     // ★★★ Wiki 罗佳的[加护]/[绝望] 都写着「**拼点结束时**，使目标…/(对目标施加…)」
     //   —— 那是**不分胜负**的时点 (胜负两侧都要结算), on_clash_win/on_clash_lose 都覆盖不了。★★★
-    "on_clash_end": "拼点结束时 (胜负均触发)",
+    "on_clash_end": "拼点结束时",
     // ★★★ #21 词表缺口盘点(2026-09-25, 库表 1424 行 desc 扫描)补齐的 3 个触发器 ★★★
     //   T-01 on_death:「自身阵亡时」库表 10+ 行 (泄愤对象/罪孽缠身/视线（良秀）/遗留的意志等)
     //     + 「带有本效果的单位阵亡时」载体语义 (葬花针/超亚光蓄能)。派发点=handleKill(死亡单位自身)。
-    "on_death": "阵亡时 (自身/载体死亡)",
+    "on_death": "阵亡时",
     //   T-02 on_clash_start:「拼点开始时」库表 1 行 (瓦吉特之眼【先锋】「首次拼点目标所有硬币
     //     朝向正面的概率减半」)。派发点=resolveClash 开头 (整个拼点一次, 非每轮硬币)。
     "on_clash_start": "拼点开始时",
     //   T-03 on_defend_before_hit:「受到攻击前」库表 3 行 (野兽派-狼面/染血狼面/次元漂流)。
     //     引擎 on_before_hit 只在攻击方派发(battle_system applyDamage), 受击方需独立触发器。
     //     派发点=applyDamage 命中判定前, 对 defender 派发 (u=受击者, t=攻击者)。
-    "on_defend_before_hit": "受到攻击前 (受击方视角)",
+    "on_defend_before_hit": "受到攻击前",
     "on_kill": "击杀敌方时",
     "on_ally_death": "友方阵亡时",
-    "on_sp_low": "士气低落 (SP < -20)",
-    "on_panic": "陷入恐慌 (SP < -45)",
+    "on_sp_low": "士气低落时",
+    "on_panic": "陷入恐慌时",
     "on_evade_success": "闪避成功时",
-    "on_hit_taken": "受到攻击时 (被命中)",
-    "on_burst_tremor": "被震颤引爆时 (作为目标)",
-    "on_status_damage_taken": "受到状态伤害时 (流血/烧伤等)",
+    "on_hit_taken": "受到攻击时",
+    "on_burst_tremor": "被震颤引爆时",
+    "on_status_damage_taken": "受到状态伤害时",
     "on_stagger": "陷入混乱时",
     "on_stagger_recover": "混乱恢复时",
     "on_stagger_end": "混乱解除时",
-    "prevent_death": "体力将归零时 (锁1血)",
-    "on_target_killed": "击杀目标时 (额外触发)",
+    "prevent_death": "体力将归零时",
+    "on_target_killed": "击杀目标时",
     // ★★★ 修复: battle_system.js fire 了 on_skill_cancel(弹药不足导致技能取消), 但注册表缺此项,
     //     导致编辑器下拉框选不到、作者无法给该时点挂效果。★★★
-    "on_skill_cancel": "技能取消时 (弹药不足等)",
+    "on_skill_cancel": "技能取消时",
     // ★★★ #34 理智值规则数据驱动化 (2026-09-29) ★★★
     //   on_sp_gain/on_sp_loss: adjustSP 在钳制/落账**前**派发, context 带 {amount, kind, _spDelta};
     //     配合 mod_sp_delta 动作可"拦截/修改"本次变动 (如「命中恢复理智无效」「理智减少-50%」)。
     //   on_ally_kill: 友方击杀敌方时, 对击杀者的**其他友方**各派发一次 (u=旁观友方, t=受害者)。
     //     Wiki《理智值》基础增加条件第三条「若友方单位击杀的敌方单位等级不低于自身等级，则增加5」。
-    "on_sp_gain": "理智值恢复时 (可拦截本次变动)",
-    "on_sp_loss": "理智值减少时 (可拦截本次变动)",
-    "on_ally_kill": "友方击杀敌方时 (旁观友方视角)",
-    "aura": "◆ 光环 (在场持续生效)"
+    "on_sp_gain": "理智值恢复时",
+    "on_sp_loss": "理智值减少时",
+    "on_ally_kill": "友方击杀敌方时",
+    "aura": "光环"
 };
 
 const SKILL_TYPES = { "attack": "攻击", "guard": "防御", "evade": "闪避", "counter": "反击", "ego": "E.G.O" };
@@ -951,44 +951,44 @@ const EFFECTS = {
     "take_damage": { name: "受到固定伤害", inputs: [{k:"value", type:"dynamic"}, {k:"min_hp", type:"number", label:"保底生命(0=无)"}] },
     // ★★★ 罪孽伤害: 与"固定伤害"的区别是它会乘以承受者对应**罪孽抗性**的增伤系数。
     //   Wiki《伤害计算》: 追加伤害/状态伤害"如果特意提及了伤害类型, 则抗性增伤受到对应抗性的影响"。
-    "sin_damage": { name: "罪孽伤害 (受对应罪孽抗性影响)", inputs: [{k:"value", type:"dynamic"}, {k:"affinity", type:"select_sin", label:"罪孽"}, {k:"target", type:"select_target", label:"承受者(默认自身)"}] },
+    "sin_damage": { name: "罪孽伤害", inputs: [{k:"value", type:"dynamic"}, {k:"affinity", type:"select_sin", label:"罪孽"}, {k:"target", type:"select_target", label:"承受者(默认自身)"}] },
     "set_sp": { name: "设定理智值", inputs: [{k:"value", type:"dynamic"}, {k:"kind", type:"select_sp_kind", label:"来源"}] },
     // ★★★ #34 理智变动拦截 (on_sp_gain/on_sp_loss 触发器专用, 2026-09-29) ★★★
     //   在 adjustSP 钳制/落账前修改本次变动量 (context._spDelta 读回):
     //   zero=归零(该次变动无效化) / percent=绝对值减少value%(50=减半) / abs_add=绝对值增减value(方向不变, 负值=减少)。
-    "mod_sp_delta": { name: "修改本次理智变动 (拦截)", inputs: [{k:"op", type:"select_sp_op", label:"方式"}, {k:"value", type:"dynamic", label:"数值(percent/abs_add 用)"}] },
-    "apply_status_fastest_enemy": { name: "对速度最高的敌方施加状态(带标记)", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}] },
+    "mod_sp_delta": { name: "修改本次理智变动", inputs: [{k:"op", type:"select_sp_op", label:"方式"}, {k:"value", type:"dynamic", label:"数值(percent/abs_add 用)"}] },
+    "apply_status_fastest_enemy": { name: "对速度最高的敌方施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}] },
     "apply_status_all_allies": { name: "对全体友方施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
-    "redirect_status_gain": { name: "获得X时改为获得Y(充能→力/怪力)", inputs: [{k:"from", type:"select_status"}, {k:"normal_id", type:"select_status"}, {k:"witch_id", type:"select_status"}] },
+    "redirect_status_gain": { name: "获得X时改为获得Y", inputs: [{k:"from", type:"select_status"}, {k:"normal_id", type:"select_status"}, {k:"witch_id", type:"select_status"}] },
     "damage_hp": { name: "造成效果伤害", inputs: [{k:"value", type:"dynamic"}] },
     
     // 修正
-    "mod_damage_mult": { name: "修正临时伤害(%)", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_coin_power": { name: "修正硬币威力", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_coin_dmg": { name: "硬币伤害修正(%)", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_base_power": { name: "修正基础威力", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_final_power": { name: "修正最终威力", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_clash_power": { name: "修正拼点威力", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_offense_level": { name: "修正攻击等级", inputs: [{k:"value", type:"dynamic"}] },
-    "mod_defense_level": { name: "修正防御等级", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_damage_mult": { name: "临时伤害修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_coin_power": { name: "硬币威力修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_coin_dmg": { name: "硬币伤害修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_base_power": { name: "基础威力修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_final_power": { name: "最终威力修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_clash_power": { name: "拼点威力修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_offense_level": { name: "攻击等级修正", inputs: [{k:"value", type:"dynamic"}] },
+    "mod_defense_level": { name: "防御等级修正", inputs: [{k:"value", type:"dynamic"}] },
 
     // 状态
-    "gain_status": { name: "获得状态(自身)", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
-    "apply_status": { name: "施加状态(目标)", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
-    "apply_status_with_source": { name: "施加状态(目标,带施加者标记)", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}] },
-    "apply_status_ally": { name: "施加状态(友方)", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
-    "apply_status_all_enemies": { name: "施加状态(全体敌方)", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "gain_status": { name: "使自身获得状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "apply_status": { name: "对目标施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "apply_status_with_source": { name: "对目标施加状态（标记施加者）", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}] },
+    "apply_status_ally": { name: "对友方施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "apply_status_all_enemies": { name: "对全体敌方施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
     "consume_status": { name: "消耗自身状态", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}, {k:"max_consume", type:"number", label:"消耗上限(可选)"}, {k:"allow_partial", type:"number", label:"有多少消耗多少(1=是)"}] },
     "consume_status_on_target": { name: "消耗目标状态", inputs: [{k:"status_id", type:"select_status"}, {k:"count", type:"dynamic"}, {k:"max_consume", type:"number", label:"消耗上限(可选)"}, {k:"allow_partial", type:"number", label:"有多少消耗多少(1=是)"}] },
     "remove_status": { name: "移除状态", inputs: [{k:"target", type:"select_target"}, {k:"status_id", type:"select_status"}] },
 
     // 机制
     "burst_tremor": { name: "震颤引爆", inputs: [{k:"factor", type:"number", label:"倍率(默认1.0)"}] },
-    "extra_damage": { name: "追加伤害 (基于当前硬币伤害)", inputs: [{k:"value", type:"dynamic"}, {k:"dmg_type", type:"select_dmg_type", label:"伤害类型"}, {k:"use_resist", type:"number", label:"受抗性影响(1=是)"}] },
-    "fixed_damage": { name: "固定伤害 (不吃任何加成)", inputs: [{k:"value", type:"dynamic"}] },
+    "extra_damage": { name: "追加伤害", inputs: [{k:"value", type:"dynamic"}, {k:"dmg_type", type:"select_dmg_type", label:"伤害类型"}, {k:"use_resist", type:"number", label:"受抗性影响(1=是)"}] },
+    "fixed_damage": { name: "追加固定伤害", inputs: [{k:"value", type:"dynamic"}] },
     "set_status_count": { name: "设定状态层数", inputs: [{k:"status_id", type:"select_status"}, {k:"target", type:"select_target"}, {k:"count", type:"dynamic"}] },
-    "convert_status": { name: "转化状态(等量转移)", inputs: [{k:"status_id", type:"select_status"}, {k:"to_id", type:"select_status"}, {k:"mode", type:"number", label:"1=强度+层数 2=仅层数 3=仅强度"}] },
-    "apply_status_next_turn": { name: "下回合施加状态(目标)", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "convert_status": { name: "转化状态", inputs: [{k:"status_id", type:"select_status"}, {k:"to_id", type:"select_status"}, {k:"mode", type:"number", label:"1=强度+层数 2=仅层数 3=仅强度"}] },
+    "apply_status_next_turn": { name: "下回合对目标施加状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
     "gain_status_next_turn": { name: "下回合使自身获得状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
     // ★★★ Wiki 支援被动句式:「使速度值最高的1名友方单位下回合获得N层<状态>」★★★
     "gain_status_next_turn_fastest_ally": { name: "下回合使速度最高的友方获得状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
@@ -997,34 +997,34 @@ const EFFECTS = {
     // ★★★ 立刻给"最先编入的友方"(队伍第 0 位, 与速度无关) ★★★
     //   例: Wiki 罗佳支援被动「为所有绝望之人…」——「战斗开始时，适用于最先编入的友方单位」
     "gain_status_first_ally": { name: "立刻使最先编入的友方获得状态", inputs: [{k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
-    "clear_stagger": { name: "清除混乱条并解除混乱", inputs: [] },
+    "clear_stagger": { name: "解除混乱", inputs: [] },
     "set_res_override": { name: "设定物理抗性覆盖", inputs: [{k:"slash", type:"number"}, {k:"pierce", type:"number"}, {k:"blunt", type:"number"}] },
     "use_skill_as_counter": { name: "改为使用指定技能反击", inputs: [{k:"skill_name", type:"select_skill", label:"技能"}] },
     "gain_shield_from_status": { name: "按状态层数获得护盾", inputs: [{k:"status_id", type:"select_status"}, {k:"per", type:"number", label:"每层护盾"}, {k:"w_per", type:"number", label:"W公司每层(可选)"}] },
-    "potency_per_consumed": { name: "累计消耗达阈值→增加强度", inputs: [{k:"threshold", type:"number", label:"每累计消耗N层"}, {k:"status_ids", type:"select_status_multi", label:"状态(可多选, 空=全部)"}, {k:"potency", type:"number", label:"每次+强度"}] },
-    "kill_self": { name: "使自身立刻阵亡", inputs: [] },
-    "set_unit_flag": { name: "设定单位标记(被动用)", inputs: [{k:"flag", type:"select_flag", label:"标记"}, {k:"value", type:"dynamic"}] },
+    "potency_per_consumed": { name: "累计消耗达阈值增加强度", inputs: [{k:"threshold", type:"number", label:"每累计消耗N层"}, {k:"status_ids", type:"select_status_multi", label:"状态(可多选, 空=全部)"}, {k:"potency", type:"number", label:"每次+强度"}] },
+    "kill_self": { name: "使自身阵亡", inputs: [] },
+    "set_unit_flag": { name: "设定单位标记", inputs: [{k:"flag", type:"select_flag", label:"标记"}, {k:"value", type:"dynamic"}] },
     // ★★★ 「受到来自攻击的体力伤害-X%」★★★
     //   只登记"公式 + 条件", 真正的求值在挨打那一刻 (因为源公式常含自身理智值, 回合内会变)。
     //   条件就填在效果自己的条件框里 → 由 applyDamage 每次受击重判, 与触发时机无关。
     //   例: Wiki《罗佳 正义之魔法少女/绝望骑士》→ 条件 [加护]≥1, 公式 min(20, floor(self.sp / 2))
-    "set_dmg_taken_reduction": { name: "登记: 受到攻击伤害-X%(按公式实时求值)", inputs: [{k:"value", type:"dynamic"}] },
+    "set_dmg_taken_reduction": { name: "受到攻击伤害-X%", inputs: [{k:"value", type:"dynamic"}] },
     // ★★★ 攻击容量 (Wiki pageid 7549) ★★★
     //   「技能的初始攻击容量与最终攻击容量不同，后者代表技能在获得其他效果加成后的最终攻击容量」
     //   → 本动作给**最终攻击容量**做加法 (点数), 作用于"本次使用中"的技能。
     //   例: Wiki 默尔索「插翅虎」4阶「自身使用基础攻击技能消耗了最后的[猛虎标弹]时，攻击前使该技能的攻击容量+2」
-    "mod_attack_weight": { name: "攻击容量+N (最终攻击容量)", inputs: [{k:"value", type:"dynamic"}] },
-    "set_unit_trait": { name: "设定单位标签(如隶属W公司)", inputs: [{k:"trait", type:"select_trait"}] },
-    "convert_tremor": { name: "振幅转换(震颤→变体)", inputs: [{k:"variant", type:"select_tremor_variant", label:"变体"}, {k:"factor", type:"number", label:"继承比例(默认1.0)"}] },
+    "mod_attack_weight": { name: "最终攻击容量+N", inputs: [{k:"value", type:"dynamic"}] },
+    "set_unit_trait": { name: "设定单位标签", inputs: [{k:"trait", type:"select_trait"}] },
+    "convert_tremor": { name: "振幅转换", inputs: [{k:"variant", type:"select_tremor_variant", label:"变体"}, {k:"factor", type:"number", label:"继承比例(默认1.0)"}] },
     "repeat_effect": { name: "重复触发上个效果", inputs: [{k:"times", type:"dynamic", label:"额外次数"}, {k:"max_limit", type:"number", label:"次数上限(可选)"}] },
     // ★★★ Wiki「消耗<弹药>时，额外触发N次该效果」—— 重放本硬币的**整组**效果 (与 repeat_effect 不同) ★★★
     "repeat_coin_effects": { name: "额外触发N次本硬币效果", inputs: [{k:"times", type:"number", label:"额外次数"}] },
     "raise_stagger_threshold": { name: "混乱阈值前移", inputs: [{k:"value", type:"dynamic"}] },
     "trigger_reuse_coin": { name: "重投硬币", inputs: [{k:"chance", type:"number", label:"概率%"}, {k:"max_times", type:"number", label:"最大次数"}, {k:"per_skill_max", type:"number", label:"每技能上限(0=不限)"}, {k:"per_turn_max", type:"number", label:"每回合上限(0=不限)"}] },
-    "set_coin_indestructible": { name: "使硬币变为不可摧毁", inputs: [{k:"coin_index", type:"number", label:"硬币序号(0起)"}] },
-    "make_all_coins_indestructible": { name: "使当前技能全部硬币不可摧毁", inputs: [] },
+    "set_coin_indestructible": { name: "使硬币不可摧毁", inputs: [{k:"coin_index", type:"number", label:"硬币序号(0起)"}] },
+    "make_all_coins_indestructible": { name: "使全部硬币不可摧毁", inputs: [] },
     "make_all_coins_severed": { name: "使当前技能全部硬币转化为截除硬币", inputs: [] },
-    "field_effect": { name: "场地/光环效果 (全场)", inputs: [{k:"apply_allies", type:"number", label:"对友方(1=是)"}, {k:"apply_enemies", type:"number", label:"对敌方(1=是)"}, {k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
+    "field_effect": { name: "场地效果", inputs: [{k:"apply_allies", type:"number", label:"对友方(1=是)"}, {k:"apply_enemies", type:"number", label:"对敌方(1=是)"}, {k:"status_id", type:"select_status"}, {k:"potency", type:"dynamic"}, {k:"count", type:"dynamic"}] },
     
     // 全局/资源
     "add_global_resource": { name: "增加全局资源", inputs: [{k:"resource_id", type:"select_resource"}, {k:"value", type:"dynamic"}] },

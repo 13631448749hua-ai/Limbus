@@ -27,7 +27,6 @@
 .iu-hint-tight.iu-hint-tight { font-size:0.7rem; color:var(--text-dim); margin:6px 0 2px; }
 .iu-inline-label.iu-inline-label { font-size:0.72rem; color:#c9c4b8; display:flex; align-items:center; gap:4px; }
 .iu-mt-10.iu-mt-10 { margin-top:10px; }
-.iu-mt-20.iu-mt-20 { margin-top:20px; }
 .iu-mt-8.iu-mt-8 { margin-top:8px; }
 .iu-music-fab-glyph.iu-music-fab-glyph { font-size:1.15rem; }
 .iu-music-loop-label.iu-music-loop-label { font-size:0.75rem; }
@@ -42,7 +41,6 @@
 .iu-section-title.iu-section-title { color:var(--gold-bright); margin:0 0 10px 0; font-size:0.9rem; }
 .iu-select-block.iu-select-block { width:100%; margin-top:5px; padding:6px; background:#0c0c0f; color:#e6e2d8; border:1px solid #3c3c44; border-radius:3px; }
 .iu-select-grow.iu-select-grow { flex:1; min-width:130px; font-size:0.72rem; }
-.iu-sin-resource-bar.iu-sin-resource-bar { display:none; padding:5px 10px; background:#0b0b0e; border-bottom:1px solid #26262c; font-size:0.7rem; }
 .iu-stats.iu-stats { color:#a8a49a; font-size:0.9rem; margin-top:8px; }
 .iu-status-grid.iu-status-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
 .iu-textarea-desc.iu-textarea-desc { font-size:0.8rem; color:#a8a49a; }

@@ -1,0 +1,387 @@
+// ★ 三栏舞台化：战斗场面（SD 小人对峙）+ 罪孽资源左右分栏（2026-11-08）
+// 本文件不修改任何现有 js 文件本体：
+//   - 覆盖 editor_system.js 挂在 window 上的 updateSinResourceDisplay（罪孽条拆进左右栏）
+//   - 战斗场面通过 MutationObserver 监听 #ally-team-units / #enemy-team-units 自动刷新
+(function () {
+    'use strict';
+
+    var SIN_NAMES  = { wrath: '愤', lust: '色', sloth: '怠', gluttony: '暴', gloom: '郁', pride: '傲', envy: '嫉' };
+    var SIN_COLORS = { wrath: '#E23B2E', lust: '#F2A03C', sloth: '#F5E13A', gluttony: '#7DA24E',
+                       gloom: '#2FA8E0', pride: '#6A7BE8', envy: '#C04FE0' };
+    // 罪孽图标（来源 art/sin_logo，已复制为 assets/sin/*.png）
+    var SIN_ICONS  = {
+        wrath: 'assets/sin/wrath.png',       lust: 'assets/sin/lust.png',
+        sloth: 'assets/sin/sloth.png',       gluttony: 'assets/sin/gluttony.png',
+        gloom: 'assets/sin/gloom.png',       pride: 'assets/sin/pride.png',
+        envy: 'assets/sin/envy.png'
+    };
+
+    // ---- SD 小人索引（2026-11-08）：唯一来源 art/chibi（站姿 Q 版），键=officialId ----
+    // 说明：official-assets.js 的 sd_chibi 是战斗动态姿态，按用户裁定不作为页面 SD；assets/sd-extra 弃用。
+    var CHIBI_INDEX = {
+    '10101': 'art/chibi/10101_YiSang_BaseAppearance.png',
+    '10102': 'art/chibi/10102_YiSang_7Appearance.png',
+    '10103': 'art/chibi/10103_Yisang_SwordGroupAppearance.png',
+    '10104': 'art/chibi/10104_YiSang_SpicebushFlowerAppearance.png',
+    '10105': 'art/chibi/10105_Yisang_RainAppearance.png',
+    '10106': 'art/chibi/10106_Yisang_WCorpAppearance.png',
+    '10107': 'art/chibi/10107_Yisang_StarbuckAppearance.png',
+    '10108': 'art/chibi/10108_YiSang_DieciAppearance.png',
+    '10109': 'art/chibi/10109_Yisang_RingFingerAppearance.png',
+    '10110': 'art/chibi/10110_Yisang_DeadButterflyAppearance.png',
+    '10111': 'art/chibi/10111_Yisang_FairyLanternAppearance.png',
+    '10112': 'art/chibi/10112_Yisang_LiuAppearance.png',
+    '10113': 'art/chibi/10113_YiSang_DerSchutzeAppearance.png',
+    '10114': 'art/chibi/10114_Yisang_Heishou_WuAppearance.png',
+    '10115': 'art/chibi/10115_YiSang_Index_FatherAppearance.png',
+    '10116': 'art/chibi/10116_Yisang_LostPassangerAppearance.png',
+    '10201': 'art/chibi/10201_Faust_BaseAppearance.png',
+    '10203': 'art/chibi/10203_Faust_YuriAppearance.png',
+    '10205': 'art/chibi/10205_Faust_ZweiAppearance.png',
+    '10206': 'art/chibi/10206_Faust_SevenAppearance.png',
+    '10207': 'art/chibi/10207_Faust_ForsakenMurderer_LOBAppearance.png',
+    '10208': 'art/chibi/10208_Faust_SwordGroupAppearance.png',
+    '10209': 'art/chibi/10209_Faust_ButlerAppearance.png',
+    '10210': 'art/chibi/10210_Faust_CyborgFixerAppearance.png',
+    '10211': 'art/chibi/10211_Faust_FireMothAppearance.png',
+    '10212': 'art/chibi/10212_Faust_Heishou_JaroAppearance.png',
+    '10213': 'art/chibi/10213_Faust_Shi_EastAppearance.png',
+    '10214': 'art/chibi/10214_Faust_IndexFinger_ProselyteAppearance.png',
+    '10215': 'art/chibi/10215_Faust_Ring_DiscipleAppearance.png',
+    '10216': 'art/chibi/10216_Faust_YunaAppearance.png',
+    '10301': 'art/chibi/10301_Donquixote_BaseAppearance.png',
+    '10304': 'art/chibi/10304_Donquixote_NCorpAppearance.png',
+    '10305': 'art/chibi/10305_Donquixote_CinqAppearance.png',
+    '10306': 'art/chibi/10306_Donquixote_MiddleFingerAppearance.png',
+    '10307': 'art/chibi/10307_Donquixote_MeatLanternAppearance.png',
+    '10308': 'art/chibi/10308_Donquixote_SwordGroupAppearance.png',
+    '10309': 'art/chibi/10309_Donquixote_TCorpAppearance.png',
+    '10310': 'art/chibi/10310_Donquixote_DarkSanchoAppearance.png',
+    '10311': 'art/chibi/10311_Donquixote_Cinq_EastAppearance.png',
+    '10312': 'art/chibi/10312_Donquixote_HatredAppearance.png',
+    '10313': 'art/chibi/10313_Donquixote_Heishou_WeiAppearance.png',
+    '10314': 'art/chibi/10314_Donquixote_Index_DiscipleAppearance.png',
+    '10315': 'art/chibi/10315_Donquixote_LeNoir_CaptainAppearance.png',
+    '10401': 'art/chibi/10401_Ryoshu_BaseAppearance.png',
+    '10403': 'art/chibi/10403_Ryoshu_BlackCloudAppearance.png',
+    '10405': 'art/chibi/10405_Ryoshu_WCorpAppearance.png',
+    '10406': 'art/chibi/10406_Ryoshu_LCCBAppearance.png',
+    '10407': 'art/chibi/10407_Ryoshu_LiuAppearance.png',
+    '10408': 'art/chibi/10408_Ryoshu_NellyAppearance.png',
+    '10409': 'art/chibi/10409_Ryoshu_YuroAppearance.png',
+    '10410': 'art/chibi/10410_Ryoshu_SpiderBudAppearance.png',
+    '10411': 'art/chibi/10411_Ryoshu_BlackHand_MaoAppearance.png',
+    '10412': 'art/chibi/10412_Ryoshu_JiahuanAppearance.png',
+    '10413': 'art/chibi/10413_Ryoshu_LindaiyuAppearance.png',
+    '10414': 'art/chibi/10414_Ryoshu_AriuneAppearance.png',
+    '10415': 'art/chibi/10415_Ryoshu_Pinky_FatherAppearance.png',
+    '10416': 'art/chibi/10416_Ryoshu_LeNoirAppearance.png',
+    '10503': 'art/chibi/10503_Meursault_WCorpAppearance.png',
+    '10504': 'art/chibi/10504_Meursault_NCorpGuidoAppearance.png',
+    '10505': 'art/chibi/10505_Meursault_HammerFixerAppearance.png',
+    '10506': 'art/chibi/10506_Meursault_RCorpAppearance.png',
+    '10507': 'art/chibi/10507_Meursault_MiddleFingerAppearance.png',
+    '10508': 'art/chibi/10508_Meursault_KimSatGatAppearance.png',
+    '10509': 'art/chibi/10509_Meursault_DeadrabbitsAppearance.png',
+    '10510': 'art/chibi/10510_Meursault_DieciAppearance.png',
+    '10511': 'art/chibi/10511_Meursault_CinqAppearance.png',
+    '10512': 'art/chibi/10512_Meursault_LeiHengAppearance.png',
+    '10513': 'art/chibi/10513_Meursault_CassettiAppearance.png',
+    '10514': 'art/chibi/10514_Meursault_HornetAppearance.png',
+    '10515': 'art/chibi/10515_Meursault_RingFinger_Fauvism_BearAppearance.png',
+    '10601': 'art/chibi/10601_Honglu_BaseAppearance.png',
+    '10602': 'art/chibi/10602_Honglu_BlackCloudAppearance.png',
+    '10603': 'art/chibi/10603_Honglu_ConconAppearance.png',
+    '10604': 'art/chibi/10604_Honglu_LiuAssoAppearance.png',
+    '10605': 'art/chibi/10605_Honglu_KsuitAppearance.png',
+    '10606': 'art/chibi/10606_Honglu_WCorpAppearance.png',
+    '10607': 'art/chibi/10607_Honglu_TaeinAppearance.png',
+    '10608': 'art/chibi/10608_Honglu_Dieci_Appearance.png',
+    '10609': 'art/chibi/10609_Honglu_YurodivyAppearance.png',
+    '10610': 'art/chibi/10610_Honglu_BloodfiendHunterAppearance.png',
+    '10611': 'art/chibi/10611_Honglu_FullStopAppearance.png',
+    '10612': 'art/chibi/10612_Honglu_RCorpAppearance.png',
+    '10613': 'art/chibi/10613_Honglu_JiaqiuAppearance.png',
+    '10614': 'art/chibi/10614_Honglu_RingFinger_FatherAppearance.png',
+    '10615': 'art/chibi/10615_Honglu_Scorp_SlaveHunterAppearance.png',
+    '10701': 'art/chibi/10701_Heathclif_BaseAppearance.png',
+    '10706': 'art/chibi/10706_Heathclif_SevenAppearance.png',
+    '10707': 'art/chibi/10707_Heathclif_QueequegAppearance.png',
+    '10708': 'art/chibi/10708_Heathcliff_OufiAppearance.png',
+    '10710': 'art/chibi/10710_Heathclif_WHuntAppearance.png',
+    '10711': 'art/chibi/10711_Heathcliff_TamakiAppearance.png',
+    '10712': 'art/chibi/10712_Heathclif_KurokumoAppearance.png',
+    '10713': 'art/chibi/10713_Heathclif_WCorpAppearance.png',
+    '10714': 'art/chibi/10714_Heathcliff_Heishou_YouAppearance.png',
+    '10716': 'art/chibi/10716_Heathcliff_Thumb_DiscipleAppearance.png',
+    '10801': 'art/chibi/10801_Ishmael_BaseAppearance.png',
+    '10805': 'art/chibi/10805_Ishmeal_FairyAppearance.png',
+    '10806': 'art/chibi/10806_Ishmael_LiuAppearance.png',
+    '10807': 'art/chibi/10807_Ishmael_molarAppearance.png',
+    '10808': 'art/chibi/10808_Ishmael_AhabAppearance.png',
+    '10809': 'art/chibi/10809_Ishmael_MaidAppearance.png',
+    '10810': 'art/chibi/10810_Ishmael_ZweiAppearance.png',
+    '10811': 'art/chibi/10811_Ishmael_kurokumoAppearance.png',
+    '10812': 'art/chibi/10812_Ishmael_JiashichunAppearance.png',
+    '10813': 'art/chibi/10813_Ishmael_HanafudaAppearance.png',
+    '10814': 'art/chibi/10814_Ishmael_MiddleFinger_DiscipleAppearacne.png',
+    '10815': 'art/chibi/10815_Ishmael_LCD_AengduAppearance.png',
+    '10904': 'art/chibi/10904_Rodion_NCorpAppearance.png',
+    '10905': 'art/chibi/10905_Rodion_EliteFixerAppearance.png',
+    '10906': 'art/chibi/10906_Rodion_ZweiAppearance.png',
+    '10907': 'art/chibi/10907_Rodion_DieciAppearance.png',
+    '10908': 'art/chibi/10908_Rodion_LiuAppearance.png',
+    '10909': 'art/chibi/10909_Rodion_TCorpAppearance.png',
+    '10910': 'art/chibi/10910_Rodion_DevyatAppearance.png',
+    '10911': 'art/chibi/10911_Rodion_DulcineaAppearance.png',
+    '10912': 'art/chibi/10912_Rodion_Heishou_SiAppearance.png',
+    '10913': 'art/chibi/10913_Rodion_KnightOfDespairAppearance.png',
+    '10914': 'art/chibi/10914_Rodion_RCorpAppearance.png',
+    '10915': 'art/chibi/10915_Rodion_RingFinger_FauvismeDocentAppearance.png',
+    '10916': 'art/chibi/10916_Rodion_Thumb_FatherAppearance.png',
+    '11001': 'art/chibi/11001_Sinclair_BaseAppearance.png',
+    '11003': 'art/chibi/11003_Sinclair_ZweiAppearance.png',
+    '11005': 'art/chibi/11005_Sinclair_NCorpAppearance.png',
+    '11006': 'art/chibi/11006_Sinclair_TalismanAppearance.png',
+    '11007': 'art/chibi/11007_Sinclair_WorkshopWorkerAppearance.png',
+    '11008': 'art/chibi/11008_Sinclair_CinqAppearance.png',
+    '11009': 'art/chibi/11009_Sinclair_PhilipAppearance.png',
+    '11010': 'art/chibi/11010_Sinclair_Zwei_WestAppearance.png',
+    '11011': 'art/chibi/11011_Sinclair_DevyatAppearance.png',
+    '11012': 'art/chibi/11012_Sinclair_MiddleAppearance.png',
+    '11013': 'art/chibi/11013_Sinclair_Thumb_SoldatoAppearance.png',
+    '11014': 'art/chibi/11014_Sinclair_Heishou_YouAppearance.png',
+    '11015': 'art/chibi/11015_Sinclair_PinkyFinger_DiscipleAppearance.png',
+    '11101': 'art/chibi/11101_Outis_BaseAppearance.png',
+    '11103': 'art/chibi/11103_Outis_GCorpAppearance.png',
+    '11104': 'art/chibi/11104_Outis_SevenAssoAppearance.png',
+    '11105': 'art/chibi/11105_Outis_OlgaAppearance.png',
+    '11106': 'art/chibi/11106_Outis_CinqAppearance.png',
+    '11107': 'art/chibi/11107_Outis_DerFreischutzAppearance.png',
+    '11108': 'art/chibi/11108_Outis_JosephineAppearance.png',
+    '11109': 'art/chibi/11109_Outis_RingFingerAppearance.png',
+    '11110': 'art/chibi/11110_Outis_WCorpAppearance.png',
+    '11111': 'art/chibi/11111_Outis_BarberAppearance.png',
+    '11112': 'art/chibi/11112_Outis_BlackHand_MaoAppearance.png',
+    '11113': 'art/chibi/11113_Outis_Tcorp_ThirdAppearance.png',
+    '11114': 'art/chibi/11114_Outis_LCAAppearance.png',
+    '11115': 'art/chibi/11115_Outis_Middle_FatherAppearance.png',
+    '11201': 'art/chibi/11201_Gregor_BaseAppearance.png',
+    '11202': 'art/chibi/11202_Gregor_LiuAssoAppearance.png',
+    '11203': 'art/chibi/11203_Gregor_TommyAppearance.png',
+    '11205': 'art/chibi/11205_Gregor_ChainsawFixerAppearance.png',
+    '11206': 'art/chibi/11206_Gregor_ZweiAppearance.png',
+    '11207': 'art/chibi/11207_Gregor_SmeeAppearance.png',
+    '11208': 'art/chibi/11208_Gregor_KurokumoAppearance.png',
+    '11209': 'art/chibi/11209_Gregor_LintonAppearance.png',
+    '11210': 'art/chibi/11210_Gregor_PriestAppearance.png',
+    '11211': 'art/chibi/11211_Gregor_FirePunchAppearance.png',
+    '11212': 'art/chibi/11212_Gregor_Heishou_SiAppearance.png',
+    '11213': 'art/chibi/11213_Gregor_AllenAppearance.png',
+    '11214': 'art/chibi/11214_Gregor_BigBird_LampAppearance.png',
+    '11215': 'art/chibi/11215_Gregor_ElectricCentipedeAppearacne.png',
+    '11216': 'art/chibi/11216_Gregor_SalvadorAppearance.png',
+    };
+
+    // 覆盖 window.officialSdOf：SD 小人唯一来源 art/chibi（CHIBI_INDEX），不再走 official-assets.js 的 sd_chibi。
+    // 效果：单位卡头像（editor_system.js）与战斗场面两处同时统一为站姿 Q 版。
+    window.officialSdOf = function (unit) {
+        var id = (unit && unit.officialId !== undefined && unit.officialId !== null) ? String(unit.officialId) : '';
+        return id ? (CHIBI_INDEX[id] || '') : '';
+    };
+
+    function buildPips(pool) {
+        return Object.keys(SIN_NAMES).map(function (id) {
+            var val = (pool && pool[id]) || 0;
+            return '<span class="sin-pip' + (val === 0 ? ' zero' : '') + '" style="color:' + SIN_COLORS[id] + ';" title="' + SIN_NAMES[id] + '">'
+                 + '<img src="' + SIN_ICONS[id] + '" class="sin-icon" alt="' + SIN_NAMES[id] + '">'
+                 + val + '</span>';
+        }).join('');
+    }
+
+    // ---- 罪孽资源：原顶部一条横 bar → 左右栏各一条（复用 .sin-bar / .sin-pip 现有样式） ----
+    window.updateSinResourceDisplay = function () {
+        var allyBar  = document.getElementById('ally-sin-bar');
+        var enemyBar = document.getElementById('enemy-sin-bar');
+        if (!allyBar || !enemyBar) return;
+        if (!window.battleGlobals) {
+            allyBar.style.display = 'none';
+            enemyBar.style.display = 'none';
+            return;
+        }
+        allyBar.innerHTML  = '<span class="sin-side-label">我方</span>'
+                           + buildPips(window.battleGlobals.allySinResources);
+        enemyBar.innerHTML = '<span class="sin-side-label">敌方</span>'
+                           + buildPips(window.battleGlobals.enemySinResources);
+        allyBar.style.display = 'flex';
+        enemyBar.style.display = 'flex';
+    };
+
+    // ---- 战斗场面：每方编队全部单位，SD 小人底部对齐 ----
+    // 图源优先级：用户配置（unit.avatar，编辑页/战斗页挑图或上传）> 官方 chibi 索引 > 占位框
+    // data-unit-idx 供 sd_picker 事件委托用（点击小人换图）
+    // ★ 统一站位框（2026-12-06）：框固定 108×148，图按「人物主体包围盒」等比缩放、脚底对齐。
+    //   art/chibi 里宽图是「人物 + 超长武器特效」（如 10310 原图 1046×445，人物只占 215×420），
+    //   旧写法 height:148 + max-width:66 会把宽图压到 66 宽后垂直居中 ⇒ 人物只剩一小点且悬空。
+    //   现在由 tools/official/build-chibi-box.mjs 生成 OFFICIAL_CHIBI_BOX，
+    //   只把 [原图宽,原图高,包围盒x,y,宽,高] 写成 CSS 变量，缩放/定位由 CSS 算（响应式自适应框高）。
+    //   自定义头像 unit.avatar 没有包围盒 → 退回 contain + 底部对齐，不猜。
+    function stageFigureHtml(unit) {
+        var name = (unit && unit.name) ? unit.name : '';
+        // ★ 自定义小人（unit.chibi）优先于官方映射；unit.avatar 仍为最高优先级（用户手动挑图/上传）
+        var src = (unit && unit.avatar) || (unit && unit.chibi) || (window.officialSdOf ? window.officialSdOf(unit) : '');
+        var idx = (window.unitDatabase && unit) ? window.unitDatabase.findIndex(function (d) { return d.name === unit.name; }) : -1;
+        var idxAttr = idx >= 0 ? ' data-unit-idx="' + idx + '"' : '';
+        var attr = ' class="stage-sd" title="' + name + '（点击换图）"' + idxAttr;
+        if (!src) return '<div' + attr + '><span class="stage-sd-absent">'
+             + (name ? name.slice(0, 2) : '?') + '</span></div>';
+        var box = (!unit.avatar && unit.officialId !== undefined && unit.officialId !== null && window.OFFICIAL_CHIBI_BOX)
+            ? window.OFFICIAL_CHIBI_BOX[String(unit.officialId)] : null;
+        var style = '';
+        if (box && box.length === 6) {
+            style = ' style="--iw:' + box[0] + ';--ih:' + box[1] + ';--bx:' + box[2]
+                  + ';--by:' + box[3] + ';--bw:' + box[4] + ';--bh:' + box[5] + '"';
+        }
+        return '<div' + attr + style + '><img src="' + src + '" class="stage-sd-img'
+             + (box ? '' : ' stage-sd-fit') + '" alt="' + name + '"></div>';
+    }
+
+    function renderStageSide(side) {
+        var box = document.getElementById(side === 'ally' ? 'stage-ally' : 'stage-enemy');
+        if (!box) return;
+        var team = (side === 'ally' ? window.allyTeam : window.enemyTeam) || [];
+        box.innerHTML = team.map(stageFigureHtml).join('');
+    }
+
+    window.renderBattleStage = function () {
+        renderStageSide('ally');
+        renderStageSide('enemy');
+        drawTargets();
+    };
+
+    // ---- 拼点面板硬币图标化：覆盖 battle_system.js 的 _clashPanelCoins（● 字符 → 官方硬币素材） ----
+    // 还在的硬币 = 官方正面（OFF_BattleUI_Coin_F）；已失去（coin-lost）= 官方碎裂图（coin_break）。
+    // 素材链：art/official_battle → assets/official/core/battle/；正反面 OFF_BattleUI_Coin_F/B 补了改名副本。
+    var CLASH_COIN_IMG = {
+        alive: 'assets/official/core/battle/ui_coin_front.png',
+        lost:  'assets/official/core/battle/coin_break.png'
+    };
+    window._clashPanelCoins = function () {
+        var w = window._clashCoins; if (!w) return;
+        function draw(cur, total) {
+            var html = '';
+            for (var i = 0; i < total; i++) {
+                var lost = i >= cur;
+                html += '<img class="clash-coin' + (lost ? ' coin-lost' : '') + '" src="'
+                      + (lost ? CLASH_COIN_IMG.lost : CLASH_COIN_IMG.alive) + '" alt="">';
+            }
+            return html;
+        }
+        var a = document.getElementById('clash-atk-coins'), d = document.getElementById('clash-def-coins');
+        if (a) a.innerHTML = draw(w.c1, w.n1);
+        if (d) d.innerHTML = draw(w.c2, w.n2);
+    };
+
+    // ---- 编队变化 → 刷新场面（observer 覆盖 renderTeamPanels 的所有调用路径） ----
+    function watchTeamUnits(containerId) {
+        var el = document.getElementById(containerId);
+        if (!el || typeof MutationObserver === 'undefined') return;
+        new MutationObserver(function () { window.renderBattleStage(); })
+            .observe(el, { childList: true });
+    }
+
+    let drag = null;
+    function figures(side) {
+        return document.getElementById('stage-' + side).children;
+    }
+    function drawTargets() {
+        const canvas = document.getElementById('target-lines');
+        if (!canvas || !canvas.clientWidth) return;
+        const rect = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(ratio, ratio);
+        function center(el) {
+            const r = el.getBoundingClientRect();
+            return [r.left + r.width / 2 - rect.left, r.top + r.height / 2 - rect.top];
+        }
+        for (const side of ['ally','enemy']) {
+            const other = side === 'ally' ? 'enemy' : 'ally';
+            const team = window[side + 'Team'] || [];
+            team.forEach((unit, i) => {
+                const from = figures(side)[i];
+                const to = figures(other)[unit._selectedTarget];
+                const moving = drag && drag.active && drag.unit === unit;
+                if (!from || (!moving && !to)) return;
+                const [x,y] = center(from);
+                const [u,v] = moving ? [drag.x - rect.left,drag.y - rect.top] : center(to);
+                const bend = side === 'ally' ? -24 : 24;
+                const mx = (x+u)/2, my = (y+v)/2 + bend;
+                ctx.strokeStyle = ctx.fillStyle = side === 'ally' ? '#80cfeb' : '#ff937e';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(mx,my,u,v); ctx.stroke();
+                const angle = Math.atan2(v-my,u-mx);
+                ctx.beginPath(); ctx.moveTo(u,v);
+                for (const offset of [-0.48,0.48]) ctx.lineTo(u-12*Math.cos(angle+offset),v-12*Math.sin(angle+offset));
+                ctx.closePath(); ctx.fill();
+            });
+        }
+    }
+    function initTargeting() {
+        const stage = document.getElementById('battle-stage');
+        if (!stage) return;
+        let suppressClick = false;
+        stage.addEventListener('pointerdown', e => {
+            const el = e.target.closest('.stage-sd');
+            if (!el || e.button !== 0 || !e.isPrimary) return;
+            suppressClick = false;
+            const side = el.parentElement.id === 'stage-ally' ? 'ally' : 'enemy';
+            const index = Array.from(figures(side)).indexOf(el);
+            drag = {side, unit:window[side+'Team'][index], id:e.pointerId, x:e.clientX, y:e.clientY, active:false};
+        });
+        stage.addEventListener('pointermove', e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            if (!drag.active && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5) return;
+            drag.active=true; drag.x=e.clientX; drag.y=e.clientY;
+            stage.setPointerCapture(e.pointerId); drawTargets();
+        });
+        function finish(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            const source=drag; drag=null;
+            if (source.active && e.type==='pointerup') {
+                suppressClick=true;
+                const other=source.side==='ally'?'enemy':'ally';
+                const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.stage-sd');
+                const dest=Array.from(figures(other)).indexOf(hit);
+                const idx=window[source.side+'Team'].indexOf(source.unit);
+                if (dest>=0 && idx>=0) {
+                    window.setUnitTarget(source.side,idx,String(dest));
+                    window.renderTeamPanels();
+                }
+            }
+            drawTargets();
+        }
+        stage.addEventListener('pointerup',finish);
+        stage.addEventListener('pointercancel',finish);
+        stage.addEventListener('pointerleave',e=>{if(drag && !drag.active) finish(e);});
+        stage.addEventListener('dragstart',e=>e.preventDefault());
+        stage.addEventListener('click',e=>{if(suppressClick){e.stopImmediatePropagation(); suppressClick=false;}},true);
+        document.addEventListener('change',drawTargets);
+        new ResizeObserver(drawTargets).observe(stage);
+    }
+    function init() {
+        initTargeting();
+        watchTeamUnits('ally-team-units');
+        watchTeamUnits('enemy-team-units');
+        window.renderBattleStage();
+        window.updateSinResourceDisplay();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

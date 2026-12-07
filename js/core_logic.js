@@ -4043,15 +4043,24 @@ window.getFastestAlly = function(u) {
 // ===============================================
 window.TEAMS_STORAGE_KEY = 'lc_sim_teams_v40';
 
+// ★ 2026-12-06 v2：存档同时写「稳定 ID（officialId）+ 名称」。
+//   背景：人格显示名按 Wiki「称号 + 罪人」排版整理，改名后旧存档若只靠 name 会整队丢失。
+//   v2 优先按 officialId 恢复；旧 v1 存档（只有 name）仍按 name / nameAliases 回退。
+//   自定义名称和头像优先于默认映射：这里只读不写 unit.name / unit.avatar。
+const _idOf = (u) => (u && u.officialId !== undefined && u.officialId !== null) ? String(u.officialId) : null;
+const _refOf = (u) => u ? { officialId: _idOf(u), name: u.name || null } : null;
+
 window.saveTeamsState = function() {
     try {
         const pack = (team, foeTeam) => (team || []).map(u => ({
-            name: u.name,
+            ..._refOf(u),
             skill: (u._selectedSkill === undefined || u._selectedSkill === null) ? null : u._selectedSkill,
-            targetName: (u._selectedTarget !== undefined && u._selectedTarget !== null && foeTeam && foeTeam[u._selectedTarget]) ? foeTeam[u._selectedTarget].name : null
+            targetName: (u._selectedTarget !== undefined && u._selectedTarget !== null && foeTeam && foeTeam[u._selectedTarget]) ? foeTeam[u._selectedTarget].name : null,
+            target: (u._selectedTarget !== undefined && u._selectedTarget !== null && foeTeam && foeTeam[u._selectedTarget])
+                ? _refOf(foeTeam[u._selectedTarget]) : null
         }));
         localStorage.setItem(window.TEAMS_STORAGE_KEY, JSON.stringify({
-            v: 1,
+            v: 2,
             ally: pack(window.allyTeam, window.enemyTeam),
             enemy: pack(window.enemyTeam, window.allyTeam)
         }));
@@ -4065,10 +4074,24 @@ window.loadTeamsState = function() {
         const data = JSON.parse(raw);
         if (!data || (!data.ally && !data.enemy)) return false;
         window.clearTeams();
-        const resolveIdx = (name) => window.unitDatabase.findIndex(u => u.name === name);
+
+        // 三级解析：① 稳定 ID ② 当前名称 ③ 旧名称别名（改名时把旧名写进 unit.nameAliases）
+        const matchesRef = (u, ref) => {
+            if (!u || !ref) return false;
+            const oid = _idOf(u);
+            if (oid && ref.officialId != null && String(ref.officialId) === oid) return true;
+            if (ref.name && u.name === ref.name) return true;
+            if (ref.name && Array.isArray(u.nameAliases) && u.nameAliases.indexOf(ref.name) >= 0) return true;
+            return false;
+        };
+        const resolveIdx = (ref) => window.unitDatabase.findIndex(u => matchesRef(u, ref));
         const restore = (side, list) => {
             (list || []).forEach(entry => {
-                const idx = resolveIdx(entry.name);
+                if (!entry) return;
+                // v1 存档只有 name，直接当 ref 用；v2 有 officialId 则优先命中
+                const ref = (entry.officialId !== undefined || entry.target !== undefined)
+                    ? { officialId: entry.officialId, name: entry.name } : { name: entry.name };
+                const idx = resolveIdx(ref);
                 if (idx < 0) return;
                 const unit = window.addToTeam(side, idx);
                 if (!unit) return;
@@ -4077,14 +4100,15 @@ window.loadTeamsState = function() {
         };
         restore('ally', data.ally);
         restore('enemy', data.enemy);
-        // 第二遍: 恢复目标指认 (按名字解析为对方队伍下标)
+        // 第二遍: 恢复目标指认 (v2 按稳定 ID；v1 按 targetName 旧名回退)
         const applyTargets = (team, foeTeam, list) => {
             (team || []).forEach((u, i) => {
                 const entry = (list || [])[i];
-                if (entry && entry.targetName) {
-                    const ti = foeTeam.findIndex(f => f.name === entry.targetName);
-                    u._selectedTarget = ti >= 0 ? ti : null;
-                }
+                if (!entry) return;
+                let ti = -1;
+                if (entry.target) ti = foeTeam.findIndex(f => matchesRef(f, entry.target));
+                if (ti < 0 && entry.targetName) ti = foeTeam.findIndex(f => matchesRef(f, { name: entry.targetName }));
+                u._selectedTarget = ti >= 0 ? ti : null;
             });
         };
         applyTargets(window.allyTeam, window.enemyTeam, data.ally);

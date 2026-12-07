@@ -22,7 +22,7 @@
   "ego": 220,
   "uiKit": 2107,
   "ui": 296,
-  "battle": 23
+  "battle": 25
  },
  "unresolved": {
   "portraitMissing": [
@@ -41,9 +41,9 @@
   ],
   "note": "这些 officialId 在 personality_art 里没有 _normal/_portrait/_gacksung_profile 任一形态 → 不猜、不用占位图冒充，由 UI 回退到首字/图标。"
  },
- "total": 17086,
+ "total": 17088,
  "aliases": 5294,
- "bytes": 291419268,
+ "bytes": 291530230,
  "note": "ext/mime 由 magic bytes 判定（源 .png 大量实为 WebP），**未转码**；路径一律从本 manifest / js/official-assets.js 取。",
  "entries": [
   {
@@ -183032,6 +183032,26 @@
    "mime": "image/png",
    "bytes": 25888,
    "sha256": "10bde48663b3cad7f2a1fca404da96108fdc747d2d34ecef12eae247b715912f"
+  },
+  {
+   "key": "battle/coin_face_front",
+   "category": "battle",
+   "src": "core/core/battle/ui_coin_front.png",
+   "rel": "core/battle/ui_coin_front.png",
+   "ext": ".png",
+   "mime": "image/png",
+   "bytes": 63043,
+   "sha256": "3f8d4e0acb4d8976c18249e4f1242ea536eb626cbccb6f673553edf2fdab7bad"
+  },
+  {
+   "key": "battle/coin_face_back",
+   "category": "battle",
+   "src": "core/core/battle/ui_coin_back.png",
+   "rel": "core/battle/ui_coin_back.png",
+   "ext": ".png",
+   "mime": "image/png",
+   "bytes": 47919,
+   "sha256": "4711538743c8552ba4dc06ad3a9fbe975bbf1c06a60ba7a86ca7126e291a0378"
   }
  ]
 }

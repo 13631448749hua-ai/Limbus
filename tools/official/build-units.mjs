@@ -103,6 +103,10 @@ const link = readJson('maps/link.json').links || [];
 const nameById = new Map();
 [...namesAuto, ...namesManual].forEach((n) => nameById.set(String(n.officialId), n));
 const linkedIds = new Set(link.filter((l) => l.officialId !== null && l.officialId !== undefined).map((l) => String(l.officialId)));
+// 缺立绘 / 缺战场小人的人格不进基线（2026-12-06 用户裁定）。
+// 清单由 tools/official/audit-persona-assets.mjs 的台账生成，补图后移除 id 重跑即可恢复。
+const excludedIds = new Set((readJson('maps/excluded-personas.json').ids || [])
+  .map((x) => String(x && x.officialId !== undefined ? x.officialId : x)));
 
 /* ---------- 技能中文名（2026-10-22） ----------
  * 官方 static_data 的 personality-skill 表**没有名字字段**（922 条只有 11 条带 textID，且值是别人的技能 id），
@@ -374,6 +378,7 @@ const storyKidIds = idxPers.filter(isStoryKid).map((p) => p.officialId);
 // ---------- 组装 ----------
 const all = idxPers
   .filter((p) => !linkedIds.has(String(p.officialId)))     // 5 个预设已锚定，不重复导入
+  .filter((p) => !excludedIds.has(String(p.officialId)))   // 缺立绘/缺战场小人：不进基线
   .map(buildUnit)
   .map((u) => {
     if (storyKidIds.includes(u.officialId)) {
@@ -387,9 +392,11 @@ const all = idxPers
 const batchCount = { 1: 0, 2: 0, 3: 0, 4: 0 };
 all.forEach((u) => { batchCount[u.officialBatch] = (batchCount[u.officialBatch] || 0) + 1; });
 const units = all.filter((u) => u.officialBatch <= THROUGH);
+const includedKidIds = storyKidIds.filter((id) => !excludedIds.has(String(id)));
 
 console.log('=== build-units ===');
-console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length));
+console.log('  跳过（link 已锚定）: ' + (idxPers.length - all.length - excludedIds.size));
+console.log('  跳过（缺立绘/缺战场小人）: ' + excludedIds.size);
 console.log('  分批实际: B1=' + batchCount[1] + ' B2=' + batchCount[2] + ' B3=' + batchCount[3] + ' B4=' + batchCount[4] + ' 合计 ' + all.length);
 console.log('  非可玩（剧情形态，默认不在列表显示）: ' + storyKidIds.length + ' → ' + storyKidIds.join(','));
 console.log('  技能中文名（Wiki 取证）: ' + nameStats.applied + ' 个人格已命名'
@@ -426,10 +433,16 @@ const header = [
     effectsSkipped: stats.effectsSkipped - genStats.ok,
     scriptMap: 'data/official/maps/script-map.json',
     nonPlayable: {
-      count: storyKidIds.length,
-      ids: storyKidIds,
+      count: includedKidIds.length,
+      ids: includedKidIds,
       judge: 'officialId>=400000 && rank===1 && associationList 含 X1P1C1_*（原始表旁证：appearance=*_KidAppearance / season 0）',
-      note: '序章剧情小孩形态，非可玩人格；Wiki Data:Personalities 无该 id。仍保留在基线里（规模不变），编辑器默认不列。',
+      note: '序章剧情小孩形态，非可玩人格；Wiki Data:Personalities 无该 id。本批 12 个全部因缺立绘 + 缺小人被排除，故实际输出为 0。',
+    },
+    excluded: {
+      count: excludedIds.size,
+      source: 'data/official/maps/excluded-personas.json',
+      rule: '缺立绘或缺战场小人 → 不进基线；补图后从清单移除 id 并重跑本脚本即可恢复',
+      note: '2026-12-06 用户裁定。证据见 data/official/persona-asset-audit.json。',
     },
     skillNames: {
       applied: nameStats.applied,

@@ -245,3 +245,339 @@
 @media (max-width: 560px) {
     .teams-row { grid-template-columns: 1fr; }
 }
+
+/* === UI 舞台化改造（A 档追加） === */
+
+/* A1 摘掉面板壳 — 对应交接单第2条 */
+.team-panel {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+.team-panel h4,
+.team-panel.ally h4,
+.team-panel.enemy h4 {
+    background: none;
+    border: 0;
+    color: var(--gold-dim);
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-align: center;
+}
+
+/* A3 血条直角化 — 对应交接单第5条（选择器按代码事实修正为 .unit-bars-mini 前缀） */
+.unit-bars-mini .hp-bar {
+    border-radius: 0;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.55);
+}
+.unit-bars-mini .hp-bar-fill {
+    border-radius: 0;
+}
+.unit-bars-mini .shield-bar-fill {
+    border-radius: 0;
+}
+
+/* A4 拼点变撞击感 — 对应交接单第4条（用户决策：filter 和 border-bottom 都做） */
+.clash-vs {
+    font-size: 1.6rem;
+    text-shadow: 0 0 12px rgba(201, 163, 92, 0.7);
+}
+.clash-round.winner-atk .cr-val.atk-v,
+.clash-round.winner-def .cr-val.def-v {
+    filter: brightness(1.35);
+}
+.clash-round {
+    border-bottom: 1px solid rgba(201, 163, 92, 0.12);
+}
+
+/* A5 日志收进抽屉 — A 档独有（用户决策：补改 #combat-log） */
+.log-panel {
+    min-height: 88px;
+    max-height: 112px;
+    overflow: hidden;
+}
+#combat-log {
+    min-height: 0;
+    max-height: 88px;
+}
+.log-area {
+    overflow-y: auto;
+}
+
+/* === UI 舞台化改造 · 三栏舞台布局（2026-11-08，替代已删除的 A2 上下分栏段） === */
+/* 布局：左=我方（罪孽+编队） 中=战斗场面/拼点/记录 右=敌方（罪孽+编队） */
+/* 容器放宽：.mobile-container 默认 620px 手机上限（style.css:71），三栏需要桌面宽度。
+   与 editor-wide（style.css:635）同惯例：≥1100px 放开到 1440px，窄于 1100px 维持手机窄版走单列降级。 */
+@media (min-width: 1100px) {
+    #battlefield { max-width: 1440px; }
+}
+.battle-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 2.4fr) minmax(300px, 1fr);
+    grid-template-rows: auto auto auto;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 20px 130px;
+    gap: 0 20px;
+    align-items: start;
+}
+.teams-row { display: contents; }
+.team-panel.ally  { grid-column: 1; grid-row: 1 / 4; }
+.team-panel.enemy { grid-column: 3; grid-row: 1 / 4; }
+.battle-stage { grid-column: 2; grid-row: 1; }
+.clash-panel  { grid-column: 2; grid-row: 2; }
+.log-panel    { grid-column: 2; grid-row: 3; }
+
+/* 战斗场面：SD 小人对峙（左我方 右敌方 底部对齐，中间留白） */
+.battle-stage {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 240px;
+    border-bottom: 1px solid rgba(201, 163, 92, 0.15);
+    background:
+        radial-gradient(ellipse 70% 46% at 50% 100%, rgba(201, 163, 92, 0.06) 0%, transparent 70%);
+    overflow: hidden;
+}
+.stage-side {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 8px 12px;
+    min-height: 0;
+}
+.stage-ally  { justify-content: flex-start; }
+.stage-enemy { justify-content: flex-end; }
+/* 敌方小人水平镜像：面朝左，与我方（面朝右）对峙；只翻 img，占位框文字不翻 */
+.stage-enemy img.stage-sd { transform: scaleX(-1); }
+.stage-sd {
+    height: 132px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.stage-sd-absent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 96px;
+    border: 1px dashed rgba(201, 163, 92, 0.25);
+    color: var(--text-faint);
+    font-size: 0.7rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* 罪孽资源条：左右栏顶部（复用 style.css 的 .sin-bar / .sin-pip 样式）；
+   nowrap 单行直线排列（图标化后每 pip 收窄，一行放得下） */
+.side-sin-bar {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-height: 18px;
+    padding: 2px 0;
+    overflow: hidden;
+}
+.team-panel.enemy .side-sin-bar { justify-content: flex-end; }
+.side-sin-bar .sin-side-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+}
+.team-panel.ally  .side-sin-bar .sin-side-label { color: var(--ally); }
+.team-panel.enemy .side-sin-bar .sin-side-label { color: var(--enemy); }
+
+/* 窄屏降级：三栏 → 单列（顺序随 DOM：场面 → 我方 → 敌方 → 拼点 → 记录）
+   断点 1099px 与上面容器放宽的 min-width:1100px 配套衔接：
+   视口 ≥1100 容器放开走三栏；<1100 容器仍是 620px 手机窄版，必须单列。 */
+@media (max-width: 1099px) {
+    .battle-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 14px;
+        padding: 12px 12px 130px;
+    }
+    .teams-row { display: block; }
+    .team-panel.ally,
+    .team-panel.enemy,
+    .battle-stage,
+    .clash-panel,
+    .log-panel {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .battle-stage { min-height: 200px; }
+    .stage-sd { height: 108px; }
+}
+
+/* === 罪孽资源图标化（2026-11-08，素材 art/sin_logo → assets/sin/） === */
+/* pip 内容：图标 + 数字；去掉原 .sin-pip::before 的 ◆ 装饰（图标取代其位置） */
+.side-sin-bar .sin-pip { flex: 0 0 auto; }
+.side-sin-bar .sin-pip::before { content: none; }
+.sin-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    display: block;
+}
+
+/* === 拼点面板硬币图标化（2026-11-08，art/official_battle 官方素材） === */
+/* ● 字符 → 官方硬币图：在=正面浮雕金币，失去=碎裂币（JS 侧由 stage_view.js 覆盖 _clashPanelCoins 生成 img） */
+.clash-coins {
+    display: flex;
+    gap: 3px;
+    letter-spacing: 0;
+}
+.clash-coin {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+.clash-coin.coin-lost { opacity: 0.5; }
+
+/* === 2026-11-08 22:50 SD 尺寸与日志可见性修正（追加覆盖，可整段删除回滚） ===
+   1. SD 小人太大：132px → 96px，并限宽，让它站在场地里而不是撑满
+   2. 日志看不见：原 .log-panel max-height 112 + #combat-log max-height 88 双重压死
+      改成中栏剩下多少全给日志，内部自己滚 */
+.stage-sd {
+    height: 96px;
+    max-width: 112px;
+}
+.battle-stage {
+    min-height: 168px;
+}
+.stage-side {
+    padding: 10px 8px 8px;
+}
+.log-panel {
+    min-height: 150px;
+    max-height: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+#combat-log {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+}
+/* 中栏三行按比例分配：战场 自动 / 拼点 自动 / 日志 吃掉剩余 */
+.battle-layout {
+    grid-template-rows: auto auto minmax(150px, 1fr) !important;
+}
+@media (max-width: 1099px) {
+    .stage-sd { height: 84px; }
+    .battle-stage { min-height: 148px; }
+}
+
+/* === SD 尺寸二次校准（2026-11-08 深夜追加） ===
+   art/chibi 里是 201×473 的竖版站立像，不是方块缩略图。
+   之前按方块设 96px 高，实际渲染成一根 41×96 的细柱子。
+   按真比例给到 148 高 / 63 宽，才像个人站在场上 */
+.stage-sd {
+    height: 148px;
+    max-width: 66px;
+}
+.battle-stage { min-height: 208px; }
+@media (max-width: 1099px) {
+    .stage-sd { height: 118px; max-width: 54px; }
+    .battle-stage { min-height: 176px; }
+}
+
+/* 战斗场地和记录 */
+.battle-layout { width: 100%; box-sizing: border-box; }
+.battle-layout .battle-stage {
+    background: radial-gradient(ellipse at 50% 110%, #433726 0%, #1c1d22 55%, #141519 100%);
+    border: 1px solid #393632;
+    border-bottom-color: var(--gold-dim);
+    border-radius: 6px;
+}
+.battle-layout .log-panel-title { letter-spacing: .06em; font-size: .85rem; }
+.battle-layout #combat-log { line-height: 1.65; max-height: 44vh; }
+@media (min-width: 1100px) {
+    .battle-layout { padding-top: 24px; row-gap: 14px; }
+    .team-panel .unit-picker { min-height: 38px; }
+}
+@media (max-width: 1099px) {
+    .battle-layout { grid-template-rows: auto !important; }
+}
+
+.stage-workspace { grid-column:2; grid-row:1; min-width:0; }
+.stage-workspace summary { cursor:pointer; padding:8px 0; color:var(--gold-bright); }
+.stage-workspace summary small { color:var(--text-dim); font-weight:normal; }
+.stage-workspace .battle-stage { position:relative; }
+#target-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.battle-stage .stage-sd { touch-action:none; cursor:grab; }
+@media (max-width:1099px) { .stage-workspace { grid-column:1; grid-row:1; } }
+
+/* === 2026-12-06 战场小人统一站位框（最终覆盖，前面所有 .stage-sd 尺寸规则作废） ===
+   旧写法：height:148px + max-width:66px + object-fit:contain
+     ⇒ 窄图（201×473）正常，宽图（1046×445，人物只占 215×420）被压成 66 宽的细条且垂直居中悬空。
+   新写法：框固定 108×148，图片按 js/official-chibi-box.js 的「人物主体包围盒」等比缩放，
+     包围盒底边贴框底、水平居中 —— 窄身图与宽身图的人物等高、脚底对齐。
+   框内超出部分（超长武器特效）裁掉；原图文件不动。
+   --fh = 站位框高度，窄屏统一降档，缩放/定位由 calc 自动跟随。                       */
+.stage-sd {
+    --fh: 148px;
+    /* 必须显式清掉前面几轮覆盖留下的 max-width:66px / 54px，否则统一框会被压窄 */
+    max-width: none;
+    width: 108px;
+    height: var(--fh);
+    flex: 0 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+    cursor: grab;
+}
+.stage-sd-img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    /* 原图按「包围盒高 → 框高」等比放大：height = 框高 × 原图高 / 包围盒高 */
+    height: calc(var(--fh) * var(--ih) / var(--bh));
+    width: auto;
+    /* 包围盒底边贴框底；包围盒中心对齐框中心 */
+    left: calc(50% - var(--bx) * var(--fh) / var(--bh) - var(--bw) * var(--fh) / var(--bh) / 2);
+    top: calc(var(--fh) - (var(--by) + var(--bh)) * var(--fh) / var(--bh));
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+/* 自定义头像 / 无包围盒数据：整图 contain、底部对齐，不猜裁剪 */
+.stage-sd-img.stage-sd-fit {
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    object-fit: contain;
+    object-position: bottom center;
+}
+/* 缺图占位：填满站位框，保留原虚线框观感但不撑破布局 */
+.stage-sd .stage-sd-absent {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+/* 敌方镜像只翻图片，不翻框（拖拽/箭头坐标仍取框 rect，不受影响）。
+   ★ 镜像后人物在图片内的横坐标变成 (原图宽 - 包围盒中心)，必须重算 left，
+     否则人物会被翻出站位框，只剩武器留在框里。 */
+.stage-enemy img.stage-sd-img { transform: scaleX(-1); }
+.stage-enemy img.stage-sd-img:not(.stage-sd-fit) {
+    left: calc(50% - (var(--iw) - var(--bx) - var(--bw) / 2) * var(--fh) / var(--bh));
+}
+@media (max-width: 1099px) {
+    .stage-sd { --fh: 118px; }
+}
